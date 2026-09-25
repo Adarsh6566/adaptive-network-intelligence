@@ -1,0 +1,105 @@
+capture:
+  buffer_kb: 4096
+  enabled: true
+  interfaces: all
+  snaplen: 96
+discovered:
+  connectivity_check_ok: true
+  host_pids: &id001
+    h1: 509
+    h2: 511
+  interfaces:
+    host_pids: *id001
+    interface_names:
+    - h1-eth0
+    - h2-eth0
+    - s1-eth1
+    - s1-eth2
+    links:
+    - endpoint_a:
+        in_namespace: true
+        intf: h1-eth0
+        ip: 10.0.0.1
+        mac: 00:00:00:00:00:01
+        node: h1
+        ns_pid: 509
+      endpoint_b:
+        in_namespace: false
+        intf: s1-eth1
+        ip: null
+        mac: 0e:de:00:bc:c3:d9
+        node: s1
+        ns_pid: null
+      link_id: l1
+    - endpoint_a:
+        in_namespace: true
+        intf: h2-eth0
+        ip: 10.0.0.2
+        mac: 00:00:00:00:00:02
+        node: h2
+        ns_pid: 511
+      endpoint_b:
+        in_namespace: false
+        intf: s1-eth2
+        ip: null
+        mac: ee:d3:59:c2:27:ad
+        node: s1
+        ns_pid: null
+      link_id: l2
+    monitored_interfaces:
+    - iface: h1-eth0
+      node: h1
+      ns_pid: 509
+    - iface: s1-eth1
+      node: s1
+      ns_pid: null
+    - iface: h2-eth0
+      node: h2
+      ns_pid: 511
+    - iface: s1-eth2
+      node: s1
+      ns_pid: null
+    switch_node: s1
+output:
+  root: /root/ani/experiments/runs
+run:
+  config_source: /mnt/c/Users/DELL/Projects/AdaptiveNetworkIntelligence/configs/run0_shakeout.yaml
+  duration_s: 10
+  id: run0_shakeout_20260925T054317Z
+  id_prefix: run0_shakeout
+  seed: 20260925
+  utc_end: '2026-09-25T05:43:30.775305+00:00'
+  utc_start: '2026-09-25T05:43:17.099539+00:00'
+software:
+  iproute2: ip utility, iproute2-6.19.0, libbpf 1.6.3
+  kernel: 6.18.33.2-microsoft-standard-WSL2
+  mininet: 2.3.0
+  python: 3.14.4 (main, Apr  8 2026, 04:02:31) [GCC 15.2.0]
+  tcpdump: tcpdump version 4.99.6
+telemetry:
+  counter_interval_s: 0.1
+topology:
+  controller: none
+  hosts:
+  - ip: 10.0.0.1/24
+    name: h1
+  - ip: 10.0.0.2/24
+    name: h2
+  switch_kind: lxbr
+  switch_name: s1
+  type: single_switch
+traffic:
+  dst_port: 5001
+  flow_id: f1
+  intended_packets_total: 1000
+  intended_wire_bps: 833600
+  intended_wire_bytes_total: 1042000
+  packets_per_second: 100
+  payload_bytes: 1000
+  receiver: h2
+  sender: h1
+  type: cbr_udp
+  wire_bytes_per_packet: 1042
+validation:
+  min_counter_samples: 10
+  min_packets_captured: 1

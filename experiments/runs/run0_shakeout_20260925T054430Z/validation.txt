@@ -1,0 +1,36 @@
+
+========================================================================
+RUN 0 VALIDATION
+========================================================================
+  [PASS] run directory exists                      /root/ani/experiments/runs/run0_shakeout_20260925T054430Z
+  [PASS] manifest.yaml exists                      /root/ani/experiments/runs/run0_shakeout_20260925T054430Z/manifest.yaml
+  [PASS] manifest.sha256 exists                    
+  [PASS] env.json exists                           
+  [PASS] events.jsonl exists                       /root/ani/experiments/runs/run0_shakeout_20260925T054430Z/raw/events.jsonl
+  [PASS] events: run_start present                 events=['run_start', 'traffic_start', 'traffic_stop', 'run_end']
+  [PASS] events: run_end present                   
+  [PASS] events: t_run_s monotonic                 [0.102443, 0.603874, 12.107718, 12.578177]
+  [PASS] capture_stats.json exists                 
+  [PASS] tcpdump: none terminated unexpectedly     all ran to SIGTERM
+  [PASS] tcpdump: drop stats available             {'h1-eth0': 0, 's1-eth1': 0, 'h2-eth0': 0, 's1-eth2': 0}
+  [PASS] pcap files exist                          4 file(s): ['h1-eth0.pcap', 'h2-eth0.pcap', 's1-eth1.pcap', 's1-eth2.pcap']
+  [PASS] pcap files non-zero                       {'h1-eth0.pcap': 113972, 'h2-eth0.pcap': 113886, 's1-eth1.pcap': 113972, 's1-eth2.pcap': 113886}
+  [PASS] pcap parse ok                             {'h1-eth0': 'ok', 'h2-eth0': 'ok', 's1-eth1': 'ok', 's1-eth2': 'ok'}
+  [PASS] traffic occurred (packets captured)       {'h1-eth0': 1021, 'h2-eth0': 1020, 's1-eth1': 1021, 's1-eth2': 1020}
+  [PASS] h1->h2 UDP flow visible (dst port 5001)   {'h1-eth0': {'10.0.0.1:48522->10.0.0.2:5001/UDP': 1000}, 'h2-eth0': {'10.0.0.1:48522->10.0.0.2:5001/UDP': 1000}, 's1-eth1': {'10.0.0.1:48522->10.0.0.2:5001/UDP': 1000}, 's1-eth2': {'10.0.0.1:48522->10.0.0.2:5001/UDP': 1000}}
+  [PASS] flow visible on all 4 interfaces          visible on 4/4
+  [PASS] pcap timestamps monotonic                 {'h1-eth0': 0, 'h2-eth0': 0, 's1-eth1': 0, 's1-eth2': 0}
+  [PASS] packet sizes match expected wire size     expected 1042, observed max orig_len {'h1-eth0': 1042, 'h2-eth0': 1042, 's1-eth1': 1042, 's1-eth2': 1042}
+  [PASS] counter file exists                       /root/ani/experiments/runs/run0_shakeout_20260925T054430Z/raw/counters_100ms/iface_counters_100ms.csv
+  [PASS] counters contain samples                  488 rows (min 10)
+  [PASS] counter timestamps monotonic              non-decreasing
+  [PASS] counters increased on every interface     {'h1-eth0': {'rx_bytes_delta': 1292, 'tx_bytes_delta': 1042432}, 's1-eth1': {'rx_bytes_delta': 1042432, 'tx_bytes_delta': 1292}, 's1-eth2': {'rx_bytes_delta': 362, 'tx_bytes_delta': 1043362}, 'h2-eth0': {'rx_bytes_delta': 1043362, 'tx_bytes_delta': 362}}
+  [PASS] offered_load record exists                /root/ani/experiments/runs/run0_shakeout_20260925T054430Z/raw/offered_load.csv
+  [PASS] offered_load has rows                     10 rows
+  [PASS] generator_stats.json exists               
+  [PASS] sender reported packets sent              sent=1000
+  [PASS] sink reported packets received            received=1000
+  [PASS] no residual Mininet state after cleanup   {'netns': '0', 'bridges': '0', 'mn_veths': '0', 'mn_procs': '0'}
+========================================================================
+RUN 0: PASS
+========================================================================

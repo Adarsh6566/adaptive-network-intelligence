@@ -1,0 +1,215 @@
+{
+  "window_span_s": 17.900102138519287,
+  "expected": {
+    "c1": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.3126,
+      "flows": [
+        "A",
+        "B"
+      ],
+      "intended_packets_total": 11250,
+      "intended_wire_bps": 6252000,
+      "intended_wire_bytes_total": 11722500
+    },
+    "c2": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.3126,
+      "flows": [
+        "A",
+        "B"
+      ],
+      "intended_packets_total": 11250,
+      "intended_wire_bps": 6252000,
+      "intended_wire_bytes_total": 11722500
+    },
+    "c3": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.0,
+      "flows": [],
+      "intended_packets_total": 0,
+      "intended_wire_bps": 0,
+      "intended_wire_bytes_total": 0
+    },
+    "c4": {
+      "capacity_bps": 10000000,
+      "expected_utilization": 0.3126,
+      "flows": [
+        "C"
+      ],
+      "intended_packets_total": 5625,
+      "intended_wire_bps": 3126000,
+      "intended_wire_bytes_total": 5861250
+    },
+    "c5": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.0,
+      "flows": [],
+      "intended_packets_total": 0,
+      "intended_wire_bps": 0,
+      "intended_wire_bytes_total": 0
+    },
+    "c6": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.0,
+      "flows": [],
+      "intended_packets_total": 0,
+      "intended_wire_bps": 0,
+      "intended_wire_bytes_total": 0
+    }
+  },
+  "measured": {
+    "c1": {
+      "iface": "R1-c1",
+      "capacity_bps": 20000000,
+      "flows_present": [
+        "A",
+        "B"
+      ],
+      "workload_packets": 11204,
+      "workload_wire_bytes": 11674568,
+      "workload_rate_bps": 5217654.3,
+      "other_packets": 36,
+      "other_wire_bytes": 3304,
+      "per_flow": {
+        "A": {
+          "packets": 7469,
+          "orig_bytes": 7782698
+        },
+        "B": {
+          "packets": 3735,
+          "orig_bytes": 3891870
+        },
+        "C": {
+          "packets": 0,
+          "orig_bytes": 0
+        }
+      }
+    },
+    "c2": {
+      "iface": "R2-c2",
+      "capacity_bps": 20000000,
+      "flows_present": [
+        "A",
+        "B"
+      ],
+      "workload_packets": 11211,
+      "workload_wire_bytes": 11681862,
+      "workload_rate_bps": 5220914.1,
+      "other_packets": 36,
+      "other_wire_bytes": 3304,
+      "per_flow": {
+        "A": {
+          "packets": 7474,
+          "orig_bytes": 7787908
+        },
+        "B": {
+          "packets": 3737,
+          "orig_bytes": 3893954
+        },
+        "C": {
+          "packets": 0,
+          "orig_bytes": 0
+        }
+      }
+    },
+    "c3": {
+      "iface": "R1-c3",
+      "capacity_bps": 20000000,
+      "flows_present": [],
+      "workload_packets": 0,
+      "workload_wire_bytes": 0,
+      "workload_rate_bps": 0.0,
+      "other_packets": 1,
+      "other_wire_bytes": 70,
+      "per_flow": {
+        "A": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "B": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "C": {
+          "packets": 0,
+          "orig_bytes": 0
+        }
+      }
+    },
+    "c4": {
+      "iface": "R3-c4",
+      "capacity_bps": 10000000,
+      "flows_present": [
+        "C"
+      ],
+      "workload_packets": 5602,
+      "workload_wire_bytes": 5837284,
+      "workload_rate_bps": 2608827.1,
+      "other_packets": 36,
+      "other_wire_bytes": 3304,
+      "per_flow": {
+        "A": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "B": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "C": {
+          "packets": 5602,
+          "orig_bytes": 5837284
+        }
+      }
+    },
+    "c5": {
+      "iface": "R1-c5",
+      "capacity_bps": 20000000,
+      "flows_present": [],
+      "workload_packets": 0,
+      "workload_wire_bytes": 0,
+      "workload_rate_bps": 0.0,
+      "other_packets": 1,
+      "other_wire_bytes": 70,
+      "per_flow": {
+        "A": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "B": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "C": {
+          "packets": 0,
+          "orig_bytes": 0
+        }
+      }
+    },
+    "c6": {
+      "iface": "R5-c6",
+      "capacity_bps": 20000000,
+      "flows_present": [],
+      "workload_packets": 0,
+      "workload_wire_bytes": 0,
+      "workload_rate_bps": 0.0,
+      "other_packets": 0,
+      "other_wire_bytes": 0,
+      "per_flow": {
+        "A": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "B": {
+          "packets": 0,
+          "orig_bytes": 0
+        },
+        "C": {
+          "packets": 0,
+          "orig_bytes": 0
+        }
+      }
+    }
+  }
+}

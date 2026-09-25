@@ -1,0 +1,152 @@
+[
+  {
+    "name": "manifest.yaml exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "env.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "measurement window recorded",
+    "ok": true,
+    "detail": "span=18.005432s, warm-up 5s excluded"
+  },
+  {
+    "name": "event sequence complete",
+    "ok": true,
+    "detail": "['run_start', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'traffic_stop', 'measurement_window_close', 'run_end']"
+  },
+  {
+    "name": "capture drop rate <= 0.1%",
+    "ok": true,
+    "detail": "worst 0.0000%; per-iface drops {'R1-c1': 0, 'R2-c1': 0, 'R2-c2': 0, 'R4-c2': 0, 'R1-c3': 0, 'R3-c3': 0, 'R3-c4': 0, 'R4-c4': 0, 'R1-c5': 0, 'R5-c5': 0, 'R5-c6': 0, 'R4-c6': 0, 'h1-eth0': 0, 'R1-a1': 0, 'h2-eth0': 0, 'R1-a2': 0, 'h3-eth0': 0, 'R4-a3': 0, 'h4-eth0': 0, 'R4-a4': 0, 'h5-eth0': 0, 'R3-a5': 0}"
+  },
+  {
+    "name": "no tcpdump exited early",
+    "ok": true,
+    "detail": "all ran to SIGTERM"
+  },
+  {
+    "name": "pcap present on all 22 interfaces",
+    "ok": true,
+    "detail": "22 captures"
+  },
+  {
+    "name": "all flows started and sent packets",
+    "ok": true,
+    "detail": "sent={'A': 10000, 'B': 5000, 'C': 7500}"
+  },
+  {
+    "name": "no sender errors",
+    "ok": true,
+    "detail": "{'A': 0, 'B': 0, 'C': 0}"
+  },
+  {
+    "name": "every sink received every packet sent",
+    "ok": true,
+    "detail": "sent={'A': 10000, 'B': 5000, 'C': 7500} received={'A': 10000, 'B': 5000, 'C': 7500}"
+  },
+  {
+    "name": "achieved packet rates match intent",
+    "ok": true,
+    "detail": "intended={'A': 500, 'B': 250, 'C': 375} achieved={'A': 499.998, 'B': 249.999, 'C': 374.998}"
+  },
+  {
+    "name": "deterministic source ports bound as configured",
+    "ok": true,
+    "detail": "configured={'A': 5101, 'B': 5102, 'C': 5103} bound={'A': 5101, 'B': 5102, 'C': 5103}"
+  },
+  {
+    "name": "source ports are distinct across flows",
+    "ok": true,
+    "detail": "{'A': 5101, 'B': 5102, 'C': 5103}"
+  },
+  {
+    "name": "per-link flow composition matches the declared expectation",
+    "ok": true,
+    "detail": "expected {'c1': ['A', 'B'], 'c2': ['A', 'B'], 'c3': [], 'c4': ['C'], 'c5': [], 'c6': []}; measured {'c1': ['A', 'B'], 'c2': ['A', 'B'], 'c3': [], 'c4': ['C'], 'c5': [], 'c6': []}"
+  },
+  {
+    "name": "c1 = A+B: rate within 2.0% of theory",
+    "ok": true,
+    "detail": "expected 5.2391 Mbps (scaled to 17.9s window), measured 5.2177 Mbps, err 0.409%; utilization 0.2609 vs 0.3126 nominal"
+  },
+  {
+    "name": "c1 packet count within 2.0% of theory",
+    "ok": true,
+    "detail": "expected 11250, measured 11204, err 0.409%"
+  },
+  {
+    "name": "c2 = A+B: rate within 2.0% of theory",
+    "ok": true,
+    "detail": "expected 5.2391 Mbps (scaled to 17.9s window), measured 5.2209 Mbps, err 0.347%; utilization 0.2610 vs 0.3126 nominal"
+  },
+  {
+    "name": "c2 packet count within 2.0% of theory",
+    "ok": true,
+    "detail": "expected 11250, measured 11211, err 0.347%"
+  },
+  {
+    "name": "c4 = C: rate within 2.0% of theory",
+    "ok": true,
+    "detail": "expected 2.6195 Mbps (scaled to 17.9s window), measured 2.6088 Mbps, err 0.409%; utilization 0.2609 vs 0.3126 nominal"
+  },
+  {
+    "name": "c4 packet count within 2.0% of theory",
+    "ok": true,
+    "detail": "expected 5625, measured 5602, err 0.409%"
+  },
+  {
+    "name": "c3/c5/c6 carry no calibration workload",
+    "ok": true,
+    "detail": "{'c3': {'workload_flows': [], 'other_packets': 1}, 'c5': {'workload_flows': [], 'other_packets': 1}, 'c6': {'workload_flows': [], 'other_packets': 0}}"
+  },
+  {
+    "name": "c4 capacity is 10 Mbps",
+    "ok": true,
+    "detail": "10000000 bps"
+  },
+  {
+    "name": "PCAP vs counters byte-exact on all core interfaces",
+    "ok": false,
+    "detail": "11/12 exact; non-zero: {'R2-c1': 1042}"
+  },
+  {
+    "name": "warm-up packets excluded from the measurement window",
+    "ok": true,
+    "detail": "{'A': {'whole_capture': 10000, 'in_window': 7516, 'excluded': 2484, 'expected_excluded': 2500}, 'B': {'whole_capture': 5000, 'in_window': 3758, 'excluded': 1242, 'expected_excluded': 1250}, 'C': {'whole_capture': 7500, 'in_window': 5637, 'excluded': 1863, 'expected_excluded': 1875}}"
+  },
+  {
+    "name": "counter sampling cadence healthy",
+    "ok": true,
+    "detail": "239 samples/iface, min=0.0998s median=0.1000s max=0.1002s"
+  },
+  {
+    "name": "counter timestamps monotonic",
+    "ok": true,
+    "detail": "non-decreasing"
+  },
+  {
+    "name": "no counter resets or wraps",
+    "ok": true,
+    "detail": "all monotonic"
+  },
+  {
+    "name": "probes collected samples with 0% loss",
+    "ok": true,
+    "detail": "{'h1->h3': 'n=17 min=44.099 avg=44.166 loss=0%', 'h5->h3': 'n=17 min=24.075 avg=24.126 loss=0%'}"
+  },
+  {
+    "name": "host CPU below 90.0% peak",
+    "ok": true,
+    "detail": "mean=0.239% max=2.005% mem_max=3.871%"
+  },
+  {
+    "name": "no residual Mininet state after cleanup",
+    "ok": true,
+    "detail": "{'netns': '0', 'mn_veths': '0', 'mn_procs': '0', 'tcpdump': '0'}"
+  }
+]

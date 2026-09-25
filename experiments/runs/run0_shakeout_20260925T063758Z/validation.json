@@ -1,0 +1,187 @@
+[
+  {
+    "name": "run directory exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0_shakeout_20260925T063758Z"
+  },
+  {
+    "name": "manifest.yaml exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0_shakeout_20260925T063758Z/manifest.yaml"
+  },
+  {
+    "name": "manifest.sha256 exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "env.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "measurement window recorded",
+    "ok": true,
+    "detail": "open=1790318285.5655327 close=1790318298.5693367 span=13.004s"
+  },
+  {
+    "name": "events.jsonl exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0_shakeout_20260925T063758Z/raw/events.jsonl"
+  },
+  {
+    "name": "events: run_start present",
+    "ok": true,
+    "detail": "events=['run_start', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'traffic_stop', 'measurement_window_close', 'run_end']"
+  },
+  {
+    "name": "events: run_end present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "events: t_run_s monotonic",
+    "ok": true,
+    "detail": "[0.102276, 0.603297, 0.603362, 5.604667, 5.604758, 17.608299, 18.608579, 19.009389]"
+  },
+  {
+    "name": "capture_stats.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tcpdump: none terminated unexpectedly",
+    "ok": true,
+    "detail": "all ran to SIGTERM"
+  },
+  {
+    "name": "tcpdump: drop stats available",
+    "ok": true,
+    "detail": "{'h1-eth0': 0, 's1-eth1': 0, 'h2-eth0': 0, 's1-eth2': 0}"
+  },
+  {
+    "name": "pcap files exist",
+    "ok": true,
+    "detail": "4 file(s): ['h1-eth0.pcap', 'h2-eth0.pcap', 's1-eth1.pcap', 's1-eth2.pcap']"
+  },
+  {
+    "name": "pcap files non-zero",
+    "ok": true,
+    "detail": "{'h1-eth0.pcap': 170144, 'h2-eth0.pcap': 170144, 's1-eth1.pcap': 170144, 's1-eth2.pcap': 170144}"
+  },
+  {
+    "name": "pcap parse ok",
+    "ok": true,
+    "detail": "{'h1-eth0': 'ok', 'h2-eth0': 'ok', 's1-eth1': 'ok', 's1-eth2': 'ok'}"
+  },
+  {
+    "name": "traffic occurred (packets captured)",
+    "ok": true,
+    "detail": "{'h1-eth0': 1006, 'h2-eth0': 1006, 's1-eth1': 1006, 's1-eth2': 1006}"
+  },
+  {
+    "name": "h1->h2 UDP flow visible (dst port 5001)",
+    "ok": true,
+    "detail": "{'h1-eth0': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 1002}, 'h2-eth0': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 1002}, 's1-eth1': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 1002}, 's1-eth2': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 1002}}"
+  },
+  {
+    "name": "flow visible on all 4 interfaces",
+    "ok": true,
+    "detail": "visible on 4/4"
+  },
+  {
+    "name": "source port is the configured 5101 on every interface",
+    "ok": true,
+    "detail": "observed src ports {'h1-eth0': [5101], 'h2-eth0': [5101], 's1-eth1': [5101], 's1-eth2': [5101]} (evidence read from the PCAP 5-tuple)"
+  },
+  {
+    "name": "warm-up packets excluded from measurement window (~500 expected)",
+    "ok": true,
+    "detail": "{'h1-eth0': {'whole_capture': 1500, 'in_window': 1002, 'excluded': 498}, 'h2-eth0': {'whole_capture': 1500, 'in_window': 1002, 'excluded': 498}, 's1-eth1': {'whole_capture': 1500, 'in_window': 1002, 'excluded': 498}, 's1-eth2': {'whole_capture': 1500, 'in_window': 1002, 'excluded': 498}}"
+  },
+  {
+    "name": "measurement window contains the intended packet count",
+    "ok": true,
+    "detail": "intended 1000 in-window; observed {'h1-eth0': 1002, 'h2-eth0': 1002, 's1-eth1': 1002, 's1-eth2': 1002}"
+  },
+  {
+    "name": "pcap timestamp inversions below 1 ms (clock-step check)",
+    "ok": true,
+    "detail": "worst inversion 0 us :: {'h1-eth0': {'count': 0, 'max_us': 0.0}, 'h2-eth0': {'count': 0, 'max_us': 0.0}, 's1-eth1': {'count': 0, 'max_us': 0.0}, 's1-eth2': {'count': 0, 'max_us': 0.0}}"
+  },
+  {
+    "name": "packet sizes match expected wire size",
+    "ok": true,
+    "detail": "expected 1042, observed max orig_len {'h1-eth0': 1042, 'h2-eth0': 1042, 's1-eth1': 1042, 's1-eth2': 1042}"
+  },
+  {
+    "name": "counter file exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0_shakeout_20260925T063758Z/raw/counters_100ms/iface_counters_100ms.csv"
+  },
+  {
+    "name": "counters contain samples",
+    "ok": true,
+    "detail": "760 rows (min 10)"
+  },
+  {
+    "name": "counter timestamps monotonic",
+    "ok": true,
+    "detail": "non-decreasing"
+  },
+  {
+    "name": "counters increased on every interface",
+    "ok": true,
+    "detail": "{'h1-eth0': {'rx_bytes_delta': 1362, 'tx_bytes_delta': 1563432}, 's1-eth1': {'rx_bytes_delta': 1563432, 'tx_bytes_delta': 1362}, 's1-eth2': {'rx_bytes_delta': 432, 'tx_bytes_delta': 1564362}, 'h2-eth0': {'rx_bytes_delta': 1564362, 'tx_bytes_delta': 432}}"
+  },
+  {
+    "name": "PCAP vs counters agree within window (<=0.5%)",
+    "ok": true,
+    "detail": "worst |diff|=0.0% :: {'h1-eth0': {'pcap_orig_bytes': 1034986, 'counter_rx_plus_tx': 1034986, 'diff_bytes': 0, 'diff_pct': 0.0}, 'h2-eth0': {'pcap_orig_bytes': 1034986, 'counter_rx_plus_tx': 1034986, 'diff_bytes': 0, 'diff_pct': 0.0}, 's1-eth1': {'pcap_orig_bytes': 1034986, 'counter_rx_plus_tx': 1034986, 'diff_bytes': 0, 'diff_pct': 0.0}, 's1-eth2': {'pcap_orig_bytes': 1034986, 'counter_rx_plus_tx': 1034986, 'diff_bytes': 0, 'diff_pct': 0.0}}"
+  },
+  {
+    "name": "PCAP vs counters byte-exact on all interfaces",
+    "ok": true,
+    "detail": "exact on 4/4: ['h1-eth0', 'h2-eth0', 's1-eth1', 's1-eth2']"
+  },
+  {
+    "name": "host_metrics summary exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0_shakeout_20260925T063758Z/raw/host_metrics/host_metrics_summary.json"
+  },
+  {
+    "name": "host CPU within validity threshold (<90% peak)",
+    "ok": true,
+    "detail": "mean=0.09% max=0.626% mem_max=3.088%"
+  },
+  {
+    "name": "offered_load record exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0_shakeout_20260925T063758Z/raw/offered_load.csv"
+  },
+  {
+    "name": "offered_load has rows",
+    "ok": true,
+    "detail": "15 rows"
+  },
+  {
+    "name": "generator_stats.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "sender reported packets sent",
+    "ok": true,
+    "detail": "sent=1500"
+  },
+  {
+    "name": "sink reported packets received",
+    "ok": true,
+    "detail": "received=1500"
+  },
+  {
+    "name": "no residual Mininet state after cleanup",
+    "ok": true,
+    "detail": "{'netns': '0', 'bridges': '0', 'mn_veths': '0', 'mn_procs': '0'}"
+  }
+]

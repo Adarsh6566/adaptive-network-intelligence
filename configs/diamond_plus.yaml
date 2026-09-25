@@ -1,0 +1,204 @@
+# Diamond-plus topology -- 5 routers, 5 hosts, 6 core links, 5 access links.
+# Topology ONLY: no research workload, no events, no degradation.
+#
+#                  R2
+#                /    \        c1: R1-R2   c2: R2-R4    (primary,   20M/10ms)
+#              /        \      c3: R1-R3   c4: R3-R4    (secondary, 20M + 10M/10ms)
+#            R1          R4    c5: R1-R5   c6: R5-R4    (tertiary,  20M/25ms)
+#              \        /
+#               \      /       h1,h2 -> R1     h3,h4 -> R4     h5 -> R3
+#                 R3
+#            R1 -- R5 -- R4
+#
+# c4 is deliberately HALF capacity. When c1 later fails and traffic reroutes via R3,
+# it lands on a 10 Mbps link -- so a link failure congests a link that did not fail.
+# That non-local, spatially structured step is the point of this topology.
+#
+# h5 hangs off R3, which is also transit, so c3/c4 carry two processes with different
+# drivers. Without that, every link's load has exactly one explanation.
+
+topology:
+  name: diamond_plus
+  version: 1
+  kind: routed_static          # Linux-namespace routers, static routes, no IGP
+
+run:
+  id_prefix: diamondplus_topo
+
+output:
+  root: /home/bits/ani/experiments/runs
+
+# ---------------------------------------------------------------- routers
+# Each is a Linux network namespace with net.ipv4.ip_forward=1.
+# Static routes only: a routing protocol's convergence timing is an UNCONTROLLED
+# variable, and we would have to infer from telemetry when a route changed -- but
+# inferring change from telemetry is the thing this project evaluates.
+routers: [R1, R2, R3, R4, R5]
+
+# ---------------------------------------------------------------- core links
+# Point-to-point /30s. router_a always takes .1, router_b always takes .2.
+core_links:
+  - id: c1
+    a: {node: R1, intf: R1-c1, ip: 10.100.1.1/30}
+    b: {node: R2, intf: R2-c1, ip: 10.100.1.2/30}
+    subnet: 10.100.1.0/30
+    bandwidth_mbps: 20
+    delay_ms: 10
+    role: primary
+  - id: c2
+    a: {node: R2, intf: R2-c2, ip: 10.100.2.1/30}
+    b: {node: R4, intf: R4-c2, ip: 10.100.2.2/30}
+    subnet: 10.100.2.0/30
+    bandwidth_mbps: 20
+    delay_ms: 10
+    role: primary
+  - id: c3
+    a: {node: R1, intf: R1-c3, ip: 10.100.3.1/30}
+    b: {node: R3, intf: R3-c3, ip: 10.100.3.2/30}
+    subnet: 10.100.3.0/30
+    bandwidth_mbps: 20
+    delay_ms: 10
+    role: secondary
+  - id: c4
+    a: {node: R3, intf: R3-c4, ip: 10.100.4.1/30}
+    b: {node: R4, intf: R4-c4, ip: 10.100.4.2/30}
+    subnet: 10.100.4.0/30
+    bandwidth_mbps: 10          # DELIBERATE BOTTLENECK - half of every other core link
+    delay_ms: 10
+    role: bottleneck
+  - id: c5
+    a: {node: R1, intf: R1-c5, ip: 10.100.5.1/30}
+    b: {node: R5, intf: R5-c5, ip: 10.100.5.2/30}
+    subnet: 10.100.5.0/30
+    bandwidth_mbps: 20
+    delay_ms: 25
+    role: tertiary
+  - id: c6
+    a: {node: R5, intf: R5-c6, ip: 10.100.6.1/30}
+    b: {node: R4, intf: R4-c6, ip: 10.100.6.2/30}
+    subnet: 10.100.6.0/30
+    bandwidth_mbps: 20
+    delay_ms: 25
+    role: tertiary
+
+# ---------------------------------------------------------------- access links
+# One /24 per host so no router ever holds two interfaces in the same subnet.
+# Host N is always 10.0.N.1; its gateway is always 10.0.N.254.
+access_links:
+  - id: a1
+    host: {node: h1, intf: h1-eth0, ip: 10.0.1.1/24}
+    router: {node: R1, intf: R1-a1, ip: 10.0.1.254/24}
+    subnet: 10.0.1.0/24
+    bandwidth_mbps: 100
+    delay_ms: 1
+  - id: a2
+    host: {node: h2, intf: h2-eth0, ip: 10.0.2.1/24}
+    router: {node: R1, intf: R1-a2, ip: 10.0.2.254/24}
+    subnet: 10.0.2.0/24
+    bandwidth_mbps: 100
+    delay_ms: 1
+  - id: a3
+    host: {node: h3, intf: h3-eth0, ip: 10.0.3.1/24}
+    router: {node: R4, intf: R4-a3, ip: 10.0.3.254/24}
+    subnet: 10.0.3.0/24
+    bandwidth_mbps: 100
+    delay_ms: 1
+  - id: a4
+    host: {node: h4, intf: h4-eth0, ip: 10.0.4.1/24}
+    router: {node: R4, intf: R4-a4, ip: 10.0.4.254/24}
+    subnet: 10.0.4.0/24
+    bandwidth_mbps: 100
+    delay_ms: 1
+  - id: a5
+    host: {node: h5, intf: h5-eth0, ip: 10.0.5.1/24}
+    router: {node: R3, intf: R3-a5, ip: 10.0.5.254/24}
+    subnet: 10.0.5.0/24
+    bandwidth_mbps: 100
+    delay_ms: 1
+
+link_defaults:
+  max_queue_size: 1000         # netem `limit`, explicit: the default silently tail-drops
+  use_htb: true
+
+# ---------------------------------------------------------------- routing
+routing:
+  active_profile: primary_r2
+
+  # Installed on every run regardless of profile. These never change, so a later
+  # routing-change event has exactly one visible cause.
+  static:
+    R1:
+      - {to: 10.0.5.0/24, via: 10.100.3.2}     # h5 sits behind R3, one hop over c3
+    R2:
+      - {to: 10.0.1.0/24, via: 10.100.1.1}
+      - {to: 10.0.2.0/24, via: 10.100.1.1}
+      - {to: 10.0.3.0/24, via: 10.100.2.2}
+      - {to: 10.0.4.0/24, via: 10.100.2.2}
+      - {to: 10.0.5.0/24, via: 10.100.1.1}
+    R3:
+      - {to: 10.0.1.0/24, via: 10.100.3.1}
+      - {to: 10.0.2.0/24, via: 10.100.3.1}
+      - {to: 10.0.3.0/24, via: 10.100.4.2}     # h5 -> h3 goes straight over c4
+      - {to: 10.0.4.0/24, via: 10.100.4.2}
+    R4:
+      - {to: 10.0.5.0/24, via: 10.100.4.1}     # h5 behind R3, one hop over c4
+    R5:
+      - {to: 10.0.1.0/24, via: 10.100.5.1}
+      - {to: 10.0.2.0/24, via: 10.100.5.1}
+      - {to: 10.0.3.0/24, via: 10.100.6.2}
+      - {to: 10.0.4.0/24, via: 10.100.6.2}
+      - {to: 10.0.5.0/24, via: 10.100.5.1}
+
+  # Only ONE profile is installed at a time. They are not merged -- installing two
+  # would create equal-cost multipath, and hash-selected paths are not controlled
+  # paths. Swapping profiles is what a future routing-change event will do.
+  profiles:
+    primary_r2:
+      description: "R1 -> R2 -> R4 (20 Mbps throughout, ~20 ms one-way)"
+      path: [R1, R2, R4]
+      R1:
+        - {to: 10.0.3.0/24, via: 10.100.1.2}
+        - {to: 10.0.4.0/24, via: 10.100.1.2}
+      R4:
+        - {to: 10.0.1.0/24, via: 10.100.2.1}
+        - {to: 10.0.2.0/24, via: 10.100.2.1}
+    alt_r3:
+      description: "R1 -> R3 -> R4 (crosses the 10 Mbps c4 bottleneck, ~20 ms one-way)"
+      path: [R1, R3, R4]
+      R1:
+        - {to: 10.0.3.0/24, via: 10.100.3.2}
+        - {to: 10.0.4.0/24, via: 10.100.3.2}
+      R4:
+        - {to: 10.0.1.0/24, via: 10.100.4.1}
+        - {to: 10.0.2.0/24, via: 10.100.4.1}
+    alt_r5:
+      description: "R1 -> R5 -> R4 (20 Mbps but ~50 ms one-way)"
+      path: [R1, R5, R4]
+      R1:
+        - {to: 10.0.3.0/24, via: 10.100.5.2}
+        - {to: 10.0.4.0/24, via: 10.100.5.2}
+      R4:
+        - {to: 10.0.1.0/24, via: 10.100.6.1}
+        - {to: 10.0.2.0/24, via: 10.100.6.1}
+
+# ---------------------------------------------------------------- validation
+validation:
+  expected_routers: 5
+  expected_hosts: 5
+  expected_core_links: 6
+  expected_access_links: 5
+  # Connectivity pairs tested in both directions.
+  connectivity_pairs:
+    - [h1, h3]
+    - [h1, h4]
+    - [h2, h3]
+    - [h2, h4]
+    - [h5, h3]
+    - [h5, h4]
+    - [h1, h5]
+    - [h1, h2]
+    - [h3, h4]
+  ping_count: 6
+  # Expected forwarding path for the active profile, verified by walking
+  # `ip route get` hop by hop rather than trusting the YAML.
+  expected_path_h1_to_h3: [h1, R1, R2, R4, h3]

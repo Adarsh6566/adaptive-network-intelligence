@@ -1,0 +1,39 @@
+{
+  "processes": {
+    "sender": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "sink": {
+      "state": "terminated",
+      "returncode": 0
+    }
+  },
+  "sender": {
+    "flow_id": "f1",
+    "src_port_requested": 5101,
+    "src_port_actual": 5101,
+    "dst_port": 5001,
+    "t_start_wall_utc": "2026-09-25T06:38:00.593921+00:00",
+    "t_end_wall_utc": "2026-09-25T06:38:15.594079+00:00",
+    "elapsed_s": 15.000113,
+    "intended_pps": 100.0,
+    "intended_packets": 1500,
+    "actual_packets_sent": 1500,
+    "actual_payload_bytes_sent": 1500000,
+    "payload_bytes_per_packet": 1000,
+    "send_errors": 0,
+    "late_ticks": 0,
+    "achieved_pps": 99.999
+  },
+  "sink": {
+    "t_start_wall_utc": "2026-09-25T06:38:00.088055+00:00",
+    "t_end_wall_utc": "2026-09-25T06:38:18.587675+00:00",
+    "listen_port": 5001,
+    "stopped_by": "signal",
+    "packets_received": 1500,
+    "payload_bytes_received": 1500000,
+    "first_rx_t_run_s": 0.506158,
+    "last_rx_t_run_s": 15.496019
+  }
+}

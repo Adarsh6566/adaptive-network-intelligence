@@ -1,0 +1,1 @@
+{"flow_id": "f1", "t_start_wall_utc": "2026-09-25T05:43:19.025621+00:00", "t_end_wall_utc": "2026-09-25T05:43:29.025783+00:00", "elapsed_s": 10.000116, "intended_pps": 100.0, "intended_packets": 1000, "actual_packets_sent": 1000, "actual_payload_bytes_sent": 1000000, "payload_bytes_per_packet": 1000, "send_errors": 0, "late_ticks": 0, "achieved_pps": 99.999}

@@ -1,0 +1,56 @@
+# Run 0 - authoring configuration.
+# The runner resolves this into experiments/runs/<run_id>/manifest.yaml with all
+# defaults expanded. Nothing experimental should be hard-coded in Python.
+
+run:
+  id_prefix: run0_smoke
+  duration_s: 60               # MEASUREMENT duration. Traffic runs warmup_s + duration_s.
+  warmup_s: 30                 # traffic flows but is outside the measurement window
+  seed: 20260925
+
+output:
+  # WSL-native filesystem. /mnt/c is ~33 MB/s vs ~1.2 GB/s here, and slow writes
+  # cause tcpdump kernel drops, which would invalidate the capture.
+  root: /home/bits/ani/experiments/runs
+
+topology:
+  type: single_switch          # h1 -- s1 -- h2
+  switch_name: s1
+  switch_kind: lxbr            # LinuxBridge. NOT 'lb' (invalid), NOT Open vSwitch.
+  controller: none             # LinuxBridge is a MAC-learning bridge; no OpenFlow controller.
+  hosts:
+    - name: h1
+      ip: 10.0.0.1/24
+    - name: h2
+      ip: 10.0.0.2/24
+
+traffic:
+  type: cbr_udp
+  flow_id: f1
+  sender: h1
+  receiver: h2
+  dst_port: 5001
+  # Fixed source port -> the 5-tuple is identical across runs of this config, so flow
+  # identity is stable. 0 would mean a kernel-assigned ephemeral port that changes
+  # every run. Chosen below the Linux ephemeral range (32768-60999) to avoid collision.
+  # When Diamond-plus introduces concurrent flows, each flow entry carries its own
+  # source_port; the field lives beside flow_id for exactly that reason.
+  source_port: 5101
+  payload_bytes: 1000
+  packets_per_second: 100
+  # Expected wire bytes per packet = payload + UDP(8) + IPv4(20) + Ethernet(14) = 1042
+  # Expected inside the measurement window = 100 * 60 = 6000 packets = 6,252,000 wire bytes
+  # Additionally generated during warm-up = 100 * 30 = 3000 packets (excluded)
+
+capture:
+  enabled: true
+  snaplen: 96                  # Part A calibration snaplen
+  buffer_kb: 4096              # tcpdump -B, reduces kernel drops
+  interfaces: all              # all four discovered interfaces
+
+telemetry:
+  counter_interval_s: 0.1      # 100 ms
+
+validation:
+  min_packets_captured: 1
+  min_counter_samples: 10

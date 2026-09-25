@@ -1,0 +1,2 @@
+{"event_id": "e0001", "event": "run_start", "t_wall_utc": "2026-09-25T06:49:11.518401+00:00", "t_run_s": 7.5e-05, "params": {"kind": "topology_validation", "topology": "diamond_plus", "version": 1}}
+{"event_id": "e0002", "event": "run_end", "t_wall_utc": "2026-09-25T06:49:11.520384+00:00", "t_run_s": 0.002055, "params": {}}

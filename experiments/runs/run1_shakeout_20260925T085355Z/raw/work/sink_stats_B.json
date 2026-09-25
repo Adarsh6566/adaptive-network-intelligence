@@ -1,0 +1,10 @@
+{
+  "t_start_wall_utc": "2026-09-25T08:55:26.811011+00:00",
+  "t_end_wall_utc": "2026-09-25T08:55:49.835910+00:00",
+  "listen_port": 5002,
+  "stopped_by": "duration",
+  "packets_received": 5000,
+  "payload_bytes_received": 5000000,
+  "first_rx_t_run_s": 0.526545,
+  "last_rx_t_run_s": 20.522228
+}

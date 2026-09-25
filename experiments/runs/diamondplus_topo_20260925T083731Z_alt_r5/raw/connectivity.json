@@ -1,0 +1,185 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "src": "h1",
+      "dst": "h3",
+      "dst_ip": "10.0.3.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.297,
+      "rtt_avg_ms": 121.727,
+      "rtt_max_ms": 208.585,
+      "ok": true
+    },
+    {
+      "src": "h3",
+      "dst": "h1",
+      "dst_ip": "10.0.1.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.258,
+      "rtt_avg_ms": 104.37,
+      "rtt_max_ms": 104.44,
+      "ok": true
+    },
+    {
+      "src": "h1",
+      "dst": "h4",
+      "dst_ip": "10.0.4.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.246,
+      "rtt_avg_ms": 104.666,
+      "rtt_max_ms": 106.369,
+      "ok": true
+    },
+    {
+      "src": "h4",
+      "dst": "h1",
+      "dst_ip": "10.0.1.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.292,
+      "rtt_avg_ms": 104.389,
+      "rtt_max_ms": 104.541,
+      "ok": true
+    },
+    {
+      "src": "h2",
+      "dst": "h3",
+      "dst_ip": "10.0.3.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.261,
+      "rtt_avg_ms": 104.732,
+      "rtt_max_ms": 106.509,
+      "ok": true
+    },
+    {
+      "src": "h3",
+      "dst": "h2",
+      "dst_ip": "10.0.2.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.282,
+      "rtt_avg_ms": 104.357,
+      "rtt_max_ms": 104.518,
+      "ok": true
+    },
+    {
+      "src": "h2",
+      "dst": "h4",
+      "dst_ip": "10.0.4.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.267,
+      "rtt_avg_ms": 104.372,
+      "rtt_max_ms": 104.504,
+      "ok": true
+    },
+    {
+      "src": "h4",
+      "dst": "h2",
+      "dst_ip": "10.0.2.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 104.297,
+      "rtt_avg_ms": 104.323,
+      "rtt_max_ms": 104.363,
+      "ok": true
+    },
+    {
+      "src": "h5",
+      "dst": "h3",
+      "dst_ip": "10.0.3.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 24.174,
+      "rtt_avg_ms": 27.929,
+      "rtt_max_ms": 46.432,
+      "ok": true
+    },
+    {
+      "src": "h3",
+      "dst": "h5",
+      "dst_ip": "10.0.5.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 24.158,
+      "rtt_avg_ms": 24.205,
+      "rtt_max_ms": 24.246,
+      "ok": true
+    },
+    {
+      "src": "h5",
+      "dst": "h4",
+      "dst_ip": "10.0.4.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 24.173,
+      "rtt_avg_ms": 24.241,
+      "rtt_max_ms": 24.311,
+      "ok": true
+    },
+    {
+      "src": "h4",
+      "dst": "h5",
+      "dst_ip": "10.0.5.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 24.125,
+      "rtt_avg_ms": 24.193,
+      "rtt_max_ms": 24.262,
+      "ok": true
+    },
+    {
+      "src": "h1",
+      "dst": "h5",
+      "dst_ip": "10.0.5.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 24.179,
+      "rtt_avg_ms": 27.607,
+      "rtt_max_ms": 44.4,
+      "ok": true
+    },
+    {
+      "src": "h5",
+      "dst": "h1",
+      "dst_ip": "10.0.1.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 24.197,
+      "rtt_avg_ms": 24.304,
+      "rtt_max_ms": 24.592,
+      "ok": true
+    },
+    {
+      "src": "h1",
+      "dst": "h2",
+      "dst_ip": "10.0.2.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 4.105,
+      "rtt_avg_ms": 4.179,
+      "rtt_max_ms": 4.284,
+      "ok": true
+    },
+    {
+      "src": "h2",
+      "dst": "h1",
+      "dst_ip": "10.0.1.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 4.112,
+      "rtt_avg_ms": 4.14,
+      "rtt_max_ms": 4.187,
+      "ok": true
+    },
+    {
+      "src": "h3",
+      "dst": "h4",
+      "dst_ip": "10.0.4.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 4.118,
+      "rtt_avg_ms": 4.155,
+      "rtt_max_ms": 4.19,
+      "ok": true
+    },
+    {
+      "src": "h4",
+      "dst": "h3",
+      "dst_ip": "10.0.3.1",
+      "loss_percent": 0,
+      "rtt_min_ms": 4.098,
+      "rtt_avg_ms": 4.147,
+      "rtt_max_ms": 4.241,
+      "ok": true
+    }
+  ]
+}

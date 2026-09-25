@@ -1,0 +1,49 @@
+{
+  // Mininet is installed system-wide via apt, NOT in a venv.
+  // Do not create a venv here unless it is --system-site-packages,
+  // or `import mininet` stops resolving.
+  "python.defaultInterpreterPath": "/usr/bin/python3",
+  "python.analysis.extraPaths": [
+    "/usr/lib/python3/dist-packages",
+    "code/run0"
+  ],
+  "python.analysis.typeCheckingMode": "basic",
+  "python.terminal.activateEnvironment": false,
+
+  // experiments/runs/ is 374 MB, 97% of it raw captures. Searching it stalls
+  // the editor. Run metadata (manifest, env, validation, link_attribution)
+  // stays searchable on purpose — cross-run grep is how you compare runs.
+  "search.exclude": {
+    "**/raw/pcap/**": true,
+    "**/raw/counters_100ms/**": true,
+    "**/__pycache__/**": true
+  },
+  "files.watcherExclude": {
+    "**/experiments/runs/**": true,
+    "**/__pycache__/**": true
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true
+  },
+
+  "files.associations": {
+    "*.yaml": "yaml"
+  },
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.rulers": [100]
+  },
+  "[yaml]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  }
+}

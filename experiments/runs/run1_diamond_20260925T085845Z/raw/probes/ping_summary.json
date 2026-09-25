@@ -1,0 +1,28 @@
+{
+  "h1->h3": {
+    "process": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "status": "ok",
+    "samples": 302,
+    "rtt_min_ms": 44.083,
+    "rtt_avg_ms": 44.155,
+    "rtt_max_ms": 44.72,
+    "rtt_mdev_ms": 0.068,
+    "packet_loss_percent": 0
+  },
+  "h5->h3": {
+    "process": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "status": "ok",
+    "samples": 302,
+    "rtt_min_ms": 24.069,
+    "rtt_avg_ms": 24.114,
+    "rtt_max_ms": 24.621,
+    "rtt_mdev_ms": 0.04,
+    "packet_loss_percent": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "process": {
+    "state": "exited",
+    "returncode": 0
+  },
+  "status": "ok",
+  "samples": 62,
+  "rtt_min_ms": 40.073,
+  "rtt_avg_ms": 40.123,
+  "rtt_max_ms": 40.376,
+  "rtt_mdev_ms": 0.045,
+  "packet_loss_percent": 0
+}

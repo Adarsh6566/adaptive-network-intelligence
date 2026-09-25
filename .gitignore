@@ -1,0 +1,21 @@
+# Raw packet captures.
+#
+# 362 MB across 81 files — 97% of this tree. They are ground-truth records,
+# but they are also regenerable by re-running the experiment, and everything
+# needed to READ a run is committed alongside them: the resolved manifest,
+# env.json, validation.txt/json, link_attribution.json, the 100 ms counter
+# series, capture_stats.json and measurement_window.json.
+#
+# The .pcap files remain on disk locally and are never deleted. This only
+# keeps them out of version control.
+*.pcap
+*.pcapng
+
+__pycache__/
+*.py[cod]
+
+# Mininet/venv leftovers
+.venv/
+venv/
+
+.DS_Store

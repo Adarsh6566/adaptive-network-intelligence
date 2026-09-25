@@ -1,0 +1,99 @@
+# Run 1 -- Diamond-plus calibration.
+#
+# Inherits the validated topology from diamond_plus.yaml (routers, links, addressing,
+# routing profiles) and adds three deterministic CBR UDP flows. Still CALIBRATION:
+# the question is whether measured per-link traffic matches arithmetic done in
+# advance, not what the network does under realistic load.
+#
+# ---------------------------------------------------------------- expectations
+# wire bytes/packet = 1000 payload + 8 UDP + 20 IPv4 + 14 Ethernet = 1042
+#
+#   A  h1 -> h3   500 pps   500 x 1042 x 8 = 4,168,000 bps   path h1-R1-R2-R4-h3  (c1,c2)
+#   B  h2 -> h4   250 pps   250 x 1042 x 8 = 2,084,000 bps   path h2-R1-R2-R4-h4  (c1,c2)
+#   C  h5 -> h3   375 pps   375 x 1042 x 8 = 3,126,000 bps   path h5-R3-R4-h3     (c4)
+#
+#   c1 (R1-R2, 20 Mbps) = A + B = 6,252,000 bps -> 31.26 % utilization
+#   c2 (R2-R4, 20 Mbps) = A + B = 6,252,000 bps -> 31.26 % utilization
+#   c4 (R3-R4, 10 Mbps) = C     = 3,126,000 bps -> 31.26 % utilization
+#   c3, c5, c6          = no calibration flow; probe/ARP only
+#
+# All three loaded links land on the SAME 31.26 % from different absolute rates on
+# links of different capacity. A hardcoded capacity anywhere shows up immediately as
+# c4 reading 15.63 % instead of 31.26 %.
+#
+# Deliberately below c4's 10 Mbps capacity: this establishes the baseline BEFORE any
+# experiment reroutes traffic onto that bottleneck. Do not overload c4 here.
+
+extends: diamond_plus.yaml
+
+topology:
+  name: diamond_plus_run1
+
+run:
+  id_prefix: run1_diamond
+  warmup_s: 30                 # traffic flows but is outside the measurement window
+  duration_s: 300              # MEASUREMENT duration -> ~5 min of valid data
+  seed: 20260925
+
+routing:
+  active_profile: primary_r2   # no route changes during baseline calibration
+
+flows:
+  - id: A
+    sender: h1
+    receiver: h3
+    source_port: 5101
+    dst_port: 5001
+    payload_bytes: 1000
+    packets_per_second: 500
+    expected_path: [h1, R1, R2, R4, h3]
+    expected_core_links: [c1, c2]
+  - id: B
+    sender: h2
+    receiver: h4
+    source_port: 5102
+    dst_port: 5002
+    payload_bytes: 1000
+    packets_per_second: 250
+    expected_path: [h2, R1, R2, R4, h4]
+    expected_core_links: [c1, c2]
+  - id: C
+    sender: h5
+    receiver: h3
+    source_port: 5103
+    dst_port: 5003          # distinct from A so both sinks can bind on h3
+    payload_bytes: 1000
+    packets_per_second: 375
+    expected_path: [h5, R3, R4, h3]
+    expected_core_links: [c4]
+
+capture:
+  enabled: true
+  snaplen: 96
+  buffer_kb: 8192              # 22 interfaces; give tcpdump headroom
+  interfaces: all
+
+telemetry:
+  counter_interval_s: 0.1
+  host_metrics_interval_s: 1.0
+
+probes:
+  enabled: true
+  interval_s: 1.0              # low rate: a probe adds traffic to the link it measures
+  paths:
+    - {src: h1, dst: h3}       # primary path, 4 shaped hops each way -> ~44 ms RTT
+    - {src: h5, dst: h3}       # c4 path,      2 shaped hops each way -> ~24 ms RTT
+
+measurement:
+  quiet_period_s: 1.0
+
+validation:
+  min_packets_captured: 1
+  min_counter_samples: 100
+  # Tolerances for measured-vs-theoretical comparison. Not loosened to force a pass:
+  # 2 % absorbs measurement-window edges and software pacing jitter, and the
+  # per-link check is on INTENDED workload traffic only, with probe/ARP separated out.
+  link_rate_tolerance_pct: 2.0
+  flow_packet_tolerance_pct: 2.0
+  max_capture_drop_pct: 0.1
+  max_cpu_percent: 90.0

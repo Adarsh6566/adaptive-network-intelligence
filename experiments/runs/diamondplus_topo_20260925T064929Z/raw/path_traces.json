@@ -1,0 +1,86 @@
+{
+  "h1->h3": {
+    "src": "h1",
+    "dst_ip": "10.0.3.1",
+    "path": [
+      "h1",
+      "h3"
+    ],
+    "hops": [
+      {
+        "node": "h1",
+        "ip_route_get": "\u001b[1;35m10.0.3.1 \u001b[0mvia \u001b[1;35m10.0.1.254 \u001b[0mdev \u001b[1;36mh1-eth0 \u001b[0msrc \u001b[1;35m10.0.1.1 \u001b[0muid 0 "
+      }
+    ]
+  },
+  "h1->h4": {
+    "src": "h1",
+    "dst_ip": "10.0.4.1",
+    "path": [
+      "h1",
+      "h4"
+    ],
+    "hops": [
+      {
+        "node": "h1",
+        "ip_route_get": "\u001b[1;35m10.0.4.1 \u001b[0mvia \u001b[1;35m10.0.1.254 \u001b[0mdev \u001b[1;36mh1-eth0 \u001b[0msrc \u001b[1;35m10.0.1.1 \u001b[0muid 0 "
+      }
+    ]
+  },
+  "h2->h3": {
+    "src": "h2",
+    "dst_ip": "10.0.3.1",
+    "path": [
+      "h2",
+      "h3"
+    ],
+    "hops": [
+      {
+        "node": "h2",
+        "ip_route_get": "\u001b[1;35m10.0.3.1 \u001b[0mvia \u001b[1;35m10.0.2.254 \u001b[0mdev \u001b[1;36mh2-eth0 \u001b[0msrc \u001b[1;35m10.0.2.1 \u001b[0muid 0 "
+      }
+    ]
+  },
+  "h5->h3": {
+    "src": "h5",
+    "dst_ip": "10.0.3.1",
+    "path": [
+      "h5",
+      "h3"
+    ],
+    "hops": [
+      {
+        "node": "h5",
+        "ip_route_get": "\u001b[1;35m10.0.3.1 \u001b[0mvia \u001b[1;35m10.0.5.254 \u001b[0mdev \u001b[1;36mh5-eth0 \u001b[0msrc \u001b[1;35m10.0.5.1 \u001b[0muid 0 "
+      }
+    ]
+  },
+  "h5->h1": {
+    "src": "h5",
+    "dst_ip": "10.0.1.1",
+    "path": [
+      "h5",
+      "h1"
+    ],
+    "hops": [
+      {
+        "node": "h5",
+        "ip_route_get": "\u001b[1;35m10.0.1.1 \u001b[0mvia \u001b[1;35m10.0.5.254 \u001b[0mdev \u001b[1;36mh5-eth0 \u001b[0msrc \u001b[1;35m10.0.5.1 \u001b[0muid 0 "
+      }
+    ]
+  },
+  "h3->h1": {
+    "src": "h3",
+    "dst_ip": "10.0.1.1",
+    "path": [
+      "h3",
+      "h1"
+    ],
+    "hops": [
+      {
+        "node": "h3",
+        "ip_route_get": "\u001b[1;35m10.0.1.1 \u001b[0mvia \u001b[1;35m10.0.3.254 \u001b[0mdev \u001b[1;36mh3-eth0 \u001b[0msrc \u001b[1;35m10.0.3.1 \u001b[0muid 0 "
+      }
+    ]
+  }
+}

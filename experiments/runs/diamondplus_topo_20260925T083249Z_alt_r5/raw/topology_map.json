@@ -1,0 +1,357 @@
+{
+  "links": [
+    {
+      "link_id": "l1",
+      "endpoint_a": {
+        "node": "R1",
+        "intf": "R1-c1",
+        "in_namespace": true,
+        "ns_pid": 4795,
+        "mac": "00:00:00:00:00:01",
+        "ip": "10.100.1.1"
+      },
+      "endpoint_b": {
+        "node": "R2",
+        "intf": "R2-c1",
+        "in_namespace": true,
+        "ns_pid": 4797,
+        "mac": "00:00:00:00:00:02",
+        "ip": "10.100.1.2"
+      }
+    },
+    {
+      "link_id": "l2",
+      "endpoint_a": {
+        "node": "R2",
+        "intf": "R2-c2",
+        "in_namespace": true,
+        "ns_pid": 4797,
+        "mac": "92:af:05:fa:43:04",
+        "ip": "10.100.2.1"
+      },
+      "endpoint_b": {
+        "node": "R4",
+        "intf": "R4-c2",
+        "in_namespace": true,
+        "ns_pid": 4801,
+        "mac": "00:00:00:00:00:04",
+        "ip": "10.100.2.2"
+      }
+    },
+    {
+      "link_id": "l3",
+      "endpoint_a": {
+        "node": "R1",
+        "intf": "R1-c3",
+        "in_namespace": true,
+        "ns_pid": 4795,
+        "mac": "9e:ec:72:27:55:16",
+        "ip": "10.100.3.1"
+      },
+      "endpoint_b": {
+        "node": "R3",
+        "intf": "R3-c3",
+        "in_namespace": true,
+        "ns_pid": 4799,
+        "mac": "00:00:00:00:00:03",
+        "ip": "10.100.3.2"
+      }
+    },
+    {
+      "link_id": "l4",
+      "endpoint_a": {
+        "node": "R3",
+        "intf": "R3-c4",
+        "in_namespace": true,
+        "ns_pid": 4799,
+        "mac": "a6:b3:b1:78:a6:05",
+        "ip": "10.100.4.1"
+      },
+      "endpoint_b": {
+        "node": "R4",
+        "intf": "R4-c4",
+        "in_namespace": true,
+        "ns_pid": 4801,
+        "mac": "5e:61:ab:34:0e:26",
+        "ip": "10.100.4.2"
+      }
+    },
+    {
+      "link_id": "l5",
+      "endpoint_a": {
+        "node": "R1",
+        "intf": "R1-c5",
+        "in_namespace": true,
+        "ns_pid": 4795,
+        "mac": "56:dd:36:d6:d0:08",
+        "ip": "10.100.5.1"
+      },
+      "endpoint_b": {
+        "node": "R5",
+        "intf": "R5-c5",
+        "in_namespace": true,
+        "ns_pid": 4803,
+        "mac": "00:00:00:00:00:05",
+        "ip": "10.100.5.2"
+      }
+    },
+    {
+      "link_id": "l6",
+      "endpoint_a": {
+        "node": "R5",
+        "intf": "R5-c6",
+        "in_namespace": true,
+        "ns_pid": 4803,
+        "mac": "36:ee:fe:8c:a1:ad",
+        "ip": "10.100.6.1"
+      },
+      "endpoint_b": {
+        "node": "R4",
+        "intf": "R4-c6",
+        "in_namespace": true,
+        "ns_pid": 4801,
+        "mac": "0e:3a:ef:7a:cb:45",
+        "ip": "10.100.6.2"
+      }
+    },
+    {
+      "link_id": "l7",
+      "endpoint_a": {
+        "node": "h1",
+        "intf": "h1-eth0",
+        "in_namespace": true,
+        "ns_pid": 4807,
+        "mac": "00:00:00:00:00:06",
+        "ip": "10.0.1.1"
+      },
+      "endpoint_b": {
+        "node": "R1",
+        "intf": "R1-a1",
+        "in_namespace": true,
+        "ns_pid": 4795,
+        "mac": "2e:09:6c:c1:38:29",
+        "ip": "10.0.1.254"
+      }
+    },
+    {
+      "link_id": "l8",
+      "endpoint_a": {
+        "node": "h2",
+        "intf": "h2-eth0",
+        "in_namespace": true,
+        "ns_pid": 4809,
+        "mac": "00:00:00:00:00:07",
+        "ip": "10.0.2.1"
+      },
+      "endpoint_b": {
+        "node": "R1",
+        "intf": "R1-a2",
+        "in_namespace": true,
+        "ns_pid": 4795,
+        "mac": "b2:d5:06:dd:0e:3a",
+        "ip": "10.0.2.254"
+      }
+    },
+    {
+      "link_id": "l9",
+      "endpoint_a": {
+        "node": "h3",
+        "intf": "h3-eth0",
+        "in_namespace": true,
+        "ns_pid": 4811,
+        "mac": "00:00:00:00:00:08",
+        "ip": "10.0.3.1"
+      },
+      "endpoint_b": {
+        "node": "R4",
+        "intf": "R4-a3",
+        "in_namespace": true,
+        "ns_pid": 4801,
+        "mac": "7e:45:b9:7e:01:0d",
+        "ip": "10.0.3.254"
+      }
+    },
+    {
+      "link_id": "l10",
+      "endpoint_a": {
+        "node": "h4",
+        "intf": "h4-eth0",
+        "in_namespace": true,
+        "ns_pid": 4813,
+        "mac": "00:00:00:00:00:09",
+        "ip": "10.0.4.1"
+      },
+      "endpoint_b": {
+        "node": "R4",
+        "intf": "R4-a4",
+        "in_namespace": true,
+        "ns_pid": 4801,
+        "mac": "4a:ad:51:3a:c3:fd",
+        "ip": "10.0.4.254"
+      }
+    },
+    {
+      "link_id": "l11",
+      "endpoint_a": {
+        "node": "h5",
+        "intf": "h5-eth0",
+        "in_namespace": true,
+        "ns_pid": 4815,
+        "mac": "00:00:00:00:00:0a",
+        "ip": "10.0.5.1"
+      },
+      "endpoint_b": {
+        "node": "R3",
+        "intf": "R3-a5",
+        "in_namespace": true,
+        "ns_pid": 4799,
+        "mac": "32:7d:7c:dc:53:5b",
+        "ip": "10.0.5.254"
+      }
+    }
+  ],
+  "monitored_interfaces": [
+    {
+      "iface": "R1-c1",
+      "node": "R1",
+      "ns_pid": 4795
+    },
+    {
+      "iface": "R2-c1",
+      "node": "R2",
+      "ns_pid": 4797
+    },
+    {
+      "iface": "R2-c2",
+      "node": "R2",
+      "ns_pid": 4797
+    },
+    {
+      "iface": "R4-c2",
+      "node": "R4",
+      "ns_pid": 4801
+    },
+    {
+      "iface": "R1-c3",
+      "node": "R1",
+      "ns_pid": 4795
+    },
+    {
+      "iface": "R3-c3",
+      "node": "R3",
+      "ns_pid": 4799
+    },
+    {
+      "iface": "R3-c4",
+      "node": "R3",
+      "ns_pid": 4799
+    },
+    {
+      "iface": "R4-c4",
+      "node": "R4",
+      "ns_pid": 4801
+    },
+    {
+      "iface": "R1-c5",
+      "node": "R1",
+      "ns_pid": 4795
+    },
+    {
+      "iface": "R5-c5",
+      "node": "R5",
+      "ns_pid": 4803
+    },
+    {
+      "iface": "R5-c6",
+      "node": "R5",
+      "ns_pid": 4803
+    },
+    {
+      "iface": "R4-c6",
+      "node": "R4",
+      "ns_pid": 4801
+    },
+    {
+      "iface": "h1-eth0",
+      "node": "h1",
+      "ns_pid": 4807
+    },
+    {
+      "iface": "R1-a1",
+      "node": "R1",
+      "ns_pid": 4795
+    },
+    {
+      "iface": "h2-eth0",
+      "node": "h2",
+      "ns_pid": 4809
+    },
+    {
+      "iface": "R1-a2",
+      "node": "R1",
+      "ns_pid": 4795
+    },
+    {
+      "iface": "h3-eth0",
+      "node": "h3",
+      "ns_pid": 4811
+    },
+    {
+      "iface": "R4-a3",
+      "node": "R4",
+      "ns_pid": 4801
+    },
+    {
+      "iface": "h4-eth0",
+      "node": "h4",
+      "ns_pid": 4813
+    },
+    {
+      "iface": "R4-a4",
+      "node": "R4",
+      "ns_pid": 4801
+    },
+    {
+      "iface": "h5-eth0",
+      "node": "h5",
+      "ns_pid": 4815
+    },
+    {
+      "iface": "R3-a5",
+      "node": "R3",
+      "ns_pid": 4799
+    }
+  ],
+  "host_pids": {
+    "h1": 4807,
+    "h2": 4809,
+    "h3": 4811,
+    "h4": 4813,
+    "h5": 4815
+  },
+  "switch_node": null,
+  "interface_names": [
+    "R1-a1",
+    "R1-a2",
+    "R1-c1",
+    "R1-c3",
+    "R1-c5",
+    "R2-c1",
+    "R2-c2",
+    "R3-a5",
+    "R3-c3",
+    "R3-c4",
+    "R4-a3",
+    "R4-a4",
+    "R4-c2",
+    "R4-c4",
+    "R4-c6",
+    "R5-c5",
+    "R5-c6",
+    "h1-eth0",
+    "h2-eth0",
+    "h3-eth0",
+    "h4-eth0",
+    "h5-eth0"
+  ]
+}

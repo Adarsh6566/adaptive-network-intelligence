@@ -1,0 +1,18 @@
+# Commits are made by Linux git inside WSL; pushes are made by Windows git
+# over \\wsl.localhost (WSL has no outbound TCP). Pin LF so the two never
+# disagree about line endings in source and documentation.
+* text=auto eol=lf
+
+# ---------------------------------------------------------------------------
+# Experiment artifacts are IMMUTABLE RECORDS and must round-trip byte-exact.
+#
+# The CSVs under raw/ are written by Python's csv module, which terminates
+# lines with CRLF (RFC 4180). The rule above would normalize them to LF on
+# commit, so a clone would contain artifacts that differ byte-for-byte from
+# the run that produced them — and the hashes in manifest.sha256 would stop
+# meaning anything. -text disables all EOL conversion for this subtree.
+# ---------------------------------------------------------------------------
+experiments/runs/** -text
+
+*.pcap binary
+*.pcapng binary

@@ -1,0 +1,47 @@
+{
+  "h1": {
+    "ip_route": "default via \u001b[1;35m10.0.1.254 \u001b[0mdev \u001b[1;36mh1-eth0 \u001b[0m\r\n\u001b[1;35m10.0.1.0/24 \u001b[0mdev \u001b[1;36mh1-eth0 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.1.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mh1-eth0@if5      \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.1.1\u001b[0m/24"
+  },
+  "h2": {
+    "ip_route": "default via \u001b[1;35m10.0.2.254 \u001b[0mdev \u001b[1;36mh2-eth0 \u001b[0m\r\n\u001b[1;35m10.0.2.0/24 \u001b[0mdev \u001b[1;36mh2-eth0 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.2.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mh2-eth0@if6      \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.2.1\u001b[0m/24"
+  },
+  "h3": {
+    "ip_route": "default via \u001b[1;35m10.0.3.254 \u001b[0mdev \u001b[1;36mh3-eth0 \u001b[0m\r\n\u001b[1;35m10.0.3.0/24 \u001b[0mdev \u001b[1;36mh3-eth0 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.3.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mh3-eth0@if5      \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.3.1\u001b[0m/24"
+  },
+  "h4": {
+    "ip_route": "default via \u001b[1;35m10.0.4.254 \u001b[0mdev \u001b[1;36mh4-eth0 \u001b[0m\r\n\u001b[1;35m10.0.4.0/24 \u001b[0mdev \u001b[1;36mh4-eth0 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.4.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mh4-eth0@if6      \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.4.1\u001b[0m/24"
+  },
+  "h5": {
+    "ip_route": "default via \u001b[1;35m10.0.5.254 \u001b[0mdev \u001b[1;36mh5-eth0 \u001b[0m\r\n\u001b[1;35m10.0.5.0/24 \u001b[0mdev \u001b[1;36mh5-eth0 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.5.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mh5-eth0@if4      \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.5.1\u001b[0m/24"
+  },
+  "R1": {
+    "ip_route": "\u001b[1;35m10.0.1.0/24 \u001b[0mdev \u001b[1;36mR1-a1 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.1.254 \u001b[0m\r\n\u001b[1;35m10.0.2.0/24 \u001b[0mdev \u001b[1;36mR1-a2 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.2.254 \u001b[0m\r\n\u001b[1;35m10.0.3.0/24 \u001b[0mvia \u001b[1;35m10.100.1.2 \u001b[0mdev \u001b[1;36mR1-c1 \u001b[0m\r\n\u001b[1;35m10.0.4.0/24 \u001b[0mvia \u001b[1;35m10.100.1.2 \u001b[0mdev \u001b[1;36mR1-c1 \u001b[0m\r\n\u001b[1;35m10.0.5.0/24 \u001b[0mvia \u001b[1;35m10.100.3.2 \u001b[0mdev \u001b[1;36mR1-c3 \u001b[0m\r\n\u001b[1;35m10.100.1.0/30 \u001b[0mdev \u001b[1;36mR1-c1 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.1.1 \u001b[0m\r\n\u001b[1;35m10.100.3.0/30 \u001b[0mdev \u001b[1;36mR1-c3 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.3.1 \u001b[0m\r\n\u001b[1;35m10.100.5.0/30 \u001b[0mdev \u001b[1;36mR1-c5 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.5.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mR1-c1@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.1.1\u001b[0m/30 \r\n\u001b[1;36mR1-c3@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.3.1\u001b[0m/30 \r\n\u001b[1;36mR1-c5@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.5.1\u001b[0m/30 \r\n\u001b[1;36mR1-a1@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.1.254\u001b[0m/24 \r\n\u001b[1;36mR1-a2@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.2.254\u001b[0m/24",
+    "ip_forward": "1"
+  },
+  "R2": {
+    "ip_route": "\u001b[1;35m10.0.1.0/24 \u001b[0mvia \u001b[1;35m10.100.1.1 \u001b[0mdev \u001b[1;36mR2-c1 \u001b[0m\r\n\u001b[1;35m10.0.2.0/24 \u001b[0mvia \u001b[1;35m10.100.1.1 \u001b[0mdev \u001b[1;36mR2-c1 \u001b[0m\r\n\u001b[1;35m10.0.3.0/24 \u001b[0mvia \u001b[1;35m10.100.2.2 \u001b[0mdev \u001b[1;36mR2-c2 \u001b[0m\r\n\u001b[1;35m10.0.4.0/24 \u001b[0mvia \u001b[1;35m10.100.2.2 \u001b[0mdev \u001b[1;36mR2-c2 \u001b[0m\r\n\u001b[1;35m10.0.5.0/24 \u001b[0mvia \u001b[1;35m10.100.1.1 \u001b[0mdev \u001b[1;36mR2-c1 \u001b[0m\r\n\u001b[1;35m10.100.1.0/30 \u001b[0mdev \u001b[1;36mR2-c1 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.1.2 \u001b[0m\r\n\u001b[1;35m10.100.2.0/30 \u001b[0mdev \u001b[1;36mR2-c2 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.2.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mR2-c1@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.1.2\u001b[0m/30 \r\n\u001b[1;36mR2-c2@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.2.1\u001b[0m/30",
+    "ip_forward": "1"
+  },
+  "R3": {
+    "ip_route": "\u001b[1;35m10.0.1.0/24 \u001b[0mvia \u001b[1;35m10.100.3.1 \u001b[0mdev \u001b[1;36mR3-c3 \u001b[0m\r\n\u001b[1;35m10.0.2.0/24 \u001b[0mvia \u001b[1;35m10.100.3.1 \u001b[0mdev \u001b[1;36mR3-c3 \u001b[0m\r\n\u001b[1;35m10.0.3.0/24 \u001b[0mvia \u001b[1;35m10.100.4.2 \u001b[0mdev \u001b[1;36mR3-c4 \u001b[0m\r\n\u001b[1;35m10.0.4.0/24 \u001b[0mvia \u001b[1;35m10.100.4.2 \u001b[0mdev \u001b[1;36mR3-c4 \u001b[0m\r\n\u001b[1;35m10.0.5.0/24 \u001b[0mdev \u001b[1;36mR3-a5 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.5.254 \u001b[0m\r\n\u001b[1;35m10.100.3.0/30 \u001b[0mdev \u001b[1;36mR3-c3 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.3.2 \u001b[0m\r\n\u001b[1;35m10.100.4.0/30 \u001b[0mdev \u001b[1;36mR3-c4 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.4.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mR3-c3@if3        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.3.2\u001b[0m/30 \r\n\u001b[1;36mR3-c4@if3        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.4.1\u001b[0m/30 \r\n\u001b[1;36mR3-a5@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.5.254\u001b[0m/24",
+    "ip_forward": "1"
+  },
+  "R4": {
+    "ip_route": "\u001b[1;35m10.0.1.0/24 \u001b[0mvia \u001b[1;35m10.100.2.1 \u001b[0mdev \u001b[1;36mR4-c2 \u001b[0m\r\n\u001b[1;35m10.0.2.0/24 \u001b[0mvia \u001b[1;35m10.100.2.1 \u001b[0mdev \u001b[1;36mR4-c2 \u001b[0m\r\n\u001b[1;35m10.0.3.0/24 \u001b[0mdev \u001b[1;36mR4-a3 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.3.254 \u001b[0m\r\n\u001b[1;35m10.0.4.0/24 \u001b[0mdev \u001b[1;36mR4-a4 \u001b[0mproto kernel scope link src \u001b[1;35m10.0.4.254 \u001b[0m\r\n\u001b[1;35m10.0.5.0/24 \u001b[0mvia \u001b[1;35m10.100.4.1 \u001b[0mdev \u001b[1;36mR4-c4 \u001b[0m\r\n\u001b[1;35m10.100.2.0/30 \u001b[0mdev \u001b[1;36mR4-c2 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.2.2 \u001b[0m\r\n\u001b[1;35m10.100.4.0/30 \u001b[0mdev \u001b[1;36mR4-c4 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.4.2 \u001b[0m\r\n\u001b[1;35m10.100.6.0/30 \u001b[0mdev \u001b[1;36mR4-c6 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.6.2 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mR4-c2@if3        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.2.2\u001b[0m/30 \r\n\u001b[1;36mR4-c4@if3        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.4.2\u001b[0m/30 \r\n\u001b[1;36mR4-c6@if3        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.6.2\u001b[0m/30 \r\n\u001b[1;36mR4-a3@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.3.254\u001b[0m/24 \r\n\u001b[1;36mR4-a4@if2        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.0.4.254\u001b[0m/24",
+    "ip_forward": "1"
+  },
+  "R5": {
+    "ip_route": "\u001b[1;35m10.0.1.0/24 \u001b[0mvia \u001b[1;35m10.100.5.1 \u001b[0mdev \u001b[1;36mR5-c5 \u001b[0m\r\n\u001b[1;35m10.0.2.0/24 \u001b[0mvia \u001b[1;35m10.100.5.1 \u001b[0mdev \u001b[1;36mR5-c5 \u001b[0m\r\n\u001b[1;35m10.0.3.0/24 \u001b[0mvia \u001b[1;35m10.100.6.2 \u001b[0mdev \u001b[1;36mR5-c6 \u001b[0m\r\n\u001b[1;35m10.0.4.0/24 \u001b[0mvia \u001b[1;35m10.100.6.2 \u001b[0mdev \u001b[1;36mR5-c6 \u001b[0m\r\n\u001b[1;35m10.0.5.0/24 \u001b[0mvia \u001b[1;35m10.100.5.1 \u001b[0mdev \u001b[1;36mR5-c5 \u001b[0m\r\n\u001b[1;35m10.100.5.0/30 \u001b[0mdev \u001b[1;36mR5-c5 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.5.2 \u001b[0m\r\n\u001b[1;35m10.100.6.0/30 \u001b[0mdev \u001b[1;36mR5-c6 \u001b[0mproto kernel scope link src \u001b[1;35m10.100.6.1 \u001b[0m",
+    "ip_addr": "\u001b[1;36mlo               \u001b[0mUNKNOWN        \u001b[1;35m127.0.0.1\u001b[0m/8 \r\n\u001b[1;36mR5-c5@if4        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.5.2\u001b[0m/30 \r\n\u001b[1;36mR5-c6@if4        \u001b[0m\u001b[1;32mUP             \u001b[0m\u001b[1;35m10.100.6.1\u001b[0m/30",
+    "ip_forward": "1"
+  }
+}

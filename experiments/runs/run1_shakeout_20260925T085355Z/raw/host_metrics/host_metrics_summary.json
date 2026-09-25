@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "samples": 23,
+  "cpu_percent_min": 0.0,
+  "cpu_percent_mean": 0.239,
+  "cpu_percent_max": 2.005,
+  "mem_used_percent_max": 3.871
+}

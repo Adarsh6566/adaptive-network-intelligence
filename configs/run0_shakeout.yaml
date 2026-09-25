@@ -1,0 +1,45 @@
+# Short shakeout of the Run 0 machinery. Identical to run0.yaml except duration.
+# Purpose: find code bugs in ~10 s instead of ~60 s. Not a substitute for Run 0.
+
+run:
+  id_prefix: run0_shakeout
+  duration_s: 10
+  warmup_s: 5                  # short warm-up: exercises the phase logic cheaply
+  seed: 20260925
+
+output:
+  root: /home/bits/ani/experiments/runs
+
+topology:
+  type: single_switch
+  switch_name: s1
+  switch_kind: lxbr
+  controller: none
+  hosts:
+    - name: h1
+      ip: 10.0.0.1/24
+    - name: h2
+      ip: 10.0.0.2/24
+
+traffic:
+  type: cbr_udp
+  flow_id: f1
+  sender: h1
+  receiver: h2
+  dst_port: 5001
+  source_port: 5101
+  payload_bytes: 1000
+  packets_per_second: 100
+
+capture:
+  enabled: true
+  snaplen: 96
+  buffer_kb: 4096
+  interfaces: all
+
+telemetry:
+  counter_interval_s: 0.1
+
+validation:
+  min_packets_captured: 1
+  min_counter_samples: 10

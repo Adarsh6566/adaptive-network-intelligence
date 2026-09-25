@@ -1,0 +1,22 @@
+PING 10.0.3.1 (10.0.3.1) 56(84) bytes of data.
+64 bytes from 10.0.3.1: icmp_seq=1 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=2 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=3 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=4 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=5 ttl=61 time=44.2 ms
+64 bytes from 10.0.3.1: icmp_seq=6 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=7 ttl=61 time=44.2 ms
+64 bytes from 10.0.3.1: icmp_seq=8 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=9 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=10 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=11 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=12 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=13 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=14 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=15 ttl=61 time=44.1 ms
+64 bytes from 10.0.3.1: icmp_seq=16 ttl=61 time=44.2 ms
+64 bytes from 10.0.3.1: icmp_seq=17 ttl=61 time=44.8 ms
+
+--- 10.0.3.1 ping statistics ---
+17 packets transmitted, 17 received, 0% packet loss, time 16016ms
+rtt min/avg/max/mdev = 44.099/44.166/44.764/0.150 ms

@@ -1,0 +1,217 @@
+[
+  {
+    "name": "run directory exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0tc_calib_20260925T062351Z"
+  },
+  {
+    "name": "manifest.yaml exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0tc_calib_20260925T062351Z/manifest.yaml"
+  },
+  {
+    "name": "manifest.sha256 exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "env.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "measurement window recorded",
+    "ok": true,
+    "detail": "open=1790317432.846794 close=1790317495.863137 span=63.016s"
+  },
+  {
+    "name": "events.jsonl exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/events.jsonl"
+  },
+  {
+    "name": "events: run_start present",
+    "ok": true,
+    "detail": "events=['run_start', 'measurement_window_open', 'probe_start', 'traffic_start', 'traffic_stop', 'measurement_window_close', 'run_end']"
+  },
+  {
+    "name": "events: run_end present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "events: t_run_s monotonic",
+    "ok": true,
+    "detail": "[0.104718, 0.10483, 0.105599, 0.606639, 62.120966, 63.121188, 63.522434]"
+  },
+  {
+    "name": "capture_stats.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tcpdump: none terminated unexpectedly",
+    "ok": true,
+    "detail": "all ran to SIGTERM"
+  },
+  {
+    "name": "tcpdump: drop stats available",
+    "ok": true,
+    "detail": "{'h1-eth0': 0, 's1-eth1': 0, 'h2-eth0': 0, 's1-eth2': 0}"
+  },
+  {
+    "name": "pcap files exist",
+    "ok": true,
+    "detail": "4 file(s): ['h1-eth0.pcap', 'h2-eth0.pcap', 's1-eth1.pcap', 's1-eth2.pcap']"
+  },
+  {
+    "name": "pcap files non-zero",
+    "ok": true,
+    "detail": "{'h1-eth0.pcap': 3376760, 'h2-eth0.pcap': 3376952, 's1-eth1.pcap': 3376760, 's1-eth2.pcap': 3376952}"
+  },
+  {
+    "name": "pcap parse ok",
+    "ok": true,
+    "detail": "{'h1-eth0': 'ok', 'h2-eth0': 'ok', 's1-eth1': 'ok', 's1-eth2': 'ok'}"
+  },
+  {
+    "name": "traffic occurred (packets captured)",
+    "ok": true,
+    "detail": "{'h1-eth0': 30157, 'h2-eth0': 30159, 's1-eth1': 30157, 's1-eth2': 30159}"
+  },
+  {
+    "name": "h1->h2 UDP flow visible (dst port 5001)",
+    "ok": true,
+    "detail": "{'h1-eth0': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}, 'h2-eth0': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}, 's1-eth1': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}, 's1-eth2': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}}"
+  },
+  {
+    "name": "flow visible on all 4 interfaces",
+    "ok": true,
+    "detail": "visible on 4/4"
+  },
+  {
+    "name": "pcap timestamps monotonic",
+    "ok": false,
+    "detail": "{'h1-eth0': 2, 'h2-eth0': 0, 's1-eth1': 0, 's1-eth2': 0}"
+  },
+  {
+    "name": "packet sizes match expected wire size",
+    "ok": true,
+    "detail": "expected 1042, observed max orig_len {'h1-eth0': 1042, 'h2-eth0': 1042, 's1-eth1': 1042, 's1-eth2': 1042}"
+  },
+  {
+    "name": "counter file exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/counters_100ms/iface_counters_100ms.csv"
+  },
+  {
+    "name": "counters contain samples",
+    "ok": true,
+    "detail": "2540 rows (min 10)"
+  },
+  {
+    "name": "counter timestamps monotonic",
+    "ok": true,
+    "detail": "non-decreasing"
+  },
+  {
+    "name": "counters increased on every interface",
+    "ok": true,
+    "detail": "{'h1-eth0': {'rx_bytes_delta': 7782, 'tx_bytes_delta': 31266732}, 's1-eth1': {'rx_bytes_delta': 31266732, 'tx_bytes_delta': 7782}, 's1-eth2': {'rx_bytes_delta': 6732, 'tx_bytes_delta': 31267942}, 'h2-eth0': {'rx_bytes_delta': 31267942, 'tx_bytes_delta': 6732}}"
+  },
+  {
+    "name": "PCAP vs counters agree within window (<=0.5%)",
+    "ok": true,
+    "detail": "worst |diff|=0.00063% :: {'h1-eth0': {'pcap_orig_bytes': 31274514, 'counter_rx_plus_tx': 31274318, 'diff_bytes': 196, 'diff_pct': 0.00063}, 'h2-eth0': {'pcap_orig_bytes': 31274674, 'counter_rx_plus_tx': 31274478, 'diff_bytes': 196, 'diff_pct': 0.00063}, 's1-eth1': {'pcap_orig_bytes': 31274514, 'counter_rx_plus_tx': 31274318, 'diff_bytes': 196, 'diff_pct': 0.00063}, 's1-eth2': {'pcap_orig_bytes': 31274674, 'counter_rx_plus_tx': 31274478, 'diff_bytes': 196, 'diff_pct': 0.00063}}"
+  },
+  {
+    "name": "PCAP vs counters byte-exact on all interfaces",
+    "ok": false,
+    "detail": "exact on 0/4: []"
+  },
+  {
+    "name": "capacity_bps recorded as explicit metadata",
+    "ok": true,
+    "detail": "20000000 bps"
+  },
+  {
+    "name": "utilization near theoretical expectation (+/-10%)",
+    "ok": true,
+    "detail": "expected 0.2084; observed {'h1-eth0/tx': 0.1988, 's1-eth1/rx': 0.1988, 's1-eth2/tx': 0.1988, 'h2-eth0/rx': 0.1988}"
+  },
+  {
+    "name": "utilization computed on flow-carrying directions",
+    "ok": true,
+    "detail": "{'h1-eth0/tx': 3976679, 's1-eth1/rx': 3976679, 's1-eth2/tx': 3976833, 'h2-eth0/rx': 3976833} bps"
+  },
+  {
+    "name": "tc_config.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "HTB rate 20Mbit installed on all interfaces",
+    "ok": true,
+    "detail": "{'h1-eth0': 20.0, 's1-eth1': 20.0, 'h2-eth0': 20.0, 's1-eth2': 20.0}"
+  },
+  {
+    "name": "netem delay 10ms installed on all interfaces",
+    "ok": true,
+    "detail": "{'h1-eth0': 10.0, 's1-eth1': 10.0, 'h2-eth0': 10.0, 's1-eth2': 10.0}"
+  },
+  {
+    "name": "ping probe summary exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/probes/ping_summary.json"
+  },
+  {
+    "name": "ping probe collected samples",
+    "ok": true,
+    "detail": "62 samples, loss=0%"
+  },
+  {
+    "name": "RTT consistent with configured delay",
+    "ok": true,
+    "detail": "expected ~40.0ms (4 x 10ms: two shaped egress hops each way), measured avg=40.12ms min=40.048 max=40.308"
+  },
+  {
+    "name": "host_metrics summary exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/host_metrics/host_metrics_summary.json"
+  },
+  {
+    "name": "host CPU within validity threshold (<90% peak)",
+    "ok": true,
+    "detail": "mean=0.28% max=1.247% mem_max=3.026%"
+  },
+  {
+    "name": "offered_load record exists",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/offered_load.csv"
+  },
+  {
+    "name": "offered_load has rows",
+    "ok": true,
+    "detail": "60 rows"
+  },
+  {
+    "name": "generator_stats.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "sender reported packets sent",
+    "ok": true,
+    "detail": "sent=30000"
+  },
+  {
+    "name": "sink reported packets received",
+    "ok": true,
+    "detail": "received=30000"
+  },
+  {
+    "name": "no residual Mininet state after cleanup",
+    "ok": true,
+    "detail": "{'netns': '0', 'bridges': '0', 'mn_veths': '0', 'mn_procs': '0'}"
+  }
+]

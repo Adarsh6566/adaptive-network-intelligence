@@ -1,0 +1,308 @@
+access_links:
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h1-eth0
+    ip: 10.0.1.1/24
+    node: h1
+  id: a1
+  router:
+    intf: R1-a1
+    ip: 10.0.1.254/24
+    node: R1
+  subnet: 10.0.1.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h2-eth0
+    ip: 10.0.2.1/24
+    node: h2
+  id: a2
+  router:
+    intf: R1-a2
+    ip: 10.0.2.254/24
+    node: R1
+  subnet: 10.0.2.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h3-eth0
+    ip: 10.0.3.1/24
+    node: h3
+  id: a3
+  router:
+    intf: R4-a3
+    ip: 10.0.3.254/24
+    node: R4
+  subnet: 10.0.3.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h4-eth0
+    ip: 10.0.4.1/24
+    node: h4
+  id: a4
+  router:
+    intf: R4-a4
+    ip: 10.0.4.254/24
+    node: R4
+  subnet: 10.0.4.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h5-eth0
+    ip: 10.0.5.1/24
+    node: h5
+  id: a5
+  router:
+    intf: R3-a5
+    ip: 10.0.5.254/24
+    node: R3
+  subnet: 10.0.5.0/24
+capture:
+  buffer_kb: 4096
+  enabled: true
+  interfaces: all
+  snaplen: 96
+core_links:
+- a:
+    intf: R1-c1
+    ip: 10.100.1.1/30
+    node: R1
+  b:
+    intf: R2-c1
+    ip: 10.100.1.2/30
+    node: R2
+  bandwidth_mbps: 20
+  delay_ms: 10
+  id: c1
+  role: primary
+  subnet: 10.100.1.0/30
+- a:
+    intf: R2-c2
+    ip: 10.100.2.1/30
+    node: R2
+  b:
+    intf: R4-c2
+    ip: 10.100.2.2/30
+    node: R4
+  bandwidth_mbps: 20
+  delay_ms: 10
+  id: c2
+  role: primary
+  subnet: 10.100.2.0/30
+- a:
+    intf: R1-c3
+    ip: 10.100.3.1/30
+    node: R1
+  b:
+    intf: R3-c3
+    ip: 10.100.3.2/30
+    node: R3
+  bandwidth_mbps: 20
+  delay_ms: 10
+  id: c3
+  role: secondary
+  subnet: 10.100.3.0/30
+- a:
+    intf: R3-c4
+    ip: 10.100.4.1/30
+    node: R3
+  b:
+    intf: R4-c4
+    ip: 10.100.4.2/30
+    node: R4
+  bandwidth_mbps: 10
+  delay_ms: 10
+  id: c4
+  role: bottleneck
+  subnet: 10.100.4.0/30
+- a:
+    intf: R1-c5
+    ip: 10.100.5.1/30
+    node: R1
+  b:
+    intf: R5-c5
+    ip: 10.100.5.2/30
+    node: R5
+  bandwidth_mbps: 20
+  delay_ms: 25
+  id: c5
+  role: tertiary
+  subnet: 10.100.5.0/30
+- a:
+    intf: R5-c6
+    ip: 10.100.6.1/30
+    node: R5
+  b:
+    intf: R4-c6
+    ip: 10.100.6.2/30
+    node: R4
+  bandwidth_mbps: 20
+  delay_ms: 25
+  id: c6
+  role: tertiary
+  subnet: 10.100.6.0/30
+discovered:
+  host_pids: null
+  interfaces: null
+  tc_config: null
+link:
+  type: default
+link_defaults:
+  max_queue_size: 1000
+  use_htb: true
+measurement:
+  quiet_period_s: 1.0
+output:
+  root: /home/bits/ani/experiments/runs
+probes:
+  enabled: false
+  interval_s: 1.0
+routers:
+- R1
+- R2
+- R3
+- R4
+- R5
+routing:
+  active_profile: primary_r2
+  profiles:
+    alt_r3:
+      R1:
+      - to: 10.0.3.0/24
+        via: 10.100.3.2
+      - to: 10.0.4.0/24
+        via: 10.100.3.2
+      R4:
+      - to: 10.0.1.0/24
+        via: 10.100.4.1
+      - to: 10.0.2.0/24
+        via: 10.100.4.1
+      description: R1 -> R3 -> R4 (crosses the 10 Mbps c4 bottleneck, ~20 ms one-way)
+      path:
+      - R1
+      - R3
+      - R4
+    alt_r5:
+      R1:
+      - to: 10.0.3.0/24
+        via: 10.100.5.2
+      - to: 10.0.4.0/24
+        via: 10.100.5.2
+      R4:
+      - to: 10.0.1.0/24
+        via: 10.100.6.1
+      - to: 10.0.2.0/24
+        via: 10.100.6.1
+      description: R1 -> R5 -> R4 (20 Mbps but ~50 ms one-way)
+      path:
+      - R1
+      - R5
+      - R4
+    primary_r2:
+      R1:
+      - to: 10.0.3.0/24
+        via: 10.100.1.2
+      - to: 10.0.4.0/24
+        via: 10.100.1.2
+      R4:
+      - to: 10.0.1.0/24
+        via: 10.100.2.1
+      - to: 10.0.2.0/24
+        via: 10.100.2.1
+      description: R1 -> R2 -> R4 (20 Mbps throughout, ~20 ms one-way)
+      path:
+      - R1
+      - R2
+      - R4
+  static:
+    R1:
+    - to: 10.0.5.0/24
+      via: 10.100.3.2
+    R2:
+    - to: 10.0.1.0/24
+      via: 10.100.1.1
+    - to: 10.0.2.0/24
+      via: 10.100.1.1
+    - to: 10.0.3.0/24
+      via: 10.100.2.2
+    - to: 10.0.4.0/24
+      via: 10.100.2.2
+    - to: 10.0.5.0/24
+      via: 10.100.1.1
+    R3:
+    - to: 10.0.1.0/24
+      via: 10.100.3.1
+    - to: 10.0.2.0/24
+      via: 10.100.3.1
+    - to: 10.0.3.0/24
+      via: 10.100.4.2
+    - to: 10.0.4.0/24
+      via: 10.100.4.2
+    R4:
+    - to: 10.0.5.0/24
+      via: 10.100.4.1
+    R5:
+    - to: 10.0.1.0/24
+      via: 10.100.5.1
+    - to: 10.0.2.0/24
+      via: 10.100.5.1
+    - to: 10.0.3.0/24
+      via: 10.100.6.2
+    - to: 10.0.4.0/24
+      via: 10.100.6.2
+    - to: 10.0.5.0/24
+      via: 10.100.5.1
+run:
+  config_source: /home/bits/ani/configs/diamond_plus.yaml
+  duration_s: 60
+  id: diamondplus_topo_20260925T064911Z
+  id_prefix: diamondplus_topo
+  seed: 0
+  utc_end: '2026-09-25T06:49:11.520410+00:00'
+  utc_start: '2026-09-25T06:49:11.453878+00:00'
+  warmup_s: 30
+software: {}
+telemetry:
+  counter_interval_s: 0.1
+  host_metrics_interval_s: 1.0
+topology:
+  kind: routed_static
+  name: diamond_plus
+  version: 1
+traffic:
+  source_port: 0
+validation:
+  connectivity_pairs:
+  - - h1
+    - h3
+  - - h1
+    - h4
+  - - h2
+    - h3
+  - - h2
+    - h4
+  - - h5
+    - h3
+  - - h5
+    - h4
+  - - h1
+    - h5
+  - - h1
+    - h2
+  - - h3
+    - h4
+  expected_access_links: 5
+  expected_core_links: 6
+  expected_hosts: 5
+  expected_path_h1_to_h3:
+  - h1
+  - R1
+  - R2
+  - R4
+  - h3
+  expected_routers: 5
+  min_counter_samples: 10
+  min_packets_captured: 1
+  ping_count: 3

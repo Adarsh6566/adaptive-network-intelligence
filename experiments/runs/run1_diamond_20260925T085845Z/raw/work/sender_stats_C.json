@@ -1,0 +1,17 @@
+{
+  "flow_id": "C",
+  "src_port_requested": 5103,
+  "src_port_actual": 5103,
+  "dst_port": 5003,
+  "t_start_wall_utc": "2026-09-25T09:00:16.943644+00:00",
+  "t_end_wall_utc": "2026-09-25T09:05:46.943775+00:00",
+  "elapsed_s": 330.0001,
+  "intended_pps": 375.0,
+  "intended_packets": 123750,
+  "actual_packets_sent": 123750,
+  "actual_payload_bytes_sent": 123750000,
+  "payload_bytes_per_packet": 1000,
+  "send_errors": 0,
+  "late_ticks": 38,
+  "achieved_pps": 375.0
+}

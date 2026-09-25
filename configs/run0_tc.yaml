@@ -1,0 +1,85 @@
+# Run 0-TC -- TCLink calibration.
+#
+# Identical to run0.yaml EXCEPT:
+#   - link.type: tclink        (was unshaped mininet.link.Link)
+#   - traffic rate 500 pps     (was 100 pps)
+#   - probes enabled           (RTT evidence for the configured delay)
+#
+# Purpose: verify in isolation that bandwidth shaping, propagation delay, explicit
+# link capacity, capture, counters, utilization and the validation pipeline all work
+# together. This is calibration, NOT a research dataset.
+#
+# ---- theoretical expectations (to be COMPARED against measurement, not assumed) ----
+#   wire bytes/packet  = 1000 payload + 8 UDP + 20 IPv4 + 14 Ethernet = 1042
+#   intended packets   = 500 pps x 60 s                               = 30,000
+#   intended wire bytes= 30,000 x 1042                                = 31,260,000
+#   intended wire rate = 500 x 1042 x 8                               = 4,168,000 bps
+#   capacity           = 20 Mbps                                      = 20,000,000 bps
+#   expected util      = 4,168,000 / 20,000,000                       = 0.2084 (20.84%)
+#   expected RTT       = 4 x 10 ms                                    = 40 ms
+#
+# On the RTT figure: TCLink applies its parameters to BOTH interfaces of a link and
+# netem acts on EGRESS. On h1--s1--h2 a packet therefore crosses two shaped egress
+# points per direction (h1-eth0 and s1-eth2 outbound; h2-eth0 and s1-eth1 return).
+# One-way delay is 2 x 10 = 20 ms and RTT is 4 x 10 = 40 ms -- NOT 20 ms. This is a
+# prediction the ping probe tests; if Mininet shaped only one interface per link the
+# measured RTT would be ~20 ms instead.
+
+run:
+  id_prefix: run0tc_calib
+  duration_s: 60               # MEASUREMENT duration. Traffic runs warmup_s + duration_s.
+  warmup_s: 30                 # traffic flows but is outside the measurement window
+  seed: 20260925
+
+output:
+  root: /home/bits/ani/experiments/runs
+
+topology:
+  type: single_switch          # h1 -- s1 -- h2
+  switch_name: s1
+  switch_kind: lxbr            # LinuxBridge. NOT 'lb' (invalid), NOT Open vSwitch.
+  controller: none
+  hosts:
+    - name: h1
+      ip: 10.0.0.1/24
+    - name: h2
+      ip: 10.0.0.2/24
+
+link:
+  type: tclink                 # mininet.link.TCLink -> HTB (rate) + netem (delay)
+  bandwidth_mbps: 20
+  delay_ms: 10
+  loss_percent: 0
+  max_queue_size: 1000         # netem `limit`, set explicitly: the default silently tail-drops
+  use_htb: true
+
+traffic:
+  type: cbr_udp
+  flow_id: f1
+  sender: h1
+  receiver: h2
+  dst_port: 5001
+  source_port: 5101            # fixed -> stable 5-tuple across runs (see run0.yaml)
+  payload_bytes: 1000
+  packets_per_second: 500
+
+capture:
+  enabled: true
+  snaplen: 96
+  buffer_kb: 4096
+  interfaces: all
+
+telemetry:
+  counter_interval_s: 0.1
+  host_metrics_interval_s: 1.0
+
+probes:
+  enabled: true
+  interval_s: 1.0              # low rate: a probe adds traffic to the link it measures
+
+measurement:
+  quiet_period_s: 1.0          # let the link drain before closing the window
+
+validation:
+  min_packets_captured: 1
+  min_counter_samples: 10

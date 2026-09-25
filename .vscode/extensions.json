@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    // Required. Without it VS Code opens this over a \\wsl.localhost share:
+    // Windows Python, PowerShell terminal, and every mininet/fcntl/pwd import
+    // marked unresolved. The project is not runnable in that mode.
+    "ms-vscode-remote.remote-wsl",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "redhat.vscode-yaml"
+  ]
+}

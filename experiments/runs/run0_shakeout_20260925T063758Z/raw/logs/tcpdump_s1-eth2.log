@@ -1,0 +1,4 @@
+tcpdump: listening on s1-eth2, link-type EN10MB (Ethernet), snapshot length 96 bytes
+1523 packets captured
+1523 packets received by filter
+0 packets dropped by kernel

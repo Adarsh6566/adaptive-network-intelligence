@@ -1,0 +1,147 @@
+[
+  {
+    "name": "run directory exists",
+    "ok": true,
+    "detail": "/root/ani/experiments/runs/run0_smoke_20260925T054452Z"
+  },
+  {
+    "name": "manifest.yaml exists",
+    "ok": true,
+    "detail": "/root/ani/experiments/runs/run0_smoke_20260925T054452Z/manifest.yaml"
+  },
+  {
+    "name": "manifest.sha256 exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "env.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "events.jsonl exists",
+    "ok": true,
+    "detail": "/root/ani/experiments/runs/run0_smoke_20260925T054452Z/raw/events.jsonl"
+  },
+  {
+    "name": "events: run_start present",
+    "ok": true,
+    "detail": "events=['run_start', 'traffic_start', 'traffic_stop', 'run_end']"
+  },
+  {
+    "name": "events: run_end present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "events: t_run_s monotonic",
+    "ok": true,
+    "detail": "[0.102144, 0.603344, 62.118549, 62.55058]"
+  },
+  {
+    "name": "capture_stats.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "tcpdump: none terminated unexpectedly",
+    "ok": true,
+    "detail": "all ran to SIGTERM"
+  },
+  {
+    "name": "tcpdump: drop stats available",
+    "ok": true,
+    "detail": "{'h1-eth0': 0, 's1-eth1': 0, 'h2-eth0': 0, 's1-eth2': 0}"
+  },
+  {
+    "name": "pcap files exist",
+    "ok": true,
+    "detail": "4 file(s): ['h1-eth0.pcap', 'h2-eth0.pcap', 's1-eth1.pcap', 's1-eth2.pcap']"
+  },
+  {
+    "name": "pcap files non-zero",
+    "ok": true,
+    "detail": "{'h1-eth0.pcap': 674776, 'h2-eth0.pcap': 674690, 's1-eth1.pcap': 674888, 's1-eth2.pcap': 674690}"
+  },
+  {
+    "name": "pcap parse ok",
+    "ok": true,
+    "detail": "{'h1-eth0': 'ok', 'h2-eth0': 'ok', 's1-eth1': 'ok', 's1-eth2': 'ok'}"
+  },
+  {
+    "name": "traffic occurred (packets captured)",
+    "ok": true,
+    "detail": "{'h1-eth0': 6031, 'h2-eth0': 6030, 's1-eth1': 6032, 's1-eth2': 6030}"
+  },
+  {
+    "name": "h1->h2 UDP flow visible (dst port 5001)",
+    "ok": true,
+    "detail": "{'h1-eth0': {'10.0.0.1:37811->10.0.0.2:5001/UDP': 6000}, 'h2-eth0': {'10.0.0.1:37811->10.0.0.2:5001/UDP': 6000}, 's1-eth1': {'10.0.0.1:37811->10.0.0.2:5001/UDP': 6000}, 's1-eth2': {'10.0.0.1:37811->10.0.0.2:5001/UDP': 6000}}"
+  },
+  {
+    "name": "flow visible on all 4 interfaces",
+    "ok": true,
+    "detail": "visible on 4/4"
+  },
+  {
+    "name": "pcap timestamps monotonic",
+    "ok": true,
+    "detail": "{'h1-eth0': 0, 'h2-eth0': 0, 's1-eth1': 0, 's1-eth2': 0}"
+  },
+  {
+    "name": "packet sizes match expected wire size",
+    "ok": true,
+    "detail": "expected 1042, observed max orig_len {'h1-eth0': 1042, 'h2-eth0': 1042, 's1-eth1': 1042, 's1-eth2': 1042}"
+  },
+  {
+    "name": "counter file exists",
+    "ok": true,
+    "detail": "/root/ani/experiments/runs/run0_smoke_20260925T054452Z/raw/counters_100ms/iface_counters_100ms.csv"
+  },
+  {
+    "name": "counters contain samples",
+    "ok": true,
+    "detail": "2484 rows (min 10)"
+  },
+  {
+    "name": "counter timestamps monotonic",
+    "ok": true,
+    "detail": "non-decreasing"
+  },
+  {
+    "name": "counters increased on every interface",
+    "ok": true,
+    "detail": "{'h1-eth0': {'rx_bytes_delta': 1754, 'tx_bytes_delta': 6252544}, 's1-eth1': {'rx_bytes_delta': 6252544, 'tx_bytes_delta': 1754}, 's1-eth2': {'rx_bytes_delta': 614, 'tx_bytes_delta': 6253614}, 'h2-eth0': {'rx_bytes_delta': 6253614, 'tx_bytes_delta': 614}}"
+  },
+  {
+    "name": "offered_load record exists",
+    "ok": true,
+    "detail": "/root/ani/experiments/runs/run0_smoke_20260925T054452Z/raw/offered_load.csv"
+  },
+  {
+    "name": "offered_load has rows",
+    "ok": true,
+    "detail": "60 rows"
+  },
+  {
+    "name": "generator_stats.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "sender reported packets sent",
+    "ok": true,
+    "detail": "sent=6000"
+  },
+  {
+    "name": "sink reported packets received",
+    "ok": true,
+    "detail": "received=6000"
+  },
+  {
+    "name": "no residual Mininet state after cleanup",
+    "ok": true,
+    "detail": "{'netns': '0', 'bridges': '0', 'mn_veths': '0', 'mn_procs': '0'}"
+  }
+]

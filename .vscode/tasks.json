@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Default build task (Ctrl+Shift+B). Deliberately the CHEAP one:
+      // builds the topology, validates it, tears it down. ~20 s, no artifacts
+      // written. A full run is 6 minutes and 300 MB, which should not be one
+      // keystroke away from an accidental press.
+      "label": "Topology check (primary_r2)",
+      "type": "shell",
+      "command": "sudo python3 code/run0/topo_check.py --config configs/diamond_plus.yaml",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "Topology check (alt_r3 profile)",
+      "type": "shell",
+      "command": "sudo python3 code/run0/topo_check.py --config configs/diamond_plus.yaml --profile alt_r3",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "clear": true }
+    },
+    {
+      // Drops into the Mininet CLI: nodes / net / links / dump / h1 ping -c 5 h3
+      // Needs a real terminal, so it does not share a panel.
+      "label": "Topology check (interactive Mininet CLI)",
+      "type": "shell",
+      "command": "sudo python3 code/run0/topo_check.py --config configs/diamond_plus.yaml --cli",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "clear": true, "focus": true }
+    },
+    {
+      // ~6 minutes. Writes a new immutable directory under experiments/runs/.
+      "label": "Run 1 — full calibration (~6 min, writes artifacts)",
+      "type": "shell",
+      "command": "sudo python3 code/run0/run0.py --config configs/run1_diamond.yaml",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "clear": true }
+    },
+    {
+      // Short shakeout of the same path — use this to check the apparatus
+      // still works before committing to a full run.
+      "label": "Run 1 shakeout (short)",
+      "type": "shell",
+      "command": "sudo python3 code/run0/run0.py --config configs/run1_shakeout.yaml",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "clear": true }
+    },
+    {
+      // Run this once per session so the tasks above stop prompting.
+      // Caches sudo credentials for ~15 minutes.
+      "label": "Cache sudo credentials",
+      "type": "shell",
+      "command": "sudo -v && echo 'sudo cached for ~15 min'",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "panel": "shared", "focus": true }
+    },
+    {
+      "label": "Show latest run verdict",
+      "type": "shell",
+      "command": "tail -n 25 \"$(ls -dt experiments/runs/*/ | head -1)validation.txt\"",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "panel": "shared", "clear": true }
+    }
+  ]
+}

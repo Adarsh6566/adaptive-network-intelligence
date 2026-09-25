@@ -1,0 +1,166 @@
+{
+  "h1->h3": {
+    "src": "h1",
+    "dst_ip": "10.0.3.1",
+    "path": [
+      "h1",
+      "R1",
+      "R3",
+      "R4",
+      "h3"
+    ],
+    "hops": [
+      {
+        "node": "h1",
+        "ip_route_get": "10.0.3.1 via 10.0.1.254 dev h1-eth0 src 10.0.1.1 uid 0 "
+      },
+      {
+        "node": "R1",
+        "ip_route_get": "10.0.3.1 via 10.100.3.2 dev R1-c3 src 10.100.3.1 uid 0 "
+      },
+      {
+        "node": "R3",
+        "ip_route_get": "10.0.3.1 via 10.100.4.2 dev R3-c4 src 10.100.4.1 uid 0 "
+      },
+      {
+        "node": "R4",
+        "ip_route_get": "10.0.3.1 dev R4-a3 src 10.0.3.254 uid 0 "
+      }
+    ]
+  },
+  "h1->h4": {
+    "src": "h1",
+    "dst_ip": "10.0.4.1",
+    "path": [
+      "h1",
+      "R1",
+      "R3",
+      "R4",
+      "h4"
+    ],
+    "hops": [
+      {
+        "node": "h1",
+        "ip_route_get": "10.0.4.1 via 10.0.1.254 dev h1-eth0 src 10.0.1.1 uid 0 "
+      },
+      {
+        "node": "R1",
+        "ip_route_get": "10.0.4.1 via 10.100.3.2 dev R1-c3 src 10.100.3.1 uid 0 "
+      },
+      {
+        "node": "R3",
+        "ip_route_get": "10.0.4.1 via 10.100.4.2 dev R3-c4 src 10.100.4.1 uid 0 "
+      },
+      {
+        "node": "R4",
+        "ip_route_get": "10.0.4.1 dev R4-a4 src 10.0.4.254 uid 0 "
+      }
+    ]
+  },
+  "h2->h3": {
+    "src": "h2",
+    "dst_ip": "10.0.3.1",
+    "path": [
+      "h2",
+      "R1",
+      "R3",
+      "R4",
+      "h3"
+    ],
+    "hops": [
+      {
+        "node": "h2",
+        "ip_route_get": "10.0.3.1 via 10.0.2.254 dev h2-eth0 src 10.0.2.1 uid 0 "
+      },
+      {
+        "node": "R1",
+        "ip_route_get": "10.0.3.1 via 10.100.3.2 dev R1-c3 src 10.100.3.1 uid 0 "
+      },
+      {
+        "node": "R3",
+        "ip_route_get": "10.0.3.1 via 10.100.4.2 dev R3-c4 src 10.100.4.1 uid 0 "
+      },
+      {
+        "node": "R4",
+        "ip_route_get": "10.0.3.1 dev R4-a3 src 10.0.3.254 uid 0 "
+      }
+    ]
+  },
+  "h5->h3": {
+    "src": "h5",
+    "dst_ip": "10.0.3.1",
+    "path": [
+      "h5",
+      "R3",
+      "R4",
+      "h3"
+    ],
+    "hops": [
+      {
+        "node": "h5",
+        "ip_route_get": "10.0.3.1 via 10.0.5.254 dev h5-eth0 src 10.0.5.1 uid 0 "
+      },
+      {
+        "node": "R3",
+        "ip_route_get": "10.0.3.1 via 10.100.4.2 dev R3-c4 src 10.100.4.1 uid 0 "
+      },
+      {
+        "node": "R4",
+        "ip_route_get": "10.0.3.1 dev R4-a3 src 10.0.3.254 uid 0 "
+      }
+    ]
+  },
+  "h5->h1": {
+    "src": "h5",
+    "dst_ip": "10.0.1.1",
+    "path": [
+      "h5",
+      "R3",
+      "R1",
+      "h1"
+    ],
+    "hops": [
+      {
+        "node": "h5",
+        "ip_route_get": "10.0.1.1 via 10.0.5.254 dev h5-eth0 src 10.0.5.1 uid 0 "
+      },
+      {
+        "node": "R3",
+        "ip_route_get": "10.0.1.1 via 10.100.3.1 dev R3-c3 src 10.100.3.2 uid 0 "
+      },
+      {
+        "node": "R1",
+        "ip_route_get": "10.0.1.1 dev R1-a1 src 10.0.1.254 uid 0 "
+      }
+    ]
+  },
+  "h3->h1": {
+    "src": "h3",
+    "dst_ip": "10.0.1.1",
+    "path": [
+      "h3",
+      "R4",
+      "R3",
+      "R1",
+      "h1"
+    ],
+    "hops": [
+      {
+        "node": "h3",
+        "ip_route_get": "10.0.1.1 via 10.0.3.254 dev h3-eth0 src 10.0.3.1 uid 0 "
+      },
+      {
+        "node": "R4",
+        "ip_route_get": "10.0.1.1 via 10.100.4.1 dev R4-c4 src 10.100.4.2 uid 0 "
+      },
+      {
+        "node": "R3",
+        "ip_route_get": "10.0.1.1 via 10.100.3.1 dev R3-c3 src 10.100.3.2 uid 0 "
+      },
+      {
+        "node": "R1",
+        "ip_route_get": "10.0.1.1 dev R1-a1 src 10.0.1.254 uid 0 "
+      }
+    ]
+  }
+}

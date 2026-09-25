@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/bits/ani/code/run0/run0.py", line 437, in run
+    self.execute(mapping)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/bits/ani/code/run0/run0.py", line 192, in execute
+    raise RuntimeError(f"tcpdump did not create pcap files for: {ready['not_ready']}")
+RuntimeError: tcpdump did not create pcap files for: ['R1-a1', 'R1-a2', 'R1-c1', 'R1-c3', 'R1-c5', 'R2-c1', 'R2-c2', 'R3-a5', 'R3-c3', 'R3-c4', 'R4-a3', 'R4-a4', 'R4-c2', 'R4-c4', 'R4-c6', 'R5-c5', 'R5-c6']

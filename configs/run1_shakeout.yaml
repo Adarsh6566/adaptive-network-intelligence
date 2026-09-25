@@ -1,0 +1,13 @@
+# Short shakeout of the Run 1 machinery. Identical to run1_diamond.yaml except
+# durations. Purpose: find code bugs in ~20 s instead of ~5.5 min.
+# Not a substitute for Run 1 calibration.
+
+extends: run1_diamond.yaml
+
+run:
+  id_prefix: run1_shakeout
+  warmup_s: 5
+  duration_s: 15
+
+validation:
+  min_counter_samples: 10

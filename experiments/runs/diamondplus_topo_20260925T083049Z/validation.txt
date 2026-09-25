@@ -1,0 +1,21 @@
+
+========================================================================
+DIAMOND-PLUS TOPOLOGY VALIDATION
+========================================================================
+  [PASS] router count                                                                5 (expected 5): ['R1', 'R2', 'R3', 'R4', 'R5']
+  [PASS] host count                                                                  5 (expected 5): ['h1', 'h2', 'h3', 'h4', 'h5']
+  [PASS] core link count                                                             6 (expected 6): ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']
+  [PASS] access link count                                                           5 (expected 5): ['a1', 'a2', 'a3', 'a4', 'a5']
+  [PASS] no switch present                                                           routers forward directly; LinuxBridge is not used in this topology
+  [PASS] all configured interfaces exist in the kernel                               22 expected, missing=[]
+  [PASS] every interface carries its configured address                              all addresses match the addressing table
+  [PASS] kernel tc matches configured capacity and delay on all 12 core interfaces   {'c1/R1-c1': '20.0Mbit/10.0ms', 'c1/R2-c1': '20.0Mbit/10.0ms', 'c2/R2-c2': '20.0Mbit/10.0ms', 'c2/R4-c2': '20.0Mbit/10.0ms', 'c3/R1-c3': '20.0Mbit/10.0ms', 'c3/R3-c3': '20.0Mbit/10.0ms', 'c4/R3-c4': '10.0Mbit/10.0ms', 'c4/R4-c4': '10.0Mbit/10.0ms', 'c5/R1-c5': '20.0Mbit/25.0ms', 'c5/R5-c5': '20.0Mbit/25.0ms', 'c6/R5-c6': '20.0Mbit/25.0ms', 'c6/R4-c6': '20.0Mbit/25.0ms'}
+  [PASS] c4 is the 10 Mbps bottleneck                                                {'c4/R3-c4': 10.0, 'c4/R4-c4': 10.0}
+  [PASS] ip_forward enabled on all routers                                           {'R1': '1', 'R2': '1', 'R3': '1', 'R4': '1', 'R5': '1'}
+  [PASS] connectivity: 18 directed host pairs, 0% loss                               all 18 directed pairs reachable
+  [PASS] h1->h3 forwarding path is h1->R1->R2->R4->h3                                observed h1->R1->R2->R4->h3
+  [PASS] three routing profiles configured (primary + two alternates)                {'primary_r2': 'R1 -> R2 -> R4 (20 Mbps throughout, ~20 ms one-way)', 'alt_r3': 'R1 -> R3 -> R4 (crosses the 10 Mbps c4 bottleneck, ~20 ms one-way)', 'alt_r5': 'R1 -> R5 -> R4 (20 Mbps but ~50 ms one-way)'}
+  [PASS] exactly one profile active (no ECMP ambiguity)                              active=primary_r2; the others exist as config only
+========================================================================
+TOPOLOGY: PASS
+========================================================================

@@ -1,0 +1,4 @@
+{"event_id": "e0001", "event": "run_start", "t_wall_utc": "2026-09-25T08:34:26.161558+00:00", "t_run_s": 9.5e-05, "params": {"kind": "topology_validation", "topology": "diamond_plus", "version": 1}}
+{"event_id": "e0002", "event": "topology_up", "t_wall_utc": "2026-09-25T08:34:26.451540+00:00", "t_run_s": 0.290082, "params": {"active_profile": "primary_r2"}}
+{"event_id": "e0003", "event": "connectivity_checked", "t_wall_utc": "2026-09-25T08:35:57.157307+00:00", "t_run_s": 90.995849, "params": {"ok": true, "pairs": 18}}
+{"event_id": "e0004", "event": "run_end", "t_wall_utc": "2026-09-25T08:35:57.184272+00:00", "t_run_s": 91.022812, "params": {}}
