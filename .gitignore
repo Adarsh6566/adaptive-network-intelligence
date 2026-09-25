@@ -1,15 +1,14 @@
-# Raw packet captures.
+# Raw packet captures ARE tracked, deliberately.
 #
-# 362 MB across 81 files — 97% of this tree. They are ground-truth records,
-# but they are also regenerable by re-running the experiment, and everything
-# needed to READ a run is committed alongside them: the resolved manifest,
-# env.json, validation.txt/json, link_attribution.json, the 100 ms counter
-# series, capture_stats.json and measurement_window.json.
+# They are 362 MB across 81 files — 97% of this tree — and they were briefly
+# excluded to keep clones small. They are back in because they are the
+# project's ground truth: every byte-accounting and per-link attribution
+# claim is checkable only against them, and a run that cannot be re-checked
+# is not a record. Largest single file is 30.9 MB, inside GitHub's limits.
 #
-# The .pcap files remain on disk locally and are never deleted. This only
-# keeps them out of version control.
-*.pcap
-*.pcapng
+# Cost, accepted knowingly: a full clone is ~372 MB, and pcaps neither diff
+# nor delta-compress, so every future run adds its full size to history.
+# If that becomes painful, Git LFS is the migration path.
 
 __pycache__/
 *.py[cod]

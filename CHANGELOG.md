@@ -6,6 +6,16 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-09-25 — Raw captures brought into version control (reversal)
+
+### `.gitignore`
+- Removed the `*.pcap` / `*.pcapng` exclusion added earlier the same day. All 81 captures — **362.4 MB** — are now tracked.
+- **Why the reversal:** the exclusion optimised for clone size, which is the wrong thing to optimise for here. The captures are the project's ground truth. Every byte-accounting result, every per-link attribution, the entire non-atomic-observer-skew investigation — all of it is checkable *only* against the raw packets. Committing the conclusions while leaving out the evidence makes the record unfalsifiable, which for a measurement project is worse than a large repository.
+- **Cost, accepted knowingly:** a full clone is now ~372 MB, and pcaps neither diff nor delta-compress, so every future run adds its full size to history permanently. Git LFS is the migration path if that becomes painful. Largest single file is 30.9 MB, inside GitHub's 100 MB hard limit and below the 50 MB warning threshold.
+- `.gitattributes` already marked `*.pcap binary`, verified with `git check-attr` before pushing: `text: unset, binary: set`. Git performs no conversion on them.
+
+---
+
 ## 2026-09-25 — Version control and editor configuration
 
 The project had **no version control at all** — ~3,300 lines of working apparatus, five stages of documentation and 19 run artifacts living in exactly one place, on a virtual disk, on one machine. A single `wsl --unregister` would have ended it.
