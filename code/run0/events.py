@@ -28,6 +28,11 @@ class EventLog:
         rec = {
             "event_id": f"e{self._n:04d}",
             "event": event_type,
+            # Mirror of "event". The original key stays because validate_run1.py and
+            # every existing artifact already read it; "event_type" is added because
+            # that is the unambiguous name for the field a change detector will later
+            # be scored against. Renaming would silently break past artifacts.
+            "event_type": event_type,
             "t_wall_utc": datetime.now(timezone.utc).isoformat(),
             "t_run_s": round(time.monotonic() - self._t0, 6),
             "params": params,
@@ -35,3 +40,87 @@ class EventLog:
         with self.path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec) + "\n")
         return rec
+
+
+# ---------------------------------------------------------------------------
+# Scheduled interventions (added for the first controlled-event experiment).
+#
+# Until now every event in events.jsonl was a PHASE MARKER emitted inline by the
+# runner. This adds the other kind: a deliberate change to the network, fired at
+# a configured offset, recorded as ground truth because we caused it.
+#
+# Deadlines are absolute monotonic instants computed once from the measurement
+# window open, never "sleep N seconds" accumulated per tick -- drift across a
+# 300 s run would otherwise put the event in a different 10 s bin than the label
+# claims, which is exactly the kind of quiet error this project exists to avoid.
+# ---------------------------------------------------------------------------
+
+
+class EventScheduler:
+    """Fires configured interventions at absolute offsets from the window open.
+
+    The runner's wait loop already polls for capture and generator death; this
+    plugs into it rather than adding a second timing mechanism. `next_deadline()`
+    lets that loop shorten its sleep so an event fires within milliseconds of its
+    scheduled instant instead of at the next 0.5 s tick.
+    """
+
+    def __init__(self, schedule: list, t_zero_monotonic: float, actions: dict, log: "EventLog"):
+        self.actions = actions
+        self.log = log
+        self._t0 = t_zero_monotonic
+        self.items = []
+        for i, spec in enumerate(sorted(schedule or [], key=lambda s: float(s["at_s"]))):
+            self.items.append({
+                "index": i,
+                "at_s": float(spec["at_s"]),
+                "deadline": t_zero_monotonic + float(spec["at_s"]),
+                "spec": spec,
+                "fired": False,
+                "result": None,
+            })
+
+    def next_deadline(self):
+        for it in self.items:
+            if not it["fired"]:
+                return it["deadline"]
+        return None
+
+    def fire_due(self, now_monotonic: float) -> list:
+        fired = []
+        for it in self.items:
+            if it["fired"] or now_monotonic < it["deadline"]:
+                continue
+            spec = it["spec"]
+            action = spec["action"]
+            fn = self.actions.get(action)
+            t_actual = time.monotonic()
+            if fn is None:
+                it["result"] = {"status": "no_such_action", "action": action}
+            else:
+                try:
+                    it["result"] = fn(spec)
+                except Exception as exc:                            # noqa: BLE001
+                    it["result"] = {"status": "error", "error": str(exc)}
+            it["fired"] = True
+            # scheduled_at_s vs actual_at_s is recorded, not assumed equal: the
+            # label a change detector is later scored against must be the instant
+            # the intervention HAPPENED, not the instant it was requested.
+            rec = self.log.emit(
+                action,
+                scheduled_at_s=it["at_s"],
+                actual_offset_s=round(t_actual - self._t0, 6),
+                firing_error_ms=round((t_actual - it["deadline"]) * 1000.0, 3),
+                result=it["result"],
+                **{k: v for k, v in spec.items() if k not in ("at_s", "action")},
+            )
+            fired.append(rec)
+        return fired
+
+    def summary(self) -> list:
+        return [{"at_s": it["at_s"], "action": it["spec"]["action"],
+                 "fired": it["fired"], "result": it["result"]} for it in self.items]
+
+    @property
+    def all_fired(self) -> bool:
+        return all(it["fired"] for it in self.items)

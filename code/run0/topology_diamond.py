@@ -145,6 +145,62 @@ class DiamondPlusNet(Run0Net):
             for r in (prof.get(rname) or []):
                 self.routers[rname].cmd(f"ip route replace {r['to']} via {r['via']}")
 
+    # ------------------------------------------------- controlled interventions
+
+    def fail_link(self, link_id: str, down: bool = True) -> dict:
+        """Bring both interfaces of a core link administratively down (or up).
+
+        A REAL failure, not a dataset label: the interfaces go down in their own
+        namespaces, the kernel withdraws the connected /30, and any static route
+        whose next hop lived on that subnet stops being usable. Traffic then
+        blackholes at the router until a new route is installed -- which is the
+        point, and why link failure and routing change are separate events with a
+        measured gap between them rather than one instantaneous relabelling.
+
+        Both ends are taken down because a one-sided failure is a different fault
+        (a black hole with a live peer interface) and would need its own label.
+        """
+        link = self.core_links.get(link_id)
+        if link is None:
+            return {"status": "no_such_link", "link_id": link_id,
+                    "known": sorted(self.core_links)}
+        state = "down" if down else "up"
+        touched = []
+        for intf in (link.intf1, link.intf2):
+            node = intf.node
+            node.cmd(f"ip link set dev {intf.name} {state}")
+            observed = _clean(node.cmd(f"ip -br link show dev {intf.name}"))
+            touched.append({"node": node.name, "iface": intf.name,
+                            "requested": state, "observed": observed})
+        return {"status": "ok", "link_id": link_id, "state": state,
+                "interfaces": touched}
+
+    def apply_profile(self, profile: str) -> dict:
+        """Install a different routing profile on a RUNNING network.
+
+        Only the profile's own routes are rewritten. The always-on static routes
+        are left alone, so a later routing-change event has exactly one visible
+        cause -- the same reasoning that keeps them out of the profiles in config.
+
+        `ip route replace` is used rather than delete-then-add: replace is atomic
+        per prefix, so there is no instant at which the prefix has no route at all
+        and packets leak to a default or get an unreachable.
+        """
+        profiles = self.cfg["routing"]["profiles"]
+        if profile not in profiles:
+            return {"status": "no_such_profile", "profile": profile,
+                    "known": sorted(profiles)}
+        previous = self.active_profile
+        prof = profiles[profile]
+        applied = []
+        for rname in self.cfg["routers"]:
+            for r in (prof.get(rname) or []):
+                self.routers[rname].cmd(f"ip route replace {r['to']} via {r['via']}")
+                applied.append({"router": rname, "to": r["to"], "via": r["via"]})
+        self.active_profile = profile
+        return {"status": "ok", "previous_profile": previous, "new_profile": profile,
+                "path": prof.get("path"), "routes_applied": applied}
+
     def routing_tables(self) -> dict:
         out = {}
         for name, node in self.node_lookup().items():

@@ -20,7 +20,14 @@ DEFAULTS = {
     "capture": {"enabled": True, "snaplen": 96, "buffer_kb": 4096, "interfaces": "all"},
     "telemetry": {"counter_interval_s": 0.1, "host_metrics_interval_s": 1.0},
     "link": {"type": "default"},          # "tclink" enables HTB/netem shaping
-    "probes": {"enabled": False, "interval_s": 1.0},
+    # link_identification forces an ARP exchange on every core link during warm-up, so
+    # offline direction attribution never depends on ARP happening by chance. It is
+    # independent of probes.enabled: RTT probing is a measurement, this is a
+    # prerequisite for deriving direction at all. Topologies with no core_links
+    # (Run 0's single switch) ignore it.
+    "probes": {"enabled": False, "interval_s": 1.0,
+               "link_identification": {"enabled": True, "count": 2,
+                                       "flush_neighbors": True}},
     "measurement": {"quiet_period_s": 1.0},
     "validation": {"min_packets_captured": 1, "min_counter_samples": 10},
 }

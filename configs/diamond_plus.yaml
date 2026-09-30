@@ -181,6 +181,28 @@ routing:
         - {to: 10.0.1.0/24, via: 10.100.6.1}
         - {to: 10.0.2.0/24, via: 10.100.6.1}
 
+# ---------------------------------------------------------------- link identification
+# Every core link is pinged in BOTH directions during warm-up, after flushing that
+# neighbour entry, so an ARP request and reply are guaranteed to appear inside the
+# capture for both ends of every link.
+#
+# This exists because offline derivation decides a frame's DIRECTION by matching its
+# source MAC against the capturing interface, and ARP is the only self-contained
+# source of that binding in a capture. Run 1 showed the binding was incidental:
+# c1/c2/c4 carried ARP because workload traffic crossed them, c3/c5/c6 carried none
+# at all, and six of twelve directed links could not be derived from packet evidence.
+#
+# Flushing first is the point. A warm neighbour cache emits no ARP, so a link whose
+# cache was populated during topology build -- before tcpdump started -- would still
+# yield a capture with no binding in it. Packets queue rather than drop while a
+# neighbour resolves (unres_qlen is 101 by default), so links already carrying
+# warm-up traffic lose nothing, and the sweep sits outside the measurement window.
+probes:
+  link_identification:
+    enabled: true
+    count: 2                   # echo requests per direction; 2 is enough to resolve
+    flush_neighbors: true      # turns "ARP probably happened" into "ARP happened here"
+
 # ---------------------------------------------------------------- validation
 validation:
   expected_routers: 5
