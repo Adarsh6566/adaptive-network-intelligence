@@ -1,0 +1,163 @@
+{
+  "note": "Machine-readable summary of the authoritative Stage 2 controlled-event run. Values are MEASURED, transcribed from the artifact, not expected values. Lives in docs/ rather than inside the run directory because run artifacts are immutable once written.",
+  "schema_version": 1,
+  "generated_utc": "2026-09-30",
+
+  "run_identity": {
+    "run_id": "run2_c1_failure_20260930T095742Z",
+    "artifact_path": "experiments/runs/run2_c1_failure_20260930T095742Z",
+    "config": "configs/run2_c1_failure.yaml",
+    "config_extends": "run1_diamond.yaml -> diamond_plus.yaml",
+    "manifest_sha256": "07d79b49e7a807b6504db5ed145c7ab822042ba983b462392dcb95cdec32cab5",
+    "git_commit_at_run_time": "b21c5a18fb679074f93bcf20db403fffd20500e0",
+    "git_commit_caveat": "Uncommitted working-tree changes were present at run time; this commit identifies the last commit, not the exact source state. The manifest digest and the run's own env.json are the authoritative provenance.",
+    "utc_start": "2026-09-30T09:57:42.744855+00:00",
+    "utc_end": "2026-09-30T10:04:48.272120+00:00",
+    "seed": 20260930,
+    "artifact_size_mb": 298,
+    "verdict": "PASS",
+    "checks_passed": 50,
+    "checks_failed": 0
+  },
+
+  "environment": {
+    "os": "WSL2 Ubuntu on Windows 11 host",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "python": "3.14.4",
+    "mininet": "2.3.0",
+    "tcpdump": "4.99.6 / libpcap 1.10.6",
+    "cpu_count": 8,
+    "mem_total_gb": 23,
+    "open_vswitch": "not installed; namespace routers used, not a switch fabric"
+  },
+
+  "clock_integrity": {
+    "window_duration_realtime_s": 303.000189,
+    "window_duration_monotonic_s": 303.000193,
+    "clock_skew_s": -4e-06,
+    "verdict": "PASS",
+    "method": "both clocks recorded for the window; counter series independently scanned for realtime/monotonic divergence"
+  },
+
+  "event_timing": {
+    "reference": "t_run_s, the run's monotonic clock, shared with packet timestamps and counter samples",
+    "timeline": [
+      {"t_run_s": 0.107, "event": "run_start"},
+      {"t_run_s": 0.401, "event": "link_identification", "directed_links_resolved": "12/12"},
+      {"t_run_s": 0.927, "event": "traffic_observed", "startup_delay_s": 0.025384},
+      {"t_run_s": 0.927, "event": "traffic_start"},
+      {"t_run_s": 0.927, "event": "warm_up_start"},
+      {"t_run_s": 30.927, "event": "warm_up_end"},
+      {"t_run_s": 30.927, "event": "measurement_window_open"},
+      {"t_run_s": 30.928, "event": "probe_start", "path": "h1->h3"},
+      {"t_run_s": 30.928, "event": "probe_start", "path": "h5->h3"},
+      {"t_run_s": 184.633, "event": "link_failure", "scheduled_after_window_open_s": 153.7, "firing_error_ms": 0.167},
+      {"t_run_s": 186.633, "event": "routing_change", "scheduled_after_window_open_s": 155.7, "firing_error_ms": 0.145},
+      {"t_run_s": 332.927, "event": "traffic_stop"},
+      {"t_run_s": 333.928, "event": "measurement_window_close"},
+      {"t_run_s": 334.459, "event": "run_end"}
+    ],
+    "convergence_delay_s": 1.999978,
+    "convergence_delay_is": "configured, not emergent; the gap between link_failure and routing_change is an experimental parameter",
+    "routing_profile_before": "primary_r2",
+    "routing_profile_after": "alt_r3"
+  },
+
+  "utilization": {
+    "basis": "complete 10 s bins, workload traffic only, 10 s settle margin either side of the intervention",
+    "bins_pre": 14,
+    "bins_post": 13,
+    "links": {
+      "c1": {"direction": "R1->R2", "capacity_bps": 20000000, "pre": 0.312600, "post": 0.000000, "predicted_post": 0.0, "stdev": 0.0, "status": "PASS"},
+      "c2": {"direction": "R2->R4", "capacity_bps": 20000000, "pre": 0.312600, "post": 0.000000, "predicted_post": 0.0, "stdev": 0.0, "status": "PASS"},
+      "c3": {"direction": "R1->R3", "capacity_bps": 20000000, "pre": 0.000000, "post": 0.312600, "predicted_post": 0.3126, "stdev": 0.0, "status": "PASS"},
+      "c4": {"direction": "R3->R4", "capacity_bps": 10000000, "pre": 0.312600, "post": 0.937800, "predicted_post": 0.9378, "stdev": 0.0, "status": "PASS"}
+    },
+    "transition_bin": {
+      "bin_index": 15,
+      "span_offset_s": [150.0, 160.0],
+      "contains_event_at_s": 153.7,
+      "measured": {"c1": 0.115662, "c2": 0.116037, "c3": 0.134043, "c4": 0.580019},
+      "c1_fractional_occupancy_prediction": 0.115662,
+      "c1_agreement": "exact to 6 decimal places",
+      "c3_rise_lag_ms": 12,
+      "c3_rise_lag_cause": "measured cost of four ip route replace calls plus forwarding the first packet"
+    }
+  },
+
+  "flow_movement": {
+    "basis": "5-tuple attribution from captured packets, per phase, egress direction only",
+    "c1_R1->R2": {"pre": {"A": 71851, "B": 35925}, "post": {}},
+    "c2_R2->R4": {"pre": {"A": 71851, "B": 35926}, "post": {}},
+    "c3_R1->R3": {"pre": {}, "post": {"A": 67154, "B": 33577}},
+    "c4_R3->R4": {"pre": {"C": 53887}, "post": {"A": 67159, "B": 33580, "C": 50366}},
+    "interpretation": "C is present on c4 both before and after, so the c4 increase is rerouted A and B rather than a rate change in C"
+  },
+
+  "rtt_and_loss": {
+    "h1_h3": {
+      "crosses_failed_link": true,
+      "nominal_rtt_ms": 44,
+      "pre": {"n": 144, "min_ms": 44.100, "mean_ms": 44.140, "p95_ms": 44.200, "max_ms": 44.300},
+      "post": {"n": 136, "min_ms": 44.100, "mean_ms": 44.246, "p95_ms": 44.700, "max_ms": 45.500},
+      "packets_lost": 2, "packets_transmitted": 302, "loss_percent": 0.662252
+    },
+    "h5_h3": {
+      "crosses_failed_link": false,
+      "nominal_rtt_ms": 24,
+      "pre": {"n": 144, "min_ms": 24.100, "mean_ms": 24.115, "p95_ms": 24.200, "max_ms": 24.700},
+      "post": {"n": 136, "min_ms": 24.100, "mean_ms": 24.154, "p95_ms": 24.300, "max_ms": 25.900},
+      "packets_lost": 0, "packets_transmitted": 302, "loss_percent": 0.0
+    },
+    "workload_loss": {
+      "A": {"sent": 165000, "received": 163995, "lost": 1005},
+      "B": {"sent": 82500, "received": 81997, "lost": 503},
+      "C": {"sent": 123750, "received": 123750, "lost": 0},
+      "interpretation": "A and B lost exactly the configured convergence gap at their own rates; C lost nothing. There was no congestion loss at 93.78 percent utilization."
+    },
+    "interpretation_constraint": "The minimum RTT is identical before and after, confirming nominal path delay is unchanged, so the +0.106 ms mean increase is queueing. It is a small increase, and that is a property of this nearly periodic CBR workload, which approximates D/D/1 and keeps queue occupancy near zero even at high load. This run does NOT establish that 93.78 percent utilization is safe or harmless, and does NOT establish how bursty traffic behaves at that utilization."
+  },
+
+  "pcap_counter_reconciliation": {
+    "gate": "Stage-1 rule, <= 0.5 percent, unchanged",
+    "worst_observed_percent": 0.013859,
+    "per_link": {
+      "c1": {"byte_exact_bins": "28/30", "worst_bin_bytes": 16672, "whole_run_sum_bytes": -15630, "percent_of_link_traffic": 0.013011, "nonzero_bins": [14, 15]},
+      "c2": {"byte_exact_bins": "29/30", "worst_bin_bytes": 15630, "whole_run_sum_bytes": -15630, "percent_of_link_traffic": 0.013010, "nonzero_bins": [15]},
+      "c3": {"byte_exact_bins": "29/30", "worst_bin_bytes": 15630, "whole_run_sum_bytes": 15630, "percent_of_link_traffic": 0.013859, "nonzero_bins": [15]},
+      "c4": {"byte_exact_bins": "29/30", "worst_bin_bytes": 15630, "whole_run_sum_bytes": 15630, "percent_of_link_traffic": 0.006795, "nonzero_bins": [15]}
+    },
+    "final_partial_bin_c4": {"delta_s": 3.000189, "pcap_bytes": 19148, "counter_bytes": 43114, "bin_complete": 0, "note": "short AND spans traffic stop; not a valid utilization sample"},
+    "interpretation": "Residual concentrates in the transition bin and is approximately 15 packets, with consistent signs: links losing traffic under-capture relative to the counter, links gaining traffic over-capture. This is a DIFFERENT regime from Run 1 steady-state skew, where the cumulative difference oscillated by 0-2 packets and returned to exactly zero over the run. Here the whole-run sum does not cancel. Do not describe the two as the same phenomenon."
+  },
+
+  "row_granularity_evidence": {
+    "c4_local_history_bins": 14,
+    "c4_local_history_value": 0.312600,
+    "c4_local_history_variance": 0.0,
+    "c4_post_event_value": 0.937800,
+    "establishes": "an information-availability difference between link-local temporal observation and network-wide spatial observation: c1 fell and c3 rose in the same bin, and c3 and c4 are structurally adjacent through R3",
+    "does_not_establish": [
+      "that a GNN is required",
+      "that a graph representation is optimal",
+      "that a graph model will improve prediction",
+      "that this behaviour generalises to real networks"
+    ],
+    "decision_status": "open; deferred to Stage 3 evaluation"
+  },
+
+  "superseded_attempts": [
+    {"run_id": "run2_c1_failure_20260930T064515Z", "verdict": "FAIL", "cause": "host suspension; CLOCK_REALTIME stepped +9505 s and +207 s while CLOCK_MONOTONIC froze", "consequence": "window recorded 10015.76 s containing 303 s of traffic; ~970 phantom empty bins", "classification": "apparatus-development failure, not a research result", "retained": true},
+    {"run_id": "run2_c1_failure_20260930T093915Z", "verdict": "FAIL", "cause": "2.77 s generator startup delay under 37.5 percent host CPU; phase origin anchored to start_sender() return rather than observed transmission", "consequence": "warm-up exclusion short by 2.77 s on all three flows", "classification": "apparatus-development failure, not a research result", "retained": true},
+    {"run_id": "run2_c1_failure_20260930T095139Z", "verdict": "incomplete", "cause": "manually interrupted mid-run", "consequence": "clean teardown, zero residue, no validation result", "classification": "apparatus-development failure, not a research result", "retained": true}
+  ],
+
+  "limitations": [
+    "No model exists; nothing here concerns forecasting, drift detection, adaptation or uncertainty.",
+    "The workload is three constant-rate UDP flows. Run 1 has zero variance and Run 2 adds one discontinuity; neither is a forecasting dataset.",
+    "No bursty traffic, no TCP workload, no diurnal structure.",
+    "Over-capacity behaviour is untested: 93.78 percent was reached without loss or meaningful queueing.",
+    "Mininet is a controlled emulation, not a realistic network. Results are about this testbed.",
+    "The literature survey is incomplete; no novelty is claimed."
+  ]
+}

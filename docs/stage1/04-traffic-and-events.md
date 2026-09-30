@@ -170,6 +170,14 @@ Every event writes a JSONL line at execution time:
 
 *Research note:* the **non-local, spatially structured, sum-conserving** step this produces is the single best test case for whether structure-aware models beat per-link models. A univariate model on `c4` has no way to anticipate or explain a jump caused by a failure on `c1`.
 
+> **Implemented and validated, 2026-09-30.** Mechanism 1 (carrier loss) is now built and exercised: `probes.identify_links` / `topology_diamond.fail_link()` / `apply_profile()`, scheduled by `events.EventScheduler`, configured in `configs/run2_c1_failure.yaml`, validated by `code/run0/validate_run2.py`.
+>
+> The five-part contract above held. Measured: c1 and c2 → 0, c3 → 0.312600, **c4 → 0.937800** (predicted 0.9378), standard deviation 0 across 13 post-event bins. The `Δ_conv` in the log line is a *configured* parameter, measured at 1.999978 s, and A/B lose exactly that many packets at their own rates while the prefixes have no route.
+>
+> One prediction above was **not** borne out, and the discrepancy matters. This section says "Loss and RTT spike on `c4`". Measured: **zero congestion loss** and a mean RTT increase of **0.106 ms**. The reason is that the calibration workload is three constant-rate flows, which approximate a D/D/1 queue where occupancy stays near zero even at 93.78 % utilization. Queue growth at high utilization is driven by **burstiness**, not by utilization alone. The prediction was written assuming a bursty workload and is expected to hold once one exists — it is recorded here as a prediction still outstanding, not as a confirmed result.
+>
+> Mechanism 2 (black hole) remains **unimplemented**. Full results: [`../stage2/run2-results.md`](../stage2/run2-results.md).
+
 ---
 
 ### Event E — Routing change, with no topology change

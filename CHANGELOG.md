@@ -6,6 +6,183 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-09-30 — Stage 2 closed; apparatus frozen for version control
+
+Controlled-event stage complete. `run2_c1_failure_20260930T095742Z` is the authoritative artifact: **PASS 50/50**.
+
+**Result.** c1 fails at +153.7 s; A and B reroute R1→R3→R4. Measured c1 0.312600 → 0, c2 0.312600 → 0, c3 0 → 0.312600, **c4 0.312600 → 0.937800**, standard deviation 0 over 14 pre / 13 post complete bins. Events fired within **0.167 ms** of schedule; configured convergence delay measured 1.999978 s. Clock integrity: realtime 303.000189 s vs monotonic 303.000193 s, skew **−4 µs**. Flow attribution confirms C stayed on c4 throughout, so the c4 rise is rerouted A+B rather than a rate change.
+
+**Reconciliation.** 28–29 of 30 complete bins byte-exact per link; residual ~15 packets concentrated in the transition bin, whole-run 0.0139 % worst against the unchanged 0.5 % gate. Recorded as a **distinct regime** from Run 1 steady-state skew, where the difference oscillated 0–2 packets and returned to exactly zero.
+
+**Apparatus defects found and fixed during Stage 2**, each with a preserved failed artifact as evidence: a realtime clock step that every existing check passed (now detected two redundant ways); a phase origin anchored to a proxy rather than observed transmission (now anchored to kernel `tx_packets`); and `iproute2` ANSI escapes recurring in a second parser.
+
+**Row-granularity evidence.** c4's local history is 14 bins of 0.312600, variance 0 — nothing in it predicts the 3× step. The contemporaneous graph-wide state does contain the cause. This establishes an information-availability difference only; it does **not** establish that a GNN is required, that a graph representation is optimal, or that this generalises. Model selection stays open for Stage 3.
+
+**Documentation.** New: `docs/STAGE_2_CLOSURE.md` (the canonical Stage 2 record), `docs/stage2/run2-results.md`, `docs/stage2/run2-final-summary.json` (machine-readable, measured values).
+
+**Corrections to Stage 1 design docs**, both real errors rather than style:
+- `stage1/03` Rule 1 said "use `CLOCK_REALTIME` consistently". Necessary but not sufficient — phase durations are monotonic, and the two diverge when realtime steps. Corrected in place with the mechanism and the fix.
+- `stage1/04` Event D predicted "loss and RTT spike on c4". Measured: **zero congestion loss**, mean RTT +0.106 ms. The prediction assumed a bursty workload; the calibration workload is CBR and approximates D/D/1. Recorded as an outstanding prediction, not a confirmed result.
+
+**`.gitignore` rewritten on measured grounds.** Across 35 runs: every run's record (manifest, env, validation, events, ground truth, derived telemetry) totals **3.87 MB**; the packet captures total **2,264 MB**. The default is now to track the record and exclude captures, counters, logs and scratch; captures for a cited run are added deliberately with `git add -f`. Verified: `git add -A` would stage 238 files / 3.56 MB with no captures. Note that `.gitignore` does not affect the 81 `.pcap` files already tracked from the 2026-09-25 commit.
+
+Nothing committed or pushed. No new experiment was started.
+
+---
+
+## 2026-09-30 — Run 2: first controlled behavioural event ✅ PASS 50/50
+
+`run2_c1_failure_20260930T095742Z`. c1 fails at t=153.7 s inside an otherwise unchanged Run 1 workload; A and B reroute R1→R3→R4 and land on the 10 Mbps c4 that already carries C.
+
+**Every prediction met exactly.** Pre-event c1/c2/c4 all `0.312600`; post-event c1/c2 `0.000000`, c3 `0.312600`, c4 **`0.937800`** — the predicted 93.78 % — over 14 pre and 13 post complete bins, standard deviation 0. Events fired within **0.17 ms** of schedule; convergence delay 1.999978 s.
+
+### New files
+- `configs/run2_c1_failure.yaml`, `configs/run2_shakeout.yaml` — the event schedule with predictions and expectations written *before* the run.
+- `code/run0/validate_run2.py` — pre/post steady states measured separately, transition bins, flow movement per phase, probe-loss reconciliation.
+
+### Modified
+- `events.py` — added `EventScheduler`. Deadlines are absolute monotonic instants computed once from window open, not accumulated per tick, so a 300 s run cannot drift an event into the wrong bin. Added `event_type` mirroring `event`; the original key stays because existing artifacts' validators read it.
+- `topology_diamond.py` — `fail_link()` takes both interfaces of a core link down in their own namespaces (a real failure: the kernel withdraws the connected /30 and the static route stops being usable); `apply_profile()` installs a different profile on a running network with `ip route replace`, which is atomic per prefix.
+- `run0.py` — scheduler fires from inside the existing wait loop, which shortens its sleep to land on the next event deadline; `ground_truth_events.json` written as labels, explicitly not observations.
+- `validate_run1.py` — added `events_expected` flag. It weakens no threshold; it disables four checks whose *premise* fails once the network changes mid-run. Verified by re-validating an existing artifact: 33/33, output byte-identical to the stored `validation.txt`.
+
+### Three failed attempts, three distinct defects
+
+**1. The host suspended mid-run.** `CLOCK_MONOTONIC` froze, `CLOCK_REALTIME` jumped +9505 s then +207 s. Since pcap timestamps are realtime, the window recorded 10,016 s containing 303 s of traffic — ~970 phantom empty bins that diluted the post-event mean from 0.9378 to 0.0121. The data was intact; c3 and c4 maxima were exactly 0.312600 and 0.937800.
+
+*Every existing check passed on that artifact.* "Window recorded" only asks `close > open`; "counters monotonic" tests `t_run_s`, which is monotonic by construction and therefore structurally blind to a realtime step. Now recorded both ways with `clock_skew_s`, detected two redundant ways (the window field, and an independent scan of the counter series for realtime/monotonic divergence — the second path works on artifacts predating the field, and is what caught this one). Not repairable: libpcap timestamps cannot be un-stepped, so such a run is made loudly invalid rather than silently averaged.
+
+**2. Generator startup delay under CPU contention — the same fault a third time.** Warm-up exclusion came up short by an identical 2.77 s across all three flows. Host CPU peaked at 37.5 % against 3.9 % on a quiet run, and the generators took 2.77 s to emit their first packet while `t_traffic` was stamped the instant `start_sender()` *returned*.
+
+The lineage: `t0 + 0.5 s` (a nominal guess) → "when `start_sender` returned" (a proxy) → **when packets are observed leaving a sender**, read from the kernel's own `tx_packets`. Each version looked right until something stressed it. Now emits `traffic_observed` carrying the measured startup delay, warns above 1 s, and on timeout falls back to *now* and says so. Measured 25–28 ms when idle. Warm-up exclusion afterwards: **2500/2500 and 1875/1875** — exact, and better than every prior run, which had been quietly absorbing tens of milliseconds of the same error.
+
+**3. Stopped by the user mid-run.** Teardown was clean — zero namespaces, veths, tcpdumps, processes. The 194 MB partial artifact is kept, unedited.
+
+### Measured behaviour worth recording
+
+**The transition bin matches fractional-occupancy arithmetic.** Bin 15 spans 150–160 s with the failure at 153.7 s: c1 carried A+B for 3.7 s of it, predicting 0.37 × 0.3126 = **0.115662**, and measured **0.115662** — six decimal places. c3's rise lags its own event by ~12 ms, which is the cost of executing four `ip route replace` commands and forwarding the first packet. That is a *measured* convergence cost, not an assumed one.
+
+**93.78 % utilization produced almost no queueing.** h1→h3 RTT: pre mean 44.140 ms, post mean 44.246 ms — **+0.106 ms**. p95 44.200 → 44.700, max 44.300 → 45.500. Minimum stayed at exactly 44.100 both sides, confirming the nominal path delay really is unchanged. Zero congestion loss: flow C lost 0 packets throughout.
+
+The reason matters for interpretation: queue growth at high utilization is a property of **burstiness**, not of utilization alone. Three constant-rate flows arrive almost periodically, which is close to D/D/1, where the queue stays near empty even at 94 %. A real network at 94 % with bursty traffic would look nothing like this. **Do not generalise this to "94 % is harmless".**
+
+**PCAP/counter skew concentrates at the link-state change.** 28–29 of 30 complete bins byte-exact on every core link, but bin 15 — the transition bin — carries ~15 packets of skew (c1 −16672 B, c2 −15630 B, c3 +15630 B, c4 +15630 B). Unlike Run 1, the whole-run sum does **not** cancel to zero; it is ±15630 B, ~0.0067 % of the link's traffic and far inside the 0.5 % gate. The signs are consistent: links losing traffic under-capture relative to the counter, links gaining traffic over-capture. A link state change is exactly where the two observation points diverge, so this is expected — but it is a different regime from steady-state skew and is recorded as such rather than folded into the same sentence.
+
+### Row-granularity evidence (issue #14), stated without a verdict
+c4's own pre-event history is 14 bins of `0.312600` with **variance exactly 0**. Nothing in it anticipates a 3× step, because the cause is not in c4's past. A graph snapshot at the same instant contains it: c1 → 0 and c3 rising in the *same bin*, c3 and c4 adjacent through R3, the routing profile changed.
+
+This establishes only that the information exists in one view and not the other. It does **not** establish that a graph model would exploit it, that a GNN is required, or that the effect generalises to real networks. Whether a model can use it is a separate experiment.
+
+### Correction to earlier storage guidance
+`.git` is **39 MB** while holding the 362 MB of committed captures — header-only captures of near-identical CBR packets compress roughly **9:1** in git. The earlier advice that "every run adds its full size to history permanently" was wrong about magnitude: at this ratio a full run costs ~30 MB of history, not ~300 MB. The delta-compression point still stands (pcaps do not delta well between versions), but the practical cost is an order of magnitude lower than stated.
+
+Nothing committed or pushed — Git policy is still an open decision.
+
+---
+
+## 2026-09-30 — Documentation brought up to date
+
+### `README.md`
+Five days and two stages stale — it still claimed Run 1 at 33/33 and listed the derivation pipeline as the next step rather than a completed one. Updated: status table (Part B, the reproducibility rerun, link identification), the Part B results and reconciliation, **the derived schema and why each column exists**, the `derive_run.py` / `validate_derived.py` commands, repository layout (21 modules / 4,478 lines, `derived/`, `.vscode/`), artifact structure with `raw/` vs `derived/` separation, and an editing/version-control section covering the WSL-remote requirement and the `-text` attribute on artifact CSVs.
+
+Known issues gained #12 and #13 as **CLOSED** (direction resolution, phase-deadline anchoring) and #14 as **OPEN and deliberate** (row granularity, with the three options and the reason the decision is being bought with an experiment rather than guessed). Issue #9 was corrected: artifact volume is now 999 MB of PCAP across 191 files, and the captures are in git, so every future run adds its full size to history permanently.
+
+### `INTERVIEW-PREP.md`
+Had zero mentions of Part B, the derivation layer or the link sweep. Added section 4b covering the derivation flow, the `orig_len` distinction, why direction must be derived rather than assumed, why capacity is metadata, and the byte-exact reconciliation against an independent implementation.
+
+War stories went from four to seven: the ANSI-escape bug recurring in a second place, the sweep that corrupted the run it was meant to fix, and the latent `t0 + 0.5 s` deadline bias it exposed. The last two are the most useful additions — one is "I broke a passing measurement with my own instrumentation and a pre-change artifact caught it", the other is "a bias survived every gate in four passing runs because nothing had stressed the assumption".
+
+Numbers table refreshed to the current run. Added a hard question on the deliberately-unmade row-granularity decision, and three new entries to "things not to say" — including not describing a zero-variance series as evidence of stability, and not overclaiming byte-exactness without the per-complete-bin qualifier.
+
+Corrected while writing: a claim that the ANSI bug recurred "months later" when the changelog dates show four days.
+
+### `CHANGELOG.md`
+Already current — the two 2026-09-29 entries were written alongside the work they describe.
+
+---
+
+## 2026-09-29 — Warm-up link identification: direction no longer depends on luck
+
+Part B could derive direction for only 6 of 12 directed core links, because the MAC↔node binding is learned from ARP and c3/c5/c6 carried no ARP at all. This closes that by making the evidence deterministic instead of incidental.
+
+### New: `probes.identify_links()`
+Flushes the neighbour entry on every core-link interface, pings all 12 directed links **concurrently**, then reads each neighbour table back as evidence the exchange actually resolved. Config lives in `probes.link_identification` (`enabled`, `count`, `flush_neighbors`), defaulted in `manifest.py`, and is a no-op on topologies without `core_links`, so Run 0 and Run 0-TC are untouched.
+
+Flushing is the whole point: a warm cache emits no ARP, so a link whose cache was populated during topology build — before tcpdump started — would still yield a capture with no binding in it.
+
+### Two bugs introduced and fixed in the same session
+
+**1. `iproute2` ANSI escapes, for the second time.** Ping reported 0% loss on all 12 links while every peer MAC came back `None`: `lladdr\s+<mac>` does not match when a colour escape sits between them. This is the same failure mode that once made the Diamond-plus path trace report a wrong path while the routing underneath was correct. Stripping ANSI before parsing is now done in both places.
+
+**2. The sweep corrupted the run it was meant to make derivable.** Run sequentially inside warm-up it took **12.5 s against a 5 s warm-up**, delayed the measurement window, and put every per-link rate ~50% low. Parallelising cut it to 0.33 s — and the shakeout *still* failed at 2.3% where the same config passed at 0.409% without it.
+
+The pre-change artifact settled it rather than argument: flow A had 166 more packets excluded than baseline, and 166 packets at 500 pps is 0.33 s — exactly the sweep duration. Cause: flushing neighbour entries **out from under flows already running** stalled forwarding while ARP re-resolved. Fixed by moving the sweep to before traffic starts, where there is nothing to stall and caches are warm before the first workload packet.
+
+### Phase deadlines are now anchored to measured sender start
+Found while fixing the above: warm-up and measurement deadlines were computed from `t0 + 0.5 s`, a nominal guess at when senders start. Any growth in setup silently shortened warm-up and moved the window boundary. They now use the measured sender-start time, which made the shakeout *more* accurate than it was before the sweep existed — c1 error 0.089% against a 0.409% baseline.
+
+### Validation
+`validate_run1.py` gains two checks, both guarded on the artifact so pre-sweep runs still validate: every directed core link resolved a peer MAC, and the sweep fits its warm-up budget. `validate_derived.py` now treats an unresolved direction as a **hard failure** when the manifest says the sweep ran.
+
+### Results — full Run 1, `run1_diamond_20260929T062930Z` ✅ PASS 35/35
+- **12/12 directed core links resolved a peer MAC in 0.329 s** of a 30 s warm-up.
+- Derivation: `direction_unresolved: none` — all 12 directions derived from ARP evidence, against 6 of 12 before.
+- Per-link error **0.007%** (0.021% on 25 Sept). Warm-up exclusion 14,992 against 15,000 expected. PCAP vs counters byte-exact on 12/12 over the validator's window, skew 0.00 packets.
+- Derived workload utilization across all 30 complete bins: mean exactly **0.31260000** on c1, c2 and c4.
+
+### One number that moved, and why
+Declared-window PCAP-vs-counter difference rose from 9,378 B to 47,932 B (0.0204%, still far inside the 0.5% gate). It sits **entirely in the final partial bin**, and per-bin analysis explains it: complete bins differ by at most one packet and **sum to exactly 0 B**, the signature of non-atomic observer skew rather than loss. This run's counter cadence was jitterier (0.0395–0.1602 s against a tight 0.0976–0.1022 s), so sample instants fell further from bin edges.
+
+A sample-alignment offset only matters where the rate is *changing*. Mid-run it cancels; at the traffic-stop boundary inside the final bin it does not. That bin is therefore invalid twice over — short, and spanning a rate transition — which is exactly what `bin_complete` exists to mark.
+
+---
+
+## 2026-09-29 — Run 1 reproduced, and Stage 2 Part B: the derivation pipeline
+
+### Reproducibility rerun ✅ PASS 33/33
+Re-ran the topology validator on all three routing profiles (14/14 each) and the full Run 1 calibration, four days and a reboot after the original. `run1_diamond_20260929T054658Z`. Per-link error 0.017% (was 0.021%); zero capture drops on 22 interfaces; zero residue.
+
+Two differences worth recording. Counter cadence was *tighter* (0.0976–0.1022 s against 0.0193–0.1807 s). Host CPU was ~6× higher (mean 3.62%, peak 9.28%, against 0.59%/2.13%) — I read source files over the 9P mount while the run was in flight, so some of that is self-inflicted and the honest conclusion is that concurrent access during a measurement run is visible in the metric even when it stays far below the 90% gate.
+
+### New: `code/run0/derive.py`, `derive_run.py`, `validate_derived.py`
+First offline derivation pipeline: raw artifacts → directed core-link telemetry.
+
+    PCAP → per-packet records → 10 s bins → rate → utilization
+                                     ^
+                     kernel counters -+  independent cross-check, not the source
+
+- `pcap_reader.py` gained `iter_packets()`. `read()` is untouched — two validators depend on its exact accounting, so the ~15 lines of header handling are duplicated rather than refactored out from under working code.
+- Capacity is read from `core_links[].bandwidth_mbps` and **carried in the output**, never folded away into a ratio. A later experiment changes capacity, and a capacity change must stay distinguishable from a traffic change.
+- Direction is preserved: 6 links become 12 directed records, each measured at its **egress** interface so the PCAP figure and the kernel's `tx_bytes` describe the same thing.
+- Output lands in `<run>/derived/`. `raw/` is never touched.
+
+### Direction from evidence, and a guess that was removed
+tcpdump on `R1-c1` captures both directions, so a per-interface byte total is not a directed measurement. Direction is established by matching each frame's source MAC against the capturing interface's, with the MAC↔node binding **learned from ARP** in the capture itself (sender-IP `10.100.1.1` is `R1-c1` per config).
+
+The first version fell back, when ARP was absent, to picking whichever candidate MAC's packet count best matched the kernel's `tx_packets`. On the silent links that produced obvious nonsense — **both ends of c3 "resolved" to the same MAC**, which is physically impossible. The fallback was deleted rather than tuned. Those directions now report empty PCAP columns and an explicit `direction_unresolved` record; their counter columns are still populated, because `tx_bytes` is directional by construction. Confirmed cause: `arp_ips_seen: []` — c3/c5/c6 carry no ARP at all, because no traffic ever crossed them.
+
+*Actionable consequence:* a future run should generate a probe across every core link during warm-up, so direction is always resolvable from evidence alone and every link has a non-zero baseline.
+
+### Two schema faults the data exposed
+1. `pcap_rate_bps` was the **total** physical rate, including probe ICMP, but its name read as the workload rate — an ~0.013% silent overstatement. Split into explicit `_total` and `_workload` pairs.
+2. The final bin is short (3.08 s) **and falls after traffic stop**, so it reads near-zero. Added `bin_complete`. Flagged rather than dropped: dropping it would hide that the measurement window and the traffic interval are not the same thing.
+
+### Results
+- **41/41 checks pass on both Run 1 artifacts** (15 unit checks on synthetic captures with known lengths and timestamps, 26 known-answer checks).
+- Across all 30 complete bins on c1, c2 and c4: workload utilization is **exactly 0.31260000**, standard deviation **0**, error **0.000000%** against theory.
+- PCAP vs kernel counters: **30/30 bins byte-exact on every loaded link**, summed difference **0 B**. The whole-window 9,378 B discrepancy sits entirely in the final partial bin, where the counter's sample-aligned span does not coincide with the bin edges.
+- Derivation is deterministic: repeated runs produce a byte-identical CSV.
+
+### Reconciliation with the existing validator
+The independent numbers differed from `link_attribution.json` by 0.0293%. Cause, found rather than assumed: the two use **different measurement windows**, both defensible. This pipeline uses the declared window in `measurement_window.json`; `validate_run1.py` narrows it to the first and last in-window *counter sample* — the Run 0-TC alignment fix.
+
+Rather than widening a tolerance to absorb it, the validator now re-derives over the validator's own window. It reproduces its byte totals **exactly**: c1 234,401,026 vs 234,401,026, c2 234,409,362 vs 234,409,362, c4 117,202,076 vs 117,202,076, all 0.0000%. The window definition is proven to be the entire difference.
+
+### Run 1 is a fixture, and the data says so
+Across the 30 complete bins the c1 series is the same value 30 times. A persistence predictor has a mean absolute error of **exactly 0.0**. This is a unit test for the pipeline, not a forecasting dataset, and it is recorded here so no later reader mistakes a constant for a result.
+
+---
+
 ## 2026-09-25 — Raw captures brought into version control (reversal)
 
 ### `.gitignore`

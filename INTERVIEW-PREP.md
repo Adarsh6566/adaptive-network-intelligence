@@ -19,7 +19,9 @@ Add, in this order:
 1. **Why it's hard.** Forecasting under clean data is solved-ish. Drift detection is mature. Missing-data imputation is mature. The *interaction* is under-examined — and it's where real systems fail.
 2. **Why a testbed and not a public dataset.** You can't inject a controlled link failure into a historical trace. I need interventions and ground truth, which only an emulator gives.
 3. **The key experimental-design move.** Capture full packet data once as immutable ground truth, then generate every degraded telemetry view *offline* as a seeded, reproducible mask. Ground truth survives degradation, so I can always score against truth even when the model's inputs are 60% missing. And a whole factorial of missingness regimes costs **one** emulator run, not one run per cell.
-4. **Where it stands.** Topology verified, three-flow calibration passing at ≤0.021% per-link error, zero capture drops.
+4. **Where it stands.** Topology verified on three routing profiles, three-flow calibration passing at ≤0.007% per-link error with zero capture drops, and an offline derivation layer (packets → 10 s bins → rate → utilization) validated against a known answer. Calibration reproduced four days later after a reboot.
+5. **Why the derivation layer got its own validation.** A second, independently written implementation of the same arithmetic reproduced the original validator's byte totals **exactly** — 234,401,026 against 234,401,026 — once both were given the same measurement window. That is the strongest evidence I have that the numbers are real and not an artifact of one code path.
+6. **The first controlled event.** I fail a link mid-run and the traffic reroutes onto a deliberately half-capacity link. Every predicted value came out exactly: the rerouted link goes from 31.26% to **93.78%** utilization, standard deviation zero across thirteen bins, while the flow that was already on it was never touched. That is a non-local change — a link fails and a *different* link congests — which is the case a per-link model cannot see coming.
 
 ### If they hand you a whiteboard
 
@@ -233,7 +235,7 @@ It's nearly tautological, and most papers that claim it are comparing against *n
 
 ## 4. War stories — the bugs
 
-These are your best material. Interviewers ask "tell me about a hard bug" and most candidates have nothing specific. You have four, each illustrating a different lesson.
+These are your best material. Interviewers ask "tell me about a hard bug" and most candidates have nothing specific. You have nine, each illustrating a different lesson. If you only remember two, make them **(f)** and **(h)** — breaking a passing measurement with your own instrumentation, and a validation suite that passed a corrupted artifact because two of its checks could not detect what they appeared to check.
 
 ### (a) The instrument was broken, not the network
 
@@ -267,6 +269,117 @@ Systematic, not noise. The first in-window counter sample landed 99.6 ms after t
 
 **Lesson (and the real one):** every one of these was caught by a 10–25 second shakeout run before a 5-minute or 8-hour run. *You cannot debug a measurement pipeline against unknown data* — that principle is why Run 0 exists at all.
 
+### (e) The same ANSI escape bug, a second time
+
+Building the warm-up link-identification sweep, `ping` reported **0% loss on all 12 links** while every peer MAC came back `None`. Same root cause as (a): `iproute2` colourises, so `lladdr\s+<mac>` never matched because an escape sequence sat between them.
+
+**Lesson:** a bug class I had already found and fixed in one place came back in another, because I fixed the *instance* and not the *category*. The honest version of this answer is that I should have wrapped every `iproute2` call at a single boundary the first time. Both sites now strip ANSI, and that is the kind of fix that should have been made once.
+
+### (f) The fix corrupted the run it was meant to fix
+
+The derivation layer needs to know which *direction* a captured frame travelled. `tcpdump` on `R1-c1` sees both, so direction comes from matching the source MAC to the capturing interface — and that binding is learned from ARP. In Run 1 it worked on c1/c2/c4 because workload crossed them, and failed on c3/c5/c6 which carried no ARP at all: **6 of 12 directed links underivable.**
+
+So I added a warm-up sweep that pings every core link after flushing its neighbour entry, guaranteeing ARP inside the capture. Three failures followed, in order:
+
+1. **Sequentially it took 12.5 s against a 5 s warm-up**, delaying the measurement window and putting every per-link rate ~50% low.
+2. **Parallelised to 0.33 s, the shakeout *still* failed at 2.3%** where the same config passed at 0.409% without the sweep. The pre-change artifact settled it: flow A had 166 more packets excluded than baseline, and 166 packets at 500 pps is 0.33 s — exactly the sweep duration. Cause: flushing neighbour entries **out from under flows that were already running** stalled forwarding while ARP re-resolved.
+3. Fixed by moving the sweep to *before* traffic starts. Nothing to stall, and caches are warm before the first workload packet.
+
+**Lesson:** I broke a passing measurement while adding instrumentation to it, and the thing that caught it was having a **pre-change artifact from the same config** to diff against. Not reasoning — a baseline. That is the argument for keeping immutable run artifacts in the first place.
+
+### (g) A latent bias the sweep exposed
+
+Chasing (f) turned up something that had nothing to do with it. Phase deadlines were computed from `t0 + 0.5 s` — a *nominal guess* at when the traffic generators start. Any growth in setup time silently shortened warm-up and moved the window boundary. The sweep just made the error big enough to notice.
+
+Anchoring the deadlines to **measured** sender start made the shakeout more accurate than it had ever been: **0.089% against a 0.409% pre-existing baseline.**
+
+**Lesson:** the bias was there through Run 0, Run 0-TC and three passing Run 1s. It passed every gate because nothing had stressed the assumption. A validation suite only tests the failure modes you thought of — and an unrelated change is one of the better ways to find the ones you didn't.
+
+### (h) A validation suite that passed a corrupted artifact
+
+The first attempt at Run 2 produced a measurement window of **10,016 seconds containing 303 seconds of traffic**, and *every check in the suite passed it*.
+
+The host had suspended mid-run. `CLOCK_MONOTONIC` froze; `CLOCK_REALTIME` kept time and jumped +9505 s on resume. Packet timestamps come from realtime, so binning produced ~970 phantom empty bins that diluted the post-event mean from 0.9378 to 0.0121.
+
+Why nothing caught it is the interesting part. "Measurement window recorded" only asserts `close > open`. "Counter timestamps monotonic" tests `t_run_s` — which is monotonic *by construction*, so it is structurally incapable of detecting a realtime step. Two checks that looked like clock checks and were not.
+
+Fixed by recording both clocks with an explicit `clock_skew_s`, and detecting divergence two redundant ways — one reading that field, one independently scanning the counter series. The second path is what caught it, because the artifact predated the field.
+
+**Lesson, and say this one out loud:** I did not repair the timestamps. libpcap timestamps cannot be un-stepped, so a run whose clock moved is not a measurement. The right response was to make it *detectably invalid* and discard it. Knowing which failures are unfixable is part of the job.
+
+### (i) The same mistake, a third time
+
+Warm-up exclusion came up short by an identical **2.77 s** across all three flows. Identical across flows means a shared origin, not per-flow behaviour. Host CPU had peaked at 37.5% against 3.9% on a quiet run, and under that contention the generators took 2.77 s to emit their first packet — while the phase origin was stamped the instant `start_sender()` *returned*.
+
+The lineage is the embarrassing part and the useful part:
+
+```
+t0 + 0.5 s              a nominal guess at sender start
+start_sender() returned a proxy for sender start
+tx_packets moves        the thing itself
+```
+
+Each version looked correct until something stressed it. The first was exposed by adding a sweep, the second by a busy machine.
+
+**Lesson:** "anchor to the measured thing, not to a proxy for it" is a principle I had already learned once in this project and still applied incompletely. Afterwards warm-up exclusion came out at **2500/2500** — exact, and better than every earlier run, which had been quietly absorbing tens of milliseconds of the same error the whole time.
+
+---
+
+## 4b. Stage 2 Part B — the derivation layer
+
+Expect "what do you actually *do* with the captures?" This is the answer.
+
+```
+PCAP -> per-packet records -> 10 s bins -> rate -> utilization
+          (orig_len)      (egress only)      x8/Δ    ÷ capacity (from config)
+                                 |
+      kernel counters -----------+-> independent cross-check, NOT the source
+```
+
+Five points worth having ready:
+
+**Byte accounting uses `orig_len`, not captured length.** At snaplen 96 those differ by an order of magnitude. `orig_len` is the true on-wire size, which is exactly why header-only capture is viable as ground truth.
+
+**Direction is derived, not assumed.** A per-interface byte total is bidirectional and therefore not a directed measurement. Each direction comes from its **egress** interface only, which makes the PCAP figure and the kernel's `tx_bytes` describe the same quantity so the cross-check compares like with like.
+
+**Capacity comes from configuration and is carried in the output.** Inferring it from throughput would make utilization circular. Storing only the ratio would make a later capacity change indistinguishable from a traffic change — and changing capacity is a planned experiment.
+
+**Counters are the cross-check, never the source.** Two independent observers disagreeing is information; one observer agreeing with itself is not.
+
+**The result:** across all 30 complete 10 s bins on c1, c2 and c4, workload utilization is exactly `0.31260000`, standard deviation **0**. PCAP and counters agreed **byte-exactly in 30/30 bins**, summed difference 0 B.
+
+*The reconciliation is the part to lead with.* My independent numbers differed from the original validator by 0.0293%. Not a bug — two different window definitions, both defensible: mine uses the declared window, the validator narrows to the first and last in-window *counter sample*. Re-deriving over the validator's own window reproduced its byte totals **exactly, 0.0000% on all three links**. Two independently written implementations agreeing to the byte is much stronger evidence than either one passing its own test.
+
+*If they ask about the guess I deleted:* when ARP was absent, my first version picked whichever candidate MAC's packet count best matched the kernel's `tx_packets`. On silent links it "resolved" **both ends of c3 to the same MAC** — physically impossible. I deleted the fallback rather than tuning it. Those directions now report `direction_unresolved` with empty PCAP columns; the counter columns stay populated, because `tx_bytes` is directional by construction. **Explicitly missing beats confidently wrong**, and that is the whole thesis of a project about degraded observability.
+
+---
+
+## 4c. Run 2 — the controlled event
+
+The headline experiment. Have these numbers cold.
+
+**What I did.** Took the calibrated three-flow workload and changed exactly one thing: c1 fails at t = 153.7 s. A and B lose their path, reroute `R1→R3→R4`, and land on the 10 Mbps c4 that already carries C.
+
+| Link | Pre | Post | Predicted |
+|---|---:|---:|---:|
+| c1, c2 | 0.312600 | 0.000000 | 0 |
+| c3 | 0.000000 | 0.312600 | 0.3126 |
+| **c4** | 0.312600 | **0.937800** | **0.9378** |
+
+Standard deviation **zero** across 14 pre and 13 post complete bins. Events fired within **0.17 ms** of schedule.
+
+**Why failure and routing change are two events, not one.** Taking c1 down withdraws the connected `/30`, so R1's static route stops resolving and A/B blackhole at the ingress router until `alt_r3` is installed. I made that gap an explicit configured `convergence_delay_s` rather than whatever the code happened to take — measured 1.999978 s — so the outage is a controlled quantity. It cost exactly 1005 and 503 packets, which is 2 s of each flow's rate.
+
+**The detail that proves the timing.** Bin 15 spans 150–160 s with the failure at 153.7 s, so c1 carried traffic for 3.7 s of it. Predicted 0.37 × 0.3126 = **0.115662**; measured **0.115662**. Six decimal places, from a completely independent path — the event label from the scheduler, the utilization from captured packets.
+
+**The result most likely to catch you out.** At 93.78% utilization, RTT rose by **0.106 ms** and there was **zero** congestion loss.
+
+If you present that as "congestion appeared", an interviewer who knows queueing theory will stop you. The correct reading is the opposite: queue growth at high utilization is a property of **burstiness**, not of utilization alone. Three CBR flows arrive almost periodically — close to D/D/1, where the queue stays near empty even at 94%. A real network at 94% with bursty arrivals would look nothing like this. The honest sentence is *"my workload is deliberately unrealistic, and this result is a property of that, not a finding about networks."*
+
+The minimum RTT was **44.100 ms before and after**, which is the clean part: both paths cross two 10 ms core links, so nominal delay is identical and any change is queueing by construction. That separation was designed in, not discovered.
+
+**Ground truth is a label, not an observation.** `ground_truth_events.json` records what we *caused*. A change detector will later be scored against it, and a label inferred from the same telemetry the detector reads would be circular reasoning dressed as evaluation.
+
 ---
 
 ## 5. Hard questions
@@ -297,13 +410,37 @@ Second, the *evidence*: the calibration caught four real bugs that would have si
 
 I'd also concede the real risk honestly: it's possible to over-engineer apparatus indefinitely. My guard is that each step has a written exit criterion and I stop when it's met.
 
+### "What's a decision you deliberately haven't made yet?"
+
+Row granularity for the modelling dataset, and I can say exactly why it's still open. Part B produced a link×time table with topology columns attached, so three options are all reachable:
+
+- **link × time** — simple, inspectable, natural for classical forecasting. Topology isn't represented, which quietly rules out anything that reasons over it.
+- **graph snapshot × time** — represents topology natively. Heavier, and it *assumes* structure matters before that's been shown.
+- **canonical link telemetry + derived views** — keep the physical series as source of truth, project link-time / graph-time / node-time views on demand. More machinery, defers the commitment.
+
+Stage 0 said don't assume GNNs are necessary. This is where that stops being a philosophical position and becomes a schema — pick link-rows and you've *silently* ruled out the graph hypothesis in a data-loading function.
+
+So the c1-failure event runs first, because it settles it empirically: flow C degrades while its path, its rate and its links are all unchanged. A model seeing only C's own history cannot predict that; one seeing topology can. That turns a plausibility argument into a measurement.
+
+**Why this is a good answer:** it shows you know a data-format choice can foreclose a research question, and that you'd rather buy information than guess.
+
+**What the experiment then returned.** c4's own pre-event history is 14 bins of `0.312600` with variance **exactly 0** — nothing in it anticipates a 3× step, because the cause isn't in c4's past. A graph snapshot at the same instant does contain it: c1 → 0 and c3 rising in the *same bin*, c3 and c4 adjacent through R3.
+
+So the information exists in one view and not the other. Stop there. It does not follow that a graph model would exploit it, or that a GNN is required — and saying so would undo the credit you just earned for not guessing.
+
 ### "Explain this to a non-technical stakeholder."
 
 > Imagine a system that predicts traffic jams from road sensors. Some sensors break. The predictions get worse — but the system can't tell whether the roads changed or its sensors did. If it "adapts" to broken sensors, it throws away something that was working. I'm building a controlled environment where I can break the sensors and change the traffic *independently*, and know the truth in both cases, so I can measure whether the system can tell the difference.
 
 ### "What would you do differently?"
 
-Honestly: start the literature survey in parallel with Stage 0 rather than deferring it. It's the one item that's slipped, and it's the one that could change the framing. I'd also decide capture scope earlier — 22 interfaces gives complete accounting but 292 MB per 5 minutes, which is ~28 GB for an 8-hour run.
+Three things, honestly.
+
+Start the **literature survey in parallel with Stage 0** rather than deferring it. It's the one item that's slipped, and it's the one that could change the framing.
+
+Decide **capture scope earlier.** 22 interfaces gives complete byte accounting, but it's ~300 MB per 5-minute run — 999 MB of PCAP across 191 files already, and ~28 GB for a single 8-hour run. Worse, I put the captures into git before thinking about it, and packet captures don't delta-compress, so every future run adds its full size to history permanently.
+
+Wrap **`iproute2` output at one boundary** the first time. I fixed the ANSI-escape bug in the path tracer, then hit the identical bug four days later in the link sweep — because I'd fixed the instance instead of the category.
 
 ---
 
@@ -315,29 +452,45 @@ Honestly: start the literature survey in parallel with Stage 0 rather than defer
 | Flows | A 500 pps, B 250 pps, C 375 pps |
 | Expected link rates | c1 = c2 = 6.252 Mbps; c4 = 3.126 Mbps |
 | Expected utilization | **31.26% on all three** (from different rates on different capacities) |
-| **Measured error** | **c1 0.021%, c2 0.017%, c4 0.020%** |
+| **Measured error, best run** | **c1 0.007%, c2 0.004%, c4 0.007%** (was 0.021% on the first) |
 | Per-flow on c1 | A 149,969 · B 74,984 · **C 0** |
 | Per-flow on c4 | A 0 · B 0 · **C 112,478** |
-| Capture drops | **0** on all 22 interfaces |
+| Capture drops | **0** on all 22 interfaces, every run |
 | RTT h1→h3 | min 44.083 ms (theory 44) |
 | RTT h5→h3 | min 24.069 ms (theory 24) |
-| CPU peak | 2.128% |
-| Counter cadence | 100 ms nominal; measured 0.019–0.181 s, median 0.1000 |
-| Run 1 validation | **33/33** |
+| CPU peak | 2.1% when left alone; 9.3% when I read files over the 9P mount mid-run |
+| Counter cadence | 100 ms nominal; measured 0.019–0.181 s, median exactly 0.1000 |
+| Run 1 validation | **35/35** |
 | Topology validation | 14/14 on each of 3 routing profiles |
-| Code | 18 modules, ~3,300 lines, zero third-party runtime deps |
+| **Derivation validation** | **41/41** — 15 unit checks + 26 known-answer checks |
+| **Derived utilization, complete bins** | exactly **0.31260000**, sd **0**, across 30 bins × 3 links |
+| **PCAP vs counters** | byte-exact **30/30 bins**, summed difference **0 B** |
+| Independent vs original validator | **0.0000%** over the same window (234,401,026 both) |
+| Direction resolution | **12/12** directed links, sweep cost 0.329 s of a 30 s warm-up |
+| **Run 2 validation** | **50/50** |
+| **c4 after c1 fails** | predicted **0.9378**, measured **0.937800**, sd **0** over 13 bins |
+| c1/c2 after failure | 0.000000 · c3 rises 0 → 0.312600 |
+| Event firing accuracy | within **0.17 ms** of schedule; convergence delay 1.999978 s |
+| Transition bin check | 0.37 × 0.3126 = 0.115662 predicted, **0.115662** measured |
+| RTT at 93.78% | mean +**0.106 ms**, min unchanged at 44.100, **zero** congestion loss |
+| Outage cost | A 1005, B 503 packets = exactly 2 s of each flow's rate |
+| Code | 22 modules, ~5,000 lines, zero third-party runtime deps beyond PyYAML |
+| Artifacts | 35 runs, 2.3 GB on disk — but `.git` is **39 MB** (captures compress ~9:1) |
 
 **If you remember one number:** all three loaded links land on the same **31.26%** utilization from *different* absolute rates on *different* capacities. That's not a coincidence — I designed the rates that way, because a hardcoded capacity anywhere in the pipeline would immediately show as c4 reading 15.63% instead.
+
+**If you remember a second:** the derived utilization per bin is `0.31260000` with standard deviation **zero** — which is why Run 1 is a *unit test for the pipeline* and not a forecasting dataset. A constant predictor scores perfectly on it. Say that before they work it out.
 
 ---
 
 ## 7. What's next (they will ask)
 
-1. **Derivation pipeline** — PCAP → counters → utilization → analysis dataset, built against data whose every number is hand-checkable.
-2. **Controlled events** — link failure, capacity change, routing change, recurring regime. Rerouting onto c4 also finally tests whether HTB *enforces* its cap rather than merely being configured with one.
-3. **Realistic workload** with a compressed diurnal cycle — without periodic structure, seasonal-naive has nothing to exploit and half the baseline ladder is untestable.
-4. **First MCAR degradation mask**, then MAR and MNAR.
-5. **Baseline ladder** — persistence → seasonal-naive → EWMA → ARIMA/Kalman → gradient-boosted trees → GRU → spatio-temporal graph, each earning its place with a measured gain at matched tuning budget.
+1. ~~Derivation pipeline~~ — **done**, 41/41, reconciled byte-exactly against an independent implementation.
+2. ~~Controlled events~~ — **done**, 50/50. c1 failure → reroute → c4 at 93.78%, every predicted value exact.
+3. **Realistic workload** with a compressed diurnal cycle. This is now the binding constraint: Run 2 gives one discontinuity, but the background either side of it is still a constant, so seasonal-naive has no period to exploit and half the baseline ladder stays untestable.
+4. **Deliberate over-capacity on c4.** Run 2 reached 93.78% *without loss or meaningful queueing*, so what happens above capacity is still genuinely untested — and 93.78% is not an answer to it.
+5. **First MCAR degradation mask**, then MAR and MNAR.
+6. **Baseline ladder** — persistence → seasonal-naive → EWMA → ARIMA/Kalman → gradient-boosted trees → GRU → spatio-temporal graph, each earning its place with a measured gain at matched tuning budget.
 
 ---
 
@@ -345,9 +498,14 @@ Honestly: start the literature survey in parallel with Stage 0 rather than defer
 
 - ❌ "It's novel." — The survey isn't done. Say "I believe this combination is under-examined, and I'm verifying that."
 - ❌ "I used a GNN." — You deliberately haven't, and the reason is the strongest part of your story.
-- ❌ "It's 99.9% accurate." — There is no model yet. The 0.021% is *measurement calibration error*, not predictive accuracy. Conflating them will be caught.
+- ❌ "It's 99.9% accurate." — There is no model yet. The 0.007% is *measurement calibration error*, not predictive accuracy. Conflating them will be caught, and it's the single fastest way to lose the room.
+- ❌ "My utilization series has zero variance, which shows how stable it is." — It shows the workload is **constant by design**. Own it as a fixture before they find it.
 - ❌ "Mininet is realistic." — It's *controlled*. Different claim, and the honest one.
-- ❌ Bluffing on a mechanism. You have four documented cases of being wrong and letting data correct you. **That's a stronger signal than knowing everything.**
+- ❌ "The pipeline was byte-exact." — Be precise: byte-exact **per complete bin**, and the residual sits in the final partial bin where the counter's sample-aligned span doesn't match the bin edges. Overclaiming precision on a measurement project is worse than the discrepancy.
+- ❌ "I drove the link to 94% and it handled it fine." — It handled **constant-rate** traffic fine. Queue growth comes from burstiness, not utilization alone. Say the caveat before they do.
+- ❌ "The reroute caused congestion." — It caused a 3× load increase and **0.106 ms** of extra latency with zero loss. Calling that congestion invites a queueing-theory question you will then lose.
+- ❌ "This shows you need a graph model." — It shows the *information* exists in a graph view and not a link-local one. Whether a model exploits it is an experiment you haven't run.
+- ❌ Bluffing on a mechanism. You have documented cases of being wrong twice on one bug, of re-introducing a bug class you'd already fixed, and of breaking a passing measurement with your own instrumentation. **That's a stronger signal than knowing everything.**
 
 ---
 

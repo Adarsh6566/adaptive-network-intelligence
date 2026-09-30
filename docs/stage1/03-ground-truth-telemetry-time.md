@@ -178,6 +178,16 @@ Time alignment is where datasets silently break. Four rules, then the Δ questio
 
 **Rule 1 — one clock.** All Mininet namespaces share the host kernel clock, so PCAP timestamps from R1's interface and R4's interface are directly comparable with no correction. **This is a genuine gift of emulation** — on real hardware, aligning timestamps across devices to millisecond accuracy is its own project. Use `CLOCK_REALTIME` consistently and record the run's start time in absolute UTC in the metadata.
 
+> **Correction, 2026-09-30 (Stage 2).** "Use `CLOCK_REALTIME` consistently" is necessary but **not sufficient**, and this document was wrong to stop there.
+>
+> Packet timestamps and counter wall-times are realtime, so the measurement window's endpoints must be realtime too. But every phase *duration* — warm-up, measurement, quiet period — is governed by `CLOCK_MONOTONIC`. Those two agree only while realtime does not step.
+>
+> A Run 2 attempt (`run2_c1_failure_20260930T064515Z`) proved they can diverge badly: the host suspended mid-run, monotonic froze, realtime jumped +9,505 s on resume, and the window was recorded as 10,016 s containing 303 s of traffic. Binning then produced ~970 phantom empty bins.
+>
+> The corrected rule is: **record both clocks and require them to agree.** `measurement_window.json` now carries `window_duration_s`, `window_duration_monotonic_s` and `clock_skew_s`, and validation checks the skew *and* independently scans the counter series for realtime/monotonic divergence. A run whose realtime clock stepped is not repairable — libpcap timestamps cannot be un-stepped — so the correct response is to make it detectably invalid and discard it.
+>
+> A second, related correction: a phase origin must be anchored to an **observed** event, not to a proxy for one. See [`../STAGE_2_CLOSURE.md`](../STAGE_2_CLOSURE.md) §9A.
+
 **Rule 2 — bins are half-open intervals, and you must say so.** A row labelled `t = 1000` is ambiguous: does it mean `[1000, 1010)` or `[990, 1000)`? Store **`t_start` and `t_end` explicitly as columns.** Do not store one timestamp and a convention. This ambiguity is the single most common cause of accidental lookahead — off by one bin in the wrong direction and your "forecast" is reading the answer.
 
 **Rule 3 — bin from packet timestamps, not from poll timestamps, when computing the target.** PCAP gives exact per-packet times, so `bytes in [T, T+Δ)` is exact with no boundary error. The counter stream has jittered poll times, so re-binning it to fixed boundaries requires interpolation and carries a small error. Therefore: **derive the ground-truth target from PCAP; derive the model's input counters from the counter model.** Keep them as separate columns and never let the target be computed from the degraded stream.
