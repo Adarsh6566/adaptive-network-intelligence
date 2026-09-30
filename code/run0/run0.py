@@ -30,6 +30,7 @@ import host_metrics as host_metrics_mod
 import manifest as manifest_mod
 import probes as probes_mod
 import traffic as traffic_mod
+import events as events_mod
 from events import EventLog
 from tabular import write_table
 from topology import Run0Net
@@ -175,7 +176,222 @@ class Runner:
                 raise RuntimeError(
                     f"traffic generator(s) {self.traf.dead_senders()} exited early at "
                     f"t={elapsed:.1f}s during {label}")
-            time.sleep(0.5)
+
+            # Scheduled interventions fire from inside this loop rather than from a
+            # second timing mechanism. The sleep is shortened to land on the next
+            # event deadline, so an event fires within milliseconds of its scheduled
+            # instant instead of at the next 0.5 s tick -- the recorded label has to
+            # identify the right 10 s bin, and a half-second of slop does not.
+            sched = getattr(self, "sched", None)
+            now = time.monotonic()
+            sleep_for = 0.5
+            if sched is not None:
+                for rec in sched.fire_due(now):
+                    p = rec["params"]
+                    print(f"[run0] EVENT {rec['event_type']} at t_run={rec['t_run_s']:.3f}s "
+                          f"(scheduled {p['scheduled_at_s']}s after window open, "
+                          f"firing error {p['firing_error_ms']:+.1f} ms) -> "
+                          f"{(p.get('result') or {}).get('status')}")
+                nxt = sched.next_deadline()
+                if nxt is not None:
+                    sleep_for = max(0.001, min(sleep_for, nxt - time.monotonic()))
+            time.sleep(min(sleep_for, max(0.0, deadline_monotonic - time.monotonic())))
+
+    def _identify_links(self):
+        """Guarantee ARP evidence on every core link, during warm-up.
+
+        Offline derivation decides a frame's direction by matching its source MAC to
+        the capturing interface, and the only self-contained source of that binding
+        in a capture is ARP. Run 1 showed the binding is incidental: c1/c2/c4 carried
+        ARP because traffic crossed them, c3/c5/c6 carried none, and six of twelve
+        directed links were underivable from packet evidence alone.
+
+        This runs inside warm-up, so its ICMP and ARP are excluded from measured
+        rates by the same mechanism that excludes warm-up traffic. It is a no-op for
+        topologies without core links (Run 0's single switch), so those configs are
+        unaffected.
+        """
+        core = self.cfg.get("core_links") or []
+        pcfg = (self.cfg.get("probes") or {}).get("link_identification") or {}
+        if not core or not pcfg.get("enabled", True):
+            return
+        if not hasattr(self.net, "node_lookup"):
+            print("[run0] link identification skipped: topology exposes no node_lookup()")
+            return
+
+        res, elapsed = probes_mod.identify_links(
+            self.net.node_lookup(), core,
+            count=int(pcfg.get("count", 2)),
+            flush=bool(pcfg.get("flush_neighbors", True)))
+        ok = [x for x in res if x["status"] == "ok"]
+        bad = [x for x in res if x["status"] != "ok"]
+        warmup = float(self.cfg["run"].get("warmup_s", 0))
+        (self.raw / "link_identification.json").write_text(
+            json.dumps({"swept": len(res), "ok": len(ok), "failed": bad,
+                        "elapsed_s": elapsed, "warmup_s": warmup,
+                        "results": res}, indent=2), encoding="utf-8")
+        self.events.emit("link_identification", swept=len(res), ok=len(ok),
+                         elapsed_s=elapsed, failed=[x["iface"] for x in bad])
+        print(f"[run0] link identification: {len(ok)}/{len(res)} directed core links "
+              f"resolved their peer MAC in {elapsed:.2f}s"
+              + (f"; FAILED: {[x['iface'] for x in bad]}" if bad else ""))
+        # The sweep now runs before traffic and phase deadlines are anchored to the
+        # measured sender start, so a slow sweep no longer moves the window. It is
+        # still bounded and reported: a sequential version once took 12.5 s, and a
+        # sweep that slow is a symptom worth seeing even when it is harmless.
+        if warmup and elapsed > 0.5 * warmup:
+            print(f"[run0] WARNING: link identification took {elapsed:.2f}s against a "
+                  f"{warmup:.0f}s warm-up. It no longer shifts the measurement window, "
+                  f"but a sweep this slow indicates something is wrong with it.")
+
+    def _await_traffic_start(self, timeout_s: float = 15.0) -> float:
+        """Return the monotonic instant at which packets were first OBSERVED leaving
+        a sender, by watching the kernel's own tx_packets counters.
+
+        Polled directly rather than through the 100 ms sampler so the resolution is
+        the poll interval here, not the sampler's. The returned instant is used as
+        the origin for warm-up and for the measurement window, so an error here
+        moves a window boundary -- which is why it is measured rather than assumed.
+
+        On timeout it falls back to 'now' and says so: a run that proceeds on a
+        guessed origin must be visible, not silent.
+        """
+        senders = {f["sender"] for f in (self.cfg.get("flows") or [])}
+        watch = []
+        for al in (self.cfg.get("access_links") or []):
+            node = al["host"]["node"]
+            if node in senders and node in self.net.hosts:
+                watch.append((al["host"]["intf"], self.net.hosts[node].pid))
+        if not watch:
+            return time.monotonic()
+
+        def tx_total():
+            total = 0
+            for iface, pid in watch:
+                try:
+                    stats = counters_mod._parse(
+                        counters_mod._proc_path(pid).read_text(encoding="utf-8"))
+                except Exception:                                   # noqa: BLE001
+                    continue
+                s = stats.get(iface)
+                if s:
+                    total += s["tx_packets"]
+            return total
+
+        base = tx_total()
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            if tx_total() > base:
+                t = time.monotonic()
+                delay = t - self._t_spawn if getattr(self, "_t_spawn", None) else None
+                self.events.emit("traffic_observed",
+                                 startup_delay_s=round(delay, 6) if delay else None,
+                                 watched=[i for i, _ in watch])
+                if delay is not None:
+                    print(f"[run0] traffic observed {delay*1000:.0f} ms after the "
+                          f"senders were spawned")
+                    if delay > 1.0:
+                        print(f"[run0] NOTE: {delay:.2f}s generator startup delay -- "
+                              f"phase boundaries are anchored here, so this is "
+                              f"absorbed rather than silently shortening warm-up")
+                return t
+            time.sleep(0.002)
+        print(f"[run0] WARNING: no sender traffic observed within {timeout_s}s; "
+              f"anchoring phases to now. Warm-up may be mis-bounded.")
+        self.events.emit("traffic_observed", startup_delay_s=None, timed_out=True)
+        return time.monotonic()
+
+    def _arm_events(self):
+        """Build the scheduler for configured interventions, if any.
+
+        Actions are closures over the live network, so the scheduler stays a timing
+        mechanism and knows nothing about routing or links. A config with no
+        `events:` block arms nothing, which is why Run 0, Run 0-TC and Run 1 are
+        unaffected by any of this.
+        """
+        ecfg = self.cfg.get("events") or {}
+        schedule = ecfg.get("schedule") or []
+        if not ecfg.get("enabled") or not schedule:
+            self.sched = None
+            return
+
+        def _link_down(spec):
+            return self.net.fail_link(spec["link"], down=True)
+
+        def _link_up(spec):
+            return self.net.fail_link(spec["link"], down=False)
+
+        def _routing_change(spec):
+            return self.net.apply_profile(spec["profile"])
+
+        actions = {"link_failure": _link_down, "link_restore": _link_up,
+                   "routing_change": _routing_change}
+        missing = [s["action"] for s in schedule if s["action"] not in actions]
+        if missing:
+            raise RuntimeError(f"unknown event action(s) in config: {sorted(set(missing))}; "
+                               f"available: {sorted(actions)}")
+        if not hasattr(self.net, "fail_link"):
+            raise RuntimeError("configured events require a topology supporting "
+                               "fail_link()/apply_profile(); this topology does not")
+
+        self.sched = events_mod.EventScheduler(
+            schedule, self.window_open_mono, actions, self.events)
+        print(f"[run0] {len(schedule)} scheduled event(s), offsets from window open: "
+              f"{[(s['at_s'], s['action']) for s in schedule]}")
+
+    def _write_ground_truth(self):
+        """Ground-truth labels for the interventions WE caused.
+
+        Written separately from events.jsonl and stated as labels rather than
+        observations: a later change detector is scored against these, and a label
+        inferred from the same telemetry the detector reads would be circular.
+        """
+        sched = getattr(self, "sched", None)
+        if sched is None:
+            return
+        ev = [json.loads(l) for l in (self.raw / "events.jsonl").read_text(
+            encoding="utf-8").splitlines() if l.strip()]
+        interventions = [e for e in ev if e["event_type"] in
+                         ("link_failure", "link_restore", "routing_change")]
+        by_type = {}
+        for e in interventions:
+            by_type.setdefault(e["event_type"], []).append(e)
+
+        gt = {
+            "note": ("Labels, not observations. These are true because we caused "
+                     "them; they must never be inferred from the telemetry they "
+                     "are used to evaluate."),
+            "window_open_epoch": self.window_open_epoch,
+            "topology_version": (self.cfg.get("topology") or {}).get("version"),
+            "routing_profile_before": (self.cfg.get("routing") or {}).get("active_profile"),
+            "routing_profile_after": self.net.active_profile,
+            "scheduled": sched.summary(),
+            "all_events_fired": sched.all_fired,
+            "interventions": [{
+                "event_id": e["event_id"], "event_type": e["event_type"],
+                "t_run_s": e["t_run_s"], "t_wall_utc": e["t_wall_utc"],
+                "offset_from_window_open_s": e["params"].get("actual_offset_s"),
+                "scheduled_at_s": e["params"].get("scheduled_at_s"),
+                "firing_error_ms": e["params"].get("firing_error_ms"),
+                "affected_links": e["params"].get("affected_links"),
+                "expected_effect": e["params"].get("expected_effect"),
+            } for e in interventions],
+        }
+        fails = by_type.get("link_failure") or []
+        routes = by_type.get("routing_change") or []
+        if fails and routes:
+            gt["convergence_delay_s"] = round(
+                routes[0]["params"]["actual_offset_s"]
+                - fails[0]["params"]["actual_offset_s"], 6)
+            gt["outage_note"] = ("Between link_failure and routing_change the "
+                                 "affected prefixes have no usable route, so the "
+                                 "generators' packets are dropped at the ingress "
+                                 "router. That loss is expected and is ground truth.")
+        (self.raw / "ground_truth_events.json").write_text(
+            json.dumps(gt, indent=2), encoding="utf-8")
+        print(f"[run0] ground truth: {len(interventions)} intervention(s)"
+              + (f", convergence delay {gt['convergence_delay_s']:.3f}s"
+                 if "convergence_delay_s" in gt else ""))
 
     def execute(self, mapping):
         duration = float(self.cfg["run"]["duration_s"])
@@ -216,6 +432,16 @@ class Runner:
                          traffic_duration_s=traffic_dur,
                          interfaces=mapping["interface_names"])
 
+        # --- link identification, BEFORE any workload traffic exists ---
+        # Deliberately here rather than inside warm-up. Run first inside warm-up it
+        # flushed neighbour entries out from under flows that were already running,
+        # stalling forwarding while ARP re-resolved; the shakeout showed 166 packets
+        # of flow A displaced -- almost exactly the 0.33 s the sweep took -- and the
+        # per-link rate failed at 2.3% where the same config passed at 0.4% without
+        # it. With no traffic yet there is nothing to stall, and the ARP caches are
+        # warm by the time the first workload packet is sent.
+        self._identify_links()
+
         # --- traffic starts BEFORE the measurement window ---
         # Warm-up is not "discard the first N seconds afterwards". Traffic genuinely
         # runs for warmup + duration, and the measurement window opens only once the
@@ -224,7 +450,22 @@ class Runner:
             self.cfg, self.net.hosts, CODE_DIR, self.work_dir, self.log_dir)
         sink_cmds = self.traf.start_sink(traffic_dur + 3.0)
         time.sleep(0.5)                                    # let the sinks bind before sending
+        self._t_spawn = time.monotonic()                   # for the startup-delay metric
         send_cmds = self.traf.start_sender(traffic_dur)
+        # Phase deadlines are anchored to when traffic is OBSERVED, not to when
+        # start_sender() returned.
+        #
+        # Returning from popen only means the processes were spawned. Under CPU
+        # contention they can take seconds to import, bind and emit their first
+        # packet, and warm-up measured from the earlier instant is short by exactly
+        # that much. Observed on 2026-09-30 with host CPU peaking at 37.5%: the
+        # senders started 2.77 s late, so 1,385 packets of flow A that should have
+        # been warm-up landed inside the measurement window instead.
+        #
+        # This is the same fault as the old "t0 + 0.5 s" anchor, one layer further
+        # in: a proxy for the event standing in for the event. The fix is the same
+        # -- wait for the thing itself.
+        self.t_traffic = self._await_traffic_start()
         self.events.emit("traffic_start",
                          sender_cmds={k: " ".join(v) for k, v in send_cmds.items()},
                          sink_cmds={k: " ".join(v) for k, v in sink_cmds.items()})
@@ -242,12 +483,17 @@ class Runner:
         if warmup > 0:
             self.events.emit("warm_up_start", warmup_s=warmup)
             print(f"[run0] warm-up: {warmup:.0f}s (traffic flowing, NOT measured)")
-            self._wait_until(self.t0 + 0.5 + warmup, duration_guard=traffic_dur, label="warm-up")
+            self._wait_until(self.t_traffic + warmup,
+                             duration_guard=traffic_dur, label="warm-up")
             self.events.emit("warm_up_end", warmup_s=warmup)
             print("[run0] warm-up complete")
 
         # --- measurement window opens here; both pcap and counters are live ---
         self.window_open_epoch = time.time()
+        # Monotonic twin of the same instant. Event offsets are scheduled against
+        # this: time.time() can step, and an event label that moves relative to the
+        # packet timestamps it is supposed to explain is worse than no label.
+        self.window_open_mono = time.monotonic()
         self.events.emit("measurement_window_open", epoch=self.window_open_epoch)
 
         # --- RTT probe: started at window open so every sample is in-window ---
@@ -272,8 +518,17 @@ class Runner:
                 self.events.emit("probe_start", path=probe.label, cmd=pcmd)
                 print(f"[run0] ping probe {probe.label}: {pcmd}")
 
+        # --- scheduled interventions, offsets measured from WINDOW OPEN ---
+        # Window open, not run start: an event label is only meaningful relative to
+        # the interval the measurement actually covers, and that is the instant the
+        # derivation pipeline bins from.
+        self._arm_events()
+
         # --- measurement phase ---
-        self._wait_until(self.t0 + 0.5 + traffic_dur + 2.0,
+        # Anchored to the measured sender start for the same reason as warm-up, so
+        # the window closes a fixed 2 s after traffic ends rather than a fixed time
+        # after process launch.
+        self._wait_until(self.t_traffic + traffic_dur + 2.0,
                          duration_guard=traffic_dur, label="measurement")
 
         self.events.emit("traffic_stop")
@@ -287,9 +542,17 @@ class Runner:
         if quiet > 0:
             time.sleep(quiet)
         self.window_close_epoch = time.time()
+        self.window_close_mono = time.monotonic()
         self.events.emit("measurement_window_close", epoch=self.window_close_epoch,
                          quiet_period_s=quiet)
+        skew = ((self.window_close_epoch - self.window_open_epoch)
+                - (self.window_close_mono - self.window_open_mono))
         print(f"[run0] measurement window closed after {quiet}s quiet period")
+        if abs(skew) > 1.0:
+            print(f"[run0] *** CLOCK SKEW {skew:+.1f}s between realtime and monotonic "
+                  f"across the window. Realtime stepped during the run (host suspend "
+                  f"or NTP correction). pcap and counter timestamps are no longer a "
+                  f"consistent time base -- THIS RUN IS NOT USABLE. ***")
 
     def collect_artifacts(self):
         """Stop producers and write their artifacts.
@@ -304,6 +567,11 @@ class Runner:
         superset of the captured interval, never a subset. Combined with the quiet
         period and the explicit window, the two now cover the same settled interval.
         """
+        # Ground truth first: it reads events.jsonl, which is complete by now, and
+        # writing it before the long artifact collection means a failure later still
+        # leaves the labels for whatever data did survive.
+        self._write_ground_truth()
+
         # traffic
         if self.traf is not None:
             proc_state = self.traf.stop_all()
@@ -375,11 +643,40 @@ class Runner:
                   f"cpu mean={hsum.get('cpu_percent_mean')}% max={hsum.get('cpu_percent_max')}%")
 
         # measurement window, recorded for the validator
+        #
+        # BOTH clocks are recorded, and the disagreement between them is computed
+        # here rather than left to be discovered later.
+        #
+        # The window's endpoints are CLOCK_REALTIME instants, because pcap packet
+        # timestamps and counter wall-times are realtime and the window has to be
+        # comparable with them. But every phase DURATION is governed by
+        # CLOCK_MONOTONIC. Those two agree only while realtime does not step.
+        #
+        # A run on 2026-09-30 proved they can disagree badly: the host suspended
+        # mid-run, monotonic froze, realtime jumped +9505 s on resume, and the
+        # window was recorded as 10,016 s containing 303 s of traffic. Every
+        # existing check passed -- "window recorded" only asks close > open, and
+        # "counters monotonic" tests t_run_s, which is monotonic by construction.
+        # The corruption was silent, and at 10 s bins it produced ~970 phantom
+        # empty bins that diluted every post-event average.
+        #
+        # There is no repair for this. libpcap's timestamps cannot be un-stepped.
+        # The correct response is to make the run detectably invalid, which is what
+        # clock_skew_s exists for.
+        wall = (round(self.window_close_epoch - self.window_open_epoch, 6)
+                if self.window_open_epoch and self.window_close_epoch else None)
+        mono = (round(self.window_close_mono - self.window_open_mono, 6)
+                if getattr(self, "window_close_mono", None) and
+                getattr(self, "window_open_mono", None) else None)
         (self.raw / "measurement_window.json").write_text(json.dumps({
             "window_open_epoch": self.window_open_epoch,
             "window_close_epoch": self.window_close_epoch,
-            "window_duration_s": (round(self.window_close_epoch - self.window_open_epoch, 6)
-                                  if self.window_open_epoch and self.window_close_epoch else None),
+            "window_duration_s": wall,
+            "window_open_monotonic": getattr(self, "window_open_mono", None),
+            "window_close_monotonic": getattr(self, "window_close_mono", None),
+            "window_duration_monotonic_s": mono,
+            "clock_skew_s": (round(wall - mono, 6)
+                             if wall is not None and mono is not None else None),
             "warmup_s_configured": self.cfg["run"].get("warmup_s", 0),
             "measurement_duration_s_configured": self.cfg["run"]["duration_s"],
             "quiet_period_s": (self.cfg.get("measurement") or {}).get("quiet_period_s", 1.0),
@@ -387,6 +684,11 @@ class Runner:
                     "after warm-up, so packets generated during warm-up fall outside "
                     "it. pcap byte accounting and counter deltas are compared over "
                     "this interval only; see collect_artifacts docstring.",
+            "clock_note": "window_duration_s is CLOCK_REALTIME and must match "
+                          "window_duration_monotonic_s. A non-trivial clock_skew_s "
+                          "means realtime stepped during the run (host suspend, NTP "
+                          "correction), which invalidates pcap/counter timestamps "
+                          "for binning. Such a run is not repairable; discard it.",
         }, indent=2), encoding="utf-8")
 
         if self.events is not None:
@@ -487,7 +789,15 @@ def main():
 
     # Multi-link topologies need per-link attribution checks that the single-switch
     # validator has no concept of; pick the validator from the config, not by hand.
-    if (runner.cfg.get("topology") or {}).get("kind") == "routed_static":
+    #
+    # A run with scheduled interventions needs a THIRD validator. validate_run1
+    # compares whole-window measurements against one static link_expectations map,
+    # and for an event run that map describes only the pre-event state -- so it
+    # would fail on correct data. The event validator compares pre-event and
+    # post-event steady states separately, against their own predictions.
+    if (runner.cfg.get("events") or {}).get("enabled"):
+        from validate_run2 import validate as validate_fn
+    elif (runner.cfg.get("topology") or {}).get("kind") == "routed_static":
         from validate_run1 import validate as validate_fn
     else:
         validate_fn = validate

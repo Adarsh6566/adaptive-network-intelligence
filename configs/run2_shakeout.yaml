@@ -1,0 +1,47 @@
+# Run 2 shakeout -- same intervention, ~45 s instead of 5.5 minutes.
+#
+# Its job is to answer "does the event fire, does the network actually change,
+# and is it recorded correctly" before spending 5.5 minutes and ~300 MB on it.
+# It is NOT a calibration run: a 30 s window at 10 s bins gives three bins, which
+# is far too few to characterise pre/post steady states.
+
+extends: run2_c1_failure.yaml
+
+run:
+  id_prefix: run2_shakeout
+  warmup_s: 5
+  # 60 s, not 30. At Delta = 10 s a 30 s window holds three bins, and with a settle
+  # margin either side of the event there is no complete bin left to measure a
+  # pre-event steady state in -- the first attempt failed for exactly that reason.
+  # A shakeout has to be a miniature of the full run, not merely a shorter one.
+  duration_s: 60
+
+events:
+  enabled: true
+  schedule:
+    # 25.3 s leaves bins 0-1 wholly pre-event and bins 4-5 wholly post-event, with
+    # the settle margin respected on both sides. Off a bin boundary deliberately.
+    - at_s: 25.3
+      action: link_failure
+      link: c1
+      affected_links: [c1, c2]
+      affected_flows: [A, B]
+      expected_effect: "c1 down; A and B blackhole at R1 until routing converges"
+    - at_s: 27.3                 # convergence_delay_s = 2.0, as in the full run
+      action: routing_change
+      profile: alt_r3
+      affected_links: [c3, c4]
+      affected_flows: [A, B]
+      expected_effect: "A and B move to c3 -> c4; c4 carries A+B+C"
+
+validation:
+  event:
+    # 10 s of settling inside a 30 s window would leave nothing to measure, so the
+    # shakeout uses a shorter settle and correspondingly weaker steady-state claims.
+    # This is a scope reduction, not a loosened threshold: the utilization
+    # tolerances below are unchanged from the full run.
+    settle_s: 4.0
+    pre_expected_utilization:  {c1: 0.3126, c2: 0.3126, c3: 0.0, c4: 0.3126}
+    post_expected_utilization: {c1: 0.0,    c2: 0.0,    c3: 0.3126, c4: 0.9378}
+    expected_profile_after: alt_r3
+    max_expected_outage_packets: 3000

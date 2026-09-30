@@ -1,0 +1,96 @@
+# Run 2 -- first controlled behavioural event: c1 fails, A and B reroute via R3.
+#
+# Inherits Run 1 unchanged: same three flows, same rates, same payload, same
+# capacities, same delays, same topology. The ONLY intervention is the c1 failure
+# and the routing transition it forces. Everything else is held fixed so that any
+# change in the telemetry has exactly one candidate cause.
+#
+# ------------------------------------------------------------------ prediction
+# Wire bytes/packet = 1000 + 8 UDP + 20 IPv4 + 14 Ethernet = 1042
+#   A  h1->h3  500 pps = 4.168 Mbps
+#   B  h2->h4  250 pps = 2.084 Mbps
+#   C  h5->h3  375 pps = 3.126 Mbps
+#
+# BEFORE (profile primary_r2, path R1->R2->R4):
+#   c1 = A+B = 6.252 Mbps / 20 Mbps = 31.26 %
+#   c2 = A+B = 6.252 Mbps / 20 Mbps = 31.26 %
+#   c3 ~ 0                            c4 = C = 3.126 Mbps / 10 Mbps = 31.26 %
+#
+# AFTER (profile alt_r3, path R1->R3->R4):
+#   c1 = 0     c2 = 0
+#   c3 = A+B   = 6.252 Mbps / 20 Mbps = 31.26 %
+#   c4 = A+B+C = 9.378 Mbps / 10 Mbps = 93.78 %   <-- the non-local effect
+#
+# c4's load TRIPLES although nothing about flow C, its path, its rate or its own
+# links changed. That is the spatially structured, non-local change this topology
+# was built to produce, and it has never been exercised until now.
+#
+# RTT prediction: both paths cross TWO shaped core links at 10 ms, so nominal RTT
+# is ~44 ms before AND after. Any measured increase is therefore queueing at c4,
+# not a longer path. Do not read an RTT rise as extra propagation delay.
+#
+# ------------------------------------------------------------- the outage gap
+# Bringing c1 down withdraws the connected 10.100.1.0/30, so R1's static route
+# "10.0.3.0/24 via 10.100.1.2" stops being usable and A/B blackhole at R1 until
+# alt_r3 is installed. That outage is REAL and is ground truth, not an artifact.
+# The gap is stated here as two scheduled events rather than left to however long
+# the code happens to take, so the convergence delay is a controlled quantity.
+#
+# At 750 pps for A+B, a 2 s gap loses ~1500 packets. Expected, measured, reported.
+
+extends: run1_diamond.yaml
+
+topology:
+  name: diamond_plus_run2_c1_failure
+
+run:
+  id_prefix: run2_c1_failure
+  warmup_s: 30
+  duration_s: 300
+  seed: 20260930
+
+routing:
+  active_profile: primary_r2     # the event changes this mid-run, not the config
+
+events:
+  enabled: true
+  schedule:
+    # t=150 s is deep inside the 300 s window and deliberately NOT on a 10 s bin
+    # boundary -- 150.0 would sit exactly on one, making "which bin contains the
+    # event" depend on a floating-point tie rather than on the data.
+    - at_s: 153.7
+      action: link_failure
+      link: c1
+      affected_links: [c1, c2]
+      affected_flows: [A, B]
+      expected_effect: >-
+        c1 interfaces go down; the connected /30 is withdrawn; R1 loses its route
+        to 10.0.3.0/24 and 10.0.4.0/24; A and B blackhole at R1 until routing
+        converges. c1 and c2 fall to zero workload.
+
+    - at_s: 155.7                # => convergence_delay_s = 2.0, recorded as ground truth
+      action: routing_change
+      profile: alt_r3
+      affected_links: [c3, c4]
+      affected_flows: [A, B]
+      expected_effect: >-
+        R1 and R4 switch to the alt_r3 profile; A and B take R1->R3->R4 over c3
+        and c4. c3 rises to 6.252 Mbps (31.26 %). c4 rises from 3.126 to 9.378
+        Mbps (93.78 %) although flow C is untouched. Nominal RTT stays ~44 ms, so
+        any increase is queueing at c4.
+
+validation:
+  # Unchanged from Run 1 -- deliberately NOT loosened for a harder experiment.
+  link_rate_tolerance_pct: 2.0
+  flow_packet_tolerance_pct: 2.0
+  max_capture_drop_pct: 0.1
+  max_cpu_percent: 90.0
+  # Event-specific expectations, stated BEFORE the run.
+  event:
+    settle_s: 10.0               # ignore bins within this of an intervention
+    pre_expected_utilization:  {c1: 0.3126, c2: 0.3126, c3: 0.0, c4: 0.3126}
+    post_expected_utilization: {c1: 0.0,    c2: 0.0,    c3: 0.3126, c4: 0.9378}
+    expected_profile_after: alt_r3
+    # A+B are lost while the prefixes have no route. 750 pps x the convergence
+    # delay, with headroom for the fall/rise edges either side of it.
+    max_expected_outage_packets: 3000
