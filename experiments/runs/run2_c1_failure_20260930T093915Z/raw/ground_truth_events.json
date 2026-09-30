@@ -1,0 +1,103 @@
+{
+  "note": "Labels, not observations. These are true because we caused them; they must never be inferred from the telemetry they are used to evaluate.",
+  "window_open_epoch": 1790761277.7710607,
+  "topology_version": 1,
+  "routing_profile_before": "primary_r2",
+  "routing_profile_after": "alt_r3",
+  "scheduled": [
+    {
+      "at_s": 153.7,
+      "action": "link_failure",
+      "fired": true,
+      "result": {
+        "status": "ok",
+        "link_id": "c1",
+        "state": "down",
+        "interfaces": [
+          {
+            "node": "R1",
+            "iface": "R1-c1",
+            "requested": "down",
+            "observed": "R1-c1@if2        DOWN           00:00:00:00:00:01 <BROADCAST,MULTICAST>"
+          },
+          {
+            "node": "R2",
+            "iface": "R2-c1",
+            "requested": "down",
+            "observed": "R2-c1@if2        DOWN           00:00:00:00:00:02 <BROADCAST,MULTICAST>"
+          }
+        ]
+      }
+    },
+    {
+      "at_s": 155.7,
+      "action": "routing_change",
+      "fired": true,
+      "result": {
+        "status": "ok",
+        "previous_profile": "primary_r2",
+        "new_profile": "alt_r3",
+        "path": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "routes_applied": [
+          {
+            "router": "R1",
+            "to": "10.0.3.0/24",
+            "via": "10.100.3.2"
+          },
+          {
+            "router": "R1",
+            "to": "10.0.4.0/24",
+            "via": "10.100.3.2"
+          },
+          {
+            "router": "R4",
+            "to": "10.0.1.0/24",
+            "via": "10.100.4.1"
+          },
+          {
+            "router": "R4",
+            "to": "10.0.2.0/24",
+            "via": "10.100.4.1"
+          }
+        ]
+      }
+    }
+  ],
+  "all_events_fired": true,
+  "interventions": [
+    {
+      "event_id": "e0009",
+      "event_type": "link_failure",
+      "t_run_s": 184.609574,
+      "t_wall_utc": "2026-09-30T09:43:51.475905+00:00",
+      "offset_from_window_open_s": 153.700134,
+      "scheduled_at_s": 153.7,
+      "firing_error_ms": 0.134,
+      "affected_links": [
+        "c1",
+        "c2"
+      ],
+      "expected_effect": "c1 interfaces go down; the connected /30 is withdrawn; R1 loses its route to 10.0.3.0/24 and 10.0.4.0/24; A and B blackhole at R1 until routing converges. c1 and c2 fall to zero workload."
+    },
+    {
+      "event_id": "e0010",
+      "event_type": "routing_change",
+      "t_run_s": 186.609768,
+      "t_wall_utc": "2026-09-30T09:43:53.476099+00:00",
+      "offset_from_window_open_s": 155.700119,
+      "scheduled_at_s": 155.7,
+      "firing_error_ms": 0.119,
+      "affected_links": [
+        "c3",
+        "c4"
+      ],
+      "expected_effect": "R1 and R4 switch to the alt_r3 profile; A and B take R1->R3->R4 over c3 and c4. c3 rises to 6.252 Mbps (31.26 %). c4 rises from 3.126 to 9.378 Mbps (93.78 %) although flow C is untouched. Nominal RTT stays ~44 ms, so any increase is queueing at c4."
+    }
+  ],
+  "convergence_delay_s": 1.999985,
+  "outage_note": "Between link_failure and routing_change the affected prefixes have no usable route, so the generators' packets are dropped at the ingress router. That loss is expected and is ground truth."
+}

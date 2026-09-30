@@ -1,20 +1,78 @@
-# Raw packet captures ARE tracked, deliberately.
+# ---------------------------------------------------------------------------
+# Experiment outputs.
 #
-# They are 362 MB across 81 files — 97% of this tree — and they were briefly
-# excluded to keep clones small. They are back in because they are the
-# project's ground truth: every byte-accounting and per-link attribution
-# claim is checkable only against them, and a run that cannot be re-checked
-# is not a record. Largest single file is 30.9 MB, inside GitHub's limits.
+# Measured, not guessed. Across the 35 runs currently on disk:
 #
-# Cost, accepted knowingly: a full clone is ~372 MB, and pcaps neither diff
-# nor delta-compress, so every future run adds its full size to history.
-# If that becomes painful, Git LFS is the migration path.
+#   every run's RECORD  (manifest, env, validation, events, ground truth,
+#                        derived link telemetry)                     3.87 MB
+#   raw packet captures (367 .pcap files)                        2,264.30 MB
+#   100 ms counter series                                           47.30 MB
+#   logs / scratch                                                   1.70 MB
+#
+# So the entire scientific record of every run ever performed costs under 4 MB,
+# and the captures cost six hundred times that. The default is therefore: track
+# the record, not the packets.
+#
+# This is not "captures do not matter". They are the ground truth, and every
+# byte-accounting and per-link attribution claim is checkable only against them.
+# It is that a run's record is what makes the run READABLE -- what was configured,
+# what was measured, what passed -- while the captures are what make one
+# RE-CHECKABLE. Every run needs the first; only the runs whose results are
+# actually cited need the second committed.
+#
+# Captures for a canonical run are added deliberately:
+#     git add -f experiments/runs/<run_id>/raw/pcap/
+#
+# NOTE: .gitignore has no effect on files already tracked. 81 .pcap files from
+# the 2026-09-25 commit remain tracked regardless of the rules below; changing
+# that is a separate, deliberate decision, not a side effect of this file.
+# ---------------------------------------------------------------------------
 
+# Exclude everything under the run tree by default...
+/experiments/runs/**
+
+# ...but let git descend into it,
+!/experiments/runs/**/
+
+# ...and always keep each run's record.
+!/experiments/runs/*/manifest.yaml
+!/experiments/runs/*/manifest.sha256
+!/experiments/runs/*/env.json
+!/experiments/runs/*/README.md
+!/experiments/runs/*/validation.txt
+!/experiments/runs/*/validation.json
+!/experiments/runs/*/link_attribution.json
+
+# Run-level ground truth and provenance. events.jsonl and
+# ground_truth_events.json are the labels a change detector will later be
+# scored against; losing them would make a preserved run unusable for Stage 3.
+!/experiments/runs/*/raw/events.jsonl
+!/experiments/runs/*/raw/ground_truth_events.json
+!/experiments/runs/*/raw/measurement_window.json
+!/experiments/runs/*/raw/link_identification.json
+!/experiments/runs/*/raw/capture_stats.json
+!/experiments/runs/*/raw/generator_stats.json
+!/experiments/runs/*/raw/tc_config.json
+
+# Derived analysis data: small, deterministic, and the representation every
+# later stage consumes.
+!/experiments/runs/*/derived/**
+
+# Explicitly excluded even though the rules above could be read as ambiguous:
+# bulk telemetry and scratch.
+/experiments/runs/*/raw/pcap/
+/experiments/runs/*/raw/counters_100ms/
+/experiments/runs/*/raw/host_metrics/
+/experiments/runs/*/raw/probes/
+/experiments/runs/*/raw/logs/
+/experiments/runs/*/raw/work/
+/experiments/runs/*/raw/offered_load.csv
+
+# ---------------------------------------------------------------------------
+# Generated and machine-specific
+# ---------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
-
-# Mininet/venv leftovers
 .venv/
 venv/
-
 .DS_Store

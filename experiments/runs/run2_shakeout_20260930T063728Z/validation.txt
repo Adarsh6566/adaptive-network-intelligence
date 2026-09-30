@@ -1,0 +1,57 @@
+
+========================================================================
+RUN 0 VALIDATION
+========================================================================
+  [PASS] manifest.yaml exists                                                  
+  [PASS] env.json exists                                                       
+  [PASS] measurement window recorded                                           span=63.000136s, warm-up 5s excluded
+  [PASS] event sequence complete                                               ['run_start', 'link_identification', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'link_failure', 'routing_change', 'traffic_stop', 'measurement_window_close', 'run_end']
+  [PASS] capture drop rate <= 0.1%                                             worst 0.0000%; per-iface drops {'R1-c1': 0, 'R2-c1': 0, 'R2-c2': 0, 'R4-c2': 0, 'R1-c3': 0, 'R3-c3': 0, 'R3-c4': 0, 'R4-c4': 0, 'R1-c5': 0, 'R5-c5': 0, 'R5-c6': 0, 'R4-c6': 0, 'h1-eth0': 0, 'R1-a1': 0, 'h2-eth0': 0, 'R1-a2': 0, 'h3-eth0': 0, 'R4-a3': 0, 'h4-eth0': 0, 'R4-a4': 0, 'h5-eth0': 0, 'R3-a5': 0}
+  [PASS] no tcpdump exited early                                               all ran to SIGTERM
+  [PASS] pcap present on all 22 interfaces                                     22 captures
+  [PASS] warm-up link identification resolved every directed core link         12/12 resolved a peer MAC
+  [PASS] link identification fits inside the warm-up budget                    took 0.295s of a 5.0s warm-up (budget 2.5s)
+  [PASS] all flows started and sent packets                                    sent={'A': 32500, 'B': 16250, 'C': 24375}
+  [PASS] no sender errors                                                      {'A': 0, 'B': 0, 'C': 0}
+  [PASS] packet loss confined to the intervention (<= 3000 per flow)           lost={'A': 1005, 'B': 503, 'C': 0} of sent={'A': 32500, 'B': 16250, 'C': 24375}; an outage is expected between link_failure and routing_change
+  [PASS] achieved packet rates match intent                                    intended={'A': 500, 'B': 250, 'C': 375} achieved={'A': 499.999, 'B': 250.0, 'C': 375.0}
+  [PASS] deterministic source ports bound as configured                        configured={'A': 5101, 'B': 5102, 'C': 5103} bound={'A': 5101, 'B': 5102, 'C': 5103}
+  [PASS] source ports are distinct across flows                                {'A': 5101, 'B': 5102, 'C': 5103}
+  [PASS] PCAP vs counters agree within 0.5% on all core interfaces             worst 0.00000%; byte-exact on 12/12; non-zero: {}
+  [PASS] PCAP/counter skew bounded at <=3 packets per interface                worst skew 0.00 packets (1042 B each) -- sub-sampling-interval observer skew, self-correcting to 0 over the run
+  [PASS] warm-up exclusion deferred to the event validator                     measured on access interfaces there, since c1 is removed mid-run
+  [PASS] counter sampling cadence healthy                                      693 samples/iface, min=0.0997s median=0.1000s max=0.1003s
+  [PASS] counter timestamps monotonic                                          non-decreasing
+  [PASS] no counter resets or wraps                                            all monotonic
+  [FAIL] probes kept collecting through the intervention                       {'h1->h3': 'n=60 min=44.103 avg=44.221 loss=22581%', 'h5->h3': 'n=62 min=24.08 avg=24.183 loss=0%'}
+  [PASS] host CPU below 90.0% peak                                             mean=0.44% max=3.975% mem_max=3.862%
+  [PASS] no residual Mininet state after cleanup                               {'netns': '0', 'mn_veths': '0', 'mn_procs': '0', 'tcpdump': '0'}
+  [PASS] ground-truth event labels written                                     /home/bits/ani/experiments/runs/run2_shakeout_20260930T063728Z/raw/ground_truth_events.json
+  [PASS] every scheduled intervention fired                                    [{'at_s': 25.3, 'action': 'link_failure', 'fired': True, 'result': {'status': 'ok', 'link_id': 'c1', 'state': 'down', 'interfaces': [{'node': 'R1', 'iface': 'R1-c1', 'requested': 'down', 'observed': 'R1-c1@if2        DOWN           00:00:00:00:00:01 <BROADCAST,MULTICAST>'}, {'node': 'R2', 'iface': 'R2-c1', 'requested': 'down', 'observed': 'R2-c1@if2        DOWN           00:00:00:00:00:02 <BROADCAST,MULTICAST>'}]}}, {'at_s': 27.3, 'action': 'routing_change', 'fired': True, 'result': {'status': 'ok', 'previous_profile': 'primary_r2', 'new_profile': 'alt_r3', 'path': ['R1', 'R3', 'R4'], 'routes_applied': [{'router': 'R1', 'to': '10.0.3.0/24', 'via': '10.100.3.2'}, {'router': 'R1', 'to': '10.0.4.0/24', 'via': '10.100.3.2'}, {'router': 'R4', 'to': '10.0.1.0/24', 'via': '10.100.4.1'}, {'router': 'R4', 'to': '10.0.2.0/24', 'via': '10.100.4.1'}]}}]
+  [PASS] link_failure and routing_change recorded as distinct events           recorded: ['link_failure', 'routing_change']
+  [PASS] events fired within 100 ms of their scheduled instant                 worst firing error 0.1 ms; link_failure at 25.300s, routing_change at 27.300s after window open
+  [PASS] routing change followed the failure, not the reverse                  convergence delay 2.000008s
+  [PASS] routing profile is alt_r3 after the event                             before=primary_r2 after=alt_r3
+  [PASS] derivation pipeline handled the transition unmodified                 84 rows, 12 directed links, unresolved=none
+  [PASS] c1 pre-event utilization matches prediction                           expected 0.3126, measured 0.312600 (err 0.000%) over 2 bins, range 0.312600-0.312600
+  [PASS] c2 pre-event utilization matches prediction                           expected 0.3126, measured 0.312600 (err 0.000%) over 2 bins, range 0.312600-0.312600
+  [PASS] c3 pre-event utilization matches prediction                           expected 0, measured 0.00000000 over 2 bins
+  [PASS] c4 pre-event utilization matches prediction                           expected 0.3126, measured 0.312600 (err 0.000%) over 2 bins, range 0.312600-0.312600
+  [PASS] c1 post-event utilization matches prediction                          expected 0, measured 0.00000000 over 2 bins
+  [PASS] c2 post-event utilization matches prediction                          expected 0, measured 0.00000000 over 2 bins
+  [PASS] c3 post-event utilization matches prediction                          expected 0.3126, measured 0.312600 (err 0.000%) over 2 bins, range 0.312600-0.312600
+  [PASS] c4 post-event utilization matches prediction                          expected 0.9378, measured 0.937800 (err 0.000%) over 2 bins, range 0.937800-0.937800
+  [PASS] c4 load rose without any change to flow C, its rate or its links      c4 0.3126 -> 0.9378 (3.00x) while C was never touched; the cause is entirely non-local
+  [PASS] transition appears in the bin containing the event, or the next one   event at 25.300s (bin 2); c1 first falls in bin 2, c3 first rises in bin 2, c4 first exceeds 0.60 in bin 3
+  [PASS] A and B were on c1 and c2 before the event                            c1={'A': 10650, 'B': 5325} c2={'B': 5325, 'A': 10650}
+  [PASS] A and B left c1 and c2 after the event                                c1=empty c2=empty
+  [PASS] c3 carried nothing before and carries A and B after                   pre=empty post={'A': 14368, 'B': 7184}
+  [PASS] c4 carried only C before and carries A, B and C after                 pre={'C': 7988} post={'B': 7187, 'C': 10776, 'A': 14373}
+  [PASS] the c4 increase is rerouted A and B, not a rate change in C           C on c4: pre=7988 post=10776 packets -- C persists across the event, so the added load is A and B
+  [PASS] warm-up excluded, measured at the senders (routing-independent)       {'A': {'iface': 'h1-eth0', 'whole': 32500, 'in_window': 30013, 'excluded': 2487, 'expected_excluded': 2500}, 'B': {'iface': 'h2-eth0', 'whole': 16250, 'in_window': 15007, 'excluded': 1243, 'expected_excluded': 1250}, 'C': {'iface': 'h5-eth0', 'whole': 24375, 'in_window': 22510, 'excluded': 1865, 'expected_excluded': 1875}}
+========================================================================
+RUN 0: FAIL
+
+Reasons:
+  - probes kept collecting through the intervention: {'h1->h3': 'n=60 min=44.103 avg=44.221 loss=22581%', 'h5->h3': 'n=62 min=24.08 avg=24.183 loss=0%'}
+========================================================================

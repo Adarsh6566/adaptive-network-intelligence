@@ -1,0 +1,926 @@
+_extends_chain:
+- /home/bits/ani/configs/run2_c1_failure.yaml
+- /home/bits/ani/configs/run2_shakeout.yaml
+access_links:
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h1-eth0
+    ip: 10.0.1.1/24
+    node: h1
+  id: a1
+  router:
+    intf: R1-a1
+    ip: 10.0.1.254/24
+    node: R1
+  subnet: 10.0.1.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h2-eth0
+    ip: 10.0.2.1/24
+    node: h2
+  id: a2
+  router:
+    intf: R1-a2
+    ip: 10.0.2.254/24
+    node: R1
+  subnet: 10.0.2.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h3-eth0
+    ip: 10.0.3.1/24
+    node: h3
+  id: a3
+  router:
+    intf: R4-a3
+    ip: 10.0.3.254/24
+    node: R4
+  subnet: 10.0.3.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h4-eth0
+    ip: 10.0.4.1/24
+    node: h4
+  id: a4
+  router:
+    intf: R4-a4
+    ip: 10.0.4.254/24
+    node: R4
+  subnet: 10.0.4.0/24
+- bandwidth_mbps: 100
+  delay_ms: 1
+  host:
+    intf: h5-eth0
+    ip: 10.0.5.1/24
+    node: h5
+  id: a5
+  router:
+    intf: R3-a5
+    ip: 10.0.5.254/24
+    node: R3
+  subnet: 10.0.5.0/24
+capture:
+  buffer_kb: 8192
+  enabled: true
+  interfaces: all
+  snaplen: 96
+core_links:
+- a:
+    intf: R1-c1
+    ip: 10.100.1.1/30
+    node: R1
+  b:
+    intf: R2-c1
+    ip: 10.100.1.2/30
+    node: R2
+  bandwidth_mbps: 20
+  delay_ms: 10
+  id: c1
+  role: primary
+  subnet: 10.100.1.0/30
+- a:
+    intf: R2-c2
+    ip: 10.100.2.1/30
+    node: R2
+  b:
+    intf: R4-c2
+    ip: 10.100.2.2/30
+    node: R4
+  bandwidth_mbps: 20
+  delay_ms: 10
+  id: c2
+  role: primary
+  subnet: 10.100.2.0/30
+- a:
+    intf: R1-c3
+    ip: 10.100.3.1/30
+    node: R1
+  b:
+    intf: R3-c3
+    ip: 10.100.3.2/30
+    node: R3
+  bandwidth_mbps: 20
+  delay_ms: 10
+  id: c3
+  role: secondary
+  subnet: 10.100.3.0/30
+- a:
+    intf: R3-c4
+    ip: 10.100.4.1/30
+    node: R3
+  b:
+    intf: R4-c4
+    ip: 10.100.4.2/30
+    node: R4
+  bandwidth_mbps: 10
+  delay_ms: 10
+  id: c4
+  role: bottleneck
+  subnet: 10.100.4.0/30
+- a:
+    intf: R1-c5
+    ip: 10.100.5.1/30
+    node: R1
+  b:
+    intf: R5-c5
+    ip: 10.100.5.2/30
+    node: R5
+  bandwidth_mbps: 20
+  delay_ms: 25
+  id: c5
+  role: tertiary
+  subnet: 10.100.5.0/30
+- a:
+    intf: R5-c6
+    ip: 10.100.6.1/30
+    node: R5
+  b:
+    intf: R4-c6
+    ip: 10.100.6.2/30
+    node: R4
+  bandwidth_mbps: 20
+  delay_ms: 25
+  id: c6
+  role: tertiary
+  subnet: 10.100.6.0/30
+discovered:
+  active_routing_profile: primary_r2
+  connectivity_check_ok: true
+  host_pids: &id001
+    h1: 461
+    h2: 463
+    h3: 465
+    h4: 467
+    h5: 469
+  interfaces:
+    host_pids: *id001
+    interface_names:
+    - R1-a1
+    - R1-a2
+    - R1-c1
+    - R1-c3
+    - R1-c5
+    - R2-c1
+    - R2-c2
+    - R3-a5
+    - R3-c3
+    - R3-c4
+    - R4-a3
+    - R4-a4
+    - R4-c2
+    - R4-c4
+    - R4-c6
+    - R5-c5
+    - R5-c6
+    - h1-eth0
+    - h2-eth0
+    - h3-eth0
+    - h4-eth0
+    - h5-eth0
+    links:
+    - endpoint_a:
+        in_namespace: true
+        intf: R1-c1
+        ip: 10.100.1.1
+        mac: 00:00:00:00:00:01
+        node: R1
+        ns_pid: 449
+      endpoint_b:
+        in_namespace: true
+        intf: R2-c1
+        ip: 10.100.1.2
+        mac: 00:00:00:00:00:02
+        node: R2
+        ns_pid: 451
+      link_id: l1
+    - endpoint_a:
+        in_namespace: true
+        intf: R2-c2
+        ip: 10.100.2.1
+        mac: 2e:83:7a:9d:ec:27
+        node: R2
+        ns_pid: 451
+      endpoint_b:
+        in_namespace: true
+        intf: R4-c2
+        ip: 10.100.2.2
+        mac: 00:00:00:00:00:04
+        node: R4
+        ns_pid: 455
+      link_id: l2
+    - endpoint_a:
+        in_namespace: true
+        intf: R1-c3
+        ip: 10.100.3.1
+        mac: 32:03:5f:8b:1b:3a
+        node: R1
+        ns_pid: 449
+      endpoint_b:
+        in_namespace: true
+        intf: R3-c3
+        ip: 10.100.3.2
+        mac: 00:00:00:00:00:03
+        node: R3
+        ns_pid: 453
+      link_id: l3
+    - endpoint_a:
+        in_namespace: true
+        intf: R3-c4
+        ip: 10.100.4.1
+        mac: da:1a:39:a7:0f:7c
+        node: R3
+        ns_pid: 453
+      endpoint_b:
+        in_namespace: true
+        intf: R4-c4
+        ip: 10.100.4.2
+        mac: 0a:07:5c:52:51:09
+        node: R4
+        ns_pid: 455
+      link_id: l4
+    - endpoint_a:
+        in_namespace: true
+        intf: R1-c5
+        ip: 10.100.5.1
+        mac: 32:9c:0c:6c:68:19
+        node: R1
+        ns_pid: 449
+      endpoint_b:
+        in_namespace: true
+        intf: R5-c5
+        ip: 10.100.5.2
+        mac: 00:00:00:00:00:05
+        node: R5
+        ns_pid: 457
+      link_id: l5
+    - endpoint_a:
+        in_namespace: true
+        intf: R5-c6
+        ip: 10.100.6.1
+        mac: 26:26:cc:62:d0:7e
+        node: R5
+        ns_pid: 457
+      endpoint_b:
+        in_namespace: true
+        intf: R4-c6
+        ip: 10.100.6.2
+        mac: d2:52:97:1b:05:72
+        node: R4
+        ns_pid: 455
+      link_id: l6
+    - endpoint_a:
+        in_namespace: true
+        intf: h1-eth0
+        ip: 10.0.1.1
+        mac: 00:00:00:00:00:06
+        node: h1
+        ns_pid: 461
+      endpoint_b:
+        in_namespace: true
+        intf: R1-a1
+        ip: 10.0.1.254
+        mac: ee:1e:2c:5a:61:38
+        node: R1
+        ns_pid: 449
+      link_id: l7
+    - endpoint_a:
+        in_namespace: true
+        intf: h2-eth0
+        ip: 10.0.2.1
+        mac: 00:00:00:00:00:07
+        node: h2
+        ns_pid: 463
+      endpoint_b:
+        in_namespace: true
+        intf: R1-a2
+        ip: 10.0.2.254
+        mac: f6:60:d8:1d:04:52
+        node: R1
+        ns_pid: 449
+      link_id: l8
+    - endpoint_a:
+        in_namespace: true
+        intf: h3-eth0
+        ip: 10.0.3.1
+        mac: 00:00:00:00:00:08
+        node: h3
+        ns_pid: 465
+      endpoint_b:
+        in_namespace: true
+        intf: R4-a3
+        ip: 10.0.3.254
+        mac: fa:b8:e5:0e:39:1d
+        node: R4
+        ns_pid: 455
+      link_id: l9
+    - endpoint_a:
+        in_namespace: true
+        intf: h4-eth0
+        ip: 10.0.4.1
+        mac: 00:00:00:00:00:09
+        node: h4
+        ns_pid: 467
+      endpoint_b:
+        in_namespace: true
+        intf: R4-a4
+        ip: 10.0.4.254
+        mac: ee:df:e5:d1:08:62
+        node: R4
+        ns_pid: 455
+      link_id: l10
+    - endpoint_a:
+        in_namespace: true
+        intf: h5-eth0
+        ip: 10.0.5.1
+        mac: 00:00:00:00:00:0a
+        node: h5
+        ns_pid: 469
+      endpoint_b:
+        in_namespace: true
+        intf: R3-a5
+        ip: 10.0.5.254
+        mac: 5a:9e:42:d2:d5:d2
+        node: R3
+        ns_pid: 453
+      link_id: l11
+    monitored_interfaces:
+    - iface: R1-c1
+      node: R1
+      ns_pid: 449
+    - iface: R2-c1
+      node: R2
+      ns_pid: 451
+    - iface: R2-c2
+      node: R2
+      ns_pid: 451
+    - iface: R4-c2
+      node: R4
+      ns_pid: 455
+    - iface: R1-c3
+      node: R1
+      ns_pid: 449
+    - iface: R3-c3
+      node: R3
+      ns_pid: 453
+    - iface: R3-c4
+      node: R3
+      ns_pid: 453
+    - iface: R4-c4
+      node: R4
+      ns_pid: 455
+    - iface: R1-c5
+      node: R1
+      ns_pid: 449
+    - iface: R5-c5
+      node: R5
+      ns_pid: 457
+    - iface: R5-c6
+      node: R5
+      ns_pid: 457
+    - iface: R4-c6
+      node: R4
+      ns_pid: 455
+    - iface: h1-eth0
+      node: h1
+      ns_pid: 461
+    - iface: R1-a1
+      node: R1
+      ns_pid: 449
+    - iface: h2-eth0
+      node: h2
+      ns_pid: 463
+    - iface: R1-a2
+      node: R1
+      ns_pid: 449
+    - iface: h3-eth0
+      node: h3
+      ns_pid: 465
+    - iface: R4-a3
+      node: R4
+      ns_pid: 455
+    - iface: h4-eth0
+      node: h4
+      ns_pid: 467
+    - iface: R4-a4
+      node: R4
+      ns_pid: 455
+    - iface: h5-eth0
+      node: h5
+      ns_pid: 469
+    - iface: R3-a5
+      node: R3
+      ns_pid: 453
+    switch_node: null
+  tc_config:
+    R1-a1:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: R1
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 9006027177969861965"
+      status: ok
+    R1-a2:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: R1
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 15987281926607716811"
+      status: ok
+    R1-c1:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R1
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 8707153132517816086"
+      status: ok
+    R1-c3:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R1
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 7287386806258252223"
+      status: ok
+    R1-c5:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R1
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed\
+        \ 15849783227243164373"
+      status: ok
+    R2-c1:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R2
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 10254555189884567501"
+      status: ok
+    R2-c2:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R2
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 9385534674973947855"
+      status: ok
+    R3-a5:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: R3
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 128291363293464068"
+      status: ok
+    R3-c3:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R3
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 4864517244374823306"
+      status: ok
+    R3-c4:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 15Kb
+        cburst 1600b'
+      node: R3
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 12558474610160915126"
+      status: ok
+    R4-a3:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: R4
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 9183807390879024810"
+      status: ok
+    R4-a4:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: R4
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 8996992115928610131"
+      status: ok
+    R4-c2:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R4
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 1\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 7976367857760964770"
+      status: ok
+    R4-c4:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 15Kb
+        cburst 1600b'
+      node: R4
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed\
+        \ 15471984915067929343"
+      status: ok
+    R4-c6:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R4
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 1\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed\
+        \ 928596966244052674"
+      status: ok
+    R5-c5:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R5
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed\
+        \ 13632315677241913683"
+      status: ok
+    R5-c6:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb
+        cburst 1600b'
+      node: R5
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed\
+        \ 392599271139602583"
+      status: ok
+    h1-eth0:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: h1
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 13030382040736737196"
+      status: ok
+    h2-eth0:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: h2
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 2155217650983868183"
+      status: ok
+    h3-eth0:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: h3
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 15455409054480576051"
+      status: ok
+    h4-eth0:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: h4
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 13752079168070230502"
+      status: ok
+    h5-eth0:
+      class: 'class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb
+        cburst 1600b'
+      node: h5
+      qdisc: "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0\
+        \ direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed\
+        \ 9588651862768373717"
+      status: ok
+events:
+  enabled: true
+  schedule:
+  - action: link_failure
+    affected_flows:
+    - A
+    - B
+    affected_links:
+    - c1
+    - c2
+    at_s: 25.3
+    expected_effect: c1 down; A and B blackhole at R1 until routing converges
+    link: c1
+  - action: routing_change
+    affected_flows:
+    - A
+    - B
+    affected_links:
+    - c3
+    - c4
+    at_s: 27.3
+    expected_effect: A and B move to c3 -> c4; c4 carries A+B+C
+    profile: alt_r3
+flows:
+- dst_port: 5001
+  expected_core_links:
+  - c1
+  - c2
+  expected_path:
+  - h1
+  - R1
+  - R2
+  - R4
+  - h3
+  flow_id: A
+  id: A
+  intended_packets_including_warmup: 32500
+  intended_packets_total: 30000
+  intended_packets_warmup: 2500
+  intended_wire_bps: 4168000
+  intended_wire_bytes_total: 31260000
+  packets_per_second: 500
+  payload_bytes: 1000
+  receiver: h3
+  sender: h1
+  source_port: 5101
+  wire_bytes_per_packet: 1042
+- dst_port: 5002
+  expected_core_links:
+  - c1
+  - c2
+  expected_path:
+  - h2
+  - R1
+  - R2
+  - R4
+  - h4
+  flow_id: B
+  id: B
+  intended_packets_including_warmup: 16250
+  intended_packets_total: 15000
+  intended_packets_warmup: 1250
+  intended_wire_bps: 2084000
+  intended_wire_bytes_total: 15630000
+  packets_per_second: 250
+  payload_bytes: 1000
+  receiver: h4
+  sender: h2
+  source_port: 5102
+  wire_bytes_per_packet: 1042
+- dst_port: 5003
+  expected_core_links:
+  - c4
+  expected_path:
+  - h5
+  - R3
+  - R4
+  - h3
+  flow_id: C
+  id: C
+  intended_packets_including_warmup: 24375
+  intended_packets_total: 22500
+  intended_packets_warmup: 1875
+  intended_wire_bps: 3126000
+  intended_wire_bytes_total: 23445000
+  packets_per_second: 375
+  payload_bytes: 1000
+  receiver: h3
+  sender: h5
+  source_port: 5103
+  wire_bytes_per_packet: 1042
+link:
+  capacity_bps: null
+  expected_utilization: null
+  type: default
+link_defaults:
+  max_queue_size: 1000
+  use_htb: true
+link_expectations:
+  c1:
+    capacity_bps: 20000000
+    expected_utilization: 0.3126
+    flows:
+    - A
+    - B
+    intended_packets_total: 45000
+    intended_wire_bps: 6252000
+    intended_wire_bytes_total: 46890000
+  c2:
+    capacity_bps: 20000000
+    expected_utilization: 0.3126
+    flows:
+    - A
+    - B
+    intended_packets_total: 45000
+    intended_wire_bps: 6252000
+    intended_wire_bytes_total: 46890000
+  c3:
+    capacity_bps: 20000000
+    expected_utilization: 0.0
+    flows: []
+    intended_packets_total: 0
+    intended_wire_bps: 0
+    intended_wire_bytes_total: 0
+  c4:
+    capacity_bps: 10000000
+    expected_utilization: 0.3126
+    flows:
+    - C
+    intended_packets_total: 22500
+    intended_wire_bps: 3126000
+    intended_wire_bytes_total: 23445000
+  c5:
+    capacity_bps: 20000000
+    expected_utilization: 0.0
+    flows: []
+    intended_packets_total: 0
+    intended_wire_bps: 0
+    intended_wire_bytes_total: 0
+  c6:
+    capacity_bps: 20000000
+    expected_utilization: 0.0
+    flows: []
+    intended_packets_total: 0
+    intended_wire_bps: 0
+    intended_wire_bytes_total: 0
+measurement:
+  quiet_period_s: 1.0
+output:
+  root: /home/bits/ani/experiments/runs
+probes:
+  enabled: true
+  interval_s: 1.0
+  link_identification:
+    count: 2
+    enabled: true
+    flush_neighbors: true
+  paths:
+  - dst: h3
+    src: h1
+  - dst: h3
+    src: h5
+routers:
+- R1
+- R2
+- R3
+- R4
+- R5
+routing:
+  active_profile: primary_r2
+  profiles:
+    alt_r3:
+      R1:
+      - to: 10.0.3.0/24
+        via: 10.100.3.2
+      - to: 10.0.4.0/24
+        via: 10.100.3.2
+      R4:
+      - to: 10.0.1.0/24
+        via: 10.100.4.1
+      - to: 10.0.2.0/24
+        via: 10.100.4.1
+      description: R1 -> R3 -> R4 (crosses the 10 Mbps c4 bottleneck, ~20 ms one-way)
+      path:
+      - R1
+      - R3
+      - R4
+    alt_r5:
+      R1:
+      - to: 10.0.3.0/24
+        via: 10.100.5.2
+      - to: 10.0.4.0/24
+        via: 10.100.5.2
+      R4:
+      - to: 10.0.1.0/24
+        via: 10.100.6.1
+      - to: 10.0.2.0/24
+        via: 10.100.6.1
+      description: R1 -> R5 -> R4 (20 Mbps but ~50 ms one-way)
+      path:
+      - R1
+      - R5
+      - R4
+    primary_r2:
+      R1:
+      - to: 10.0.3.0/24
+        via: 10.100.1.2
+      - to: 10.0.4.0/24
+        via: 10.100.1.2
+      R4:
+      - to: 10.0.1.0/24
+        via: 10.100.2.1
+      - to: 10.0.2.0/24
+        via: 10.100.2.1
+      description: R1 -> R2 -> R4 (20 Mbps throughout, ~20 ms one-way)
+      path:
+      - R1
+      - R2
+      - R4
+  static:
+    R1:
+    - to: 10.0.5.0/24
+      via: 10.100.3.2
+    R2:
+    - to: 10.0.1.0/24
+      via: 10.100.1.1
+    - to: 10.0.2.0/24
+      via: 10.100.1.1
+    - to: 10.0.3.0/24
+      via: 10.100.2.2
+    - to: 10.0.4.0/24
+      via: 10.100.2.2
+    - to: 10.0.5.0/24
+      via: 10.100.1.1
+    R3:
+    - to: 10.0.1.0/24
+      via: 10.100.3.1
+    - to: 10.0.2.0/24
+      via: 10.100.3.1
+    - to: 10.0.3.0/24
+      via: 10.100.4.2
+    - to: 10.0.4.0/24
+      via: 10.100.4.2
+    R4:
+    - to: 10.0.5.0/24
+      via: 10.100.4.1
+    R5:
+    - to: 10.0.1.0/24
+      via: 10.100.5.1
+    - to: 10.0.2.0/24
+      via: 10.100.5.1
+    - to: 10.0.3.0/24
+      via: 10.100.6.2
+    - to: 10.0.4.0/24
+      via: 10.100.6.2
+    - to: 10.0.5.0/24
+      via: 10.100.5.1
+run:
+  config_source: /home/bits/ani/configs/run2_shakeout.yaml
+  duration_s: 60
+  id: run2_shakeout_20260930T063728Z
+  id_prefix: run2_shakeout
+  seed: 20260930
+  traffic_duration_s: 65
+  utc_end: '2026-09-30T06:40:08.865005+00:00'
+  utc_start: '2026-09-30T06:37:28.090049+00:00'
+  warmup_s: 5
+software:
+  iproute2: ip utility, iproute2-6.19.0, libbpf 1.6.3
+  kernel: 6.18.33.2-microsoft-standard-WSL2
+  mininet: 2.3.0
+  python: 3.14.4 (main, Apr  8 2026, 04:02:31) [GCC 15.2.0]
+  tcpdump: tcpdump version 4.99.6
+telemetry:
+  counter_interval_s: 0.1
+  host_metrics_interval_s: 1.0
+topology:
+  kind: routed_static
+  name: diamond_plus_run2_c1_failure
+  version: 1
+traffic:
+  source_port: 0
+validation:
+  connectivity_pairs:
+  - - h1
+    - h3
+  - - h1
+    - h4
+  - - h2
+    - h3
+  - - h2
+    - h4
+  - - h5
+    - h3
+  - - h5
+    - h4
+  - - h1
+    - h5
+  - - h1
+    - h2
+  - - h3
+    - h4
+  event:
+    expected_profile_after: alt_r3
+    max_expected_outage_packets: 3000
+    post_expected_utilization:
+      c1: 0.0
+      c2: 0.0
+      c3: 0.3126
+      c4: 0.9378
+    pre_expected_utilization:
+      c1: 0.3126
+      c2: 0.3126
+      c3: 0.0
+      c4: 0.3126
+    settle_s: 4.0
+  expected_access_links: 5
+  expected_core_links: 6
+  expected_hosts: 5
+  expected_path_h1_to_h3:
+  - h1
+  - R1
+  - R2
+  - R4
+  - h3
+  expected_routers: 5
+  flow_packet_tolerance_pct: 2.0
+  link_rate_tolerance_pct: 2.0
+  max_capture_drop_pct: 0.1
+  max_cpu_percent: 90.0
+  min_counter_samples: 100
+  min_packets_captured: 1
+  ping_count: 6

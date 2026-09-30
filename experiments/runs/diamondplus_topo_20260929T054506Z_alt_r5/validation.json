@@ -1,0 +1,72 @@
+[
+  {
+    "name": "router count",
+    "ok": true,
+    "detail": "5 (expected 5): ['R1', 'R2', 'R3', 'R4', 'R5']"
+  },
+  {
+    "name": "host count",
+    "ok": true,
+    "detail": "5 (expected 5): ['h1', 'h2', 'h3', 'h4', 'h5']"
+  },
+  {
+    "name": "core link count",
+    "ok": true,
+    "detail": "6 (expected 6): ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']"
+  },
+  {
+    "name": "access link count",
+    "ok": true,
+    "detail": "5 (expected 5): ['a1', 'a2', 'a3', 'a4', 'a5']"
+  },
+  {
+    "name": "no switch present",
+    "ok": true,
+    "detail": "routers forward directly; LinuxBridge is not used in this topology"
+  },
+  {
+    "name": "all configured interfaces exist in the kernel",
+    "ok": true,
+    "detail": "22 expected, missing=[]"
+  },
+  {
+    "name": "every interface carries its configured address",
+    "ok": true,
+    "detail": "all addresses match the addressing table"
+  },
+  {
+    "name": "kernel tc matches configured capacity and delay on all 12 core interfaces",
+    "ok": true,
+    "detail": "{'c1/R1-c1': '20.0Mbit/10.0ms', 'c1/R2-c1': '20.0Mbit/10.0ms', 'c2/R2-c2': '20.0Mbit/10.0ms', 'c2/R4-c2': '20.0Mbit/10.0ms', 'c3/R1-c3': '20.0Mbit/10.0ms', 'c3/R3-c3': '20.0Mbit/10.0ms', 'c4/R3-c4': '10.0Mbit/10.0ms', 'c4/R4-c4': '10.0Mbit/10.0ms', 'c5/R1-c5': '20.0Mbit/25.0ms', 'c5/R5-c5': '20.0Mbit/25.0ms', 'c6/R5-c6': '20.0Mbit/25.0ms', 'c6/R4-c6': '20.0Mbit/25.0ms'}"
+  },
+  {
+    "name": "c4 is the 10 Mbps bottleneck",
+    "ok": true,
+    "detail": "{'c4/R3-c4': 10.0, 'c4/R4-c4': 10.0}"
+  },
+  {
+    "name": "ip_forward enabled on all routers",
+    "ok": true,
+    "detail": "{'R1': '1', 'R2': '1', 'R3': '1', 'R4': '1', 'R5': '1'}"
+  },
+  {
+    "name": "connectivity: 18 directed host pairs, 0% loss",
+    "ok": true,
+    "detail": "all 18 directed pairs reachable"
+  },
+  {
+    "name": "h1->h3 forwarding path is h1->R1->R5->R4->h3",
+    "ok": true,
+    "detail": "observed h1->R1->R5->R4->h3"
+  },
+  {
+    "name": "three routing profiles configured (primary + two alternates)",
+    "ok": true,
+    "detail": "{'primary_r2': 'R1 -> R2 -> R4 (20 Mbps throughout, ~20 ms one-way)', 'alt_r3': 'R1 -> R3 -> R4 (crosses the 10 Mbps c4 bottleneck, ~20 ms one-way)', 'alt_r5': 'R1 -> R5 -> R4 (20 Mbps but ~50 ms one-way)'}"
+  },
+  {
+    "name": "exactly one profile active (no ECMP ambiguity)",
+    "ok": true,
+    "detail": "active=alt_r5; the others exist as config only"
+  }
+]

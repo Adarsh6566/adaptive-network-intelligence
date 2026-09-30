@@ -1,0 +1,49 @@
+
+========================================================================
+RUN 0 VALIDATION
+========================================================================
+  [PASS] manifest.yaml exists                                            
+  [PASS] env.json exists                                                 
+  [PASS] measurement window recorded                                     span=18.016177s, warm-up 5s excluded
+  [PASS] event sequence complete                                         ['run_start', 'traffic_start', 'warm_up_start', 'link_identification', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'traffic_stop', 'measurement_window_close', 'run_end']
+  [PASS] capture drop rate <= 0.1%                                       worst 0.0000%; per-iface drops {'R1-c1': 0, 'R2-c1': 0, 'R2-c2': 0, 'R4-c2': 0, 'R1-c3': 0, 'R3-c3': 0, 'R3-c4': 0, 'R4-c4': 0, 'R1-c5': 0, 'R5-c5': 0, 'R5-c6': 0, 'R4-c6': 0, 'h1-eth0': 0, 'R1-a1': 0, 'h2-eth0': 0, 'R1-a2': 0, 'h3-eth0': 0, 'R4-a3': 0, 'h4-eth0': 0, 'R4-a4': 0, 'h5-eth0': 0, 'R3-a5': 0}
+  [PASS] no tcpdump exited early                                         all ran to SIGTERM
+  [PASS] pcap present on all 22 interfaces                               22 captures
+  [PASS] warm-up link identification resolved every directed core link   12/12 resolved a peer MAC
+  [PASS] link identification fits inside the warm-up budget              took 0.336s of a 5.0s warm-up (budget 2.5s)
+  [PASS] all flows started and sent packets                              sent={'A': 10000, 'B': 5000, 'C': 7500}
+  [PASS] no sender errors                                                {'A': 0, 'B': 0, 'C': 0}
+  [PASS] every sink received every packet sent                           sent={'A': 10000, 'B': 5000, 'C': 7500} received={'A': 10000, 'B': 5000, 'C': 7500}
+  [PASS] achieved packet rates match intent                              intended={'A': 500, 'B': 250, 'C': 375} achieved={'A': 499.997, 'B': 249.994, 'C': 374.997}
+  [PASS] deterministic source ports bound as configured                  configured={'A': 5101, 'B': 5102, 'C': 5103} bound={'A': 5101, 'B': 5102, 'C': 5103}
+  [PASS] source ports are distinct across flows                          {'A': 5101, 'B': 5102, 'C': 5103}
+  [PASS] per-link flow composition matches the declared expectation      expected {'c1': ['A', 'B'], 'c2': ['A', 'B'], 'c3': [], 'c4': ['C'], 'c5': [], 'c6': []}; measured {'c1': ['A', 'B'], 'c2': ['A', 'B'], 'c3': [], 'c4': ['C'], 'c5': [], 'c6': []}
+  [FAIL] c1 = A+B: rate within 2.0% of theory                            expected 5.2391 Mbps (scaled to 17.9s window), measured 5.1162 Mbps, err 2.347%; utilization 0.2558 vs 0.3126 nominal
+  [FAIL] c1 packet count within 2.0% of theory                           expected 11250, measured 10986, err 2.347%
+  [FAIL] c2 = A+B: rate within 2.0% of theory                            expected 5.2391 Mbps (scaled to 17.9s window), measured 5.1195 Mbps, err 2.284%; utilization 0.2560 vs 0.3126 nominal
+  [FAIL] c2 packet count within 2.0% of theory                           expected 11250, measured 10993, err 2.284%
+  [FAIL] c4 = C: rate within 2.0% of theory                              expected 2.6196 Mbps (scaled to 17.9s window), measured 2.5581 Mbps, err 2.347%; utilization 0.2558 vs 0.3126 nominal
+  [FAIL] c4 packet count within 2.0% of theory                           expected 5625, measured 5493, err 2.347%
+  [PASS] c3/c5/c6 carry no calibration workload                          {'c3': {'workload_flows': [], 'other_packets': 0}, 'c5': {'workload_flows': [], 'other_packets': 0}, 'c6': {'workload_flows': [], 'other_packets': 0}}
+  [PASS] c4 capacity is 10 Mbps                                          10000000 bps
+  [PASS] PCAP vs counters agree within 0.5% on all core interfaces       worst 0.00000%; byte-exact on 12/12; non-zero: {}
+  [PASS] PCAP/counter skew bounded at <=3 packets per interface          worst skew 0.00 packets (1042 B each) -- sub-sampling-interval observer skew, self-correcting to 0 over the run
+  [FAIL] warm-up packets excluded from the measurement window            {'A': {'whole_capture': 10000, 'in_window': 7350, 'excluded': 2650, 'expected_excluded': 2500}, 'B': {'whole_capture': 5000, 'in_window': 3675, 'excluded': 1325, 'expected_excluded': 1250}, 'C': {'whole_capture': 7500, 'in_window': 5513, 'excluded': 1987, 'expected_excluded': 1875}}
+  [PASS] counter sampling cadence healthy                                243 samples/iface, min=0.0994s median=0.1000s max=0.1008s
+  [PASS] counter timestamps monotonic                                    non-decreasing
+  [PASS] no counter resets or wraps                                      all monotonic
+  [PASS] probes collected samples with 0% loss                           {'h1->h3': 'n=17 min=44.404 avg=45.092 loss=0%', 'h5->h3': 'n=17 min=24.266 avg=24.971 loss=0%'}
+  [PASS] host CPU below 90.0% peak                                       mean=2.85% max=8.755% mem_max=3.823%
+  [PASS] no residual Mininet state after cleanup                         {'netns': '0', 'mn_veths': '0', 'mn_procs': '0', 'tcpdump': '0'}
+========================================================================
+RUN 0: FAIL
+
+Reasons:
+  - c1 = A+B: rate within 2.0% of theory: expected 5.2391 Mbps (scaled to 17.9s window), measured 5.1162 Mbps, err 2.347%; utilization 0.2558 vs 0.3126 nominal
+  - c1 packet count within 2.0% of theory: expected 11250, measured 10986, err 2.347%
+  - c2 = A+B: rate within 2.0% of theory: expected 5.2391 Mbps (scaled to 17.9s window), measured 5.1195 Mbps, err 2.284%; utilization 0.2560 vs 0.3126 nominal
+  - c2 packet count within 2.0% of theory: expected 11250, measured 10993, err 2.284%
+  - c4 = C: rate within 2.0% of theory: expected 2.6196 Mbps (scaled to 17.9s window), measured 2.5581 Mbps, err 2.347%; utilization 0.2558 vs 0.3126 nominal
+  - c4 packet count within 2.0% of theory: expected 5625, measured 5493, err 2.347%
+  - warm-up packets excluded from the measurement window: {'A': {'whole_capture': 10000, 'in_window': 7350, 'excluded': 2650, 'expected_excluded': 2500}, 'B': {'whole_capture': 5000, 'in_window': 3675, 'excluded': 1325, 'expected_excluded': 1250}, 'C': {'whole_capture': 7500, 'in_window': 5513, 'excluded': 1987, 'expected_excluded': 1875}}
+========================================================================

@@ -1,0 +1,30 @@
+{
+  "derived_at_utc": "2026-09-30T06:44:53.129196+00:00",
+  "source_run_id": "run2_shakeout_20260930T064210Z",
+  "source_run_dir": "/home/bits/ani/experiments/runs/run2_shakeout_20260930T064210Z",
+  "source_manifest_sha256": "149e808fb4327493bb5027636bc63a53092297e90a53234694bdd8b137779126",
+  "derivation": {
+    "aggregation_interval_s": 10.0,
+    "window_open_epoch": 1790750627.1827652,
+    "window_close_epoch": 1790750690.1828985,
+    "window_duration_s": 63.000133,
+    "bins": 7,
+    "byte_quantity": "pcap orig_len (on-wire Ethernet frame length)",
+    "direction_rule": "egress only: frames whose source MAC is the capturing interface's",
+    "capacity_source": "manifest core_links[].bandwidth_mbps",
+    "total_vs_workload": "_total includes probe ICMP and ARP and is what the kernel counter also sees; _workload is the declared flows only, matched on the full 5-tuple",
+    "incomplete_bins": "bin_complete=0 marks a bin shorter than the aggregation interval; in Run 1 the final bin also falls after traffic stop and must not be used as a utilization sample"
+  },
+  "code_version": {
+    "git_commit": "b21c5a18fb679074f93bcf20db403fffd20500e0",
+    "module": "derive.py + derive_run.py"
+  },
+  "outputs": {
+    "link_telemetry": "/home/bits/ani/experiments/runs/run2_shakeout_20260930T064210Z/derived/link_telemetry_10s.csv",
+    "flow_attribution": "/home/bits/ani/experiments/runs/run2_shakeout_20260930T064210Z/derived/flow_attribution.csv"
+  },
+  "directed_links": 12,
+  "rows": 84,
+  "direction_unresolved": [],
+  "missing_pcaps": []
+}

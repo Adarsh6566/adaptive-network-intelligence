@@ -1,0 +1,38 @@
+
+========================================================================
+RUN 0 VALIDATION
+========================================================================
+  [PASS] manifest.yaml exists                                         
+  [PASS] env.json exists                                              
+  [PASS] measurement window recorded                                  span=303.214224s, warm-up 30s excluded
+  [PASS] event sequence complete                                      ['run_start', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'traffic_stop', 'measurement_window_close', 'run_end']
+  [PASS] capture drop rate <= 0.1%                                    worst 0.0000%; per-iface drops {'R1-c1': 0, 'R2-c1': 0, 'R2-c2': 0, 'R4-c2': 0, 'R1-c3': 0, 'R3-c3': 0, 'R3-c4': 0, 'R4-c4': 0, 'R1-c5': 0, 'R5-c5': 0, 'R5-c6': 0, 'R4-c6': 0, 'h1-eth0': 0, 'R1-a1': 0, 'h2-eth0': 0, 'R1-a2': 0, 'h3-eth0': 0, 'R4-a3': 0, 'h4-eth0': 0, 'R4-a4': 0, 'h5-eth0': 0, 'R3-a5': 0}
+  [PASS] no tcpdump exited early                                      all ran to SIGTERM
+  [PASS] pcap present on all 22 interfaces                            22 captures
+  [PASS] all flows started and sent packets                           sent={'A': 165000, 'B': 82500, 'C': 123750}
+  [PASS] no sender errors                                             {'A': 0, 'B': 0, 'C': 0}
+  [PASS] every sink received every packet sent                        sent={'A': 165000, 'B': 82500, 'C': 123750} received={'A': 165000, 'B': 82500, 'C': 123750}
+  [PASS] achieved packet rates match intent                           intended={'A': 500, 'B': 250, 'C': 375} achieved={'A': 500.0, 'B': 250.0, 'C': 375.0}
+  [PASS] deterministic source ports bound as configured               configured={'A': 5101, 'B': 5102, 'C': 5103} bound={'A': 5101, 'B': 5102, 'C': 5103}
+  [PASS] source ports are distinct across flows                       {'A': 5101, 'B': 5102, 'C': 5103}
+  [PASS] per-link flow composition matches the declared expectation   expected {'c1': ['A', 'B'], 'c2': ['A', 'B'], 'c3': [], 'c4': ['C'], 'c5': [], 'c6': []}; measured {'c1': ['A', 'B'], 'c2': ['A', 'B'], 'c3': [], 'c4': ['C'], 'c5': [], 'c6': []}
+  [PASS] c1 = A+B: rate within 2.0% of theory                         expected 6.1881 Mbps (scaled to 303.1s window), measured 6.1870 Mbps, err 0.017%; utilization 0.3093 vs 0.3126 nominal
+  [PASS] c1 packet count within 2.0% of theory                        expected 225000, measured 224961, err 0.017%
+  [PASS] c2 = A+B: rate within 2.0% of theory                         expected 6.1881 Mbps (scaled to 303.1s window), measured 6.1872 Mbps, err 0.014%; utilization 0.3094 vs 0.3126 nominal
+  [PASS] c2 packet count within 2.0% of theory                        expected 225000, measured 224969, err 0.014%
+  [PASS] c4 = C: rate within 2.0% of theory                           expected 3.0940 Mbps (scaled to 303.1s window), measured 3.0935 Mbps, err 0.017%; utilization 0.3094 vs 0.3126 nominal
+  [PASS] c4 packet count within 2.0% of theory                        expected 112500, measured 112481, err 0.017%
+  [PASS] c3/c5/c6 carry no calibration workload                       {'c3': {'workload_flows': [], 'other_packets': 3}, 'c5': {'workload_flows': [], 'other_packets': 4}, 'c6': {'workload_flows': [], 'other_packets': 4}}
+  [PASS] c4 capacity is 10 Mbps                                       10000000 bps
+  [PASS] PCAP vs counters agree within 0.5% on all core interfaces    worst 0.00044%; byte-exact on 8/12; non-zero: {'R1-c1': 1042, 'R2-c1': 1042, 'R2-c2': 1042, 'R4-c2': 1042}
+  [PASS] PCAP/counter skew bounded at <=3 packets per interface       worst skew 1.00 packets (1042 B each) -- sub-sampling-interval observer skew, self-correcting to 0 over the run
+  [PASS] warm-up packets excluded from the measurement window         {'A': {'whole_capture': 165000, 'in_window': 150011, 'excluded': 14989, 'expected_excluded': 15000}, 'B': {'whole_capture': 82500, 'in_window': 75005, 'excluded': 7495, 'expected_excluded': 7500}, 'C': {'whole_capture': 123750, 'in_window': 112509, 'excluded': 11241, 'expected_excluded': 11250}}
+  [PASS] counter sampling cadence healthy                             3342 samples/iface, min=0.0976s median=0.1000s max=0.1022s
+  [PASS] counter timestamps monotonic                                 non-decreasing
+  [PASS] no counter resets or wraps                                   all monotonic
+  [PASS] probes collected samples with 0% loss                        {'h1->h3': 'n=302 min=44.159 avg=45.046 loss=0%', 'h5->h3': 'n=302 min=24.092 avg=24.823 loss=0%'}
+  [PASS] host CPU below 90.0% peak                                    mean=3.62% max=9.283% mem_max=4.48%
+  [PASS] no residual Mininet state after cleanup                      {'netns': '0', 'mn_veths': '0', 'mn_procs': '0', 'tcpdump': '0'}
+========================================================================
+RUN 0: PASS
+========================================================================

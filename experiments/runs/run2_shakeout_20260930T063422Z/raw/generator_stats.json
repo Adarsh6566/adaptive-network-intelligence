@@ -1,0 +1,117 @@
+{
+  "processes": {
+    "sender:A": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "sender:B": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "sender:C": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "sink:A": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "sink:B": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "sink:C": {
+      "state": "exited",
+      "returncode": 0
+    }
+  },
+  "per_flow": {
+    "A": {
+      "sender": {
+        "flow_id": "A",
+        "src_port_requested": 5101,
+        "src_port_actual": 5101,
+        "dst_port": 5001,
+        "t_start_wall_utc": "2026-09-30T06:35:55.141593+00:00",
+        "t_end_wall_utc": "2026-09-30T06:36:30.141769+00:00",
+        "elapsed_s": 35.000098,
+        "intended_pps": 500.0,
+        "intended_packets": 17500,
+        "actual_packets_sent": 17500,
+        "actual_payload_bytes_sent": 17500000,
+        "payload_bytes_per_packet": 1000,
+        "send_errors": 0,
+        "late_ticks": 0,
+        "achieved_pps": 499.999
+      },
+      "sink": {
+        "t_start_wall_utc": "2026-09-30T06:35:54.633058+00:00",
+        "t_end_wall_utc": "2026-09-30T06:36:32.665107+00:00",
+        "listen_port": 5001,
+        "stopped_by": "duration",
+        "packets_received": 16500,
+        "payload_bytes_received": 16500000,
+        "first_rx_t_run_s": 0.530842,
+        "last_rx_t_run_s": 35.528879
+      }
+    },
+    "B": {
+      "sender": {
+        "flow_id": "B",
+        "src_port_requested": 5102,
+        "src_port_actual": 5102,
+        "dst_port": 5002,
+        "t_start_wall_utc": "2026-09-30T06:35:55.145021+00:00",
+        "t_end_wall_utc": "2026-09-30T06:36:30.145180+00:00",
+        "elapsed_s": 35.000098,
+        "intended_pps": 250.0,
+        "intended_packets": 8750,
+        "actual_packets_sent": 8750,
+        "actual_payload_bytes_sent": 8750000,
+        "payload_bytes_per_packet": 1000,
+        "send_errors": 0,
+        "late_ticks": 0,
+        "achieved_pps": 249.999
+      },
+      "sink": {
+        "t_start_wall_utc": "2026-09-30T06:35:54.636252+00:00",
+        "t_end_wall_utc": "2026-09-30T06:36:32.666476+00:00",
+        "listen_port": 5002,
+        "stopped_by": "duration",
+        "packets_received": 8250,
+        "payload_bytes_received": 8250000,
+        "first_rx_t_run_s": 0.531034,
+        "last_rx_t_run_s": 35.527136
+      }
+    },
+    "C": {
+      "sender": {
+        "flow_id": "C",
+        "src_port_requested": 5103,
+        "src_port_actual": 5103,
+        "dst_port": 5003,
+        "t_start_wall_utc": "2026-09-30T06:35:55.141593+00:00",
+        "t_end_wall_utc": "2026-09-30T06:36:30.141765+00:00",
+        "elapsed_s": 35.00011,
+        "intended_pps": 375.0,
+        "intended_packets": 13125,
+        "actual_packets_sent": 13125,
+        "actual_payload_bytes_sent": 13125000,
+        "payload_bytes_per_packet": 1000,
+        "send_errors": 0,
+        "late_ticks": 0,
+        "achieved_pps": 374.999
+      },
+      "sink": {
+        "t_start_wall_utc": "2026-09-30T06:35:54.632433+00:00",
+        "t_end_wall_utc": "2026-09-30T06:36:32.654564+00:00",
+        "listen_port": 5003,
+        "stopped_by": "duration",
+        "packets_received": 13125,
+        "payload_bytes_received": 13125000,
+        "first_rx_t_run_s": 0.521492,
+        "last_rx_t_run_s": 35.518864
+      }
+    }
+  }
+}

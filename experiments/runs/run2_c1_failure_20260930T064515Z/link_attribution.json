@@ -1,0 +1,62 @@
+{
+  "window_span_s": null,
+  "expected": {
+    "c1": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.3126,
+      "flows": [
+        "A",
+        "B"
+      ],
+      "intended_packets_total": 225000,
+      "intended_wire_bps": 6252000,
+      "intended_wire_bytes_total": 234450000
+    },
+    "c2": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.3126,
+      "flows": [
+        "A",
+        "B"
+      ],
+      "intended_packets_total": 225000,
+      "intended_wire_bps": 6252000,
+      "intended_wire_bytes_total": 234450000
+    },
+    "c3": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.0,
+      "flows": [],
+      "intended_packets_total": 0,
+      "intended_wire_bps": 0,
+      "intended_wire_bytes_total": 0
+    },
+    "c4": {
+      "capacity_bps": 10000000,
+      "expected_utilization": 0.3126,
+      "flows": [
+        "C"
+      ],
+      "intended_packets_total": 112500,
+      "intended_wire_bps": 3126000,
+      "intended_wire_bytes_total": 117225000
+    },
+    "c5": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.0,
+      "flows": [],
+      "intended_packets_total": 0,
+      "intended_wire_bps": 0,
+      "intended_wire_bytes_total": 0
+    },
+    "c6": {
+      "capacity_bps": 20000000,
+      "expected_utilization": 0.0,
+      "flows": [],
+      "intended_packets_total": 0,
+      "intended_wire_bps": 0,
+      "intended_wire_bytes_total": 0
+    }
+  },
+  "measured": {}
+}

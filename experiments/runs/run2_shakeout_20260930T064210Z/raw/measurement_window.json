@@ -1,0 +1,9 @@
+{
+  "window_open_epoch": 1790750627.1827652,
+  "window_close_epoch": 1790750690.1828985,
+  "window_duration_s": 63.000133,
+  "warmup_s_configured": 5,
+  "measurement_duration_s_configured": 60,
+  "quiet_period_s": 1.0,
+  "note": "Traffic runs for warmup_s + duration_s. The window opens only after warm-up, so packets generated during warm-up fall outside it. pcap byte accounting and counter deltas are compared over this interval only; see collect_artifacts docstring."
+}
