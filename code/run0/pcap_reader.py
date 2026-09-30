@@ -121,3 +121,49 @@ def read(path: Path, t_start: float = None, t_end: float = None) -> dict:
         "max_orig_len": max(sizes) if sizes else None,
         "udp_flows": udp_flows,
     }
+
+
+# ---------------------------------------------------------------------------
+# Per-packet iteration (added for Stage 2 Part B).
+#
+# read() above returns FILE-LEVEL aggregates and nothing else, so there is no way
+# to aggregate bytes into fixed time intervals with it. The derivation pipeline
+# needs one record per packet.
+#
+# read() is deliberately left byte-for-byte unchanged: validate.py and
+# validate_run1.py both depend on its exact accounting, and it is the established
+# reference for Run 0, Run 0-TC and Run 1. This generator duplicates the ~15 lines
+# of header handling rather than refactoring read() to share them, because a shared
+# refactor would put working validation code at risk to save very little.
+# ---------------------------------------------------------------------------
+
+
+def iter_packets(path):
+    """Yield (ts_epoch, orig_len, frame_bytes) for every record in a pcap file.
+
+    orig_len is the ON-WIRE length and is what byte accounting must use; the frame
+    bytes are truncated to the capture snaplen (96) and are only good for reading
+    headers. Conflating the two is the single easiest way to under-count a link.
+
+    No window filtering here on purpose: the caller decides. Part B learns MAC/IP
+    bindings from ARP that occurs during setup -- i.e. BEFORE the measurement window
+    opens -- so it must see the whole file and bin only what falls inside.
+    """
+    data = Path(path).read_bytes()
+    if len(data) < 24:
+        return
+    magic = struct.unpack("<I", data[:4])[0]
+    if magic not in _MAGICS:
+        magic = struct.unpack(">I", data[:4])[0]
+        if magic not in _MAGICS:
+            return
+    endian, tick = _MAGICS[magic]
+
+    off, n = 24, len(data)
+    while off + 16 <= n:
+        ts_s, ts_frac, incl, orig = struct.unpack(endian + "IIII", data[off:off + 16])
+        off += 16
+        if off + incl > n:
+            break                                   # truncated final record
+        yield (ts_s + ts_frac * tick, orig, data[off:off + incl])
+        off += incl
