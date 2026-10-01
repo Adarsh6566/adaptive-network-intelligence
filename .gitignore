@@ -54,6 +54,21 @@
 !/experiments/runs/*/raw/generator_stats.json
 !/experiments/runs/*/raw/tc_config.json
 
+# Topology verification records, written by topo_check runs. 114.5 KB across
+# 30 files, and all three are evidence rather than bulk telemetry:
+#   routing_tables.json  what was actually INSTALLED on each node, read back
+#                        from the kernel -- not what the YAML said
+#   path_traces.json     the OBSERVED forwarding path, walked hop by hop via
+#                        `ip route get`. This is the file whose ANSI-escape
+#                        mis-parse once reported a wrong path while the
+#                        routing underneath was correct, so it is the record
+#                        that distinguishes "routing is right" from "the
+#                        trace agrees with itself"
+#   connectivity.json    all 18 directed host pairs with measured RTTs
+!/experiments/runs/*/raw/connectivity.json
+!/experiments/runs/*/raw/path_traces.json
+!/experiments/runs/*/raw/routing_tables.json
+
 # Derived analysis data: small, deterministic, and the representation every
 # later stage consumes.
 !/experiments/runs/*/derived/**

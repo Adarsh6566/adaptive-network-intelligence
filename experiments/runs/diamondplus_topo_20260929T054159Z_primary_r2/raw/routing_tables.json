@@ -1,0 +1,47 @@
+{
+  "h1": {
+    "ip_route": "default via 10.0.1.254 dev h1-eth0 \r\n10.0.1.0/24 dev h1-eth0 proto kernel scope link src 10.0.1.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nh1-eth0@if5      UP             10.0.1.1/24"
+  },
+  "h2": {
+    "ip_route": "default via 10.0.2.254 dev h2-eth0 \r\n10.0.2.0/24 dev h2-eth0 proto kernel scope link src 10.0.2.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nh2-eth0@if6      UP             10.0.2.1/24"
+  },
+  "h3": {
+    "ip_route": "default via 10.0.3.254 dev h3-eth0 \r\n10.0.3.0/24 dev h3-eth0 proto kernel scope link src 10.0.3.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nh3-eth0@if5      UP             10.0.3.1/24"
+  },
+  "h4": {
+    "ip_route": "default via 10.0.4.254 dev h4-eth0 \r\n10.0.4.0/24 dev h4-eth0 proto kernel scope link src 10.0.4.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nh4-eth0@if6      UP             10.0.4.1/24"
+  },
+  "h5": {
+    "ip_route": "default via 10.0.5.254 dev h5-eth0 \r\n10.0.5.0/24 dev h5-eth0 proto kernel scope link src 10.0.5.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nh5-eth0@if4      UP             10.0.5.1/24"
+  },
+  "R1": {
+    "ip_route": "10.0.1.0/24 dev R1-a1 proto kernel scope link src 10.0.1.254 \r\n10.0.2.0/24 dev R1-a2 proto kernel scope link src 10.0.2.254 \r\n10.0.3.0/24 via 10.100.1.2 dev R1-c1 \r\n10.0.4.0/24 via 10.100.1.2 dev R1-c1 \r\n10.0.5.0/24 via 10.100.3.2 dev R1-c3 \r\n10.100.1.0/30 dev R1-c1 proto kernel scope link src 10.100.1.1 \r\n10.100.3.0/30 dev R1-c3 proto kernel scope link src 10.100.3.1 \r\n10.100.5.0/30 dev R1-c5 proto kernel scope link src 10.100.5.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nR1-c1@if2        UP             10.100.1.1/30 \r\nR1-c3@if2        UP             10.100.3.1/30 \r\nR1-c5@if2        UP             10.100.5.1/30 \r\nR1-a1@if2        UP             10.0.1.254/24 \r\nR1-a2@if2        UP             10.0.2.254/24",
+    "ip_forward": "1"
+  },
+  "R2": {
+    "ip_route": "10.0.1.0/24 via 10.100.1.1 dev R2-c1 \r\n10.0.2.0/24 via 10.100.1.1 dev R2-c1 \r\n10.0.3.0/24 via 10.100.2.2 dev R2-c2 \r\n10.0.4.0/24 via 10.100.2.2 dev R2-c2 \r\n10.0.5.0/24 via 10.100.1.1 dev R2-c1 \r\n10.100.1.0/30 dev R2-c1 proto kernel scope link src 10.100.1.2 \r\n10.100.2.0/30 dev R2-c2 proto kernel scope link src 10.100.2.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nR2-c1@if2        UP             10.100.1.2/30 \r\nR2-c2@if2        UP             10.100.2.1/30",
+    "ip_forward": "1"
+  },
+  "R3": {
+    "ip_route": "10.0.1.0/24 via 10.100.3.1 dev R3-c3 \r\n10.0.2.0/24 via 10.100.3.1 dev R3-c3 \r\n10.0.3.0/24 via 10.100.4.2 dev R3-c4 \r\n10.0.4.0/24 via 10.100.4.2 dev R3-c4 \r\n10.0.5.0/24 dev R3-a5 proto kernel scope link src 10.0.5.254 \r\n10.100.3.0/30 dev R3-c3 proto kernel scope link src 10.100.3.2 \r\n10.100.4.0/30 dev R3-c4 proto kernel scope link src 10.100.4.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nR3-c3@if3        UP             10.100.3.2/30 \r\nR3-c4@if3        UP             10.100.4.1/30 \r\nR3-a5@if2        UP             10.0.5.254/24",
+    "ip_forward": "1"
+  },
+  "R4": {
+    "ip_route": "10.0.1.0/24 via 10.100.2.1 dev R4-c2 \r\n10.0.2.0/24 via 10.100.2.1 dev R4-c2 \r\n10.0.3.0/24 dev R4-a3 proto kernel scope link src 10.0.3.254 \r\n10.0.4.0/24 dev R4-a4 proto kernel scope link src 10.0.4.254 \r\n10.0.5.0/24 via 10.100.4.1 dev R4-c4 \r\n10.100.2.0/30 dev R4-c2 proto kernel scope link src 10.100.2.2 \r\n10.100.4.0/30 dev R4-c4 proto kernel scope link src 10.100.4.2 \r\n10.100.6.0/30 dev R4-c6 proto kernel scope link src 10.100.6.2",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nR4-c2@if3        UP             10.100.2.2/30 \r\nR4-c4@if3        UP             10.100.4.2/30 \r\nR4-c6@if3        UP             10.100.6.2/30 \r\nR4-a3@if2        UP             10.0.3.254/24 \r\nR4-a4@if2        UP             10.0.4.254/24",
+    "ip_forward": "1"
+  },
+  "R5": {
+    "ip_route": "10.0.1.0/24 via 10.100.5.1 dev R5-c5 \r\n10.0.2.0/24 via 10.100.5.1 dev R5-c5 \r\n10.0.3.0/24 via 10.100.6.2 dev R5-c6 \r\n10.0.4.0/24 via 10.100.6.2 dev R5-c6 \r\n10.0.5.0/24 via 10.100.5.1 dev R5-c5 \r\n10.100.5.0/30 dev R5-c5 proto kernel scope link src 10.100.5.2 \r\n10.100.6.0/30 dev R5-c6 proto kernel scope link src 10.100.6.1",
+    "ip_addr": "lo               UNKNOWN        127.0.0.1/8 \r\nR5-c5@if4        UP             10.100.5.2/30 \r\nR5-c6@if4        UP             10.100.6.1/30",
+    "ip_forward": "1"
+  }
+}
