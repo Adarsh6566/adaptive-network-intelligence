@@ -7,14 +7,28 @@ we would have no independent expectation to check the pipeline against.
 
 Pacing is deadline-based (next_at += interval) rather than sleep(interval), so
 scheduling jitter does not accumulate into drift over the run.
+
+SIGTERM sets a stop flag and stats are written in a `finally` block. On a run that
+completes normally this changes nothing -- the sender exits on its own deadline before
+teardown reaches it -- but a sender stopped early used to leave no stats file at all,
+which is the same failure the Run 0 sink had and the reason udp_sink.py carries the
+same two lines.
 """
 
 import argparse
 import json
 import random
+import signal
 import socket
 import time
 from datetime import datetime, timezone
+
+_STOP = False
+
+
+def _on_signal(signum, _frame):
+    global _STOP
+    _STOP = True
 
 
 def main():
@@ -30,6 +44,12 @@ def main():
     ap.add_argument("--flow-id", required=True)
     ap.add_argument("--stats-out", required=True)
     args = ap.parse_args()
+
+    for _sig in (signal.SIGTERM, signal.SIGINT):
+        try:
+            signal.signal(_sig, _on_signal)
+        except (ValueError, OSError):
+            pass
 
     # Deterministic payload: same seed -> same bytes. Content is irrelevant to Run 0,
     # but determinism is the habit the project depends on later.
@@ -57,7 +77,7 @@ def main():
     end_at = t0 + args.duration_s
     next_at = t0
 
-    while True:
+    while not _STOP:
         now = time.monotonic()
         if now >= end_at:
             break
@@ -75,10 +95,14 @@ def main():
             late_ticks += 1          # we fell behind the schedule at least once
 
     t_end = time.monotonic()
-    sock.close()
+    try:
+        sock.close()
+    except OSError:
+        pass
 
     stats = {
         "flow_id": args.flow_id,
+        "stopped_by": "signal" if _STOP else "duration",
         "src_port_requested": args.src_port,
         "src_port_actual": actual_src_port,
         "dst_port": args.dst_port,

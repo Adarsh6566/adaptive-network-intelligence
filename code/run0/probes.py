@@ -13,7 +13,7 @@ per echo that is ~784 bps against a 20 Mbps link, i.e. negligible but non-zero.
 import re
 import subprocess
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 PROBE_COLUMNS = ["t_run_s", "t_wall_utc", "src_host", "dst_ip", "icmp_seq", "ttl", "rtt_ms"]
@@ -43,6 +43,11 @@ class PingProbe:
         self.proc = None
         self._fh = None
         self.t_start_run_s = None
+        # Realtime twin of t_start_run_s, captured at the same instant. Needed
+        # because ping does not timestamp its echoes and the per-echo wall time has
+        # to be RECONSTRUCTED; without an anchor taken at probe start there is
+        # nothing to reconstruct from. See parse().
+        self.t_start_wall = None
 
     def start(self):
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -50,6 +55,7 @@ class PingProbe:
         cmd = ["ping", "-n", "-c", str(self.count), "-i", str(self.interval_s), self.dst_ip]
         self.proc = self.src_node.popen(cmd, stdout=self._fh, stderr=subprocess.STDOUT)
         self.t_start_run_s = round(time.monotonic() - self._t0, 6)
+        self.t_start_wall = datetime.now(timezone.utc)
         return " ".join(cmd)
 
     def stop(self, grace=5.0):
@@ -70,21 +76,38 @@ class PingProbe:
         return {"state": state, "returncode": self.proc.returncode}
 
     def parse(self) -> tuple:
-        """Return (rows, summary). Rows are per-echo; summary is ping's own stats."""
+        """Return (rows, summary). Rows are per-echo; summary is ping's own stats.
+
+        BOTH timestamps are reconstructed from (probe start, seq, interval), because
+        ping prints neither. An earlier version reconstructed t_run_s that way but set
+        t_wall_utc to datetime.now() INSIDE this method -- i.e. the instant the log
+        was parsed, after the run had finished. Every row in a 30-minute probe then
+        carried the same wall time, a few milliseconds after the measurement window
+        CLOSED, so joining RTT samples to time bins by wall clock put all 3,604 of
+        them in one bin outside the window. t_run_s was right and t_wall_utc was not a
+        timestamp at all; the two columns described different things while looking
+        like a matched pair.
+
+        Reconstruction is still an approximation -- ping's own send instants drift
+        against the nominal interval -- and it is the same approximation t_run_s has
+        always made, now applied consistently to both columns.
+        """
         try:
             text = self.log_path.read_text(encoding="utf-8", errors="replace")
         except Exception as exc:                                # noqa: BLE001
             return [], {"status": "unavailable", "reason": str(exc)}
 
         rows = []
-        wall0 = datetime.now(timezone.utc)
         for m in _LINE.finditer(text):
             seq, ttl, rtt = int(m.group(1)), int(m.group(2)), float(m.group(3))
             # ping does not timestamp each echo; reconstruct from seq and interval.
-            t_run = round(self.t_start_run_s + (seq - 1) * self.interval_s, 6)
+            offset = (seq - 1) * self.interval_s
+            t_run = round(self.t_start_run_s + offset, 6)
+            t_wall = (self.t_start_wall + timedelta(seconds=offset)).isoformat() \
+                if self.t_start_wall else None
             rows.append({
                 "t_run_s": t_run,
-                "t_wall_utc": wall0.isoformat(),
+                "t_wall_utc": t_wall,
                 "src_host": self.src_node.name,
                 "dst_ip": self.dst_ip,
                 "icmp_seq": seq,

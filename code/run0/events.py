@@ -102,14 +102,28 @@ class EventScheduler:
                     it["result"] = fn(spec)
                 except Exception as exc:                            # noqa: BLE001
                     it["result"] = {"status": "error", "error": str(exc)}
+            t_done = time.monotonic()
             it["fired"] = True
-            # scheduled_at_s vs actual_at_s is recorded, not assumed equal: the
-            # label a change detector is later scored against must be the instant
-            # the intervention HAPPENED, not the instant it was requested.
+            # scheduled / requested / completed are three different instants and all
+            # three are recorded.
+            #
+            # An earlier version recorded only `actual_offset_s`, taken BEFORE the
+            # action ran, under a comment claiming it was "the instant the
+            # intervention HAPPENED, not the instant it was requested". It was the
+            # latter. `fail_link()` issues two `ip link set down` calls in two
+            # namespaces, so the event occupies an interval, and a label that names
+            # only its leading edge understates when the network actually changed.
+            #
+            # actual_offset_s keeps its original meaning so past artifacts stay
+            # comparable; completed_offset_s and action_duration_ms make the width of
+            # that interval explicit instead of leaving a future change detector to be
+            # scored against a boundary nobody measured.
             rec = self.log.emit(
                 action,
                 scheduled_at_s=it["at_s"],
                 actual_offset_s=round(t_actual - self._t0, 6),
+                completed_offset_s=round(t_done - self._t0, 6),
+                action_duration_ms=round((t_done - t_actual) * 1000.0, 3),
                 firing_error_ms=round((t_actual - it["deadline"]) * 1000.0, 3),
                 result=it["result"],
                 **{k: v for k, v in spec.items() if k not in ("at_s", "action")},

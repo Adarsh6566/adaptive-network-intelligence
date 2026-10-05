@@ -41,6 +41,7 @@ from pcap_reader import iter_packets
 ETH_IPV4 = 0x0800
 ETH_ARP = 0x0806
 IPPROTO_UDP = 17
+IPPROTO_TCP = 6
 IPPROTO_ICMP = 1
 
 
@@ -87,6 +88,93 @@ def directed_interfaces(cfg: dict) -> list:
     return out
 
 
+def workload_ports(cfg: dict) -> dict:
+    """Port-based workload classification for layered workloads.
+
+    WHY THIS EXISTS. flow_keys() below identifies workload traffic by an EXACT
+    5-tuple taken from `cfg["flows"]`. That is correct and sufficient for Stage 2,
+    where three CBR flows bind fixed source ports and the whole workload is three
+    enumerable tuples.
+
+    It cannot work for a layered workload. Layer D opens thousands of short TCP
+    connections from kernel-assigned ephemeral source ports; those tuples are not
+    knowable in advance and not stable between runs. Classifying by exact tuple would
+    silently push every TCP packet into "other", so `_workload` would report only the
+    UDP layers while `_total` carried everything -- the two columns would stop meaning
+    what their names say, which is the one thing the derivation must not do.
+
+    So for workload runs, membership is decided by DESTINATION PORT, which is the part
+    of the tuple the configuration actually controls:
+
+        UDP dst_port in the declared stream ports        -> that stream's layer
+        TCP dst_port in the declared server ports        -> forward TCP data
+        TCP src_port in the declared server ports        -> reverse TCP (ACKs)
+        ICMP                                              -> probe
+        ARP                                               -> control
+
+    Server ports are the server's, so direction is recoverable from which end of the
+    tuple matches -- which keeps the forward and reverse legs of a TCP flow
+    distinguishable without inspecting flags.
+    """
+    wl = cfg.get("workload") or {}
+    if not wl:
+        return {}
+    udp_ports, tcp_ports, by_port = {}, set(), {}
+    for group, key in (("background", "pairs"), ("burst", "sources"),
+                       ("udp_controlled", "flows")):
+        g = wl.get(group) or {}
+        if not g.get("enabled"):
+            continue
+        for i, item in enumerate(g.get(key) or []):
+            dp = int(item["dst_port"])
+            udp_ports[dp] = group
+            by_port[("UDP", dp)] = f"{group}[{i}]"
+    st = wl.get("short_tcp") or {}
+    if st.get("enabled"):
+        base = int(st["server_port_base"])
+        for i in range(len(st.get("pairs") or [])):
+            tcp_ports.add(base + i)
+            by_port[("TCP", base + i)] = f"short_tcp[{i}]"
+    lt = wl.get("long_tcp") or {}
+    if lt.get("enabled"):
+        for i, f in enumerate(lt.get("flows") or []):
+            tcp_ports.add(int(f["server_port"]))
+            by_port[("TCP", int(f["server_port"]))] = f"long_tcp[{i}]"
+    return {"udp": udp_ports, "tcp": tcp_ports, "label": by_port}
+
+
+def classify_workload(pkt: bytes, wp: dict):
+    """(label | None, kind) using the port sets from workload_ports()."""
+    if len(pkt) < 14:
+        return None, "short"
+    et = struct.unpack(">H", pkt[12:14])[0]
+    if et == ETH_ARP:
+        return None, "arp"
+    if et != ETH_IPV4 or len(pkt) < 34:
+        return None, "non_ipv4"
+    ihl = (pkt[14] & 0x0F) * 4
+    proto = pkt[23]
+    if proto == IPPROTO_ICMP:
+        return None, "icmp"
+    if _is_later_fragment(pkt):
+        return None, "ip_fragment"
+    if len(pkt) < 14 + ihl + 4:
+        return None, "other_ip"
+    sp, dp = struct.unpack(">HH", pkt[14 + ihl:14 + ihl + 4])
+    if proto == IPPROTO_UDP:
+        layer = wp["udp"].get(dp)
+        if layer:
+            return wp["label"].get(("UDP", dp)), f"udp_{layer}"
+        return None, "udp_other"
+    if proto == IPPROTO_TCP:
+        if dp in wp["tcp"]:
+            return wp["label"].get(("TCP", dp)), "tcp_forward"
+        if sp in wp["tcp"]:
+            return wp["label"].get(("TCP", sp)), "tcp_reverse"
+        return None, "tcp_other"
+    return None, "other_ip"
+
+
 def flow_keys(cfg: dict) -> dict:
     """flow_id -> (src_ip, src_port, dst_ip, dst_port). Experimental traffic only.
 
@@ -129,6 +217,25 @@ def learn_mac_bindings(pcap_path: Path) -> dict:
     return bindings
 
 
+def _is_later_fragment(pkt: bytes) -> bool:
+    """True for an IPv4 fragment with a non-zero offset.
+
+    Such a packet carries no UDP or TCP header, so the two bytes at the port offset
+    are payload. Both classifiers below would read them as ports and could land the
+    fragment in a workload flow it has nothing to do with, or in `other`, depending on
+    the payload bytes -- a misclassification whose size depends on the data.
+
+    No run so far can fragment: the largest configured UDP payload is 1400 B against a
+    1500 B MTU, and TCP segments to the MSS. This is a guard on a configuration change,
+    and it returns a DISTINCT kind rather than silently folding fragments into
+    `other_ip`, so the condition is visible in kind_totals if it ever occurs.
+    """
+    if len(pkt) < 22:
+        return False
+    flags_frag = struct.unpack(">H", pkt[20:22])[0]
+    return (flags_frag & 0x1FFF) != 0
+
+
 def _classify(pkt: bytes, keys: dict):
     """Return (flow_id | None, kind). kind is 'udp_workload' | 'udp_other' | 'icmp' | ..."""
     if len(pkt) < 14:
@@ -144,6 +251,8 @@ def _classify(pkt: bytes, keys: dict):
     dst = ".".join(str(b) for b in pkt[30:34])
     if proto == IPPROTO_ICMP:
         return None, "icmp"
+    if _is_later_fragment(pkt):
+        return None, "ip_fragment"
     if proto != IPPROTO_UDP or len(pkt) < 14 + ihl + 4:
         return None, "other_ip"
     sp, dp = struct.unpack(">HH", pkt[14 + ihl:14 + ihl + 4])
@@ -173,7 +282,8 @@ def bin_edges(t_start: float, t_end: float, delta_s: float) -> list:
     return edges
 
 
-def bin_pcap_egress(pcap_path: Path, own_mac: str, edges: list, keys: dict) -> dict:
+def bin_pcap_egress(pcap_path: Path, own_mac: str, edges: list, keys: dict,
+                    workload_ports_map: dict = None) -> dict:
     """Aggregate EGRESS frames into bins. Returns per-bin totals plus flow attribution.
 
     Only frames whose source MAC is this interface's are counted, which is what makes
@@ -203,7 +313,13 @@ def bin_pcap_egress(pcap_path: Path, own_mac: str, edges: list, keys: dict) -> d
             idx = n - 1
         tot_b[idx] += orig
         tot_p[idx] += 1
-        fid, kind = _classify(pkt, keys)
+        # Port-based for layered workloads (ephemeral TCP source ports make exact
+        # 5-tuple matching impossible); exact-tuple for the Stage 2 CBR path, which
+        # keeps every existing artifact's numbers byte-identical.
+        if workload_ports_map:
+            fid, kind = classify_workload(pkt, workload_ports_map)
+        else:
+            fid, kind = _classify(pkt, keys)
         k = kind_totals[kind]
         k["packets"] += 1
         k["bytes"] += orig
@@ -224,16 +340,25 @@ def bin_pcap_egress(pcap_path: Path, own_mac: str, edges: list, keys: dict) -> d
             "kind_totals": {k: dict(v) for k, v in kind_totals.items()}}
 
 
-def counter_series(rows: list, iface: str) -> list:
+def counter_series(rows: list, iface: str, node: str = None) -> list:
     """(epoch, tx_bytes, tx_packets) for one interface, from the raw cumulative table.
 
     counters.py records cumulative values and explicitly refuses to difference them.
     Differencing lives here, at derivation time, which is also where a later
     missing-data experiment will have to cope with gaps in the same series.
+
+    `node` is optional but should be passed. Interface names are unique in every
+    topology used so far (R1-c1, h1-eth0, ...), so filtering on the name alone has
+    always worked -- but the table carries a `node` column precisely because names
+    live in separate namespaces and need not be unique. Matching on the name alone
+    would interleave two namespaces' cumulative counters into one series, and
+    differencing that produces arbitrary rates with nothing to flag them.
     """
     out = []
     for r in rows:
         if r["iface"] != iface:
+            continue
+        if node is not None and r.get("node") not in (None, "", node):
             continue
         out.append((datetime.fromisoformat(r["t_wall_utc"]).timestamp(),
                     int(r["tx_bytes"]), int(r["tx_packets"])))
@@ -275,10 +400,23 @@ def bin_counters(series: list, edges: list) -> list:
             out.append({"counter_bytes": None, "counter_packets": None,
                         "counter_span_s": None, "counter_samples_used": 0})
             continue
+        db, dp = series[i1][1] - series[i0][1], series[i1][2] - series[i0][2]
+        if db < 0 or dp < 0:
+            # Cumulative counters only go up. A negative delta means the interface was
+            # recreated mid-run, or two namespaces' series were interleaved. Either way
+            # the arithmetic below is meaningless, so the bin reports no measurement
+            # instead of a negative rate, and says why.
+            out.append({"counter_bytes": None, "counter_packets": None,
+                        "counter_span_s": None, "counter_samples_used": 0,
+                        "counter_anomaly": f"negative delta: {db} B, {dp} pkts"})
+            continue
         out.append({
-            "counter_bytes": series[i1][1] - series[i0][1],
-            "counter_packets": series[i1][2] - series[i0][2],
+            "counter_bytes": db,
+            "counter_packets": dp,
             "counter_span_s": round(times[i1] - times[i0], 6),
+            # The boundary sample is shared with the neighbouring bin: bin k uses
+            # [i0, i1] and bin k+1 uses [i1, i2], so no byte is counted twice but the
+            # sample at i1 is counted in both bins' `samples_used`.
             "counter_samples_used": i1 - i0 + 1,
         })
     return out

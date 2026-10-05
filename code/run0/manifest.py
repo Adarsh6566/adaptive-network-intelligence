@@ -175,6 +175,28 @@ def _canonical(obj) -> str:
 
 
 def write(manifest: dict, run_dir: Path) -> tuple:
+    """Write manifest.yaml, its checksum, and the content digest.
+
+    TWO DIFFERENT DIGESTS, because they answer different questions, and conflating
+    them is what the earlier version did.
+
+    manifest.sha256 used to contain the SHA-256 of a canonical JSON rendering of the
+    manifest dict, formatted as `<digest>  manifest.yaml` -- i.e. exactly like a
+    sha256sum line for that file, which it was not. `sha256sum -c manifest.sha256`
+    failed on every run directory ever produced, and the obvious reading of the file
+    said the manifest had been tampered with. Verified on the Stage 3 pilot: recorded
+    7e943e60..., actual file digest 6698a4c0....
+
+    So manifest.sha256 is now what it looks like: the checksum OF THE FILE, verifiable
+    with standard tools. The canonical-JSON digest is still produced, because it is the
+    stable content identity (independent of YAML formatting and key order, so a PyYAML
+    version change does not alter it) and derived artifacts record it -- but it lives in
+    manifest_digest.json, labelled, where it cannot be mistaken for a file checksum.
+
+    Note for anyone reading older artifacts: runs before this change have the
+    canonical-JSON digest in manifest.sha256. The two generations are told apart by
+    whether manifest_digest.json exists.
+    """
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     mpath = run_dir / "manifest.yaml"
@@ -182,7 +204,20 @@ def write(manifest: dict, run_dir: Path) -> tuple:
         yaml.safe_dump(manifest, sort_keys=True, default_flow_style=False),
         encoding="utf-8",
     )
-    digest = hashlib.sha256(_canonical(manifest).encode("utf-8")).hexdigest()
-    spath = run_dir / "manifest.sha256"
-    spath.write_text(f"{digest}  manifest.yaml\n", encoding="utf-8")
-    return mpath, digest
+    content_digest = hashlib.sha256(_canonical(manifest).encode("utf-8")).hexdigest()
+    file_digest = hashlib.sha256(mpath.read_bytes()).hexdigest()
+    (run_dir / "manifest.sha256").write_text(
+        f"{file_digest}  manifest.yaml\n", encoding="utf-8")
+    (run_dir / "manifest_digest.json").write_text(json.dumps({
+        "manifest_yaml_sha256": file_digest,
+        "canonical_json_sha256": content_digest,
+        "canonical_json_note": (
+            "sha256 of json.dumps(resolved manifest, sort_keys=True, "
+            "separators=(',',':'), default=str). Independent of YAML formatting, so "
+            "it identifies the CONFIGURATION rather than the file."),
+        "scope_note": (
+            "Both digests cover the resolved manifest only. Neither covers raw/ or "
+            "derived/ -- no artifact checksum manifest is written, so these digests "
+            "cannot detect a modified pcap or telemetry CSV."),
+    }, indent=2), encoding="utf-8")
+    return mpath, content_digest

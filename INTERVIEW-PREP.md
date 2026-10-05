@@ -382,6 +382,61 @@ The minimum RTT was **44.100 ms before and after**, which is the clean part: bot
 
 ---
 
+## 4d. Stage 3 — auditing my own apparatus
+
+Three stories from reading all 7,173 lines after the pilot passed. The common thread is
+that none of these would have been caught by making an existing check stricter.
+
+### War story 10 — "PASS 27/27" did not mean what it sounded like
+
+The Stage 3 pilot passed every check its validator had. Auditing the validator afterwards
+showed that **none of the 27 checks compared the packet capture against the kernel
+counters** — the one comparison in the whole project where two genuinely independent
+observers are made to agree, and the one `validate_run1.py` had carried since Run 1.
+Every check interrogated a single observer: capture drop rate, counter cadence, generator
+fidelity, process liveness.
+
+So the headline number was true and misleading at the same time. Adding the check at the
+same 0.5 % bar put the answer at **0.0080 %** worst across eight loaded directions, which
+is a good result — but it was a good result nobody had looked up. The lesson I actually
+take from it is about check *coverage* rather than check *strictness*: a passing suite
+tells you what it tested, and the thing worth auditing is the gap between that and what
+you believed it tested. A validator built by copying the apparatus checks out of an older
+one inherits the older one's shape, not its judgement.
+
+### War story 11 — three timestamps, one of which was not a timestamp
+
+`ping_rtt.csv` from the 31-minute pilot has **3,604 rows and two distinct values in its
+`t_wall_utc` column**, both a few milliseconds after the measurement window *closed*.
+`t_run_s` was reconstructed correctly from (probe start, sequence number, interval);
+`t_wall_utc` was set to `datetime.now()` inside the *parser*, which runs after teardown.
+Joining RTT samples to 10-second bins by wall clock would have put all 3,604 of them in a
+single bin outside the window.
+
+What makes it a good story is that it is invisible to every plausible check. The column
+is populated, correctly formatted, monotonic-ish, and the right type. Nothing is missing.
+The failure is only detectable by asking whether the two time columns in the same table
+describe the same instants — which is the kind of question you have to think to ask.
+I found it by diffing what each column *claims to mean* against where its value comes
+from, not by validating either column on its own.
+
+### War story 12 — a config knob that did nothing, recorded as if it had
+
+`workload.step_s` was written into every schedule artifact's metadata. Five separate
+places in the schedule generator treat the step *index* as seconds — the diurnal
+argument, the ON/OFF countdown, the Poisson arrival horizon, the event step index, the
+offered-bps denominator. At the configured 1.0 the two agree and nothing is wrong. At any
+other value the artifact would have recorded a step size the schedule did not use, and
+the diurnal period — the single most important structural property of the workload —
+would have been wrong by exactly that factor, with the configured value still printed in
+the metadata next to it.
+
+I did not make it work. I made it refuse: the per-second replayers assume one-second
+steps too, so honouring it in the generator alone would have desynchronised intended
+demand from emitted demand, which is worse than not supporting it. A parameter that is
+recorded but not honoured is a lie in the artifact; a parameter that raises is just a
+limitation.
+
 ## 5. Hard questions
 
 ### "Isn't Mininet unrealistic? Why should I believe any of this?"

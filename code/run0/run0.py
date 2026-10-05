@@ -257,6 +257,9 @@ class Runner:
         guessed origin must be visible, not silent.
         """
         senders = {f["sender"] for f in (self.cfg.get("flows") or [])}
+        if not senders and getattr(self, "traf", None) is not None:
+            # Layered workload: the sending hosts come from the schedule's UDP streams.
+            senders = {s["src"] for s in getattr(self.traf, "sched", {}).get("udp_streams", [])}
         watch = []
         for al in (self.cfg.get("access_links") or []):
             node = al["host"]["node"]
@@ -324,8 +327,23 @@ class Runner:
         def _routing_change(spec):
             return self.net.apply_profile(spec["profile"])
 
+        def _workload_intensity_change(spec):
+            """A LABEL, not an action.
+
+            The intensity change is already baked into the precomputed schedule --
+            every affected stream's pps_by_step was multiplied from the event step
+            onward before the run started. Nothing needs to happen at this instant;
+            what is needed is a timestamped record of when the schedule changed, on
+            the same clock as the packets. Doing it any other way (reconfiguring live
+            senders) would make the offered-load record disagree with what was sent.
+            """
+            return {"status": "ok", "mechanism": "pre-computed in schedule",
+                    "scale": spec.get("scale"), "layers": spec.get("layers"),
+                    "note": "demand multiplier already applied from this step onward"}
+
         actions = {"link_failure": _link_down, "link_restore": _link_up,
-                   "routing_change": _routing_change}
+                   "routing_change": _routing_change,
+                   "workload_intensity_change": _workload_intensity_change}
         missing = [s["action"] for s in schedule if s["action"] not in actions]
         if missing:
             raise RuntimeError(f"unknown event action(s) in config: {sorted(set(missing))}; "
@@ -446,8 +464,25 @@ class Runner:
         # Warm-up is not "discard the first N seconds afterwards". Traffic genuinely
         # runs for warmup + duration, and the measurement window opens only once the
         # link, ARP caches, qdisc token buckets and generator pacing have settled.
-        self.traf = traffic_mod.TrafficRunner(
-            self.cfg, self.net.hosts, CODE_DIR, self.work_dir, self.log_dir)
+        # Runner chosen from config, like the topology and the validator. A layered
+        # workload has a different demand contract from a CBR flow set (a per-second
+        # schedule over many streams vs one constant per flow), so it gets its own
+        # runner rather than TrafficRunner growing a second mode it does not need.
+        if self.cfg.get("workload"):
+            import workload as workload_mod
+            self.traf = workload_mod.WorkloadRunner(
+                self.cfg, self.net.hosts, CODE_DIR, self.work_dir, self.log_dir)
+            summary = self.traf.write_schedule(self.raw)
+            print(f"[run0] workload v{(self.cfg['workload'] or {}).get('version')}: "
+                  f"{len(self.traf.sched['udp_streams'])} UDP streams, "
+                  f"{len(self.traf.sched['tcp_short'])} short TCP transfers, "
+                  f"{len(self.traf.sched['tcp_long'])} long TCP flows")
+            for layer, v in sorted((summary.get("udp_layers") or {}).items()):
+                print(f"[run0]   {layer}: {v['streams']} streams, intended mean "
+                      f"{v['mean_wire_bps_in_window']/1e6:.3f} Mbps in-window")
+        else:
+            self.traf = traffic_mod.TrafficRunner(
+                self.cfg, self.net.hosts, CODE_DIR, self.work_dir, self.log_dir)
         sink_cmds = self.traf.start_sink(traffic_dur + 3.0)
         time.sleep(0.5)                                    # let the sinks bind before sending
         self._t_spawn = time.monotonic()                   # for the startup-delay metric
@@ -579,7 +614,11 @@ class Runner:
             (self.raw / "generator_stats.json").write_text(
                 json.dumps({"processes": proc_state, **gen_stats}, indent=2), encoding="utf-8")
             write_table(self.raw / "offered_load",
-                        traffic_mod.OFFERED_LOAD_COLUMNS,
+                        # Columns come from the runner that produced the rows: the
+                        # layered workload's table is per stream per step and names a
+                        # layer, which the CBR column set has no place for.
+                        getattr(self.traf, "offered_load_columns",
+                                traffic_mod.OFFERED_LOAD_COLUMNS),
                         self.traf.build_offered_load_rows())
             for fid, st in (gen_stats.get("per_flow") or {}).items():
                 s, k = st.get("sender", {}), st.get("sink", {})
@@ -795,7 +834,12 @@ def main():
     # and for an event run that map describes only the pre-event state -- so it
     # would fail on correct data. The event validator compares pre-event and
     # post-event steady states separately, against their own predictions.
-    if (runner.cfg.get("events") or {}).get("enabled"):
+    # A workload run's validator is chosen before the event validator: validate_run2
+    # asserts link_failure/routing_change semantics that a demand-only event does not
+    # have, and would fail on a correct run for the wrong reason.
+    if runner.cfg.get("workload"):
+        from validate_workload import validate as validate_fn
+    elif (runner.cfg.get("events") or {}).get("enabled"):
         from validate_run2 import validate as validate_fn
     elif (runner.cfg.get("topology") or {}).get("kind") == "routed_static":
         from validate_run1 import validate as validate_fn

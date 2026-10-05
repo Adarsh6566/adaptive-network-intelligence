@@ -81,6 +81,8 @@ def derive_run(run_dir: Path, delta_s: float) -> dict:
 
     edges = derive.bin_edges(t0, t1, delta_s)
     keys = derive.flow_keys(cfg)
+    # Empty for Stage 2 configs, so those runs take the exact-5-tuple path unchanged.
+    wports = derive.workload_ports(cfg)
     counters = read_table(raw / "counters_100ms" / "iface_counters_100ms.csv")
 
     rows, flow_rows = [], []
@@ -105,13 +107,13 @@ def derive_run(run_dir: Path, delta_s: float) -> dict:
         bindings = derive.learn_mac_bindings(pcap)
         own_mac = bindings.get(d["egress_ip"])
         source = "arp" if own_mac else "unresolved"
-        series = derive.counter_series(counters, d["egress_iface"])
+        series = derive.counter_series(counters, d["egress_iface"], d["src_node"])
         if own_mac is None:
             unresolved.append({"iface": d["egress_iface"], "ip": d["egress_ip"],
                                "reason": "no ARP frame carried this IP as sender",
                                "arp_ips_seen": sorted(bindings)})
 
-        binned = (derive.bin_pcap_egress(pcap, own_mac, edges, keys) if own_mac
+        binned = (derive.bin_pcap_egress(pcap, own_mac, edges, keys, wports) if own_mac
                   else {"bins": [dict(e) for e in edges], "flow_totals": {}})
         cbins = derive.bin_counters(series, edges)
 
@@ -158,7 +160,7 @@ def derive_run(run_dir: Path, delta_s: float) -> dict:
                               "egress_iface": d["egress_iface"], "flow_id": fid,
                               "packets": tot["packets"], "bytes": tot["bytes"]})
 
-    table = write_table(out_dir / f"link_telemetry_{int(delta_s)}s", COLUMNS, rows)
+    table = write_table(out_dir / f"link_telemetry_{_delta_tag(delta_s)}s", COLUMNS, rows)
     ftable = write_table(out_dir / "flow_attribution", FLOW_COLUMNS, flow_rows)
 
     prov = {
@@ -190,8 +192,28 @@ def derive_run(run_dir: Path, delta_s: float) -> dict:
         "direction_unresolved": unresolved,
         "missing_pcaps": missing,
     }
+    # Per-delta AND latest. derivation.json alone was overwritten by each successive
+    # --delta, so a directory holding link_telemetry_10s.csv and link_telemetry_1s.csv
+    # carried one provenance record describing whichever ran last; in the Stage 3 pilot
+    # it claimed aggregation_interval_s = 1 while the 10 s table sat beside it
+    # undescribed. derivation.json is kept because validate_derived.py and
+    # validate_run2.py read that exact name.
+    (out_dir / f"derivation_{_delta_tag(delta_s)}s.json").write_text(
+        json.dumps(prov, indent=2), encoding="utf-8")
     (out_dir / "derivation.json").write_text(json.dumps(prov, indent=2), encoding="utf-8")
     return prov
+
+
+def _delta_tag(delta_s: float) -> str:
+    """Filename-safe tag for an aggregation interval.
+
+    int(delta_s) collided: 1.0 and 1.5 both became "1", so two different derivations
+    silently overwrote each other's table while each wrote its own provenance. Integer
+    values keep their existing spelling so every artifact written so far still resolves.
+    """
+    if float(delta_s).is_integer():
+        return str(int(delta_s))
+    return repr(float(delta_s)).replace(".", "p")
 
 
 def _sha_line(path: Path) -> str:

@@ -6,6 +6,221 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-10-05 — Full-apparatus audit: 29 defects fixed, 2 false claims corrected, 3 limitations left standing
+
+All 7,173 lines across 30 modules read end to end, looking for anything that makes two
+parts of the measurement chain disagree. Every finding below was verified against a real
+artifact before being called a bug, and every fix was verified after.
+
+Three things were found and deliberately **not** changed, and they are listed at the end
+so the count is honest: the counter/pcap bin alignment (issue #17), the half-open vs
+closed window convention between `pcap_reader.read()` and `bin_pcap_egress()`, and the
+absence of any artifact checksum manifest (new issue #23).
+
+**Nothing previously reported changed.** Re-deriving all 12 runs that have a derived
+table produced **26 of 26 CSVs byte-identical**. Re-running the Stage 3 analysis
+compared 1,794 leaf values: **0 changed, 0 keys removed**, 2,822 added. Run 2 still
+50/50, Run 1 derivation still PASS including the byte-exact validator reconciliation,
+derivation unit checks 15/15, and a fresh 2-minute workload shakeout **PASS 30/30**.
+
+### Three defects that put a wrong number into an artifact
+
+**1. Every RTT sample carried the parse time instead of its own.** `PingProbe.parse()`
+reconstructed `t_run_s` from (probe start, seq, interval) — correctly — and then set
+`t_wall_utc` to `datetime.now()` *inside the parser*, i.e. after the run had finished.
+Evidence: the pilot's `ping_rtt.csv` holds **3,604 rows with 2 distinct wall
+timestamps**, both milliseconds after the measurement window *closed*. By wall clock,
+**0 of 3,604 RTT samples fall inside the window they measure**; joining them to time
+bins by wall time puts all of them in one bin outside it. `t_run_s` was right and
+`t_wall_utc` was not a timestamp at all, while the two columns looked like a matched
+pair. The wall anchor was available all along — it just had to be taken at probe start
+rather than at parse time. After: 204/204 rows inside the window, wall span 101.000 s
+matching the `t_run_s` span to the microsecond.
+
+**2. UDP generator fidelity was a rounding artifact.** `intended_packets` summed the
+*fractional* per-step rate; the sender can only emit `round(pps × step_s)` whole
+packets. So fidelity divided what was sent by a number nobody could have sent.
+Evidence in the pilot: `bg2` reported **1.000096** — "delivered more than the schedule
+asked for", impossible for a replayer with no RNG — and `bg1` reported **0.999745**
+while having sent **every single packet it was asked for** (recomputed: 1.000000). The
+reported "worst UDP fidelity 0.999745" in the Stage 3 Part A report was this artifact,
+not a generator shortfall; the real worst was 0.999955 on bg3. Now measured against the
+quantised target, with the continuous sum reported beside it. The new shakeout reports
+fidelity **exactly 1.0 on all 12 streams**.
+
+**3. The long-TCP start jitter was never a start.** The schedule records a `t_start_s`
+per long flow. `workload.py` passed only `duration_s = traffic_dur − t_start_s`, and
+`run_long()` connected immediately — so the jitter *shortened* each flow instead of
+delaying it, the four flows started together, and they *stopped* staggered 14.6–21.9 s
+before traffic end. That is 6.8 Mbps of offered load draining away inside the
+measurement window. Measured consequence in the pilot, against the same diurnal phase
+one 600 s period earlier: c1/c2 bin 178 at **0.605×** and bin 179 at **0.456×**, c4 bin
+179 at **0.674×**. A plain z-score against the whole-run mean understates this (−1.57)
+because those bins happen to sit near a diurnal peak. Fixed by sleeping the delay and
+keeping the common end; verified in the new shakeout, where all four flows now go silent
+at 100.0–100.1 s of a 100 s measurement period and the last complete bin moved from
+**0.943× to 1.026×** of the body mean.
+
+### A metric that could not measure what it claimed — the second time
+
+`dominant_period` has now been wrong twice, in different ways, and both are recorded
+because its failure mode is to return a plausible number. The first version took the
+global ACF maximum and therefore always returned the smallest lag searched. The
+replacement searched for *local* maxima, and the docstring called it "the first local
+maximum past the decay" — but the code took the *largest* candidate. On the pilot the
+first local maximum past the decay sits at **lag 33 with ACF −0.318**: a local maximum
+of a trough, where the series is anti-correlated with itself. Had the code done what its
+own docstring said, it would have reported **330 s** for a configured 600 s cycle. It
+only avoided that by silently doing something else. Now restricted to candidates with
+*positive* autocorrelation, with the docstring matching the code and the rejected
+negative candidates listed in the output. The reported periods are unchanged (560–610 s).
+
+### The cross-check that was missing for every Stage 3 run
+
+`validate_workload.py` ran 27 checks and **none of them compared the capture against the
+kernel counters** — the project's central cross-check, which `validate_run1.py` has
+carried since Run 1. Each existing check interrogated one observer at a time. A workload
+run was therefore being declared valid without the two independent observers ever being
+asked to agree. Added at the **same 0.5 % bar**, not loosened, and it derives first if
+`derived/` is absent (following `validate_run2.py`, which already does this).
+
+First measurement, pilot: worst disagreement **0.0080 %** across 8 loaded directions,
+counters consistently 0.003–0.008 % above pcap. Shakeout: worst 0.0887 %. A companion
+check confirms every bin has a counter measurement at all.
+
+### `manifest.sha256` was not the checksum of `manifest.yaml`
+
+It contained the SHA-256 of a canonical-JSON rendering of the manifest dict, formatted
+as `<digest>  manifest.yaml` — i.e. exactly like a `sha256sum` line for a file it was
+not the digest of. Verified on the pilot: recorded `7e943e60…`, actual file digest
+`6698a4c0…`. `sha256sum -c manifest.sha256` failed in every run directory ever produced,
+and the obvious reading of the file was that the manifest had been tampered with.
+
+`manifest.sha256` is now the file's checksum and verifies with standard tools. The
+canonical digest is still produced — it is the stable content identity, independent of
+YAML formatting — and now lives in `manifest_digest.json`, labelled, together with an
+explicit note that **neither digest covers `raw/` or `derived/`**. Older artifacts hold
+the canonical digest in `manifest.sha256`; the two generations are distinguished by
+whether `manifest_digest.json` exists.
+
+### Silent-failure modes: the same bug, left unfixed in three places
+
+The Run 0 UDP sink was SIGTERM'd with no handler and wrote no stats; `udp_sink.py` was
+fixed with a handler plus an unconditional `finally` write. `tcp_server.py` hit the
+identical failure in Stage 3 and got the identical fix. But **`workload_udp.py`,
+`tcp_client.py` and `udp_sender.py` were all still missing it** — so a run stopped early
+would have lost every generator record it had, and "no measurement" would have been
+indistinguishable from "sent nothing". All three now carry the same two-line pattern.
+Verified by SIGTERM'ing a long flow and a UDP stream mid-schedule: both now leave a
+record saying `stopped_by: signal`, with `fidelity_of_attempted` separating a truncated
+stream from one that under-delivered.
+
+`WorkloadRunner.read_stats()` had the inverse problem: it built a dict of only the
+streams that *had* written stats and then replaced the whole mapping with it, so a stream
+that died before writing disappeared from `generator_stats.json` entirely — deleting
+exactly the evidence that something had gone wrong.
+
+### Latent defects fixed before they could bite
+
+- **`workload.step_s` was recorded but ignored.** Five places treat the step index as
+  seconds (the diurnal argument, the ON/OFF countdown, the arrival horizon, the event
+  step, the offered-bps denominator). Any value but 1.0 would have been written into the
+  artifact while the diurnal period was silently wrong by that factor. Now refused with
+  an explanation rather than half-honoured. Verified: `build()` still reproduces the
+  pilot's recorded schedule **byte-identically**.
+- **`derivation.json` was overwritten by each `--delta`.** The pilot's copy claimed
+  `aggregation_interval_s: 1` while `link_telemetry_10s.csv` sat beside it undescribed.
+  Per-delta provenance is now written as well. Relatedly, `link_telemetry_{int(delta)}s`
+  collided — 1.0 and 1.5 both became `1` — so two derivations would have overwritten each
+  other's table while each wrote its own provenance.
+- **`counter_series()` filtered on interface name alone** although the table carries a
+  `node` column. Names are unique in every topology used so far, so this has always
+  worked; interfaces live in separate namespaces and need not be unique, and
+  interleaving two namespaces' cumulative counters would produce arbitrary rates with
+  nothing to flag them.
+- **A counter going backwards became a negative rate.** Now reported as no measurement
+  with a stated anomaly.
+- **Later IP fragments were read as carrying a transport header.** Both classifiers took
+  the two bytes at the port offset as ports. No current configuration can fragment
+  (largest payload 1400 B against a 1500 B MTU), so this is a guard on a configuration
+  change — and it returns a distinct `ip_fragment` kind rather than folding into `other`.
+- **`load_series()` relied on implicit CSV row order**, and `cross_link` paired two
+  series by *list position*. Everything downstream reads consecutive elements as
+  consecutive time steps. The file does arrive in order, so the results were correct — by
+  coincidence. One bin dropped for an empty utilization would have offset every
+  subsequent pair and reported a correlation between different instants, with nothing to
+  indicate it. Now sorted explicitly, correlated on shared `bin_index`, with contiguity
+  and alignment recorded in the output.
+- **`validate_derived.py` asserted "exactly one incomplete bin, and it is the last"** —
+  which fails on a window that happens to be an exact multiple of the aggregation
+  interval. Correct data, rejected for being tidy. Now "at most one", with the
+  position requirement unchanged.
+- Crash-on-edge-case fixes: `min(gaps)` formatted eagerly in `validate_workload`
+  (fewer than two counter samples), `r["acf"]["lag10"]` indexed directly in the analysis
+  CSV writer (series shorter than 11 bins), `pstdev` on a one-element series in
+  `cross_link`.
+- **Offered load mixed application and wire bytes in one dict.** The UDP layers reported
+  wire bps; short TCP reported raw application bytes with no headers and no handshake,
+  under the same `mean_offered_bps_in_window` name. They are now named separately, with
+  a stated wire estimate (+3.8 % on the pilot). This mattered: the "raise the long-flow
+  targets" proposal in the Stage 3 report was reasoned about with these two quantities
+  treated as comparable.
+- **Two different percentile conventions** in one project — the schedule summary used
+  `sorted[int(0.95·n) − 1]`, the analysis used `sorted[round(0.95·(n−1))]` — so p95
+  columns printed side by side in the write-up were not comparable. Unified.
+- **`EventScheduler` recorded the instant an intervention was *requested*** under a
+  comment claiming it was the instant the intervention *happened*. `fail_link()` issues
+  two `ip link set down` calls in two namespaces, so the event occupies an interval.
+  `actual_offset_s` keeps its meaning so Run 2 stays comparable; `completed_offset_s`
+  and `action_duration_ms` now make the width of that interval explicit.
+
+### Two documentation claims that were simply false
+
+- `counters.py` said the recorded timestamp is "the ACTUAL read time". It is taken once
+  per tick, before that tick's `/proc` reads, so every interface in a `sample_index`
+  shares it. That is the right design — the cadence checks in two validators difference
+  the *distinct* `t_run_s` values — but it is not what the docstring claimed.
+- `README.md` §9 and this changelog's 2026-09-30 entry both said that normalising the
+  artifact CSVs' line endings would "silently invalidate `manifest.sha256`". It would
+  not: that digest only ever covered the resolved manifest, never the artifacts, and no
+  artifact checksum manifest is written at all. The `-text` decision was still right —
+  a recorded artifact has to be byte-exact in its own right — but the stated reason was
+  wrong, and it described an integrity guarantee the project does not have.
+
+### Found, understood, and left alone
+
+Three defects are real but were not changed, because changing them costs more than it
+buys and the honest move is to state them rather than quietly re-base frozen results:
+
+- **Counter bins are bounded by the last sample at or before each edge.**
+  `bin_counters()` uses `at_or_before` for both the start and the end of a bin, so the
+  counter interval is the pcap interval shifted back by up to one 100 ms sample at each
+  end. For a steady rate this cancels; across a ramp it does not, which is part of why the
+  Run 2 transition bin behaves differently from steady state (issue #17). Nearest-sample
+  or interpolated edges would halve the expected misalignment — at the cost of changing
+  every number already published. Left characterised, not re-based.
+- **Two window conventions coexist.** `pcap_reader.read()` treats the window as closed
+  `[t0, t1]`; `bin_pcap_egress()` treats it as half-open `[t0, t1)`. They can therefore
+  disagree about a packet landing exactly on the closing microsecond. None ever has, and
+  re-deriving over the validator's own window still reproduces its bytes to 0.0000 %, so
+  the convention is documented rather than unified — unifying it would touch the reference
+  parser that three stages of results rest on.
+- **No artifact checksum manifest exists** (new issue #23). `manifest.sha256` and
+  `manifest_digest.json` both cover the resolved manifest only; nothing detects a modified
+  pcap or telemetry CSV. Now stated in `manifest_digest.json` instead of left implied.
+
+### What was deliberately not done
+
+The **Stage 3 pilot was not re-run**. Its statistics are unchanged (0 of 1,794 values
+moved) and it remains usable. The tail defect touches the last 2 of 180 bins: excluding
+them moves c1's mean by +0.24 % (0.4591 → 0.4602) and MAE/sd by −2 % (0.5147 → 0.5044),
+which changes no conclusion. Whether to spend 31 minutes re-running it for a clean tail
+is a judgement call, not a correctness requirement.
+
+Nothing committed or pushed.
+
+---
+
 ## 2026-09-30 — Stage 2 closed; apparatus frozen for version control
 
 Controlled-event stage complete. `run2_c1_failure_20260930T095742Z` is the authoritative artifact: **PASS 50/50**.
@@ -208,7 +423,7 @@ The project had **no version control at all** — ~3,300 lines of working appara
 
 The first `.gitattributes` used a blanket `* text=auto eol=lf`. Staging then printed 28 warnings of the form *"CRLF will be replaced by LF the next time Git touches it"* — all of them against files under `experiments/runs/`.
 
-The artifact CSVs are written by Python's `csv` module, which terminates lines with **CRLF** per RFC 4180. Blanket normalisation would have stored LF blobs, so any clone would contain artifacts differing byte-for-byte from the run that produced them, and the digests in `manifest.sha256` would have stopped meaning anything. The record would still *look* fine — which is what makes it dangerous.
+The artifact CSVs are written by Python's `csv` module, which terminates lines with **CRLF** per RFC 4180. Blanket normalisation would have stored LF blobs, so any clone would contain artifacts differing byte-for-byte from the run that produced them. The record would still *look* fine — which is what makes it dangerous. *(Corrected 2026-10-05: this entry originally added "and the digests in `manifest.sha256` would have stopped meaning anything". That was false. `manifest.sha256` covers only the resolved manifest and never covered the artifacts, so no digest would have detected the rewrite — which makes the case for `-text` stronger, not weaker: nothing else was watching.)*
 
 Fixed with `experiments/runs/** -text`, disabling EOL conversion for that subtree while source and docs stay LF. Verified rather than assumed: SHA-256 of the staged blob compared against SHA-256 of the file on disk for 8 artifact CSVs — all identical — and the blob confirmed to still carry CRLF terminators while `run0.py` and `README.md` carry LF.
 

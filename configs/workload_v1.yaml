@@ -1,0 +1,241 @@
+# Workload v1 -- controlled synthetic workload with realistic traffic characteristics.
+#
+# NOT a claim of realism. This is a synthetic generating process, fully specified and
+# seeded, chosen to exhibit properties the Stage 2 calibration workload deliberately
+# lacked. It is not representative of real networks, and no such claim is made.
+#
+# ---------------------------------------------------------------- why CBR was enough
+# Stage 2 used three constant-rate UDP flows because the question was whether the
+# INSTRUMENT works. Constant demand is the only demand you can check arithmetically,
+# and every complete 10 s bin of Run 1 read exactly 0.31260000 as a result.
+#
+# That property is fatal for the prediction stage. A series with zero variance is
+# predicted perfectly by a constant; Run 1's persistence baseline has a mean absolute
+# error of exactly 0.0. Run 2 adds one discontinuity, which is one more than zero and
+# still not a forecasting problem. So this layer exists to supply temporal structure,
+# burstiness, flow-level variability and closed-loop (TCP) behaviour, while keeping
+# the generating process known and reproducible.
+#
+# ---------------------------------------------------------------- what layers go where
+# Diamond-plus under profile primary_r2:
+#   h1,h2 -> R1      h3,h4 -> R4      h5 -> R3
+#   h1/h2 -> h3/h4   crosses c1, c2
+#   h5    -> h3/h4   crosses c4
+#   h1/h2 -> h5      crosses c3
+#
+# c5 and c6 hang off R5, which hosts nothing, so under primary_r2 they are
+# STRUCTURALLY unable to carry workload. 8 of the 12 directed core series carry
+# traffic here; 4 are empty by construction, not by accident. This is stated because
+# it directly limits the cross-link correlation analysis and must not be read as a
+# workload defect.
+
+extends: diamond_plus.yaml
+
+topology:
+  name: diamond_plus_workload_v1
+
+run:
+  id_prefix: s3pilot_workload_v1
+  warmup_s: 60                   # longer than Stage 2's 30 s: TCP needs time to
+                                 # reach steady state, and the diurnal layer needs
+                                 # to be mid-cycle rather than starting at a trough
+  duration_s: 1800               # 30 min measured -> 31 min total
+  seed: 20261003                 # MASTER seed; every layer derives from this
+
+routing:
+  active_profile: primary_r2     # fixed for the whole run; no topology intervention
+
+# ---------------------------------------------------------------- workload
+workload:
+  version: 1
+  # Piecewise-constant demand on a 1 s grid. The whole schedule is computed from
+  # config + seeds BEFORE the run and written to the artifact, so intended demand is
+  # a recorded input rather than something inferred afterwards from what happened.
+  step_s: 1.0
+
+  # ------------------------------------------------------------ layer B: diurnal
+  # Applied as a MULTIPLIER to the demand of layers A, C and F. TCP layers are left
+  # alone: their rate is determined by the network, so scaling their "demand" would
+  # confuse offered load with achieved throughput.
+  #
+  # Compressed time, following the Stage 1 convention: one synthetic "day" is 600 s,
+  # so the 1800 s window contains exactly three cycles. Three is the minimum that
+  # lets a seasonal baseline see a repeat and still be checked on a held-out cycle.
+  #
+  # Deliberately NOT a pure sinusoid. A clean sinusoid is recoverable to machine
+  # precision by a model that guesses the period, which would make the seasonal
+  # baseline unbeatable for the wrong reason. The shape is a sinusoid plus a second
+  # harmonic plus bounded multiplicative noise.
+  diurnal:
+    enabled: true
+    period_s: 600
+    phase_offset_s: 150          # start mid-rise, not at a trough
+    mean: 1.00
+    amplitude: 0.45              # => multiplier roughly in [0.55, 1.45]
+    harmonic2_amplitude: 0.12    # breaks sinusoid symmetry
+    harmonic2_phase: 1.1
+    noise_sigma: 0.06            # multiplicative, truncated at +/- 3 sigma
+    clamp: [0.35, 1.75]
+
+  # ------------------------------------------------------------ layer A: background
+  # Low-rate, spatially distributed, relatively stable. Prevents an unrealistically
+  # empty network and gives every loaded link a non-zero floor.
+  background:
+    enabled: true
+    apply_diurnal: true
+    payload_bytes: 512
+    jitter_frac: 0.08            # per-step multiplicative jitter, seeded
+    pairs:
+      - {src: h1, dst: h3, pps: 40,  src_port: 5201, dst_port: 6201}   # c1,c2
+      - {src: h2, dst: h4, pps: 30,  src_port: 5202, dst_port: 6202}   # c1,c2
+      - {src: h5, dst: h3, pps: 100, src_port: 5203, dst_port: 6203}   # c4
+      - {src: h1, dst: h5, pps: 150, src_port: 5204, dst_port: 6204}   # c3
+
+  # ------------------------------------------------------------ layer C: bursty ON/OFF
+  # ON/OFF sources with heavy-tailed ON durations.
+  #
+  # Pareto is NOT chosen because it "sounds realistic". The reason is specific: the
+  # superposition of many ON/OFF sources whose ON periods are heavy-tailed produces
+  # long-range-dependent aggregate traffic (Willinger et al.), and that is the
+  # mechanism by which burstiness survives aggregation instead of averaging away.
+  #
+  # With only 3 sources and a 1800 s window this construction will NOT produce
+  # textbook self-similarity, and no such claim is made. alpha = 1.4 sits in the
+  # (1, 2) range where the mean is finite but the variance is not, which is what
+  # gives clustered bursts of widely varying length. Whether that actually appears
+  # at this scale is measured, not assumed -- see analysis/workload_summary.json.
+  burst:
+    enabled: true
+    apply_diurnal: true
+    payload_bytes: 1400
+    on_duration:
+      dist: pareto
+      alpha: 1.4
+      scale_s: 3.0               # x_m; mean ON = alpha*x_m/(alpha-1) = 10.5 s
+      max_s: 120.0               # truncated: an untruncated Pareto can emit a single
+                                 # ON period longer than the run
+    off_duration:
+      dist: exponential
+      mean_s: 14.0
+    # Spread across THREE distinct link subsets so the bursts are not a single
+    # common-mode signal. c1/c2 are structurally identical under primary_r2 (every
+    # flow crossing one crosses the other), so the only way to get differently
+    # composed series is to load c3 and c4 from different sources.
+    sources:
+      - {src: h1, dst: h3, on_pps: 150, src_port: 5211, dst_port: 6211}   # c1,c2
+      - {src: h2, dst: h4, on_pps: 120, src_port: 5212, dst_port: 6212}   # c1,c2
+      - {src: h5, dst: h3, on_pps: 150, src_port: 5213, dst_port: 6213}   # c4
+      - {src: h1, dst: h5, on_pps: 250, src_port: 5214, dst_port: 6214}   # c3
+      - {src: h5, dst: h4, on_pps: 100, src_port: 5215, dst_port: 6215}   # c4
+
+  # ------------------------------------------------------------ layer F: controlled UDP
+  # A known-demand anchor retained on purpose. UDP is open-loop, so this flow's
+  # offered load is exactly what goes on the wire -- it keeps one component of the
+  # workload arithmetically checkable even while everything else varies.
+  udp_controlled:
+    enabled: true
+    apply_diurnal: true
+    flows:
+      - {src: h1, dst: h4, pps: 200, payload_bytes: 1000, src_port: 5221, dst_port: 6221}  # c1,c2
+      - {src: h1, dst: h5, pps: 250, payload_bytes: 1000, src_port: 5222, dst_port: 6222}  # c3
+      - {src: h5, dst: h4, pps: 110, payload_bytes: 1000, src_port: 5223, dst_port: 6223}  # c4
+
+  # ------------------------------------------------------------ layer D: short TCP
+  # Poisson arrivals, lognormal transfer sizes. Lognormal because measured web object
+  # sizes are approximately lognormal over the body of the distribution; the tail is
+  # often heavier, and this is a known simplification rather than an oversight.
+  #
+  # Each transfer is a real TCP connection: SYN, data, FIN, ACKs, and retransmission
+  # if the network drops anything. That is the point -- it puts closed-loop behaviour
+  # into the telemetry, so the measured rate is an outcome rather than an input.
+  short_tcp:
+    enabled: true
+    arrival:
+      dist: poisson
+      rate_per_s: 2.5            # ~4500 connections over 1800 s
+    size_bytes:
+      dist: lognormal
+      median: 60000              # 60 kB median object
+      sigma: 1.3                 # heavy-ish body; p99 around 1.5 MB
+      min: 2000
+      max: 4000000               # truncated so one draw cannot dominate the run
+    pairs:
+      - {src: h1, dst: h3, weight: 3}    # c1,c2
+      - {src: h2, dst: h4, weight: 2}    # c1,c2
+      - {src: h5, dst: h3, weight: 3}    # c4
+      - {src: h1, dst: h5, weight: 3}    # c3
+    server_port_base: 7000       # one listening port per pair index
+
+  # ------------------------------------------------------------ layer E: long TCP
+  # Few, persistent, and APPLICATION-PACED rather than greedy.
+  #
+  # An unpaced bulk TCP flow will take all spare capacity on c1/c2 and sit there,
+  # which would pin utilization near 100 percent, destroy the middle regime this
+  # workload is for, and make the pilot artifact enormous. Pacing each flow at a
+  # target rate keeps them persistent and still closed-loop: when the diurnal peak
+  # and a burst coincide they will not achieve their target, and TCP's response to
+  # that is exactly the behaviour worth capturing.
+  long_tcp:
+    enabled: true
+    flows:
+      - {src: h1, dst: h3, target_mbps: 2.0, server_port: 7101}   # c1,c2
+      - {src: h2, dst: h4, target_mbps: 1.5, server_port: 7102}   # c1,c2
+      - {src: h1, dst: h5, target_mbps: 2.5, server_port: 7103}   # c3
+      - {src: h5, dst: h3, target_mbps: 0.8, server_port: 7104}   # c4 (10 Mbps link)
+    start_jitter_s: [0, 20]      # seeded, so they do not all start on the same tick
+
+# ---------------------------------------------------------------- layer G: probes
+# Unchanged from Stage 2, and deliberately low rate. At 1 Hz and ~98 wire bytes a
+# probe is ~784 bps against a 20 Mbps link: measurable, negligible, and separated
+# from workload traffic throughout the derivation.
+probes:
+  enabled: true
+  interval_s: 1.0
+  paths:
+    - {src: h1, dst: h3}
+    - {src: h5, dst: h3}
+
+# ---------------------------------------------------------------- controlled event
+# ONE workload-level intervention. Topology, routing, capacities and delays are all
+# fixed; observability is complete. This isolates a demand change from the structural
+# change Run 2 already covered, and the two are deliberately not combined.
+events:
+  enabled: true
+  schedule:
+    - at_s: 903.5                # mid-window, off a 10 s bin boundary on purpose
+      action: workload_intensity_change
+      scale: 1.6
+      layers: [background, burst, udp_controlled]
+      affected_links: [c1, c2, c3, c4]
+      expected_effect: >-
+        Offered demand on the open-loop layers rises by 1.6x. Utilization on c1, c2
+        and c4 should step up; the TCP layers are expected to yield some throughput
+        as queueing increases, so total link load should rise by less than 1.6x.
+        This is a prediction, not a measurement.
+
+capture:
+  enabled: true
+  snaplen: 96
+  buffer_kb: 16384               # higher than Stage 2: more flows, more packets
+  interfaces: all
+
+telemetry:
+  counter_interval_s: 0.1
+  host_metrics_interval_s: 1.0
+
+measurement:
+  quiet_period_s: 2.0            # longer than Stage 2's 1 s: TCP needs time to drain
+
+validation:
+  # UNCHANGED from Stage 2. Not loosened for a harder workload.
+  max_capture_drop_pct: 0.1
+  max_cpu_percent: 90.0
+  min_counter_samples: 100
+  # Workload-specific expectations. These bound the APPARATUS, not the traffic:
+  # the workload's statistics are measured and reported, never asserted.
+  workload:
+    min_short_tcp_completed_frac: 0.95   # most scheduled transfers should finish
+    max_udp_loss_pct: 1.0                # open-loop layers should not be dropping
+                                         # much; if they are, the link is saturated
+                                         # and that is a finding, not a pass/fail
+    require_all_layers_started: true

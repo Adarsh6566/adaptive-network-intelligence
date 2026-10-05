@@ -1,0 +1,46 @@
+# Workload shakeout -- 2 minutes. Machinery only, NOT statistics.
+#
+# Its job is to answer: do all 23 processes start, do the senders follow the schedule,
+# do the TCP servers accept, does the intensity change get logged, does the derivation
+# classify TCP by port, and is teardown clean. Two minutes cannot characterise
+# autocorrelation or burst-length distributions, and no statistical claim is made from
+# it -- that is what the pilot is for.
+#
+# The diurnal period is compressed to 30 s here so the shakeout exercises the
+# multiplier's full range instead of sampling one slice of a 600 s cycle.
+
+extends: workload_v1.yaml
+
+run:
+  id_prefix: s3shakeout_workload_v1
+  warmup_s: 20
+  duration_s: 100
+
+workload:
+  diurnal:
+    enabled: true
+    period_s: 30
+    phase_offset_s: 7
+    mean: 1.00
+    amplitude: 0.45
+    harmonic2_amplitude: 0.12
+    harmonic2_phase: 1.1
+    noise_sigma: 0.06
+    clamp: [0.35, 1.75]
+  short_tcp:
+    arrival:
+      dist: poisson
+      rate_per_s: 2.5
+  long_tcp:
+    start_jitter_s: [0, 3]       # the full run is 120 s; a 20 s jitter would leave a
+                                 # long flow barely started by the time it ends
+
+events:
+  enabled: true
+  schedule:
+    - at_s: 53.5                 # mid-window, off a 10 s bin boundary
+      action: workload_intensity_change
+      scale: 1.6
+      layers: [background, burst, udp_controlled]
+      affected_links: [c1, c2, c3, c4]
+      expected_effect: "open-loop demand x1.6 from this instant; TCP expected to yield"

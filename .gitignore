@@ -73,6 +73,49 @@
 # later stage consumes.
 !/experiments/runs/*/derived/**
 
+# ---------------------------------------------------------------------------
+# Added 2026-10-05. The rules above predate the Stage 3 workload runs, so four
+# kinds of record that a cloned repository actually needs were being excluded by
+# the catch-all. Each is small and each is an INPUT to something, not bulk output.
+# ---------------------------------------------------------------------------
+
+# The intended-demand record. This is the authoritative statement of what the
+# workload was ASKED to do -- per stream, per second -- and it is what every
+# measured rate is compared against. analyze_workload.py and validate_workload.py
+# both read it, so without it a clone cannot reproduce a single Stage 3 number.
+# ~490 KB per workload run, against 3.1 GB of captures for the same run.
+!/experiments/runs/*/raw/workload_schedule.json
+!/experiments/runs/*/raw/workload_intended.json
+
+# Measured workload characteristics: the utilization, autocorrelation, seasonality
+# and cross-link numbers that docs/stage3/ cites by value.
+!/experiments/runs/*/analysis/**
+
+# Companion to manifest.sha256. Carries the canonical-JSON content digest and,
+# importantly, the note that NEITHER digest covers raw/ or derived/ -- so the
+# scope of the integrity claim travels with the artifact instead of living only
+# in a changelog entry.
+!/experiments/runs/*/manifest_digest.json
+
+# Why a preserved run is unusable. A run kept as evidence without the explanation
+# is just a trap for whoever finds it next.
+!/experiments/runs/*/INVALID.md
+
+# ---------------------------------------------------------------------------
+# One deliberate exception, stated rather than silently applied.
+#
+# s3pilot_workload_v1_20261005T064335Z was invalidated by a host suspend: realtime
+# stepped +7412.807 s mid-run, so its derived table holds 922 bins per direction
+# instead of 181, 740 of them phantom empties. Its RECORD is kept -- manifest,
+# validation (28 PASS / 2 FAIL), events, measurement window, INVALID.md -- because
+# that record is the evidence that the clock check works.
+#
+# Its DERIVED TELEMETRY is not kept. It is 1.9 MB of known-corrupt time series
+# sitting in a tree where every other link_telemetry_*.csv is valid data, and it
+# is reproducible from raw/ by anyone who wants it. Shipping it would mean a
+# future reader could load a corrupt dataset that looks exactly like a good one.
+/experiments/runs/s3pilot_workload_v1_20261005T064335Z/derived/
+
 # Explicitly excluded even though the rules above could be read as ambiguous:
 # bulk telemetry and scratch.
 /experiments/runs/*/raw/pcap/

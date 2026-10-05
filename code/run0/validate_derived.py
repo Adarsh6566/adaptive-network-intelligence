@@ -197,14 +197,22 @@ def run1_checks(r: Result, run_dir: Path, delta: float):
     per_dir = {}
     for x in rows:
         per_dir.setdefault((x["link_id"], x["direction"]), []).append(x)
-    partial_ok = all(
-        [int(v["bin_complete"]) for v in sorted(vs, key=lambda y: int(y["bin_index"]))]
-        == [1] * (len(vs) - 1) + [0]
-        for vs in per_dir.values())
-    r.add("exactly one incomplete bin per direction, and it is the last",
+    # AT MOST one incomplete bin, and if there is one it is the last. The earlier
+    # form asserted EXACTLY one and would have failed a window that happened to be an
+    # exact multiple of the aggregation interval -- correct data rejected for being
+    # tidy. Still no weaker about what matters: an incomplete bin anywhere other than
+    # the end, or more than one, remains a failure.
+    def _flags(vs):
+        return [int(v["bin_complete"])
+                for v in sorted(vs, key=lambda y: int(y["bin_index"]))]
+
+    partial_ok = all(f[:-1] == [1] * (len(f) - 1) and f[-1] in (0, 1)
+                     for f in (_flags(vs) for vs in per_dir.values()))
+    n_partial = sorted({sum(1 for x in _flags(vs) if not x) for vs in per_dir.values()})
+    r.add("at most one incomplete bin per direction, and only as the last bin",
           partial_ok,
-          f"{len(next(iter(per_dir.values())))} bins per direction; the window is not "
-          f"an exact multiple of the aggregation interval")
+          f"{len(next(iter(per_dir.values())))} bins per direction, "
+          f"{n_partial} incomplete per direction")
 
     link_exp = cfg["link_expectations"]
     tol = float((cfg.get("validation") or {}).get("link_rate_tolerance_pct", 2.0))

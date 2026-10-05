@@ -406,7 +406,7 @@ run1_diamond_20260929T062930Z/
                                  interval, window, direction rule, unresolved links
 ```
 
-`raw/` is written once and never touched again. `derived/` is a pure function of `raw/` plus a stated configuration, so it can always be deleted and rebuilt — and rebuilding produces a byte-identical CSV.
+`raw/` is written once and never touched again. `derived/` is a pure function of `raw/` plus a stated configuration, so it can always be deleted and rebuilt — and rebuilding produces a byte-identical CSV. That is a tested property, not an aspiration: the 2026-10-05 apparatus audit re-derived all 12 runs that have a derived table and got **26 of 26 CSVs byte-identical**.
 
 ---
 
@@ -431,6 +431,12 @@ run1_diamond_20260929T062930Z/
 | 15 | A realtime clock step silently corrupts a run | **CLOSED** — a host suspend produced a 10,016 s window holding 303 s of traffic and **every check passed**. Both clocks now recorded with `clock_skew_s`, detected two redundant ways |
 | 16 | Phase origin was a proxy for traffic start, not traffic itself | **CLOSED** — under 37.5% host CPU the generators started 2.77 s late and warm-up was short by exactly that. Now anchored to observed `tx_packets` |
 | 17 | PCAP/counter skew at a link-state change does not cancel | **OPEN, characterised** — ~15 packets concentrated in the transition bin, 0.0067%, well inside the gate. Different regime from steady-state skew |
+| 18 | Long-TCP start jitter shortened the flow instead of delaying it | **CLOSED** (2026-10-05) — flows stopped 14.6–21.9 s early, depressing the pilot's last two complete bins to 0.456–0.674× the same diurnal phase one period earlier. Delay now slept; verified in a shakeout |
+| 19 | RTT samples carried the parse-time wall clock | **CLOSED** (2026-10-05) — 3,604 pilot rows shared 2 wall timestamps, both after the window closed. Reconstructed from a probe-start anchor; 204/204 now in-window |
+| 20 | UDP fidelity measured against a fractional packet count | **CLOSED** (2026-10-05) — produced fidelity 1.000096 and spurious shortfalls. Measured against the quantised target; shakeout now exactly 1.0 on all 12 streams |
+| 21 | Workload runs were validated without a PCAP↔counter cross-check | **CLOSED** (2026-10-05) — added at the unchanged 0.5% bar. Pilot worst **0.0080%** across 8 loaded directions |
+| 22 | `manifest.sha256` was not the checksum of `manifest.yaml` | **CLOSED** (2026-10-05) — `sha256sum -c` failed in every run directory. Now a real file checksum; configuration digest moved to `manifest_digest.json` |
+| 23 | No artifact checksum manifest exists | **OPEN** — `manifest.sha256` and `manifest_digest.json` both cover the resolved manifest only. Nothing detects a modified pcap or telemetry CSV. Stated in `manifest_digest.json` rather than left implied |
 
 ---
 
@@ -482,7 +488,9 @@ code --remote wsl+Ubuntu /home/bits/ani
 
 `.vscode/` pins the interpreter to `/usr/bin/python3` and adds `/usr/lib/python3/dist-packages` to the analysis path, because **Mininet is installed system-wide via apt and not in a venv** — creating one without `--system-site-packages` breaks every import. Search excludes the captures and counter CSVs but deliberately keeps `manifest.yaml`, `env.json` and `validation.txt` searchable, since cross-run grep over those is how runs get compared. `tasks.json` holds the run commands; the default build task is the cheap topology check, not a full run.
 
-Version control: commits are made by **Linux git inside WSL**, pushes by **Windows git** over the UNC path, because WSL has no outbound TCP. `.gitattributes` marks `experiments/runs/**` as `-text`: the artifact CSVs are written by Python's `csv` module with CRLF per RFC 4180, and normalising them would make a clone differ byte-for-byte from the run that produced it, silently invalidating `manifest.sha256`.
+Version control: commits are made by **Linux git inside WSL**, pushes by **Windows git** over the UNC path, because WSL has no outbound TCP. `.gitattributes` marks `experiments/runs/**` as `-text`: the artifact CSVs are written by Python's `csv` module with CRLF per RFC 4180, and normalising them would make a clone differ byte-for-byte from the run that produced it.
+
+Note what that does **not** rely on. `manifest.sha256` covers the resolved manifest only; **no artifact checksum manifest is written**, so neither digest can detect a modified pcap or telemetry CSV. An earlier version of this section claimed EOL normalisation would "silently invalidate `manifest.sha256`" — it would not have, because nothing was watching the artifacts. That makes `-text` more important, not less. Since 2026-10-05 `manifest.sha256` is the real `sha256sum` of `manifest.yaml` and verifies with standard tools; the configuration-identity digest moved to `manifest_digest.json`, which states its own scope.
 
 ```bash
 git -C '\\wsl.localhost\Ubuntu\home\bits\ani' push

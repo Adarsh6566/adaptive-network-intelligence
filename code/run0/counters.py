@@ -11,7 +11,14 @@ Differencing, wrap handling and rate computation are deliberately NOT done here:
 Stage 2 Part C models missed polls over the cumulative series, and a missed poll must
 corrupt two intervals exactly as it does with real SNMP.
 
-The recorded timestamp is the ACTUAL read time, never a nominal k * 0.1 s.
+The recorded timestamp is a MEASURED instant, never a nominal k * 0.1 s. It is read
+once per sampling tick, immediately before that tick's /proc reads, so every interface
+in one sample_index shares it; for the second and later namespaces the true read
+happens some tens of microseconds later. That is deliberate rather than overlooked --
+a shared per-tick timestamp is what makes the cadence checks in validate_run1.py and
+validate_workload.py meaningful (they difference the DISTINCT t_run_s values), and the
+within-tick spread is three orders of magnitude below the 100 ms interval. What the
+timestamp is NOT is per-interface-exact.
 """
 
 import threading
