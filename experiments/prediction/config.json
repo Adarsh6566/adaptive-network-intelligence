@@ -1,0 +1,410 @@
+{
+  "stage": "3B",
+  "checkpoint": "B",
+  "created_utc": "2026-10-05T11:16:11.798500+00:00",
+  "objective": "determine whether temporal structure or cross-link history gives a reproducible improvement over persistence for one-step-ahead 10 s link-utilization forecasting",
+  "canonical_run_id": "s3pilot_workload_v1_20261005T092544Z",
+  "canonical_run_dir": "/home/bits/ani/experiments/runs/s3pilot_workload_v1_20261005T092544Z",
+  "target_column": "pcap_utilization_total",
+  "horizon_bins": 1,
+  "split": {
+    "label": "primary",
+    "n_bins": 180,
+    "train": [
+      0,
+      108
+    ],
+    "val": [
+      108,
+      144
+    ],
+    "test": [
+      144,
+      180
+    ],
+    "train_bins": 108,
+    "val_bins": 36,
+    "test_bins": 36,
+    "fractions": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "convention": "half-open [start, end) on bin_index; no bin is shared"
+  },
+  "regime_masks": {
+    "event_affected": [
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93
+    ],
+    "event_bin": 90,
+    "guard_bins": 3,
+    "pre_event": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "post_event": [
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
+    ],
+    "note": "the bin containing the event instant is itself part pre- and part post-event, so it is excluded from both regimes"
+  },
+  "n_stable_bins": 173,
+  "event": {
+    "event_type": "workload_intensity_change",
+    "scheduled_offset_s": 903.5,
+    "actual_offset_s": 903.500312,
+    "firing_error_ms": 0.261,
+    "scale": 1.6,
+    "layers": [
+      "background",
+      "burst",
+      "udp_controlled"
+    ],
+    "bin_index": 90
+  },
+  "evaluation_populations": {
+    "headline_loaded": [
+      "c1 R1->R2",
+      "c3 R1->R3",
+      "c4 R3->R4"
+    ],
+    "structural_duplicate": [
+      "c2 R2->R4"
+    ],
+    "reverse": [
+      "c1 R2->R1",
+      "c2 R4->R2",
+      "c3 R3->R1",
+      "c4 R4->R3"
+    ],
+    "idle": [
+      "c5 R1->R5",
+      "c5 R5->R1",
+      "c6 R4->R5",
+      "c6 R5->R4"
+    ]
+  },
+  "population_policy": "headline aggregates cover the three loaded links with distinct demand compositions; c2 is a structural duplicate of c1 and is reported apart; reverse and idle directions are secondary diagnostics",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "available": {
+      "PyYAML": "6.0.3"
+    },
+    "absent": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "scikit-learn",
+      "statsmodels",
+      "matplotlib",
+      "lightgbm",
+      "xgboost",
+      "torch"
+    ],
+    "constraint": "stdlib only, by decision and by necessity: WSL has no outbound TCP on this host. Ridge uses a hand-written Cholesky solve on the ridge normal equations, AR(p) uses Gaussian elimination with partial pivoting, and plots are hand-written SVG. No attempt is made to reimplement sklearn or statsmodels beyond these models."
+  },
+  "determinism": {
+    "models": "all deterministic; no RNG in fitting or prediction",
+    "stochastic_component": "moving-block bootstrap in compare.py only",
+    "bootstrap": {
+      "seed": 20261003,
+      "block_len": 6,
+      "n_resamples": 2000
+    },
+    "seeds_note": "repeated seeds are unnecessary for the models because they are deterministic; the bootstrap seed is fixed and recorded so its interval is reproducible"
+  },
+  "statistical_policy": "no sign or t test is reported: one-step errors on a series with lag-1 autocorrelation of 0.73-0.78 are not independent, so a nominal p-value would overstate the evidence. Effect size, win counts and a moving-block bootstrap interval are reported instead.",
+  "git": {
+    "commit": "485395bfbfbba9873096290d4f0fdd752b460670",
+    "commit_short": "485395b",
+    "subject": "artifacts: track topology verification records",
+    "note": "Stage 3 corrections are uncommitted; code hashes pin what ran"
+  },
+  "code_sha256_16": {
+    "baselines.py": "c9a754cf7d137b73",
+    "checkpoint_a.py": "2885bfe1b706dd13",
+    "checkpoint_b.py": "ba9c8a0a3f9e284a",
+    "compare.py": "84afd8bf3b3f530f",
+    "crosslink.py": "ec5fff6625246c2e",
+    "dataset.py": "ce7bd6aea8b9fb60",
+    "features.py": "b736c97604bc83f2",
+    "linalg.py": "ffc1ec1889742a60",
+    "metrics.py": "0eb1375b14618568",
+    "models.py": "e55d1ad9294bfab7",
+    "plots_b.py": "03cbcef45fea5cbf",
+    "scaling.py": "71780cc519f13a78",
+    "splits.py": "fa81cdd439008530",
+    "svgplot.py": "35ab9b14d7b0cd39",
+    "test_prediction.py": "e9b0938ae62e036e"
+  },
+  "tests": {
+    "total": 35,
+    "passed": 35
+  },
+  "macro_results_test": {
+    "persistence": {
+      "macro_mae": 0.0814271974074074,
+      "macro_rmse": 0.10519307509150062,
+      "macro_skill": 0.0,
+      "links_improved": 0,
+      "per_link_mae": {
+        "c1 R1->R2": 0.07213763444444443,
+        "c3 R1->R3": 0.06815121333333334,
+        "c4 R3->R4": 0.10399274444444445
+      }
+    },
+    "seasonal_naive_60": {
+      "macro_mae": 0.11639695740740741,
+      "macro_rmse": 0.14610463717317793,
+      "macro_skill": -0.4379537805515035,
+      "links_improved": 0,
+      "per_link_mae": {
+        "c1 R1->R2": 0.09513627666666666,
+        "c3 R1->R3": 0.10915968888888888,
+        "c4 R3->R4": 0.14489490666666666
+      }
+    },
+    "window_mean_6": {
+      "macro_mae": 0.09140885685185185,
+      "macro_rmse": 0.11507825915462377,
+      "macro_skill": -0.13377305648556373,
+      "links_improved": 1,
+      "per_link_mae": {
+        "c1 R1->R2": 0.0693339587037037,
+        "c3 R1->R3": 0.09292223296296297,
+        "c4 R3->R4": 0.11197037888888889
+      }
+    },
+    "ewma": {
+      "macro_mae": 0.08383482277796123,
+      "macro_rmse": 0.10609974911841898,
+      "macro_skill": -0.039189616004572395,
+      "links_improved": 2,
+      "per_link_mae": {
+        "c1 R1->R2": 0.06611056083724749,
+        "c3 R1->R3": 0.08272573572224667,
+        "c4 R3->R4": 0.10266817177438953
+      }
+    },
+    "ar_ols": {
+      "macro_mae": 0.0876688200415537,
+      "macro_rmse": 0.10872831787063479,
+      "macro_skill": -0.08673665238112967,
+      "links_improved": 1,
+      "per_link_mae": {
+        "c1 R1->R2": 0.06692206740970962,
+        "c3 R1->R3": 0.0883793391926601,
+        "c4 R3->R4": 0.10770505352229143
+      }
+    },
+    "ridge_short": {
+      "macro_mae": 0.08029444861633311,
+      "macro_rmse": 0.10369288441707208,
+      "macro_skill": 0.009553644853401173,
+      "links_improved": 2,
+      "per_link_mae": {
+        "c1 R1->R2": 0.064180596004583,
+        "c3 R1->R3": 0.07562670445120462,
+        "c4 R3->R4": 0.10107604539321174
+      }
+    },
+    "ridge_full": {
+      "macro_mae": 0.08916075051999799,
+      "macro_rmse": 0.10831028358102712,
+      "macro_skill": -0.12438940373016356,
+      "links_improved": 2,
+      "per_link_mae": {
+        "c1 R1->R2": 0.06312824865738842,
+        "c3 R1->R3": 0.10539046366845745,
+        "c4 R3->R4": 0.09896353923414808
+      }
+    },
+    "ridge_cross_short": {
+      "macro_mae": 0.08576633940362881,
+      "macro_rmse": 0.1081716218807372,
+      "macro_skill": -0.07369756854997032,
+      "links_improved": 2,
+      "per_link_mae": {
+        "c1 R1->R2": 0.06730765569772235,
+        "c3 R1->R3": 0.09117307813823194,
+        "c4 R3->R4": 0.09881828437493215
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+
+======================================================================================
+SECTION 22 - PIPELINE TESTS (run before any result is reported)
+======================================================================================
+  [PASS] dataset loads with no missing target cells                            12 series x 180 complete bins; loader raises rather than imputing or dropping
+  [PASS] no NaN / None in any series                                           0 found
+  [PASS] utilization values are in a physically sensible range                 0 outside [0, 2]
+  [PASS] bin start times advance by exactly the aggregation interval           0 irregular steps
+  [PASS] split boundaries are ordered and non-overlapping                      train [0,107] val [108,143] test [144,179]
+  [PASS] split covers every bin exactly once                                   108+36+36 = 180 of 180
+  [PASS] split is chronological, not shuffled                                  each part is a contiguous increasing range
+  [PASS] out-of-order boundaries are rejected                                  Split(n, train_end=100, val_end=90) raises
+  [PASS] [short] every feature index is <= b - horizon                         167 rows, max index used is always <= b-1; 0 violations
+  [PASS] [full] every feature index is <= b - horizon                          120 rows, max index used is always <= b-1; 0 violations
+  [PASS] features are unchanged when all future values are corrupted           7 rows re-built against a series with u(j>=b) = -999; 0 differed
+  [PASS] target is exactly u(b), the value one horizon ahead of the origin     120 rows checked
+  [PASS] on a ramp u(i)=i, lag1 equals b-1 for every row                       120 rows; 0 wrong
+  [PASS] on a ramp, seasonal feature equals b-60 for every row                 0 wrong
+  [PASS] seasonal lag is derived from the configured period                    600.0 s / 10 s = 60 bins
+  [PASS] seasonal-naive reads u(b - seasonal_lag), not u(b - lag - 1)          checked on a ramp: yhat(b) == b-60 for all 120 rows; an off-by-one would give b-61
+  [PASS] the off-by-one seasonal definition is measurably different            u(b-60) vs u(b-61) differ by exactly 1.0 on a ramp
+  [PASS] persistence prediction equals the previous observed value exactly     120 predictions, identity holds on every one
+  [PASS] persistence equals the lag1 feature column                            the model and the feature agree, so skill scores are self-consistent
+  [PASS] persistence on a ramp has MAE exactly 1.0                             a known-answer check on the metric and the predictor together
+  [PASS] prediction index aligns with target index, one-to-one and in order    120 rows, strictly increasing, no duplicates
+  [PASS] target bin index maps to the expected wall-clock bin start            bin_start_epoch[b] - bin_start_epoch[0] == b * delta for every target
+  [PASS] restrict() partitions rows without overlap or reordering              train 48 + val 36 + test 36 = 120 of 120 usable rows
+  [PASS] no usable row is dropped by the partition                             0 lost
+  [PASS] scaler parameters depend on the rows it was fitted on                 sanity check: adding junk rows does change a refit
+  [PASS] scaler fitted on training rows ignores validation and test rows       fitted on 48 training rows out of 120 usable; refitting on the same rows reproduces the parameters exactly
+  [PASS] transform applies training parameters to validation rows unchanged    validation rows are scaled, never used to compute the scale
+  [PASS] MAE/RMSE on a perfect forecast are exactly 0                          
+  [PASS] skill of a model identical to the reference is exactly 0              
+  [PASS] metrics return None rather than a number when undefined               empty window, zero-variance denominator, constant training series
+  [PASS] MASE of 1.0 is reproduced on a known-answer case                      errors of 1.0 against an in-sample mean abs diff of 1.0
+  [PASS] event bin is located from the recorded firing time                    actual offset 903.500312 s -> bin 90
+  [PASS] regime masks are disjoint and cover every bin                         173 stable + 7 event-affected = 180
+  [PASS] the event's position relative to the split is recorded, not assumed   event bin 90 is in train; test holds 0 pre-event bins and 0 event-affected bins
+  [PASS] the test range is a single regime                                     test lies wholly after the event guard, so headline test metrics are measured inside the post-event steady state
+======================================================================================
+TESTS: PASS (35/35)
+======================================================================================
+
+======================================================================================
+1. DATASET
+======================================================================================
+  source run        : s3pilot_workload_v1_20261005T092544Z
+  target column     : pcap_utilization_total
+  bin width         : 10 s
+  complete bins     : 180  (1800 s of measured time)
+  incomplete dropped: 12 rows (the final short bin of each series)
+  directed series   : 12
+  clock skew        : -7e-06 s
+  master seed       : 20261003
+
+  series         class    role             mean        sd       min       max     E|du|
+  c1 R1->R2      loaded   primary       0.46053   0.12294   0.24926   0.77184   0.06265
+  c1 R2->R1      reverse  primary       0.00646   0.00094   0.00510   0.01035   0.00090
+  c2 R2->R4      loaded   primary       0.46052   0.12294   0.24930   0.77160   0.06264
+  c2 R4->R2      reverse  primary       0.00646   0.00094   0.00510   0.01034   0.00090
+  c3 R1->R3      loaded   secondary     0.41604   0.13484   0.19817   0.77900   0.06766
+  c3 R3->R1      reverse  secondary     0.00388   0.00068   0.00252   0.00678   0.00063
+  c4 R3->R4      loaded   bottleneck    0.46994   0.18139   0.18700   0.95232   0.10072
+  c4 R4->R3      reverse  bottleneck    0.00472   0.00120   0.00274   0.00990   0.00124
+  c5 R1->R5      idle     tertiary      0.00000   0.00000   0.00000   0.00000   0.00000
+  c5 R5->R1      idle     tertiary      0.00000   0.00000   0.00000   0.00000   0.00000
+  c6 R4->R5      idle     tertiary      0.00000   0.00000   0.00000   0.00000   0.00000
+  c6 R5->R4      idle     tertiary      0.00000   0.00000   0.00000   0.00000   0.00000
+
+  idle     (4): c5 R1->R5, c5 R5->R1, c6 R4->R5, c6 R5->R4
+  loaded   (4): c1 R1->R2, c2 R2->R4, c3 R1->R3, c4 R3->R4
+  reverse  (4): c1 R2->R1, c2 R4->R2, c3 R3->R1, c4 R4->R3
+
+  4 of 12 series carry forwarded workload; 4 carry acknowledgements
+  and probe replies only; 4 are effectively idle.
+    c5 R1->R5      zero in 177/180 bins, max 2.8e-06, 2 distinct values
+    c5 R5->R1      zero in 177/180 bins, max 2.8e-06, 2 distinct values
+    c6 R4->R5      zero in 177/180 bins, max 2.8e-06, 2 distinct values
+    c6 R5->R4      zero in 177/180 bins, max 2.8e-06, 2 distinct values
+  No traffic is routed over c5/c6 under primary_r2 and the link-identification
+  sweep runs before the window opens, so what remains is a few stray frames.
+  Any predictor is near-perfect on them, so they are reported but excluded
+  from headline aggregates -- a 12-series mean would be set by the 8 series
+  that are nearly or entirely trivial, not by the 4 that carry load.
+  c1 and c2 are the two hops of ONE path, so they are structurally identical
+  rather than independent evidence (measured r = 1.0000).
+
+======================================================================================
+2. CHRONOLOGICAL SPLIT
+======================================================================================
+  train [  0, 108)  108 bins      0- 1080 s  frac 0.6
+  val   [108, 144)   36 bins   1080- 1440 s  frac 0.2
+  test  [144, 180)   36 bins   1440- 1800 s  frac 0.2
+  convention: half-open [start, end) on bin_index; no bin is shared
+
+  intensity event   : scale 1.6 on ['background', 'burst', 'udp_controlled']
+                      scheduled +903.5 s, actual +903.500312 s (firing error 0.261 ms)
+  event bin         : 90  -> falls in the TRAIN period
+  regime guard      : +/-3 bins -> event_affected = [87, 88, 89, 90, 91, 92, 93]
+  stable bins       : 173 of 180
+  test pre-event bins          : 0
+  test event-affected bins     : 0
+  test is a single regime      : True
+
+  DECLARED SCOPE: full-workload forecasting, not stable-regime-only.
+  Stable-regime-only is arithmetically impossible here with a seasonal
+  feature: pre-event is bins 0..89 (90 bins),
+  60% of that is 54 bins, and a 60-bin seasonal lag
+  leaves 0 usable training rows.
+  The consolation is real though: with this split the event sits in TRAIN
+  and the test range lies wholly after it, so the headline test metrics are
+  measured inside one regime -- the post-event steady state.
+
+======================================================================================
+3. FEATURE SETS
+======================================================================================
+  [short] 8 columns, max lag 13 bins, first usable target bin 13
+        columns: lag1, lag2, lag3, lag4, lag7, lag13, roll_mean_6, roll_sd_6
+        usable rows: 167 total -> train 95, val 36, test 36
+  [full] 14 columns, max lag 60 bins, first usable target bin 60
+        columns: lag1, lag2, lag3, lag4, lag7, lag13, lag31, roll_mean_6, roll_sd_6, roll_mean_30, roll_sd_30, seasonal_lag60, cycle_sin, cycle_cos
+        usable rows: 120 total -> train 48, val 36, test 36
+
+  The seasonal lag is 60 bins, from the CONFIGURED 600 s period.
+  Measured blind periods differ per link (c1/c2/c4 590 s, c3 560 s) and are
+  estimated from the very series being predicted; using them would make the
+  feature definition a function of the target. Recorded, not chased.
+
+======================================================================================
+4. UNTRAINED BASELINES ON c4 R3->R4 (horizon 1 bin = 10 s)
+======================================================================================
+  window              n model                   MAE       RMSE       bias  nRMSE_sd    MASE1    skill
+  train              48 persistence      0.093161 0.117139 -0.006768    0.5847   1.0710   0.0000
+  train              48 seasonal_naive60 0.174257 0.233958 -0.107961    1.1678   2.0032  -0.8705
+  train              48 drift            0.151684 0.185837 -0.002462    0.9276   1.7437  -0.6282
+  train              48 window_mean6     0.099842 0.121122 -0.019026    0.6046   1.1478  -0.0717
+
+  val                36 persistence      0.138266 0.173151 0.013670    0.9916   1.5895   0.0000
+  val                36 seasonal_naive60 0.178257 0.228348 -0.137851    1.3078   2.0492  -0.2892
+  val                36 drift            0.244240 0.296488 0.000817    1.6980   2.8077  -0.7665
+  val                36 window_mean6     0.115085 0.139843 0.039695    0.8009   1.3230   0.1677
+
+  test               36 persistence      0.103993 0.135038 -0.003669    0.7523   1.1955   0.0000
+  test               36 seasonal_naive60 0.144895 0.179125 0.068986    0.9979   1.6657  -0.3933
+  test               36 drift            0.175261 0.227396 0.002835    1.2668   2.0147  -0.6853
+  test               36 window_mean6     0.111970 0.134032 -0.019555    0.7467   1.2872  -0.0767
+
+  stable(all)       113 persistence      0.111790 0.143407 0.002785    0.7538   1.2851   0.0000
+  stable(all)       113 seasonal_naive60 0.171358 0.221605 -0.062188    1.1648   1.9699  -0.5329
+  stable(all)       113 drift            0.191460 0.241186 0.001979    1.2677   2.2010  -0.7127
+  stable(all)       113 window_mean6     0.108586 0.131211 0.003470    0.6897   1.2483   0.0287
+
+  event_affected      7 persistence      0.080111 0.100368 -0.039928    0.8465   0.9209   0.0000
+  event_affected      7 seasonal_naive60 0.090625 0.125509 -0.090579    1.0585   1.0418  -0.1312
+  event_affected      7 drift            0.106837 0.125659 -0.030043    1.0598   1.2282  -0.3336
+  event_affected      7 window_mean6     0.099459 0.125072 -0.082905    1.0548   1.1433  -0.2415
+
+  PAIRED on the test window (persistence = A, seasonal naive = B):
+    n                            36
+    mean_abs_err_a               0.10399274444444445
+    mean_abs_err_b               0.14489490666666666
+    mean_paired_diff_a_minus_b   -0.040902162222222226
+    median_paired_diff           -0.025868439999999993
+    b_better_count               13
+    a_better_count               23
+    ties                         0
+    note                         positive mean_paired_diff means model B had the smaller error

@@ -1,0 +1,210 @@
+
+======================================================================================
+CHECKPOINT A TESTS (re-run; the ladder is not reported if these fail)
+======================================================================================
+  [PASS] dataset loads with no missing target cells                            12 series x 180 complete bins; loader raises rather than imputing or dropping
+  [PASS] no NaN / None in any series                                           0 found
+  [PASS] utilization values are in a physically sensible range                 0 outside [0, 2]
+  [PASS] bin start times advance by exactly the aggregation interval           0 irregular steps
+  [PASS] split boundaries are ordered and non-overlapping                      train [0,107] val [108,143] test [144,179]
+  [PASS] split covers every bin exactly once                                   108+36+36 = 180 of 180
+  [PASS] split is chronological, not shuffled                                  each part is a contiguous increasing range
+  [PASS] out-of-order boundaries are rejected                                  Split(n, train_end=100, val_end=90) raises
+  [PASS] [short] every feature index is <= b - horizon                         167 rows, max index used is always <= b-1; 0 violations
+  [PASS] [full] every feature index is <= b - horizon                          120 rows, max index used is always <= b-1; 0 violations
+  [PASS] features are unchanged when all future values are corrupted           7 rows re-built against a series with u(j>=b) = -999; 0 differed
+  [PASS] target is exactly u(b), the value one horizon ahead of the origin     120 rows checked
+  [PASS] on a ramp u(i)=i, lag1 equals b-1 for every row                       120 rows; 0 wrong
+  [PASS] on a ramp, seasonal feature equals b-60 for every row                 0 wrong
+  [PASS] seasonal lag is derived from the configured period                    600.0 s / 10 s = 60 bins
+  [PASS] seasonal-naive reads u(b - seasonal_lag), not u(b - lag - 1)          checked on a ramp: yhat(b) == b-60 for all 120 rows; an off-by-one would give b-61
+  [PASS] the off-by-one seasonal definition is measurably different            u(b-60) vs u(b-61) differ by exactly 1.0 on a ramp
+  [PASS] persistence prediction equals the previous observed value exactly     120 predictions, identity holds on every one
+  [PASS] persistence equals the lag1 feature column                            the model and the feature agree, so skill scores are self-consistent
+  [PASS] persistence on a ramp has MAE exactly 1.0                             a known-answer check on the metric and the predictor together
+  [PASS] prediction index aligns with target index, one-to-one and in order    120 rows, strictly increasing, no duplicates
+  [PASS] target bin index maps to the expected wall-clock bin start            bin_start_epoch[b] - bin_start_epoch[0] == b * delta for every target
+  [PASS] restrict() partitions rows without overlap or reordering              train 48 + val 36 + test 36 = 120 of 120 usable rows
+  [PASS] no usable row is dropped by the partition                             0 lost
+  [PASS] scaler parameters depend on the rows it was fitted on                 sanity check: adding junk rows does change a refit
+  [PASS] scaler fitted on training rows ignores validation and test rows       fitted on 48 training rows out of 120 usable; refitting on the same rows reproduces the parameters exactly
+  [PASS] transform applies training parameters to validation rows unchanged    validation rows are scaled, never used to compute the scale
+  [PASS] MAE/RMSE on a perfect forecast are exactly 0                          
+  [PASS] skill of a model identical to the reference is exactly 0              
+  [PASS] metrics return None rather than a number when undefined               empty window, zero-variance denominator, constant training series
+  [PASS] MASE of 1.0 is reproduced on a known-answer case                      errors of 1.0 against an in-sample mean abs diff of 1.0
+  [PASS] event bin is located from the recorded firing time                    actual offset 903.500312 s -> bin 90
+  [PASS] regime masks are disjoint and cover every bin                         173 stable + 7 event-affected = 180
+  [PASS] the event's position relative to the split is recorded, not assumed   event bin 90 is in train; test holds 0 pre-event bins and 0 event-affected bins
+  [PASS] the test range is a single regime                                     test lies wholly after the event guard, so headline test metrics are measured inside the post-event steady state
+======================================================================================
+TESTS: PASS (35/35)
+======================================================================================
+
+==============================================================================================
+1. EVALUATION POPULATIONS
+==============================================================================================
+  headline_loaded        (3): c1 R1->R2, c3 R1->R3, c4 R3->R4
+  structural_duplicate   (1): c2 R2->R4
+  reverse                (4): c1 R2->R1, c2 R4->R2, c3 R3->R1, c4 R4->R3
+  idle                   (4): c5 R1->R5, c5 R5->R1, c6 R4->R5, c6 R5->R4
+
+  Headline = the three loaded links carrying DISTINCT demand compositions.
+  c2 is reported separately: it is the second hop of the same primary path
+  as c1 (measured r = 1.0000), so it is the same evidence measured again,
+  not an independent link. Reverse and idle directions are secondary
+  diagnostics and are kept out of every headline aggregate.
+
+==============================================================================================
+2. SELECTED HYPERPARAMETERS (validation only; test untouched)
+==============================================================================================
+  series          EWMA alpha   AR p  ridge_short lam  ridge_full lam  cross lam
+  c1 R1->R2              0.5      6             10.0            10.0       10.0
+  c3 R1->R3              0.3     12              1.0            10.0       10.0
+  c4 R3->R4              0.3      6             10.0            10.0       10.0
+  c2 R2->R4              0.5      6             10.0            10.0          -
+
+  Sample-to-feature ratio on c4 R3->R4:
+    ridge_short  95 rows / 8 features = 11.88
+    ridge_full   48 rows / 14 features = 3.43   <-- low; see limitations
+    ridge_cross  95 rows / 12 features = 7.92
+
+==============================================================================================
+3. HEADLINE TEST RESULTS -- three loaded links, bins [144,180), identical timestamps
+==============================================================================================
+
+  c1 R1->R2   (test mean util 0.5023, sd 0.1269)
+    model                      selected       MAE      RMSE  nRMSE_sd   MASE1    skill    wins         CI95 of MAE gain verdict
+    persistence                       - 0.07214 0.09177    0.7234   1.330   0.0000                                  reference
+    seasonal_naive_60                 - 0.09514 0.12159    0.9585   1.755  -0.3188   13/36     [-0.05150, +0.00889] does not beat persistence
+    window_mean_6                     - 0.06933 0.09198    0.7251   1.279   0.0389   20/36     [-0.00938, +0.02367] lower MAE, sign unresolved
+    ewma                      alpha=0.5 0.06611 0.08635    0.6807   1.219   0.0835   16/36     [-0.00103, +0.01749] lower MAE but inconsistent across timestamps
+    ar_ols                        AR(6) 0.06692 0.08615    0.6791   1.234   0.0723   25/36     [-0.00271, +0.01523] lower MAE, sign unresolved
+    ridge_short             lambda=10.0 0.06418 0.08845    0.6972   1.184   0.1103   23/36     [-0.00242, +0.02100] lower MAE, sign unresolved
+    ridge_full              lambda=10.0 0.06313 0.08281    0.6528   1.164   0.1249   23/36     [-0.00121, +0.02122] lower MAE, sign unresolved
+    ridge_cross_short       lambda=10.0 0.06731 0.08623    0.6797   1.241   0.0670   19/36     [-0.01717, +0.02685] lower MAE, sign unresolved
+
+  c3 R1->R3   (test mean util 0.5219, sd 0.1611)
+    model                      selected       MAE      RMSE  nRMSE_sd   MASE1    skill    wins         CI95 of MAE gain verdict
+    persistence                       - 0.06815 0.08877    0.5512   1.217   0.0000                                  reference
+    seasonal_naive_60                 - 0.10916 0.13760    0.8544   1.949  -0.6017   17/36     [-0.10150, +0.00805] does not beat persistence
+    window_mean_6                     - 0.09292 0.11922    0.7403   1.659  -0.3635   14/36     [-0.06603, +0.00476] does not beat persistence
+    ewma                      alpha=0.3 0.08273 0.10625    0.6597   1.477  -0.2139   14/36     [-0.04943, +0.00853] does not beat persistence
+    ar_ols                       AR(12) 0.08838 0.10832    0.6726   1.578  -0.2968   15/36     [-0.04926, +0.00339] does not beat persistence
+    ridge_short              lambda=1.0 0.07563 0.09881    0.6135   1.350  -0.1097   20/36     [-0.03893, +0.01333] does not beat persistence
+    ridge_full              lambda=10.0 0.10539 0.12424    0.7714   1.881  -0.5464   13/36     [-0.08318, -0.00130] does not beat persistence
+    ridge_cross_short       lambda=10.0 0.09117 0.11758    0.7301   1.628  -0.3378   16/36     [-0.08027, +0.01506] does not beat persistence
+
+  c4 R3->R4   (test mean util 0.5445, sd 0.1795)
+    model                      selected       MAE      RMSE  nRMSE_sd   MASE1    skill    wins         CI95 of MAE gain verdict
+    persistence                       - 0.10399 0.13504    0.7523   1.195   0.0000                                  reference
+    seasonal_naive_60                 - 0.14489 0.17913    0.9979   1.666  -0.3933   13/36     [-0.08013, -0.00353] does not beat persistence
+    window_mean_6                     - 0.11197 0.13403    0.7467   1.287  -0.0767   18/36     [-0.05004, +0.02186] does not beat persistence
+    ewma                      alpha=0.3 0.10267 0.12570    0.7003   1.180   0.0127   20/36     [-0.03171, +0.02513] lower MAE, sign unresolved
+    ar_ols                        AR(6) 0.10771 0.13172    0.7338   1.238  -0.0357   16/36     [-0.02765, +0.00949] does not beat persistence
+    ridge_short             lambda=10.0 0.10108 0.12382    0.6898   1.162   0.0280   17/36     [-0.02235, +0.02171] lower MAE but inconsistent across timestamps
+    ridge_full              lambda=10.0 0.09896 0.11789    0.6568   1.138   0.0484   21/36     [-0.02967, +0.03028] lower MAE, sign unresolved
+    ridge_cross_short       lambda=10.0 0.09882 0.12071    0.6725   1.136   0.0498   19/36     [-0.01408, +0.02080] lower MAE, sign unresolved
+
+==============================================================================================
+4. LOADED-LINK MACRO AVERAGE (unweighted mean over c1, c3, c4)
+==============================================================================================
+  model                 macro MAE  macro RMSE  macro skill  links improved  consistent?
+  persistence             0.08143     0.10519      +0.0000            0/3           no
+  seasonal_naive_60       0.11640     0.14610      -0.4380            0/3           no
+  window_mean_6           0.09141     0.11508      -0.1338            1/3           no
+  ewma                    0.08383     0.10610      -0.0392            2/3           no
+  ar_ols                  0.08767     0.10873      -0.0867            1/3           no
+  ridge_short             0.08029     0.10369      +0.0096            2/3           no
+  ridge_full              0.08916     0.10831      -0.1244            2/3           no
+  ridge_cross_short       0.08577     0.10817      -0.0737            2/3           no
+
+==============================================================================================
+5. STRUCTURAL DUPLICATE -- c2 reported separately
+==============================================================================================
+  model                      MAE     skill    (c1 MAE for reference)
+  persistence          0.07214    0.0000    0.07214
+  seasonal_naive_60    0.09512   -0.3186    0.09514
+  window_mean_6        0.06931    0.0392    0.06933
+  ewma                 0.06609    0.0838    0.06611
+  ar_ols               0.06690    0.0727    0.06692
+  ridge_short          0.06417    0.1104    0.06418
+  ridge_full           0.06311    0.1252    0.06313
+
+  c2's numbers track c1's to ~4 decimal places. That is the routing, not a
+  finding: c1 and c2 are consecutive hops of one path, so a model that works
+  on one works identically on the other. Counting both would double-weight
+  a single piece of evidence in any average.
+
+==============================================================================================
+6. LOW-INFORMATION DIRECTIONS (secondary diagnostics, excluded from headline)
+==============================================================================================
+  series         class     test mean   test sd  persist MAE           best model   best MAE
+  c1 R2->R1      reverse    0.006306  0.000880     0.000859               ar_ols   0.000639
+  c2 R4->R2      reverse    0.006306  0.000879     0.000859               ar_ols   0.000639
+  c3 R3->R1      reverse    0.003511  0.000800     0.000595        window_mean_6   0.000545
+  c4 R4->R3      reverse    0.004671  0.001539     0.001483          ridge_short   0.001101
+  c5 R1->R5      idle       0.000000  0.000000     0.000000                 ewma   0.000000
+  c5 R5->R1      idle       0.000000  0.000000     0.000000                 ewma   0.000000
+  c6 R4->R5      idle       0.000000  0.000000     0.000000                 ewma   0.000000
+  c6 R5->R4      idle       0.000000  0.000000     0.000000                 ewma   0.000000
+
+  The reverse directions are acknowledgement traffic at ~0.005 utilization;
+  their absolute errors are two orders of magnitude below the loaded links,
+  so including them in a mean MAE would halve the headline number without
+  anything being predicted better. The idle directions are zero in 177 of
+  180 bins and every model is near-exact on them by default.
+
+==============================================================================================
+7. EVENT TRANSITION -- out-of-sample fold around bins 87-93
+==============================================================================================
+  The event fires in bin 90 (+903.500312 s), which is inside TRAIN for the primary split, so the headline test metrics
+  above say nothing about it. To look at it without contaminating those
+  metrics, a SEPARATE rolling-origin fold is fitted: train [0,84), evaluate
+  [84,96). The event bins are then genuinely out-of-sample for that fold.
+
+  model                  MAE 84-86   MAE 87-93   MAE 94-95  ratio event/pre
+
+  c1 R1->R2
+    persistence          0.04908 0.05722 0.02423            1.166
+    seasonal_naive_60    0.01154 0.04499 0.05874            3.899
+    window_mean_6        0.04838 0.06480 0.03790            1.340
+    ewma                 0.04816 0.04720 0.02133            0.980
+    ar_ols               0.05043 0.04609 0.02274            0.914
+    ridge_short          0.04544 0.04827 0.03015            1.062
+    ridge_full           0.04915 0.11860 0.16869            2.413
+    ridge_cross_short    0.04941 0.03894 0.01512            0.788
+
+  c3 R1->R3
+    persistence          0.02621 0.04690 0.06106            1.790
+    seasonal_naive_60    0.02567 0.03999 0.04295            1.558
+    window_mean_6        0.04804 0.04794 0.02876            0.998
+    ewma                 0.02995 0.04699 0.03797            1.569
+    ar_ols               0.04512 0.03674 0.02276            0.814
+    ridge_short          0.04603 0.03910 0.02438            0.849
+    ridge_full           0.05350 0.05268 0.07663            0.985
+    ridge_cross_short    0.03933 0.03081 0.02414            0.783
+
+  c4 R3->R4
+    persistence          0.06522 0.08011 0.03273            1.228
+    seasonal_naive_60    0.05903 0.09062 0.33821            1.535
+    window_mean_6        0.07690 0.09946 0.21990            1.293
+    ewma                 0.05751 0.07958 0.04516            1.384
+    ar_ols               0.05507 0.07046 0.15772            1.280
+    ridge_short          0.05148 0.08887 0.19132            1.726
+    ridge_full           0.04187 0.12085 0.35668            2.887
+    ridge_cross_short    0.06952 0.09097 0.21875            1.309
+
+  Caveat recorded rather than glossed: the ridge_full fit in this fold has
+  only 24 training rows for 14 features, so its numbers here are
+  reported but should not be read as a characterisation of that model.
+
+==============================================================================================
+8. PLOTS
+==============================================================================================
+  plot1_c4_actual_vs_predicted.svg  --  actual vs predicted on the untouched test window
+  plot2_c4_error_distribution.svg  --  signed error distribution; checks for bias, not just magnitude
+  plot3_loaded_link_mae.svg  --  per-link test MAE for every model in the ladder
+  plot4_persistence_vs_best_over_time.svg  --  paired absolute error over time, with per-bin winner shaded
+  plot5_event_boundary_error.svg  --  persistence error through the event, from a fold where those bins are out-of-sample
+  plot6_local_vs_crosslink.svg  --  isolates the cross-link contribution at fixed base features

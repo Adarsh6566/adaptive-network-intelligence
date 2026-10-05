@@ -1,0 +1,158 @@
+{
+  "stage": "3B",
+  "checkpoint": "A",
+  "created_utc": "2026-10-05T10:52:36.889440+00:00",
+  "objective": "one-step-ahead forecasting of directed core-link utilization under complete observability and a stable network regime",
+  "dataset": {
+    "run_id": "s3pilot_workload_v1_20261005T092544Z",
+    "run_dir": "/home/bits/ani/experiments/runs/s3pilot_workload_v1_20261005T092544Z",
+    "delta_s": 10,
+    "n_bins": 180,
+    "n_series": 12,
+    "target_column": "pcap_utilization_total",
+    "window_duration_s": 1804.00403,
+    "clock_skew_s": -7e-06,
+    "warmup_s_excluded": 60,
+    "master_seed": 20261003,
+    "diurnal_period_s": 600.0,
+    "diurnal_period_bins": 60.0,
+    "dropped_incomplete_rows": 12
+  },
+  "sub_seeds": {
+    "background": 5455338432626076435,
+    "diurnal": 2859188371046068035,
+    "burst": 1563303100040307916,
+    "short_tcp": 4212520486811946348,
+    "long_tcp": 2623712560466715983,
+    "udp": 2216252385829619414,
+    "probe": 4219997512436348373,
+    "event": 5708844041638011171,
+    "payload": 8173958525062678761
+  },
+  "event": {
+    "event_type": "workload_intensity_change",
+    "scheduled_offset_s": 903.5,
+    "actual_offset_s": 903.500312,
+    "firing_error_ms": 0.261,
+    "scale": 1.6,
+    "layers": [
+      "background",
+      "burst",
+      "udp_controlled"
+    ],
+    "bin_index": 90
+  },
+  "horizon_bins": 1,
+  "horizon_s": 10,
+  "scope": "full_workload",
+  "scope_reason": "stable-regime-only training is impossible with a 60-bin seasonal lag: pre-event is 90 bins, 60% is 54, leaving 0 usable rows",
+  "series_classes": {
+    "c1 R1->R2": "loaded",
+    "c1 R2->R1": "reverse",
+    "c2 R2->R4": "loaded",
+    "c2 R4->R2": "reverse",
+    "c3 R1->R3": "loaded",
+    "c3 R3->R1": "reverse",
+    "c4 R3->R4": "loaded",
+    "c4 R4->R3": "reverse",
+    "c5 R1->R5": "idle",
+    "c5 R5->R1": "idle",
+    "c6 R4->R5": "idle",
+    "c6 R5->R4": "idle"
+  },
+  "focus_series": "c4 R3->R4",
+  "focus_reason": "designated bottleneck (10 Mbps) and highest variability",
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "dependencies_available": [
+      "PyYAML 6.0.3"
+    ],
+    "dependencies_absent": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "scikit-learn",
+      "statsmodels",
+      "matplotlib",
+      "lightgbm",
+      "xgboost",
+      "torch"
+    ],
+    "consequence": "every model and metric is implemented in the standard library; Ridge and AR use a hand-written linear solve, and plots are emitted as SVG text"
+  },
+  "git": {
+    "commit": "485395bfbfbba9873096290d4f0fdd752b460670",
+    "commit_short": "485395b",
+    "subject": "artifacts: track topology verification records",
+    "dirty_tracked": [
+      "INTERVIEW-PREP.md",
+      "README.md",
+      "code/run0/counters.py",
+      "code/run0/derive.py",
+      "code/run0/derive_run.py",
+      "code/run0/events.py",
+      "code/run0/manifest.py",
+      "code/run0/probes.py",
+      "code/run0/run0.py",
+      "code/run0/udp_sender.py",
+      "code/run0/validate_derived.py"
+    ],
+    "note": "the corrected Stage 3 implementation is uncommitted; code hashes below pin what actually ran"
+  },
+  "code_sha256_16": {
+    "baselines.py": "c9a754cf7d137b73",
+    "checkpoint_a.py": "2885bfe1b706dd13",
+    "dataset.py": "ce7bd6aea8b9fb60",
+    "features.py": "b736c97604bc83f2",
+    "metrics.py": "0eb1375b14618568",
+    "scaling.py": "71780cc519f13a78",
+    "splits.py": "fa81cdd439008530",
+    "test_prediction.py": "e9b0938ae62e036e"
+  },
+  "seeds": {
+    "model_seeds": null,
+    "note": "every model at Checkpoint A is deterministic; no RNG is used, so repeated seeds would be identical by construction"
+  },
+  "tests": {
+    "total": 35,
+    "passed": 35,
+    "names": [
+      "dataset loads with no missing target cells",
+      "no NaN / None in any series",
+      "utilization values are in a physically sensible range",
+      "bin start times advance by exactly the aggregation interval",
+      "split boundaries are ordered and non-overlapping",
+      "split covers every bin exactly once",
+      "split is chronological, not shuffled",
+      "out-of-order boundaries are rejected",
+      "[short] every feature index is <= b - horizon",
+      "[full] every feature index is <= b - horizon",
+      "features are unchanged when all future values are corrupted",
+      "target is exactly u(b), the value one horizon ahead of the origin",
+      "on a ramp u(i)=i, lag1 equals b-1 for every row",
+      "on a ramp, seasonal feature equals b-60 for every row",
+      "seasonal lag is derived from the configured period",
+      "seasonal-naive reads u(b - seasonal_lag), not u(b - lag - 1)",
+      "the off-by-one seasonal definition is measurably different",
+      "persistence prediction equals the previous observed value exactly",
+      "persistence equals the lag1 feature column",
+      "persistence on a ramp has MAE exactly 1.0",
+      "prediction index aligns with target index, one-to-one and in order",
+      "target bin index maps to the expected wall-clock bin start",
+      "restrict() partitions rows without overlap or reordering",
+      "no usable row is dropped by the partition",
+      "scaler parameters depend on the rows it was fitted on",
+      "scaler fitted on training rows ignores validation and test rows",
+      "transform applies training parameters to validation rows unchanged",
+      "MAE/RMSE on a perfect forecast are exactly 0",
+      "skill of a model identical to the reference is exactly 0",
+      "metrics return None rather than a number when undefined",
+      "MASE of 1.0 is reproduced on a known-answer case",
+      "event bin is located from the recorded firing time",
+      "regime masks are disjoint and cover every bin",
+      "the event's position relative to the split is recorded, not assumed",
+      "the test range is a single regime"
+    ]
+  }
+}

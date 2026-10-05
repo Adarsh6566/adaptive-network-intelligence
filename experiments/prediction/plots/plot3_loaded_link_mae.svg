@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="380" viewBox="0 0 980 380" font-family="DejaVu Sans, Verdana, sans-serif">
+<rect width="980" height="380" fill="#ffffff"/>
+<text x="70" y="22" font-size="15" font-weight="600" fill="#1b2733">Test MAE by link and model</text>
+<text x="70" y="37" font-size="11" fill="#5b6770">Q: is an improvement consistent across links or concentrated in one? c2 shown apart -- it is c1&#x27;s second hop, not independent evidence.</text>
+<line x1="70" y1="328.00" x2="830" y2="328.00" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="332.00" font-size="10" text-anchor="end" fill="#44505c">0.00</text>
+<line x1="70" y1="244.36" x2="830" y2="244.36" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="248.36" font-size="10" text-anchor="end" fill="#44505c">0.05</text>
+<line x1="70" y1="160.73" x2="830" y2="160.73" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="164.73" font-size="10" text-anchor="end" fill="#44505c">0.10</text>
+<line x1="70" y1="77.09" x2="830" y2="77.09" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="81.09" font-size="10" text-anchor="end" fill="#44505c">0.15</text>
+<rect x="70" y="42" width="760" height="286" fill="none" stroke="#44505c" stroke-width="1.2"/>
+<text x="16" y="185" font-size="11" text-anchor="middle" fill="#1b2733" transform="rotate(-90 16 185)">test MAE</text>
+<rect x="96.60" y="207.33" width="15.39" height="120.67" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="113.70" y="168.86" width="15.39" height="159.14" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="130.80" y="212.02" width="15.39" height="115.98" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="147.90" y="217.41" width="15.39" height="110.59" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="165.00" y="216.06" width="15.39" height="111.94" fill="#d68910" fill-opacity="0.88"/>
+<rect x="182.10" y="220.64" width="15.39" height="107.36" fill="#17a589" fill-opacity="0.88"/>
+<rect x="199.20" y="222.40" width="15.39" height="105.60" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="216.30" y="215.41" width="15.39" height="112.59" fill="#c0392b" fill-opacity="0.88"/>
+<text x="165.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">c1
+R1-&gt;R2</text>
+<rect x="286.60" y="214.00" width="15.39" height="114.00" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="303.70" y="145.40" width="15.39" height="182.60" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="320.80" y="172.56" width="15.39" height="155.44" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="337.90" y="189.62" width="15.39" height="138.38" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="355.00" y="180.16" width="15.39" height="147.84" fill="#d68910" fill-opacity="0.88"/>
+<rect x="372.10" y="201.50" width="15.39" height="126.50" fill="#17a589" fill-opacity="0.88"/>
+<rect x="389.20" y="151.71" width="15.39" height="176.29" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="406.30" y="175.49" width="15.39" height="152.51" fill="#c0392b" fill-opacity="0.88"/>
+<text x="355.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">c3
+R1-&gt;R3</text>
+<rect x="476.60" y="154.05" width="15.39" height="173.95" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="493.70" y="85.63" width="15.39" height="242.37" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="510.80" y="140.70" width="15.39" height="187.30" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="527.90" y="156.26" width="15.39" height="171.74" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="545.00" y="147.84" width="15.39" height="180.16" fill="#d68910" fill-opacity="0.88"/>
+<rect x="562.10" y="158.93" width="15.39" height="169.07" fill="#17a589" fill-opacity="0.88"/>
+<rect x="579.20" y="162.46" width="15.39" height="165.54" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="596.30" y="162.70" width="15.39" height="165.30" fill="#c0392b" fill-opacity="0.88"/>
+<text x="545.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">c4
+R3-&gt;R4</text>
+<rect x="666.60" y="207.33" width="15.39" height="120.67" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="683.70" y="168.88" width="15.39" height="159.12" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="700.80" y="212.06" width="15.39" height="115.94" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="717.90" y="217.44" width="15.39" height="110.56" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="735.00" y="216.10" width="15.39" height="111.90" fill="#d68910" fill-opacity="0.88"/>
+<rect x="752.10" y="220.65" width="15.39" height="107.35" fill="#17a589" fill-opacity="0.88"/>
+<rect x="769.20" y="222.43" width="15.39" height="105.57" fill="#1f4e79" fill-opacity="0.88"/>
+<text x="735.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">c2
+R2-&gt;R4</text>
+<line x1="842" y1="48" x2="862" y2="48" stroke="#1f4e79" stroke-width="2.6"/>
+<text x="867" y="51.5" font-size="10" fill="#1b2733">persistence</text>
+<line x1="842" y1="63" x2="862" y2="63" stroke="#c0392b" stroke-width="2.6"/>
+<text x="867" y="66.5" font-size="10" fill="#1b2733">seasonal_naive_60</text>
+<line x1="842" y1="78" x2="862" y2="78" stroke="#1e8449" stroke-width="2.6"/>
+<text x="867" y="81.5" font-size="10" fill="#1b2733">window_mean_6</text>
+<line x1="842" y1="93" x2="862" y2="93" stroke="#8e44ad" stroke-width="2.6"/>
+<text x="867" y="96.5" font-size="10" fill="#1b2733">ewma</text>
+<line x1="842" y1="108" x2="862" y2="108" stroke="#d68910" stroke-width="2.6"/>
+<text x="867" y="111.5" font-size="10" fill="#1b2733">ar_ols</text>
+<line x1="842" y1="123" x2="862" y2="123" stroke="#17a589" stroke-width="2.6"/>
+<text x="867" y="126.5" font-size="10" fill="#1b2733">ridge_short</text>
+<line x1="842" y1="138" x2="862" y2="138" stroke="#1f4e79" stroke-width="2.6"/>
+<text x="867" y="141.5" font-size="10" fill="#1b2733">ridge_full</text>
+<line x1="842" y1="153" x2="862" y2="153" stroke="#c0392b" stroke-width="2.6"/>
+<text x="867" y="156.5" font-size="10" fill="#1b2733">ridge_cross_short</text>
+</svg>

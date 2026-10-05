@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="DejaVu Sans, Verdana, sans-serif">
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="70" y="22" font-size="15" font-weight="600" fill="#1b2733">Local versus cross-link features, test MAE</text>
+<text x="70" y="37" font-size="11" fill="#5b6770">Q: does another link&#x27;s PAST utilization improve a purely local forecast? Same base features and same training rows; only 4 neighbour lags differ.</text>
+<line x1="70" y1="328.00" x2="750" y2="328.00" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="332.00" font-size="10" text-anchor="end" fill="#44505c">0.00</text>
+<line x1="70" y1="269.05" x2="750" y2="269.05" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="273.05" font-size="10" text-anchor="end" fill="#44505c">0.03</text>
+<line x1="70" y1="210.10" x2="750" y2="210.10" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="214.10" font-size="10" text-anchor="end" fill="#44505c">0.05</text>
+<line x1="70" y1="151.15" x2="750" y2="151.15" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="155.15" font-size="10" text-anchor="end" fill="#44505c">0.07</text>
+<line x1="70" y1="92.20" x2="750" y2="92.20" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="96.20" font-size="10" text-anchor="end" fill="#44505c">0.10</text>
+<rect x="70" y="42" width="680" height="286" fill="none" stroke="#44505c" stroke-width="1.2"/>
+<text x="16" y="185" font-size="11" text-anchor="middle" fill="#1b2733" transform="rotate(-90 16 185)">test MAE</text>
+<rect x="101.73" y="176.66" width="73.44" height="151.34" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="183.33" y="169.29" width="73.44" height="158.71" fill="#1e8449" fill-opacity="0.88"/>
+<text x="183.33" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">c1</text>
+<rect x="328.40" y="149.68" width="73.44" height="178.32" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="410.00" y="113.02" width="73.44" height="214.98" fill="#1e8449" fill-opacity="0.88"/>
+<text x="410.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">c3</text>
+<rect x="555.07" y="89.67" width="73.44" height="238.33" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="636.67" y="94.99" width="73.44" height="233.01" fill="#1e8449" fill-opacity="0.88"/>
+<text x="636.67" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">c4</text>
+<line x1="762" y1="48" x2="782" y2="48" stroke="#1f4e79" stroke-width="2.6"/>
+<text x="787" y="51.5" font-size="10" fill="#1b2733">local 8 features</text>
+<line x1="762" y1="63" x2="782" y2="63" stroke="#1e8449" stroke-width="2.6"/>
+<text x="787" y="66.5" font-size="10" fill="#1b2733">local + 4 neighbour lags</text>
+</svg>

@@ -1,0 +1,101 @@
+{
+  "design": {
+    "origins": [
+      120,
+      132,
+      144,
+      156,
+      168
+    ],
+    "eval_bins": 12,
+    "selection_bins": 24,
+    "scheme": "expanding inner train, selection window immediately before each evaluation window, evaluation never used for selection",
+    "caveat": "folds share training data; counts measure consistency, not independent replication"
+  },
+  "summary": {
+    "seasonal_naive_60": {
+      "folds_beaten_per_link": {
+        "c1 R1->R2": 1,
+        "c3 R1->R3": 1,
+        "c4 R3->R4": 1
+      },
+      "folds_beaten_total": 3,
+      "folds_total": 15,
+      "mean_skill": -0.3847854525787622,
+      "min_skill": -0.9669007146621533,
+      "max_skill": 0.07742414436637814
+    },
+    "window_mean_6": {
+      "folds_beaten_per_link": {
+        "c1 R1->R2": 3,
+        "c3 R1->R3": 2,
+        "c4 R3->R4": 3
+      },
+      "folds_beaten_total": 8,
+      "folds_total": 15,
+      "mean_skill": -0.07576603883310788,
+      "min_skill": -0.8820278345615741,
+      "max_skill": 0.26261093828367316
+    },
+    "ewma": {
+      "folds_beaten_per_link": {
+        "c1 R1->R2": 4,
+        "c3 R1->R3": 3,
+        "c4 R3->R4": 4
+      },
+      "folds_beaten_total": 11,
+      "folds_total": 15,
+      "mean_skill": 0.03346156323786458,
+      "min_skill": -0.2680999125433122,
+      "max_skill": 0.2820850534512692
+    },
+    "ar_ols": {
+      "folds_beaten_per_link": {
+        "c1 R1->R2": 4,
+        "c3 R1->R3": 3,
+        "c4 R3->R4": 3
+      },
+      "folds_beaten_total": 10,
+      "folds_total": 15,
+      "mean_skill": 0.004157295781021545,
+      "min_skill": -0.5428284960441764,
+      "max_skill": 0.2683470007578996
+    },
+    "ridge_short": {
+      "folds_beaten_per_link": {
+        "c1 R1->R2": 4,
+        "c3 R1->R3": 3,
+        "c4 R3->R4": 4
+      },
+      "folds_beaten_total": 11,
+      "folds_total": 15,
+      "mean_skill": 0.025034486979182504,
+      "min_skill": -0.5655884223234298,
+      "max_skill": 0.2837436485796703
+    },
+    "ridge_full": {
+      "folds_beaten_per_link": {
+        "c1 R1->R2": 2,
+        "c3 R1->R3": 0,
+        "c4 R3->R4": 2
+      },
+      "folds_beaten_total": 4,
+      "folds_total": 15,
+      "mean_skill": -0.45354698019935624,
+      "min_skill": -2.375911890629442,
+      "max_skill": 0.262995830537484
+    },
+    "ridge_cross_short": {
+      "folds_beaten_per_link": {
+        "c1 R1->R2": 4,
+        "c3 R1->R3": 3,
+        "c4 R3->R4": 4
+      },
+      "folds_beaten_total": 11,
+      "folds_total": 15,
+      "mean_skill": -0.005680001187661202,
+      "min_skill": -0.8065687616950244,
+      "max_skill": 0.26795194674437967
+    }
+  }
+}

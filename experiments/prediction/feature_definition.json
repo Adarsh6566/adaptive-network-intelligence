@@ -1,0 +1,290 @@
+{
+  "short": {
+    "name": "short",
+    "horizon_bins": 1,
+    "target": "u(b) where b = t + horizon; features use indices <= b - horizon",
+    "lags_relative_to_target": [
+      {
+        "column": "lag1",
+        "lag_bins": 1,
+        "reads": "u(b-1)",
+        "why": "u(t): the most recent observation; alone it is the persistence model"
+      },
+      {
+        "column": "lag2",
+        "lag_bins": 2,
+        "reads": "u(b-2)",
+        "why": "u(t-1): first difference information, acf2 ~ 0.70"
+      },
+      {
+        "column": "lag3",
+        "lag_bins": 3,
+        "reads": "u(b-3)",
+        "why": "u(t-2): short-memory decay still well above zero"
+      },
+      {
+        "column": "lag4",
+        "lag_bins": 4,
+        "reads": "u(b-4)",
+        "why": "u(t-3): last lag before the acf falls below ~0.6"
+      },
+      {
+        "column": "lag7",
+        "lag_bins": 7,
+        "reads": "u(b-7)",
+        "why": "u(t-6): one minute back, acf ~ 0.5"
+      },
+      {
+        "column": "lag13",
+        "lag_bins": 13,
+        "reads": "u(b-13)",
+        "why": "u(t-12): two minutes back, acf ~ 0.4; near the knee of the decay"
+      }
+    ],
+    "rolling": [
+      {
+        "columns": [
+          "roll_mean_6",
+          "roll_sd_6"
+        ],
+        "window_bins": 6,
+        "reads": "u(b-6) .. u(b-1)",
+        "why": "one-minute causal mean/sd: level and local volatility"
+      }
+    ],
+    "seasonal_lag_bins": null,
+    "seasonal_reads": null,
+    "cycle_bins": null,
+    "cycle_encoding": null,
+    "columns": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag4",
+      "lag7",
+      "lag13",
+      "roll_mean_6",
+      "roll_sd_6"
+    ],
+    "max_lag_bins": 13,
+    "first_valid_target_bin": 13,
+    "excluded_by_design": [
+      "any u(index >= b)",
+      "other links' series (section 16: local baseline)",
+      "raw/offered_load.csv and workload_schedule.json (intended demand is future knowledge)",
+      "event labels and their timing"
+    ]
+  },
+  "full": {
+    "name": "full",
+    "horizon_bins": 1,
+    "target": "u(b) where b = t + horizon; features use indices <= b - horizon",
+    "lags_relative_to_target": [
+      {
+        "column": "lag1",
+        "lag_bins": 1,
+        "reads": "u(b-1)",
+        "why": "u(t): the most recent observation; alone it is the persistence model"
+      },
+      {
+        "column": "lag2",
+        "lag_bins": 2,
+        "reads": "u(b-2)",
+        "why": "u(t-1): first difference information, acf2 ~ 0.70"
+      },
+      {
+        "column": "lag3",
+        "lag_bins": 3,
+        "reads": "u(b-3)",
+        "why": "u(t-2): short-memory decay still well above zero"
+      },
+      {
+        "column": "lag4",
+        "lag_bins": 4,
+        "reads": "u(b-4)",
+        "why": "u(t-3): last lag before the acf falls below ~0.6"
+      },
+      {
+        "column": "lag7",
+        "lag_bins": 7,
+        "reads": "u(b-7)",
+        "why": "u(t-6): one minute back, acf ~ 0.5"
+      },
+      {
+        "column": "lag13",
+        "lag_bins": 13,
+        "reads": "u(b-13)",
+        "why": "u(t-12): two minutes back, acf ~ 0.4; near the knee of the decay"
+      },
+      {
+        "column": "lag31",
+        "lag_bins": 31,
+        "reads": "u(b-31)",
+        "why": "u(t-30): five minutes back, near the half-period acf trough"
+      }
+    ],
+    "rolling": [
+      {
+        "columns": [
+          "roll_mean_6",
+          "roll_sd_6"
+        ],
+        "window_bins": 6,
+        "reads": "u(b-6) .. u(b-1)",
+        "why": "one-minute causal mean/sd: level and local volatility"
+      },
+      {
+        "columns": [
+          "roll_mean_30",
+          "roll_sd_30"
+        ],
+        "window_bins": 30,
+        "reads": "u(b-30) .. u(b-1)",
+        "why": "five-minute causal mean/sd: slow level, half the cycle"
+      }
+    ],
+    "seasonal_lag_bins": 60,
+    "seasonal_reads": "u(b-60)",
+    "cycle_bins": 60,
+    "cycle_encoding": "sin/cos of 2*pi*((b-1) mod P)/P, computed from the bin index only -- a clock, not an observation",
+    "columns": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag4",
+      "lag7",
+      "lag13",
+      "lag31",
+      "roll_mean_6",
+      "roll_sd_6",
+      "roll_mean_30",
+      "roll_sd_30",
+      "seasonal_lag60",
+      "cycle_sin",
+      "cycle_cos"
+    ],
+    "max_lag_bins": 60,
+    "first_valid_target_bin": 60,
+    "excluded_by_design": [
+      "any u(index >= b)",
+      "other links' series (section 16: local baseline)",
+      "raw/offered_load.csv and workload_schedule.json (intended demand is future knowledge)",
+      "event labels and their timing"
+    ]
+  },
+  "cross_short": {
+    "name": "cross_short",
+    "horizon_bins": 1,
+    "target": "u(b) where b = t + horizon; features use indices <= b - horizon",
+    "lags_relative_to_target": [
+      {
+        "column": "lag1",
+        "lag_bins": 1,
+        "reads": "u(b-1)",
+        "why": "u(t): the most recent observation; alone it is the persistence model"
+      },
+      {
+        "column": "lag2",
+        "lag_bins": 2,
+        "reads": "u(b-2)",
+        "why": "u(t-1): first difference information, acf2 ~ 0.70"
+      },
+      {
+        "column": "lag3",
+        "lag_bins": 3,
+        "reads": "u(b-3)",
+        "why": "u(t-2): short-memory decay still well above zero"
+      },
+      {
+        "column": "lag4",
+        "lag_bins": 4,
+        "reads": "u(b-4)",
+        "why": "u(t-3): last lag before the acf falls below ~0.6"
+      },
+      {
+        "column": "lag7",
+        "lag_bins": 7,
+        "reads": "u(b-7)",
+        "why": "u(t-6): one minute back, acf ~ 0.5"
+      },
+      {
+        "column": "lag13",
+        "lag_bins": 13,
+        "reads": "u(b-13)",
+        "why": "u(t-12): two minutes back, acf ~ 0.4; near the knee of the decay"
+      }
+    ],
+    "rolling": [
+      {
+        "columns": [
+          "roll_mean_6",
+          "roll_sd_6"
+        ],
+        "window_bins": 6,
+        "reads": "u(b-6) .. u(b-1)",
+        "why": "one-minute causal mean/sd: level and local volatility"
+      }
+    ],
+    "seasonal_lag_bins": null,
+    "seasonal_reads": null,
+    "cycle_bins": null,
+    "cycle_encoding": null,
+    "columns": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag4",
+      "lag7",
+      "lag13",
+      "roll_mean_6",
+      "roll_sd_6",
+      "nbr_c1_lag1",
+      "nbr_c1_lag2",
+      "nbr_c3_lag1",
+      "nbr_c3_lag2"
+    ],
+    "max_lag_bins": 13,
+    "first_valid_target_bin": 13,
+    "excluded_by_design": [
+      "any u(index >= b)",
+      "other links' series (section 16: local baseline)",
+      "raw/offered_load.csv and workload_schedule.json (intended demand is future knowledge)",
+      "event labels and their timing"
+    ],
+    "base_spec": "short",
+    "target_series": "c4 R3->R4",
+    "neighbour_series": [
+      "c1 R1->R2",
+      "c3 R1->R3"
+    ],
+    "neighbour_lags_relative_to_target": [
+      1,
+      2
+    ],
+    "neighbour_columns": [
+      "nbr_c1_lag1",
+      "nbr_c1_lag2",
+      "nbr_c3_lag1",
+      "nbr_c3_lag2"
+    ],
+    "excluded_neighbours": {
+      "c2 R2->R4": "second hop of the same primary path as c1; r = 1.0000, so it duplicates the target's own lag1 rather than adding network information",
+      "reverse directions": "acknowledgement traffic to the forward flows already present; utilization ~0.005",
+      "c5 / c6": "idle under primary_r2 (zero in 177 of 180 bins)"
+    }
+  },
+  "cross_neighbour_map": {
+    "c1 R1->R2": [
+      "c3 R1->R3",
+      "c4 R3->R4"
+    ],
+    "c3 R1->R3": [
+      "c1 R1->R2",
+      "c4 R3->R4"
+    ],
+    "c4 R3->R4": [
+      "c1 R1->R2",
+      "c3 R1->R3"
+    ]
+  }
+}

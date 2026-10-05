@@ -1,0 +1,3804 @@
+{
+  "horizon_bins": 1,
+  "horizon_s": 10,
+  "selection_policy": "every hyperparameter chosen by MAE on the validation range [108,144) from a small pre-declared candidate set; test [144,180) scored once after freezing",
+  "candidate_sets": {
+    "ewma_alpha": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+    ],
+    "ar_p": [
+      3,
+      6,
+      12
+    ],
+    "ridge_lambda": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ]
+  },
+  "classical_model_choice": {
+    "selected": "AR(p) by OLS",
+    "rejected": [
+      "ARIMA",
+      "SARIMA",
+      "VAR"
+    ],
+    "reason": "the series has no trend over the window and its diurnal component is a bounded oscillation rather than a unit root, so differencing has nothing to remove; MA terms need iterative MLE and there is no optimiser available without scipy. AR by OLS is closed-form and fully inspectable. VAR was not used because the cross-link question is answered more directly, and with far fewer parameters, by the pre-declared ridge_cross_short variant."
+  },
+  "per_series": {
+    "c1 R1->R2": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.5,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.09182638140204004
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.07499086053958758
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.07138038275094
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.06804639578960633
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.06812965102134641
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.07354801214329049
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.07820939444444443
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 6,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.0693402123304144,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.386046772403767
+          },
+          {
+            "p": 6,
+            "val_mae": 0.06884526436376553,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.381620685589773
+          },
+          {
+            "p": 12,
+            "val_mae": 0.07325140504354499,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.3164589993997209
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 6,
+        "intercept": 0.04217907477197863,
+        "phi": [
+          0.6290948622239836,
+          0.08382241556905896,
+          0.07902548989582905,
+          -0.008969908515541584,
+          0.00895726296057787,
+          0.11441033623528214
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 102,
+        "train_rows_dropped_for_warm_in": 6,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 0.40376937480573893,
+          "max_pivot": 1.0580384922838666,
+          "rcond_estimate": 0.381620685589773
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0746895731918176
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.0746882223636493
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.07467447242614095
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.07452072902727719
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.07341876045116087
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 0.41937397810526317,
+        "coefficients_standardised": {
+          "lag1": 0.046870968573610824,
+          "roll_mean_6": 0.01988114481766273,
+          "lag13": -0.018186703356748844,
+          "lag7": 0.01252677436247555,
+          "lag2": 0.008562375203315457,
+          "lag3": 0.004859937719531677,
+          "roll_sd_6": -0.002578115409815917,
+          "lag4": 0.0005902720575168146
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.4167379873684211,
+            0.41373706947368416,
+            0.4117668063157895,
+            0.40965186905263157,
+            0.40201475915789475,
+            0.3965379414736842,
+            0.41061040392982456,
+            0.052017880890106075
+          ],
+          "sd": [
+            0.10441636424292264,
+            0.10245468542336336,
+            0.09960301379650419,
+            0.09673209226345514,
+            0.09023539247692255,
+            0.07954774598088636,
+            0.08186414900049513,
+            0.01886889433796521
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 16.701871496676247
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.39938424714537996
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.3736737036902739
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.2541816492411537
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.1379298278544172
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.09252037726811779
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.42634987583333334,
+        "coefficients_standardised": {
+          "lag1": 0.02704073151046965,
+          "cycle_sin": -0.022182662245312106,
+          "lag13": -0.019194656148816144,
+          "roll_mean_6": 0.014296986456416187,
+          "lag3": 0.01198446485725184,
+          "lag2": 0.011983462174879417,
+          "lag31": -0.010622195521346361,
+          "roll_sd_30": 0.008177036269808584,
+          "roll_mean_30": -0.00463574707893685,
+          "lag7": 0.0044503439394587155,
+          "cycle_cos": 0.0035582263931715897,
+          "lag4": 0.0024836813481721415,
+          "seasonal_lag60": 0.0019338607160757206,
+          "roll_sd_6": 0.001422074886471461
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.423727645,
+            0.41988880833333336,
+            0.4135325091666667,
+            0.4093242641666666,
+            0.40475981166666664,
+            0.3968710558333333,
+            0.42714534416666666,
+            0.41315310625,
+            0.044793929107481895,
+            0.41045800275,
+            0.07492579274661668,
+            0.3981230125,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.11506692737415926,
+            0.11128645845403592,
+            0.10642221287616721,
+            0.10106784647582823,
+            0.09393949596172775,
+            0.07710102653956333,
+            0.07201742271277635,
+            0.0931972264403557,
+            0.018657595737525606,
+            0.03649505383317267,
+            0.022442364657757806,
+            0.08217833583026213,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 13.446829946748771
+        },
+        "deterministic": true
+      },
+      "ridge_cross_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.07634994176916045
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.07634467385137317
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.07629289586187847
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.07584303840168975
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.07352567301783318
+          }
+        ],
+        "neighbours": [
+          "c3 R1->R3",
+          "c4 R3->R4"
+        ],
+        "neighbour_lags": [
+          1,
+          2
+        ],
+        "n_features": 12,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 7.92,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "cross_short",
+        "y_mean_train": 0.41937397810526317,
+        "coefficients_standardised": {
+          "nbr_c3_lag1": 0.029040742610647367,
+          "lag1": 0.02827899963261572,
+          "nbr_c4_lag1": 0.016255235236989206,
+          "lag13": -0.014380222362127916,
+          "nbr_c3_lag2": 0.011764116248169922,
+          "nbr_c4_lag2": 0.008225380561190316,
+          "lag7": 0.003790620044859569,
+          "roll_mean_6": 0.0037757419579634768,
+          "lag2": 0.003149166945516414,
+          "lag4": -0.002641454014126285,
+          "lag3": -0.001356650142445795,
+          "roll_sd_6": -0.0005778284112513915
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.4167379873684211,
+            0.41373706947368416,
+            0.4117668063157895,
+            0.40965186905263157,
+            0.40201475915789475,
+            0.3965379414736842,
+            0.41061040392982456,
+            0.052017880890106075,
+            0.35482095789473683,
+            0.35149962442105265,
+            0.4115382997894737,
+            0.4063754922105263
+          ],
+          "sd": [
+            0.10441636424292264,
+            0.10245468542336336,
+            0.09960301379650419,
+            0.09673209226345514,
+            0.09023539247692255,
+            0.07954774598088636,
+            0.08186414900049513,
+            0.01886889433796521,
+            0.09170521658021384,
+            0.08759508313758597,
+            0.1656669799166107,
+            0.16186640645583436
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 16.701871496676247
+        },
+        "deterministic": true
+      }
+    },
+    "c1 R2->R1": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.3,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.0008108301521379801
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.0008024042524373564
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.0007868576374610252
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.0008101473501133891
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.0008549105825511208
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.0009161099731931116
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.0009678177777777778
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 3,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.0008324448927626726,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.9796323813769134
+          },
+          {
+            "p": 6,
+            "val_mae": 0.0009329197968166658,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9182527158297243
+          },
+          {
+            "p": 12,
+            "val_mae": 0.0009805221546784234,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.8757865459282816
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 3,
+        "intercept": 0.006133323691229447,
+        "phi": [
+          0.13291432944335108,
+          0.03477250112553219,
+          -0.11118993783329895
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 105,
+        "train_rows_dropped_for_warm_in": 3,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 8.587248867867532e-05,
+          "max_pivot": 8.765787075961905e-05,
+          "rcond_estimate": 0.9796323813769134
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0009831246477028188
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.000983109770552353
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0009829612705279688
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0009815026028653093
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0009689681109431266
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 0.006534453052631579,
+        "coefficients_standardised": {
+          "roll_mean_6": -0.00016475250932744195,
+          "lag1": 0.0001607881447308768,
+          "roll_sd_6": -0.00015245879006535606,
+          "lag2": 0.00010411774673815927,
+          "lag7": -3.5505972465051946e-05,
+          "lag13": -2.5425031766685597e-05,
+          "lag3": -1.174435377989675e-05,
+          "lag4": -1.0941618224191564e-05
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.006529466105263158,
+            0.006525396210526316,
+            0.006540795789473685,
+            0.006553622736842105,
+            0.00652881347368421,
+            0.006487766736842105,
+            0.00654092547368421,
+            0.0008147468703542867
+          ],
+          "sd": [
+            0.0009378984514712665,
+            0.0009413415505265584,
+            0.0009394626882253146,
+            0.0009396132842448279,
+            0.0009372006953316023,
+            0.0009220589311757306,
+            0.00036875979748401006,
+            0.00029085731102153654
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 49.12410053721543
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0010286183210990972
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.0010281298529146255
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0010234683000528387
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0009951332282992355
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0009442888158618481
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.006341343333333333,
+        "coefficients_standardised": {
+          "roll_mean_6": -0.00018095889283723337,
+          "lag1": 0.0001628692085885818,
+          "roll_mean_30": -0.00013821631615998608,
+          "lag4": -0.00013113030271598035,
+          "lag13": -0.00011652367136746096,
+          "cycle_sin": -0.00010233925513577652,
+          "lag3": 8.894159716681551e-05,
+          "roll_sd_30": 4.054183026239814e-05,
+          "seasonal_lag60": -3.4046827171795725e-05,
+          "lag7": -3.3589704408700904e-05,
+          "roll_sd_6": -2.8987366877983277e-05,
+          "lag31": -2.4859766278846877e-05,
+          "lag2": -1.3131524375696519e-05,
+          "cycle_cos": -3.6814012820612526e-06
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.006340525,
+            0.006366315,
+            0.006369673333333333,
+            0.0063945899999999995,
+            0.006381288333333333,
+            0.006330866666666666,
+            0.006557931666666667,
+            0.006379996111111111,
+            0.0007036504761463963,
+            0.0064239845,
+            0.0008193019795397,
+            0.006633038333333333,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.0007733442422632153,
+            0.0007797003895354078,
+            0.0007771095443729639,
+            0.0007823766287622178,
+            0.0007586235748581477,
+            0.0007613442953676666,
+            0.0009034769439581117,
+            0.00029288966071755907,
+            0.00015922066296572858,
+            0.000126852500218758,
+            7.528527944718029e-05,
+            0.0010314053616937212,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 20.96491292397456
+        },
+        "deterministic": true
+      }
+    },
+    "c2 R2->R4": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.5,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.09182114193816386
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.07499384044591678
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.07138441408086531
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.06802636546105385
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.06813086610369407
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.07350839945288636
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.07816235666666667
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 6,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.06929450604584156,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.386091807708168
+          },
+          {
+            "p": 6,
+            "val_mae": 0.06879664206756336,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.3816238621986735
+          },
+          {
+            "p": 12,
+            "val_mae": 0.07323379920334551,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.3163097013413568
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 6,
+        "intercept": 0.0421834920532973,
+        "phi": [
+          0.6289557478502827,
+          0.0839465174824016,
+          0.0791291692003778,
+          -0.009466772043231795,
+          0.009638930645860147,
+          0.11412454796606468
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 102,
+        "train_rows_dropped_for_warm_in": 6,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 0.40380992028780094,
+          "max_pivot": 1.058135929869022,
+          "rcond_estimate": 0.3816238621986735
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.07461847715904442
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.07461714411680383
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0746035698553668
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.07445140923703013
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0733819325901684
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 0.4193739755789474,
+        "coefficients_standardised": {
+          "lag1": 0.046865717391022146,
+          "roll_mean_6": 0.019910108818879238,
+          "lag13": -0.01813503698174003,
+          "lag7": 0.01250595425433379,
+          "lag2": 0.008556878856535817,
+          "lag3": 0.004873826374092021,
+          "roll_sd_6": -0.002574871062282407,
+          "lag4": 0.0005543381296344012
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.4167379848421052,
+            0.4137354787368421,
+            0.4117672054736842,
+            0.40965125936842106,
+            0.40201350778947365,
+            0.39653356336842105,
+            0.4106098492631579,
+            0.0520267657454337
+          ],
+          "sd": [
+            0.10442266072145684,
+            0.10245886119722146,
+            0.09961094643888008,
+            0.09673956652614475,
+            0.09023774515307445,
+            0.07954685486196489,
+            0.08186668308692242,
+            0.018865927702916323
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 16.702730047403435
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.3990630255263025
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.3733756779740507
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.2539862594375266
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.1378525059801691
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.09250081819683825
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.42634861083333336,
+        "coefficients_standardised": {
+          "lag1": 0.027031435595126906,
+          "cycle_sin": -0.02217995392790681,
+          "lag13": -0.01915478338225034,
+          "roll_mean_6": 0.01430407773257718,
+          "lag3": 0.01200613028695886,
+          "lag2": 0.011988632315844268,
+          "lag31": -0.010639361040539362,
+          "roll_sd_30": 0.008173946346230742,
+          "roll_mean_30": -0.0046490000545786414,
+          "lag7": 0.004427256028557218,
+          "cycle_cos": 0.00353879279769749,
+          "lag4": 0.0024796219283850134,
+          "seasonal_lag60": 0.0019437389856049579,
+          "roll_sd_6": 0.0014117044724541485
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.42372845000000003,
+            0.41989220166666663,
+            0.4135324458333333,
+            0.4093226008333333,
+            0.404758075,
+            0.39686392583333335,
+            0.42714441750000004,
+            0.41315327208333336,
+            0.04481273300532131,
+            0.41045873922222226,
+            0.07493624706211906,
+            0.3981206725,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.11507500875615448,
+            0.11129136112605295,
+            0.10643754012000434,
+            0.10108279317583763,
+            0.09395100804331571,
+            0.07710489811680449,
+            0.07203023229041164,
+            0.0932013429424512,
+            0.018657788614632125,
+            0.0364958764944133,
+            0.022439598474465788,
+            0.0821721681140152,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 13.448581151048984
+        },
+        "deterministic": true
+      }
+    },
+    "c2 R4->R2": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.3,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.0008098692400113273
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.000801266760336049
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.0007856353095082431
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.0008081205191661481
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.000852877059563533
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.0009142232289196575
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.0009658222222222224
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 3,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.0008316492470115208,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.9797710857399878
+          },
+          {
+            "p": 6,
+            "val_mae": 0.0009326847555788325,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9181735495164484
+          },
+          {
+            "p": 12,
+            "val_mae": 0.0009802631267773402,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.8756596673517066
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 3,
+        "intercept": 0.0061353462388302315,
+        "phi": [
+          0.13228181400966715,
+          0.03510746676460008,
+          -0.111203435418507
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 105,
+        "train_rows_dropped_for_warm_in": 3,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 8.594537201743089e-05,
+          "max_pivot": 8.77198493283962e-05,
+          "rcond_estimate": 0.9797710857399878
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0009829694126694626
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.000982954443409692
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0009828050258474288
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0009813375229629864
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0009687383543968633
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 0.006534453052631579,
+        "coefficients_standardised": {
+          "roll_mean_6": -0.0001641929890190048,
+          "lag1": 0.00016014027174241201,
+          "roll_sd_6": -0.00015300775328008358,
+          "lag2": 0.00010413701758471439,
+          "lag7": -3.645733728049375e-05,
+          "lag13": -2.5329713984731995e-05,
+          "lag3": -1.1933992752685238e-05,
+          "lag4": -1.1188077283782505e-05
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.006529466105263158,
+            0.006525399578947368,
+            0.006540825263157895,
+            0.006553622736842105,
+            0.00652881347368421,
+            0.006487766736842105,
+            0.00654093150877193,
+            0.000815160346551866
+          ],
+          "sd": [
+            0.0009382639033676644,
+            0.0009417035210901077,
+            0.0009398422783165516,
+            0.0009399775633004754,
+            0.0009375629467550078,
+            0.0009224054194509645,
+            0.00036874084944642644,
+            0.0002909078568650494
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 49.13505777891199
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0010266581628410364
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.001026186799333309
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0010216854576267178
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0009952728465147168
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0009455958540971706
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.006341343333333333,
+        "coefficients_standardised": {
+          "roll_mean_6": -0.00018147742439704893,
+          "lag1": 0.00016327208697358565,
+          "roll_mean_30": -0.00013779704109903644,
+          "lag4": -0.00013003087556619715,
+          "lag13": -0.00011724264297506048,
+          "cycle_sin": -0.00010213936094661138,
+          "lag3": 8.93873610502005e-05,
+          "roll_sd_30": 4.0053433558074036e-05,
+          "lag7": -3.542320523822261e-05,
+          "seasonal_lag60": -3.539896281458021e-05,
+          "roll_sd_6": -2.998585006695724e-05,
+          "lag31": -2.4830618063463498e-05,
+          "lag2": -1.4134605070637995e-05,
+          "cycle_cos": -3.7449167601261488e-06
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.006340525,
+            0.006366321666666667,
+            0.00636968,
+            0.0063945899999999995,
+            0.006381288333333333,
+            0.006330866666666666,
+            0.006557931666666667,
+            0.006379999444444445,
+            0.000704254758469409,
+            0.006424026777777778,
+            0.0008200350815033552,
+            0.006633038333333333,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.0007740158394427942,
+            0.0007803627521419482,
+            0.0007777740845944063,
+            0.0007830402795301572,
+            0.0007593007406361169,
+            0.0007622691808599432,
+            0.000903828798388955,
+            0.00029295456625316523,
+            0.00015968820507432878,
+            0.0001268612533322318,
+            7.512264259004379e-05,
+            0.0010313354005352586,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 20.986450840754294
+        },
+        "deterministic": true
+      }
+    },
+    "c3 R1->R3": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.3,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.0960421214566909
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.08743881958621945
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.08474582397947267
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.08665030405510868
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.09029631110663594
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.0981050816348719
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.10178990555555556
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 12,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.08743112929837445,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.4823211956494832
+          },
+          {
+            "p": 6,
+            "val_mae": 0.08619427540308125,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.355193840776679
+          },
+          {
+            "p": 12,
+            "val_mae": 0.08072352497964883,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.2915492670873771
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 12,
+        "intercept": 0.0956428781999683,
+        "phi": [
+          0.378281416620823,
+          -0.010357613624603518,
+          0.42040298151802336,
+          0.12716015402324876,
+          0.023859326410260003,
+          0.0628574092267239,
+          0.14335253386073157,
+          -0.00037940948887190133,
+          -0.17541977469609893,
+          0.0008202564149768192,
+          -0.18776239989485016,
+          -0.04818724579647523
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 96,
+        "train_rows_dropped_for_warm_in": 12,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 0.23360720282133862,
+          "max_pivot": 0.8012614991459632,
+          "rcond_estimate": 0.2915492670873771
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 1.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.08486064822550163
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.08485977579731846
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.08485045362806914
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0848118638013922
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.08490524219062204
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 1.0,
+        "spec": "short",
+        "y_mean_train": 0.3569394282105263,
+        "coefficients_standardised": {
+          "lag3": 0.039526708489841994,
+          "lag1": 0.038507151886933995,
+          "lag13": -0.009773979232341638,
+          "lag4": 0.005751805245388184,
+          "lag7": 0.005623080977440394,
+          "roll_mean_6": -0.004477136261613396,
+          "lag2": 0.0011383920069979172,
+          "roll_sd_6": 0.00027927808211883256
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.35482095789473683,
+            0.35149962442105265,
+            0.35040645978947366,
+            0.34945302778947374,
+            0.3445001170526316,
+            0.3399107014736842,
+            0.34985377628070174,
+            0.04388272253807538
+          ],
+          "sd": [
+            0.09170521658021384,
+            0.08759508313758597,
+            0.08717424399706904,
+            0.08644028320529715,
+            0.08045910282427642,
+            0.07463035620277078,
+            0.07244463053917209,
+            0.01604391598429063
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 4.529216342080929
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.3415318597424288
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.30706647468015796
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.14721919047402807
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.08351684659617388
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.08273765508520547
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.36839182333333337,
+        "coefficients_standardised": {
+          "lag3": 0.02239454966893457,
+          "cycle_sin": -0.018914932454814373,
+          "lag1": 0.017537908387873186,
+          "lag31": -0.016775225777413444,
+          "roll_mean_30": -0.012944295521524221,
+          "lag7": 0.01143297587059201,
+          "roll_sd_6": 0.011339277738006791,
+          "roll_mean_6": 0.010533852054946034,
+          "cycle_cos": -0.009333217290836008,
+          "lag4": 0.005716124925221241,
+          "lag13": 0.004763872338827824,
+          "roll_sd_30": -0.0043351132438159655,
+          "seasonal_lag60": -0.001835348389426243,
+          "lag2": 0.001224272249024761
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.36437756916666664,
+            0.361043765,
+            0.3617551808333333,
+            0.36126667333333334,
+            0.35392301083333333,
+            0.3470134525,
+            0.3709470408333333,
+            0.3595774708333333,
+            0.0454502097690006,
+            0.3593641126388889,
+            0.06578346617217716,
+            0.33614159833333335,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.09644561900924314,
+            0.09004054779218254,
+            0.09076605234775462,
+            0.09028681969534842,
+            0.08110218167172806,
+            0.06979922093961755,
+            0.06776912565021798,
+            0.07428443991482336,
+            0.017199649988666132,
+            0.031677007131538905,
+            0.015126195429143788,
+            0.08136456516629006,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 14.381877618236203
+        },
+        "deterministic": true
+      },
+      "ridge_cross_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.07824950852960433
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.07824693892448537
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.07822094785047619
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.07799945860362432
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.07729736583289931
+          }
+        ],
+        "neighbours": [
+          "c1 R1->R2",
+          "c4 R3->R4"
+        ],
+        "neighbour_lags": [
+          1,
+          2
+        ],
+        "n_features": 12,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 7.92,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "cross_short",
+        "y_mean_train": 0.3569394282105263,
+        "coefficients_standardised": {
+          "lag3": 0.02351890083976695,
+          "lag1": 0.01996431618158156,
+          "nbr_c4_lag1": 0.018020720148513948,
+          "nbr_c1_lag1": 0.00972994890229418,
+          "nbr_c1_lag2": 0.00866669381220494,
+          "lag2": -0.0065707731941582375,
+          "lag13": -0.0058727504430077584,
+          "lag7": 0.005843793174447717,
+          "roll_mean_6": 0.005091852500440935,
+          "lag4": 0.00404523630251216,
+          "nbr_c4_lag2": 0.0009213500422158201,
+          "roll_sd_6": -9.168973617722294e-05
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.35482095789473683,
+            0.35149962442105265,
+            0.35040645978947366,
+            0.34945302778947374,
+            0.3445001170526316,
+            0.3399107014736842,
+            0.34985377628070174,
+            0.04388272253807538,
+            0.4167379873684211,
+            0.41373706947368416,
+            0.4115382997894737,
+            0.4063754922105263
+          ],
+          "sd": [
+            0.09170521658021384,
+            0.08759508313758597,
+            0.08717424399706904,
+            0.08644028320529715,
+            0.08045910282427642,
+            0.07463035620277078,
+            0.07244463053917209,
+            0.01604391598429063,
+            0.10441636424292264,
+            0.10245468542336336,
+            0.1656669799166107,
+            0.16186640645583436
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 16.066495828356864
+        },
+        "deterministic": true
+      }
+    },
+    "c3 R3->R1": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.1,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.000483864266882872
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.0005082153995568208
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.0005296440743549747
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.0005614876769623818
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.0005768230747648618
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.0005965358449118092
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.0006110311111111111
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 6,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.0004879015556078206,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.9573222270464151
+          },
+          {
+            "p": 6,
+            "val_mae": 0.00046840853098533065,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9240624011301398
+          },
+          {
+            "p": 12,
+            "val_mae": 0.00048464094722938715,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.8516219215507995
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 6,
+        "intercept": 0.004917110098675228,
+        "phi": [
+          -0.07676475829580012,
+          -0.06908909381359239,
+          0.06788402794960996,
+          -0.15839718575574863,
+          0.058574852198806975,
+          -0.06387874250940125
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 102,
+        "train_rows_dropped_for_warm_in": 6,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 3.423127356016612e-05,
+          "max_pivot": 3.704433111692549e-05,
+          "rcond_estimate": 0.9240624011301398
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.000474477650371376
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.00047446148881081997
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.00047430075467884094
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0004727764881813406
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.00046271549974368425
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 0.003962928842105263,
+        "coefficients_standardised": {
+          "lag4": -8.780214650805929e-05,
+          "lag7": 7.945793149912861e-05,
+          "roll_sd_6": -7.240617998275049e-05,
+          "lag3": 4.885800331964424e-05,
+          "lag1": -4.693903928069114e-05,
+          "roll_mean_6": 3.6383587022281716e-05,
+          "lag2": -3.237363409225846e-05,
+          "lag13": -1.4093851908304817e-05
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.003964749473684211,
+            0.003952730105263158,
+            0.003957153684210526,
+            0.003953385263157895,
+            0.003945478736842105,
+            0.003955929263157895,
+            0.003953616561403509,
+            0.000530376680331903
+          ],
+          "sd": [
+            0.0006216975774990152,
+            0.0006075007754597515,
+            0.000605816522464217,
+            0.0006057490240908655,
+            0.0006071297256179529,
+            0.0005960781925239464,
+            0.00021825872568662972,
+            0.0002058423245178635
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 52.26791726298416
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0006871511369098801
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.0006841073544300398
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0006557986825214578
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.000528860443668981
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0005113951793298539
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.003980948333333334,
+        "coefficients_standardised": {
+          "roll_mean_30": -0.0001879983529548424,
+          "lag3": 0.00013113665837184742,
+          "lag31": -9.341851946197919e-05,
+          "cycle_cos": -7.171577161390886e-05,
+          "lag1": -7.046990648926803e-05,
+          "lag4": -6.959139073346374e-05,
+          "roll_mean_6": 5.347286026273906e-05,
+          "lag2": 4.108933208602205e-05,
+          "seasonal_lag60": 3.868846523504761e-05,
+          "roll_sd_6": -3.510621347243462e-05,
+          "lag7": 3.1909496768908516e-05,
+          "cycle_sin": 3.1520633811900814e-05,
+          "lag13": -2.5208064563507176e-05,
+          "roll_sd_30": -2.1171936838763393e-05
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.0039708700000000005,
+            0.003935113333333333,
+            0.00393325,
+            0.0039415,
+            0.003917063333333333,
+            0.003939873333333333,
+            0.0039675150000000005,
+            0.003940118611111112,
+            0.0005615199396928049,
+            0.0039503678333333335,
+            0.0006346521222996738,
+            0.003979598333333333,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.0006528315878029595,
+            0.0006280167993152907,
+            0.0006293951302904506,
+            0.0006346912812803822,
+            0.0006356751606406809,
+            0.0006131393740052546,
+            0.0006648482925512655,
+            0.00024644086981035786,
+            0.00016955053167227633,
+            5.8570156606083194e-05,
+            6.072602260122298e-05,
+            0.0005737946616434799,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 23.144030948636725
+        },
+        "deterministic": true
+      }
+    },
+    "c4 R3->R4": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.3,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.13536481963194588
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.11903443563154312
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.11448199687169265
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.11835121448833437
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.12513561701174683
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.1335050455021865
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.13826583333333334
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 6,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.11633183880712296,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.4026432352699139
+          },
+          {
+            "p": 6,
+            "val_mae": 0.11360816613847136,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.33924258056943557
+          },
+          {
+            "p": 12,
+            "val_mae": 0.12901893072649184,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.24163175253478422
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 6,
+        "intercept": 0.03882431995685248,
+        "phi": [
+          0.6018605645090712,
+          -0.07513321426655904,
+          0.36738938741518123,
+          -0.06968420157804966,
+          0.20672594648251497,
+          -0.1182075052950806
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 102,
+        "train_rows_dropped_for_warm_in": 6,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 0.9200879501682546,
+          "max_pivot": 2.7121829713234735,
+          "rcond_estimate": 0.33924258056943557
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.11378125446800882
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.11377896087212232
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.11375563726316905
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.11349888012651269
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.11129296176884113
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 0.41662486063157894,
+        "coefficients_standardised": {
+          "lag1": 0.06858941635463202,
+          "lag3": 0.03825600347618677,
+          "roll_mean_6": 0.03576803183448381,
+          "roll_sd_6": -0.009016211778535494,
+          "lag2": 0.008116402264325003,
+          "lag13": -0.0033788199806225948,
+          "lag4": 0.0018977957965616366,
+          "lag7": 0.0010187077275706426
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.4115382997894737,
+            0.4063754922105263,
+            0.4021238416842105,
+            0.4006128757894737,
+            0.3871478964210526,
+            0.3778882467368421,
+            0.40109959817543855,
+            0.07465523329746283
+          ],
+          "sd": [
+            0.1656669799166107,
+            0.16186640645583436,
+            0.1594237993135955,
+            0.15782712397078708,
+            0.1420755346444107,
+            0.11846211906692299,
+            0.13441882788218104,
+            0.030535258558893188
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 15.954959221745597
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.8148077318618295
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.788169811630772
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.6163912472715831
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.33377069169342233
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.16800978969876088
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.46932250666666664,
+        "coefficients_standardised": {
+          "lag1": 0.05217038072144404,
+          "lag3": 0.04872448830453424,
+          "cycle_sin": -0.0377953647050052,
+          "roll_mean_6": 0.02857278528359311,
+          "roll_mean_30": -0.02778333794949232,
+          "lag4": 0.024104251837740214,
+          "cycle_cos": -0.013631301735003884,
+          "roll_sd_6": -0.011013077527245008,
+          "lag2": 0.0086625510499137,
+          "lag13": 0.008435268174858552,
+          "roll_sd_30": 0.007488608326519723,
+          "lag31": -0.004323975991496012,
+          "seasonal_lag60": -0.0009865519877255734,
+          "lag7": 0.0005289635685836423
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.4625547566666666,
+            0.4582494483333333,
+            0.45603998333333334,
+            0.45169251166666663,
+            0.4297576916666667,
+            0.3938254683333333,
+            0.4032560916666667,
+            0.45029669166666664,
+            0.08213320002036371,
+            0.4092000227222223,
+            0.1215925826694932,
+            0.361361925,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.19347241621211225,
+            0.18871828633730667,
+            0.18650041574155554,
+            0.1845659104738039,
+            0.1633932888975807,
+            0.11797004882781899,
+            0.09729987071809293,
+            0.16085542113406612,
+            0.02742508721352281,
+            0.035687636794352925,
+            0.0423584524234572,
+            0.11552834521396775,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 13.70263822690957
+        },
+        "deterministic": true
+      },
+      "ridge_cross_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.11117577642175844
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.11117508100787848
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.11116688312077756
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.1110004580286351
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.10904791629186272
+          }
+        ],
+        "neighbours": [
+          "c1 R1->R2",
+          "c3 R1->R3"
+        ],
+        "neighbour_lags": [
+          1,
+          2
+        ],
+        "n_features": 12,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 7.92,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "cross_short",
+        "y_mean_train": 0.41662486063157894,
+        "coefficients_standardised": {
+          "lag1": 0.060722984267106254,
+          "lag3": 0.0356230971560883,
+          "nbr_c3_lag1": 0.029607643338698034,
+          "roll_mean_6": 0.028516469904930477,
+          "nbr_c3_lag2": -0.024067308670484837,
+          "nbr_c1_lag1": 0.017331101258728162,
+          "roll_sd_6": -0.008536115958400021,
+          "nbr_c1_lag2": 0.004927772819731928,
+          "lag2": 0.004858238464751925,
+          "lag13": -0.004084716484682844,
+          "lag7": 0.0006013131063450566,
+          "lag4": 3.323211592015614e-05
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.4115382997894737,
+            0.4063754922105263,
+            0.4021238416842105,
+            0.4006128757894737,
+            0.3871478964210526,
+            0.3778882467368421,
+            0.40109959817543855,
+            0.07465523329746283,
+            0.4167379873684211,
+            0.41373706947368416,
+            0.35482095789473683,
+            0.35149962442105265
+          ],
+          "sd": [
+            0.1656669799166107,
+            0.16186640645583436,
+            0.1594237993135955,
+            0.15782712397078708,
+            0.1420755346444107,
+            0.11846211906692299,
+            0.13441882788218104,
+            0.030535258558893188,
+            0.10441636424292264,
+            0.10245468542336336,
+            0.09170521658021384,
+            0.08759508313758597
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 15.954959221745597
+        },
+        "deterministic": true
+      }
+    },
+    "c4 R4->R3": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 0.1,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 0.0009550494395964691
+          },
+          {
+            "alpha": 0.2,
+            "mae": 0.000988530927143124
+          },
+          {
+            "alpha": 0.3,
+            "mae": 0.001023762255514856
+          },
+          {
+            "alpha": 0.5,
+            "mae": 0.001087899728048252
+          },
+          {
+            "alpha": 0.7,
+            "mae": 0.0011524868758704026
+          },
+          {
+            "alpha": 0.9,
+            "mae": 0.001243998060553939
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.00128964
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 3,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 0.0011032282346448612,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.9754174046805906
+          },
+          {
+            "p": 6,
+            "val_mae": 0.001205303143251316,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9088768838083736
+          },
+          {
+            "p": 12,
+            "val_mae": 0.001187525758205834,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.8589939170939086
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 3,
+        "intercept": 0.004670383108043232,
+        "phi": [
+          0.10559260350975998,
+          -0.1805196188901406,
+          0.09739064504565256
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 105,
+        "train_rows_dropped_for_warm_in": 3,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 0.00012301136373265027,
+          "max_pivot": 0.0001261115119971962,
+          "rcond_estimate": 0.9754174046805906
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0011099847878614226
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.0011099503420609021
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0011096074646488277
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0011063291323445807
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0010835598833768753
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 0.004761224421052632,
+        "coefficients_standardised": {
+          "roll_mean_6": -0.00021886137205847438,
+          "lag1": 0.00018915597813225088,
+          "lag3": 0.00012940474379838552,
+          "lag13": 0.00012024976268059933,
+          "lag7": 0.00010366457947335854,
+          "lag2": -6.460598113799108e-05,
+          "roll_sd_6": -2.5014294067311342e-05,
+          "lag4": 1.8010874678357753e-05
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            0.004752542315789474,
+            0.004748064,
+            0.004752503578947368,
+            0.004770342736842105,
+            0.004777433263157895,
+            0.004831186526315789,
+            0.004763150877192982,
+            0.0008724225836551477
+          ],
+          "sd": [
+            0.0010305788809212776,
+            0.0010318142572692045,
+            0.0010274325416318258,
+            0.0010289818212853264,
+            0.0010406215659442674,
+            0.0011194853806372664,
+            0.00039130397468886094,
+            0.00039197574540437914
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 53.812365883784814
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 0.0014499021974644596
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 0.0014496151260135074
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 0.0014467955913958226
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 0.0014293512880963425
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 0.0012873099150509627
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 0.004805803333333333,
+        "coefficients_standardised": {
+          "roll_sd_6": 0.00020506143837355564,
+          "lag2": -0.00016298156030565656,
+          "lag31": 0.00012129749808186395,
+          "seasonal_lag60": -0.0001080880960632553,
+          "cycle_sin": 9.551236468920432e-05,
+          "roll_mean_30": -9.435144074393192e-05,
+          "lag13": -8.953248160861904e-05,
+          "lag4": 7.749784211562679e-05,
+          "lag1": -5.4593099657421344e-05,
+          "lag7": -9.50613783907737e-06,
+          "cycle_cos": -8.718500692258486e-06,
+          "lag3": -7.843656732567505e-06,
+          "roll_mean_6": -4.3135969280119605e-06,
+          "roll_sd_30": -1.2960598865597553e-06
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            0.004820273333333333,
+            0.004837816666666667,
+            0.004839506666666667,
+            0.004848326666666667,
+            0.00480588,
+            0.004880016666666666,
+            0.00477506,
+            0.004827378333333333,
+            0.0007921333674257319,
+            0.004811115,
+            0.0010146389398071871,
+            0.004758936666666666,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            0.0008998141004797726,
+            0.0009050736370717149,
+            0.0009026899361845622,
+            0.000896524253151519,
+            0.0008913237206163276,
+            0.001132528154405983,
+            0.0011077774783171332,
+            0.0003269725963896895,
+            0.0002634743381481814,
+            8.898608364212323e-05,
+            0.00017752308028968952,
+            0.0011029453578436643,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 21.131608539758368
+        },
+        "deterministic": true
+      }
+    },
+    "c5 R1->R5": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 1.0,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 1.4138405215717478e-08
+          },
+          {
+            "alpha": 0.2,
+            "mae": 2.188552199559461e-09
+          },
+          {
+            "alpha": 0.3,
+            "mae": 2.584776645759043e-10
+          },
+          {
+            "alpha": 0.5,
+            "mae": 1.186794704843841e-12
+          },
+          {
+            "alpha": 0.7,
+            "mae": 3.348078300000008e-16
+          },
+          {
+            "alpha": 0.9,
+            "mae": 7.777777777777751e-24
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.0
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 3,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 8.749999999999998e-08,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.998217468805704
+          },
+          {
+            "p": 6,
+            "val_mae": 1.0000000000000007e-07,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9947753396029259
+          },
+          {
+            "p": 12,
+            "val_mae": 9.333333333333319e-08,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.9831029185867888
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 3,
+        "intercept": 8.749999999999998e-08,
+        "phi": [
+          -0.031249999999999986,
+          -0.031249999999999983,
+          -0.03124999999999999
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 105,
+        "train_rows_dropped_for_warm_in": 3,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 2.2807272727272797e-11,
+          "max_pivot": 2.2848000000000074e-11,
+          "rcond_estimate": 0.998217468805704
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 7.777763235033194e-08
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 7.77763236758144e-08
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 7.776325396891267e-08
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 7.763422321858935e-08
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 7.648175239008149e-08
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 5.894736842105263e-08,
+        "coefficients_standardised": {
+          "roll_mean_6": -1.3269325408414391e-08,
+          "roll_sd_6": -1.3269325408414373e-08,
+          "lag13": -1.2137554389284675e-08,
+          "lag7": -1.2137554389284672e-08,
+          "lag4": -1.1499239871017073e-09,
+          "lag2": -1.149923987101707e-09,
+          "lag3": -1.1499239871017067e-09,
+          "lag1": -9.430497135871789e-10
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            5.894736842105263e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.350877192982455e-08,
+            1.8673129075261397e-07
+          ],
+          "sd": [
+            4.01967460542741e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            1.7887717921716753e-07,
+            3.999815323529992e-07
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 18.132973258856822
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 1.196837621956495e-07
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 1.194126168164071e-07
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 1.167936678002522e-07
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 9.758519226293812e-08
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 5.9384910193598456e-08
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 5.833333333333333e-08,
+        "coefficients_standardised": {
+          "cycle_sin": -6.641513373383897e-08,
+          "cycle_cos": -4.2734241955508795e-08,
+          "roll_mean_30": -4.160735553089578e-08,
+          "roll_sd_30": -4.1607355530895754e-08,
+          "lag7": -1.269919689389865e-08,
+          "lag13": -1.2293802936043656e-08,
+          "roll_mean_6": -1.1384153150912011e-08,
+          "roll_sd_6": -1.138415315091201e-08,
+          "seasonal_lag60": -6.857867542056256e-09,
+          "lag31": -6.145674897589521e-09,
+          "lag4": -2.7817752113914157e-09,
+          "lag3": -1.938495013325639e-09,
+          "lag2": -9.795781640857097e-10,
+          "lag1": 8.446924266182731e-11
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            1.3043729868748771e-07,
+            4.666666666666667e-08,
+            2.513076909996102e-07,
+            1.1666666666666667e-07,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            1.5433549314543445e-07,
+            3.451046540141442e-07,
+            4.666666666666667e-08,
+            2.513076909996102e-07,
+            5.595136777198172e-07,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 16.96307563788462
+        },
+        "deterministic": true
+      }
+    },
+    "c5 R5->R1": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 1.0,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 2.3926773172195115e-08
+          },
+          {
+            "alpha": 0.2,
+            "mae": 6.678917159337883e-09
+          },
+          {
+            "alpha": 0.3,
+            "mae": 1.537916725213341e-09
+          },
+          {
+            "alpha": 0.5,
+            "mae": 3.797743055500291e-11
+          },
+          {
+            "alpha": 0.7,
+            "mae": 1.3778100000000022e-13
+          },
+          {
+            "alpha": 0.9,
+            "mae": 7.777777777777759e-19
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.0
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 3,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 8.749999999999998e-08,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.998217468805704
+          },
+          {
+            "p": 6,
+            "val_mae": 1.0000000000000005e-07,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9947753396029259
+          },
+          {
+            "p": 12,
+            "val_mae": 1.338797814207647e-07,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.6663253114865975
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 3,
+        "intercept": 8.749999999999998e-08,
+        "phi": [
+          -0.031249999999999965,
+          -0.031249999999999965,
+          -0.03124999999999997
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 105,
+        "train_rows_dropped_for_warm_in": 3,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 2.2807272727272793e-11,
+          "max_pivot": 2.284800000000007e-11,
+          "rcond_estimate": 0.998217468805704
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 1.1342575771196585e-07
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 1.134242439958404e-07
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 1.1340912751994027e-07
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 1.1325997659485426e-07
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 1.1192942702640147e-07
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 8.842105263157895e-08,
+        "coefficients_standardised": {
+          "roll_mean_6": -2.0305359338700495e-08,
+          "roll_sd_6": -2.0305359338700028e-08,
+          "lag7": -1.8221932824981792e-08,
+          "lag13": -1.494376039142853e-08,
+          "lag1": -1.776094209700751e-09,
+          "lag4": -1.7760942097007481e-09,
+          "lag2": -1.7760942097007454e-09,
+          "lag3": -1.7760942097007444e-09
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            5.894736842105263e-08,
+            8.842105263157895e-08,
+            1.9771548432629718e-07
+          ],
+          "sd": [
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.01967460542741e-07,
+            1.8287940109881262e-07,
+            4.089307725413947e-07
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 18.082858345111546
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 1.7184386580072079e-07
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 1.713798640368328e-07
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 1.668962752364074e-07
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 1.3562175678719413e-07
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 6.734063293995099e-08
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 5.833333333333333e-08,
+        "coefficients_standardised": {
+          "cycle_sin": -1.0547483127183507e-07,
+          "roll_mean_30": -4.470830229723206e-08,
+          "roll_sd_30": -4.4708302297232017e-08,
+          "lag7": -1.761948378539287e-08,
+          "roll_sd_6": -1.7564887129903106e-08,
+          "roll_mean_6": -1.7564887129903063e-08,
+          "cycle_cos": 6.958004573928173e-09,
+          "lag31": -6.808275948557305e-09,
+          "seasonal_lag60": -5.784506985926371e-09,
+          "lag1": 2.1932537192759064e-09,
+          "lag4": 1.3351773692437127e-09,
+          "lag3": -8.022550773478819e-10,
+          "lag2": 6.336734870684634e-10,
+          "lag13": 0.0
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            0.0,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            1.3043729868748771e-07,
+            4.277777777777778e-08,
+            2.3036538341630933e-07,
+            1.1666666666666667e-07,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            1.0,
+            3.999131850233942e-07,
+            1.5433549314543445e-07,
+            3.451046540141442e-07,
+            4.650434733428321e-08,
+            2.5043357464334126e-07,
+            5.595136777198172e-07,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 10.0
+        },
+        "deterministic": true
+      }
+    },
+    "c6 R4->R5": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 1.0,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 1.2729636074861052e-08
+          },
+          {
+            "alpha": 0.2,
+            "mae": 1.7508443262242919e-09
+          },
+          {
+            "alpha": 0.3,
+            "mae": 1.809343655380054e-10
+          },
+          {
+            "alpha": 0.5,
+            "mae": 5.933973524219206e-13
+          },
+          {
+            "alpha": 0.7,
+            "mae": 1.0044234900000025e-16
+          },
+          {
+            "alpha": 0.9,
+            "mae": 7.777777777777751e-25
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.0
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 3,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 8.749999999999998e-08,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.998217468805704
+          },
+          {
+            "p": 6,
+            "val_mae": 1.0000000000000007e-07,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9947753396029259
+          },
+          {
+            "p": 12,
+            "val_mae": 9.333333333333319e-08,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.983102918586789
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 3,
+        "intercept": 8.749999999999998e-08,
+        "phi": [
+          -0.031249999999999983,
+          -0.031249999999999986,
+          -0.031249999999999986
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 105,
+        "train_rows_dropped_for_warm_in": 3,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 2.2807272727272797e-11,
+          "max_pivot": 2.2848000000000074e-11,
+          "rcond_estimate": 0.998217468805704
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 7.777763235033194e-08
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 7.77763236758144e-08
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 7.776325396891267e-08
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 7.763422321858935e-08
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 7.648175239008149e-08
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 5.894736842105263e-08,
+        "coefficients_standardised": {
+          "roll_mean_6": -1.3269325408414376e-08,
+          "roll_sd_6": -1.3269325408414373e-08,
+          "lag13": -1.2137554389284672e-08,
+          "lag7": -1.2137554389284669e-08,
+          "lag3": -1.1499239871017145e-09,
+          "lag4": -1.1499239871017137e-09,
+          "lag2": -1.1499239871017135e-09,
+          "lag1": -9.430497135871828e-10
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            5.894736842105263e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.350877192982455e-08,
+            1.8673129075261397e-07
+          ],
+          "sd": [
+            4.01967460542741e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            1.7887717921716753e-07,
+            3.999815323529992e-07
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 18.132973258856822
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 1.0987855209532634e-07
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 1.0965896387938756e-07
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 1.075370866590142e-07
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 9.233338826989858e-08
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 6.207071013235229e-08
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 5.833333333333333e-08,
+        "coefficients_standardised": {
+          "cycle_sin": -5.386233805162518e-08,
+          "cycle_cos": -4.938325599489143e-08,
+          "roll_sd_30": -3.966782081665456e-08,
+          "roll_mean_30": -3.966782081665453e-08,
+          "roll_sd_6": -1.289582193459852e-08,
+          "roll_mean_6": -1.289582193459851e-08,
+          "lag13": -1.1321860718538586e-08,
+          "seasonal_lag60": -9.070238597947771e-09,
+          "lag7": -6.821642796394035e-09,
+          "lag31": -6.1369103006710934e-09,
+          "lag4": -1.5743196168091346e-09,
+          "lag1": 8.806703497671136e-10,
+          "lag3": -8.654820831236661e-10,
+          "lag2": -4.415254148744363e-11
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            1.3043729868748771e-07,
+            4.861111111111112e-08,
+            2.6177884479126064e-07,
+            1.1666666666666667e-07,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            1.5433549314543445e-07,
+            3.451046540141442e-07,
+            4.6626139809984776e-08,
+            2.510894471972631e-07,
+            5.595136777198172e-07,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 16.96307563788462
+        },
+        "deterministic": true
+      }
+    },
+    "c6 R5->R4": {
+      "persistence": {
+        "rule": "yhat(b) = u(b-1)",
+        "tuned": false
+      },
+      "seasonal_naive_60": {
+        "rule": "yhat(b) = u(b-60)",
+        "seasonal_lag_bins": 60,
+        "period_s": 600.0,
+        "tuned": false
+      },
+      "window_mean_6": {
+        "rule": "mean of the previous 6 bins",
+        "tuned": false
+      },
+      "ewma": {
+        "alpha_selected": 1.0,
+        "candidates": [
+          0.1,
+          0.2,
+          0.3,
+          0.5,
+          0.7,
+          0.9,
+          1.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "alpha": 0.1,
+            "mae": 1.4138405215717478e-08
+          },
+          {
+            "alpha": 0.2,
+            "mae": 2.188552199559461e-09
+          },
+          {
+            "alpha": 0.3,
+            "mae": 2.584776645759043e-10
+          },
+          {
+            "alpha": 0.5,
+            "mae": 1.186794704843841e-12
+          },
+          {
+            "alpha": 0.7,
+            "mae": 3.348078300000008e-16
+          },
+          {
+            "alpha": 0.9,
+            "mae": 7.777777777777751e-24
+          },
+          {
+            "alpha": 1.0,
+            "mae": 0.0
+          }
+        ]
+      },
+      "ar_ols": {
+        "p_selected": 3,
+        "candidates": [
+          3,
+          6,
+          12
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "p": 3,
+            "val_mae": 8.749999999999998e-08,
+            "n_train_rows": 105,
+            "train_rows_dropped_for_warm_in": 3,
+            "rcond_estimate": 0.998217468805704
+          },
+          {
+            "p": 6,
+            "val_mae": 1.0000000000000007e-07,
+            "n_train_rows": 102,
+            "train_rows_dropped_for_warm_in": 6,
+            "rcond_estimate": 0.9947753396029259
+          },
+          {
+            "p": 12,
+            "val_mae": 9.333333333333319e-08,
+            "n_train_rows": 96,
+            "train_rows_dropped_for_warm_in": 12,
+            "rcond_estimate": 0.9831029185867888
+          }
+        ],
+        "model": "AR_OLS",
+        "p": 3,
+        "intercept": 8.749999999999998e-08,
+        "phi": [
+          -0.031249999999999986,
+          -0.031249999999999983,
+          -0.03124999999999999
+        ],
+        "phi_order": "phi[i] multiplies u(b-1-i)",
+        "n_train_rows": 105,
+        "train_rows_dropped_for_warm_in": 3,
+        "solver": {
+          "method": "gauss_partial_pivot",
+          "min_pivot": 2.2807272727272797e-11,
+          "max_pivot": 2.2848000000000074e-11,
+          "rcond_estimate": 0.998217468805704
+        },
+        "deterministic": true
+      },
+      "ridge_short": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 7.777763235033194e-08
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 7.77763236758144e-08
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 7.776325396891267e-08
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 7.763422321858935e-08
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 7.648175239008149e-08
+          }
+        ],
+        "n_features": 8,
+        "n_train_rows": 95,
+        "sample_to_feature_ratio": 11.88,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "short",
+        "y_mean_train": 5.894736842105263e-08,
+        "coefficients_standardised": {
+          "roll_mean_6": -1.3269325408414391e-08,
+          "roll_sd_6": -1.3269325408414373e-08,
+          "lag13": -1.2137554389284675e-08,
+          "lag7": -1.2137554389284672e-08,
+          "lag4": -1.1499239871017073e-09,
+          "lag2": -1.149923987101707e-09,
+          "lag3": -1.1499239871017067e-09,
+          "lag1": -9.430497135871789e-10
+        },
+        "scaler": {
+          "n_fit_rows": 95,
+          "fitted_on": "train",
+          "mean": [
+            5.894736842105263e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.842105263157895e-08,
+            8.350877192982455e-08,
+            1.8673129075261397e-07
+          ],
+          "sd": [
+            4.01967460542741e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            4.896536171825391e-07,
+            1.7887717921716753e-07,
+            3.999815323529992e-07
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 18.132973258856822
+        },
+        "deterministic": true
+      },
+      "ridge_full": {
+        "lambda_selected": 10.0,
+        "candidates": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "selection_window": "validation",
+        "search_table": [
+          {
+            "lambda": 0.001,
+            "val_mae": 1.196837621956495e-07
+          },
+          {
+            "lambda": 0.01,
+            "val_mae": 1.194126168164071e-07
+          },
+          {
+            "lambda": 0.1,
+            "val_mae": 1.167936678002522e-07
+          },
+          {
+            "lambda": 1.0,
+            "val_mae": 9.758519226293812e-08
+          },
+          {
+            "lambda": 10.0,
+            "val_mae": 5.9384910193598456e-08
+          }
+        ],
+        "n_features": 14,
+        "n_train_rows": 48,
+        "sample_to_feature_ratio": 3.43,
+        "model": "Ridge",
+        "lambda": 10.0,
+        "spec": "full",
+        "y_mean_train": 5.833333333333333e-08,
+        "coefficients_standardised": {
+          "cycle_sin": -6.641513373383897e-08,
+          "cycle_cos": -4.2734241955508795e-08,
+          "roll_mean_30": -4.160735553089578e-08,
+          "roll_sd_30": -4.1607355530895754e-08,
+          "lag7": -1.269919689389865e-08,
+          "lag13": -1.2293802936043656e-08,
+          "roll_mean_6": -1.1384153150912011e-08,
+          "roll_sd_6": -1.138415315091201e-08,
+          "seasonal_lag60": -6.857867542056256e-09,
+          "lag31": -6.145674897589521e-09,
+          "lag4": -2.7817752113914157e-09,
+          "lag3": -1.938495013325639e-09,
+          "lag2": -9.795781640857097e-10,
+          "lag1": 8.446924266182731e-11
+        },
+        "scaler": {
+          "n_fit_rows": 48,
+          "fitted_on": "train",
+          "mean": [
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            5.833333333333333e-08,
+            1.3043729868748771e-07,
+            4.666666666666667e-08,
+            2.513076909996102e-07,
+            1.1666666666666667e-07,
+            0.1654482913589204,
+            -0.1654482913589204
+          ],
+          "sd": [
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            3.999131850233942e-07,
+            1.5433549314543445e-07,
+            3.451046540141442e-07,
+            4.666666666666667e-08,
+            2.513076909996102e-07,
+            5.595136777198172e-07,
+            0.6874786272215404,
+            0.6874786272215405
+          ],
+          "note": "fitted on training rows only; constant columns use sd=1.0"
+        },
+        "solver": {
+          "method": "cholesky",
+          "min_pivot": 16.96307563788462
+        },
+        "deterministic": true
+      }
+    }
+  }
+}

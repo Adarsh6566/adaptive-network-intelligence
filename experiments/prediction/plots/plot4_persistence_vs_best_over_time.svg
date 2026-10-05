@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="DejaVu Sans, Verdana, sans-serif">
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="70" y="22" font-size="15" font-weight="600" fill="#1b2733">c4 R3-&gt;R4: absolute error over the test window</text>
+<text x="70" y="37" font-size="11" fill="#5b6770">Q: is ridge_cross_short&#x27;s advantage spread across time or driven by a few bins? Shaded = bins where it beats persistence.</text>
+<line x1="70" y1="328.00" x2="750" y2="328.00" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="332.00" font-size="10" text-anchor="end" fill="#44505c">0.000</text>
+<line x1="70" y1="214.33" x2="750" y2="214.33" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="218.33" font-size="10" text-anchor="end" fill="#44505c">0.200</text>
+<line x1="70" y1="100.66" x2="750" y2="100.66" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="104.66" font-size="10" text-anchor="end" fill="#44505c">0.400</text>
+<line x1="186.57" y1="42" x2="186.57" y2="328" stroke="#d8dde3" stroke-width="1"/>
+<text x="186.57" y="344.00" font-size="10" text-anchor="middle" fill="#44505c">1500</text>
+<line x1="380.86" y1="42" x2="380.86" y2="328" stroke="#d8dde3" stroke-width="1"/>
+<text x="380.86" y="344.00" font-size="10" text-anchor="middle" fill="#44505c">1600</text>
+<line x1="575.14" y1="42" x2="575.14" y2="328" stroke="#d8dde3" stroke-width="1"/>
+<text x="575.14" y="344.00" font-size="10" text-anchor="middle" fill="#44505c">1700</text>
+<rect x="70" y="42" width="680" height="286" fill="none" stroke="#44505c" stroke-width="1.2"/>
+<text x="410" y="368" font-size="11" text-anchor="middle" fill="#1b2733">time since window open (s)</text>
+<text x="16" y="185" font-size="11" text-anchor="middle" fill="#1b2733" transform="rotate(-90 16 185)">absolute error</text>
+<rect x="61.26" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="80.69" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="100.11" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="158.40" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="177.83" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="216.69" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="236.11" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="255.54" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="274.97" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="294.40" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="352.69" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="372.11" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="430.40" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="449.83" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="488.69" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="624.69" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="644.11" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="682.97" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<rect x="721.83" y="42" width="17.49" height="286" fill="#1e8449" fill-opacity="0.1"/>
+<polyline points="70.00,235.80 89.43,210.56 108.86,273.15 128.29,277.09 147.71,274.81 167.14,296.50 186.57,284.29 206.00,264.13 225.43,246.79 244.86,227.88 264.29,265.86 283.71,254.26 303.14,294.62 322.57,308.19 342.00,295.56 361.43,164.15 380.86,264.14 400.29,320.91 419.71,277.97 439.14,261.00 458.57,273.86 478.00,224.04 497.43,200.45 516.86,293.03 536.29,316.24 555.71,325.95 575.14,278.63 594.57,310.92 614.00,313.72 633.43,72.64 652.86,277.56 672.29,300.94 691.71,313.43 711.14,323.53 730.57,273.88 750.00,283.72" fill="none" stroke="#1f4e79" stroke-width="1.9"/>
+<line x1="762" y1="48" x2="782" y2="48" stroke="#1f4e79" stroke-width="2.6"/>
+<text x="787" y="51.5" font-size="10" fill="#1b2733">persistence (MAE 0.1040)</text>
+<polyline points="70.00,260.75 89.43,260.09 108.86,288.39 128.29,245.16 147.71,257.68 167.14,313.67 186.57,308.99 206.00,244.48 225.43,300.26 244.86,259.38 264.29,289.88 283.71,259.65 303.14,304.41 322.57,279.82 342.00,274.11 361.43,222.61 380.86,283.88 400.29,298.03 419.71,277.77 439.14,277.28 458.57,321.49 478.00,206.84 497.43,249.12 516.86,269.62 536.29,267.87 555.71,305.12 575.14,250.54 594.57,278.30 614.00,286.04 633.43,97.26 652.86,294.19 672.29,288.93 691.71,325.16 711.14,302.33 730.57,285.43 750.00,251.59" fill="none" stroke="#c0392b" stroke-width="1.9" stroke-dasharray="5,3"/>
+<line x1="762" y1="63" x2="782" y2="63" stroke="#c0392b" stroke-width="2.6" stroke-dasharray="5,3"/>
+<text x="787" y="66.5" font-size="10" fill="#1b2733">ridge_cross_short (MAE 0.0988)</text>
+</svg>
