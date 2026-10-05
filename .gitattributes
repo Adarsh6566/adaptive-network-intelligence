@@ -6,13 +6,27 @@
 # ---------------------------------------------------------------------------
 # Experiment artifacts are IMMUTABLE RECORDS and must round-trip byte-exact.
 #
-# The CSVs under raw/ are written by Python's csv module, which terminates
-# lines with CRLF (RFC 4180). The rule above would normalize them to LF on
-# commit, so a clone would contain artifacts that differ byte-for-byte from
-# the run that produced them — and the hashes in manifest.sha256 would stop
-# meaning anything. -text disables all EOL conversion for this subtree.
+# The CSVs under raw/ and derived/ are written by Python's csv module, which
+# terminates lines with CRLF (RFC 4180). The rule above would normalize them to
+# LF on commit, so a clone would contain artifacts differing byte-for-byte from
+# the run that produced them. -text disables all EOL conversion for this subtree.
+#
+# Corrected 2026-10-05: this comment previously added "and the hashes in
+# manifest.sha256 would stop meaning anything". That was false. manifest.sha256
+# covers the resolved manifest only and never covered the artifact CSVs, so no
+# digest would have caught the rewrite. That makes -text MORE important, not
+# less: nothing else is watching these files. The same false claim was corrected
+# in README.md and CHANGELOG.md.
 # ---------------------------------------------------------------------------
 experiments/runs/** -text
+
+# Same reasoning, same reason, different tree. The prediction experiment writes
+# its results, per-link tables and per-model predictions with Python's csv
+# module, so they are CRLF too. Committing them normalized would mean the
+# working copy and the repository disagree about every one of them -- which is
+# exactly what happened in the first attempt at this commit: 56,913 bytes on
+# disk became a 56,738-byte blob.
+experiments/prediction/** -text
 
 *.pcap binary
 *.pcapng binary
