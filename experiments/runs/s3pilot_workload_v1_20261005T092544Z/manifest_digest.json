@@ -1,0 +1,6 @@
+{
+  "manifest_yaml_sha256": "957a756fdc903c4d72248fc86273781b468b2ecf64f525c22ee316d2c544301d",
+  "canonical_json_sha256": "b36128c7e7154a5498c3807253991f531dc9c14089a9c7e16472d677f1cce03c",
+  "canonical_json_note": "sha256 of json.dumps(resolved manifest, sort_keys=True, separators=(',',':'), default=str). Independent of YAML formatting, so it identifies the CONFIGURATION rather than the file.",
+  "scope_note": "Both digests cover the resolved manifest only. Neither covers raw/ or derived/ -- no artifact checksum manifest is written, so these digests cannot detect a modified pcap or telemetry CSV."
+}

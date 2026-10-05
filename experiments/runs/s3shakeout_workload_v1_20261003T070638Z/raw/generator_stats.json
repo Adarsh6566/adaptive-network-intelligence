@@ -1,0 +1,229 @@
+{
+  "processes": {
+    "udp:bg1": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:bg2": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:bg3": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:bg4": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:burst1": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:burst2": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:burst3": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:burst4": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:burst5": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:udp1": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:udp2": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "udp:udp3": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_client:short_h1": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_client:short_h2": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_client:short_h5": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_client:long1": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_client:long2": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_client:long3": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_client:long4": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h3_7000": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h3_7002": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h3_7101": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h3_7104": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h4_7001": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h4_7102": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h5_7003": {
+      "state": "terminated",
+      "returncode": -15
+    },
+    "tcp_server:tcpsrv_h5_7103": {
+      "state": "terminated",
+      "returncode": -15
+    }
+  },
+  "udp_streams": {
+    "bg1": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_bg1.json'"
+    },
+    "bg2": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_bg2.json'"
+    },
+    "bg3": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_bg3.json'"
+    },
+    "bg4": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_bg4.json'"
+    },
+    "burst1": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_burst1.json'"
+    },
+    "burst2": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_burst2.json'"
+    },
+    "burst3": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_burst3.json'"
+    },
+    "burst4": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_burst4.json'"
+    },
+    "burst5": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_burst5.json'"
+    },
+    "udp1": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_udp1.json'"
+    },
+    "udp2": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_udp2.json'"
+    },
+    "udp3": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_udp3.json'"
+    }
+  },
+  "tcp_short": {
+    "short_h1": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_short_h1.json'"
+    },
+    "short_h2": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_short_h2.json'"
+    },
+    "short_h5": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_short_h5.json'"
+    }
+  },
+  "tcp_long": {
+    "long1": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_long1.json'"
+    },
+    "long2": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_long2.json'"
+    },
+    "long3": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_long3.json'"
+    },
+    "long4": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_long4.json'"
+    }
+  },
+  "tcp_servers": {
+    "tcpsrv_h3_7000": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h3_7000.json'"
+    },
+    "tcpsrv_h3_7002": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h3_7002.json'"
+    },
+    "tcpsrv_h3_7101": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h3_7101.json'"
+    },
+    "tcpsrv_h3_7104": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h3_7104.json'"
+    },
+    "tcpsrv_h4_7001": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h4_7001.json'"
+    },
+    "tcpsrv_h4_7102": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h4_7102.json'"
+    },
+    "tcpsrv_h5_7003": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h5_7003.json'"
+    },
+    "tcpsrv_h5_7103": {
+      "status": "unavailable",
+      "reason": "[Errno 2] No such file or directory: '/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070638Z/raw/work/stats_tcpsrv_h5_7103.json'"
+    }
+  },
+  "per_flow": {}
+}

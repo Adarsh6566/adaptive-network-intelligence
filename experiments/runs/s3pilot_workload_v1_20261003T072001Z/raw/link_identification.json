@@ -1,0 +1,129 @@
+{
+  "swept": 12,
+  "ok": 12,
+  "failed": [],
+  "elapsed_s": 0.29,
+  "warmup_s": 60.0,
+  "results": [
+    {
+      "link_id": "c1",
+      "src_node": "R1",
+      "dst_node": "R2",
+      "iface": "R1-c1",
+      "dst_ip": "10.100.1.2",
+      "status": "ok",
+      "peer_mac_resolved": "00:00:00:00:00:02",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c1",
+      "src_node": "R2",
+      "dst_node": "R1",
+      "iface": "R2-c1",
+      "dst_ip": "10.100.1.1",
+      "status": "ok",
+      "peer_mac_resolved": "00:00:00:00:00:01",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c2",
+      "src_node": "R2",
+      "dst_node": "R4",
+      "iface": "R2-c2",
+      "dst_ip": "10.100.2.2",
+      "status": "ok",
+      "peer_mac_resolved": "00:00:00:00:00:04",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c2",
+      "src_node": "R4",
+      "dst_node": "R2",
+      "iface": "R4-c2",
+      "dst_ip": "10.100.2.1",
+      "status": "ok",
+      "peer_mac_resolved": "82:d1:7b:b2:d2:2a",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c3",
+      "src_node": "R1",
+      "dst_node": "R3",
+      "iface": "R1-c3",
+      "dst_ip": "10.100.3.2",
+      "status": "ok",
+      "peer_mac_resolved": "00:00:00:00:00:03",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c3",
+      "src_node": "R3",
+      "dst_node": "R1",
+      "iface": "R3-c3",
+      "dst_ip": "10.100.3.1",
+      "status": "ok",
+      "peer_mac_resolved": "da:fc:f9:f5:d6:20",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c4",
+      "src_node": "R3",
+      "dst_node": "R4",
+      "iface": "R3-c4",
+      "dst_ip": "10.100.4.2",
+      "status": "ok",
+      "peer_mac_resolved": "ee:22:71:da:a7:3b",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c4",
+      "src_node": "R4",
+      "dst_node": "R3",
+      "iface": "R4-c4",
+      "dst_ip": "10.100.4.1",
+      "status": "ok",
+      "peer_mac_resolved": "ea:9e:d7:1d:dc:4e",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c5",
+      "src_node": "R1",
+      "dst_node": "R5",
+      "iface": "R1-c5",
+      "dst_ip": "10.100.5.2",
+      "status": "ok",
+      "peer_mac_resolved": "00:00:00:00:00:05",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c5",
+      "src_node": "R5",
+      "dst_node": "R1",
+      "iface": "R5-c5",
+      "dst_ip": "10.100.5.1",
+      "status": "ok",
+      "peer_mac_resolved": "3e:dd:81:26:b9:80",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c6",
+      "src_node": "R5",
+      "dst_node": "R4",
+      "iface": "R5-c6",
+      "dst_ip": "10.100.6.2",
+      "status": "ok",
+      "peer_mac_resolved": "ca:d7:05:a2:78:ae",
+      "neigh_raw": null
+    },
+    {
+      "link_id": "c6",
+      "src_node": "R4",
+      "dst_node": "R5",
+      "iface": "R4-c6",
+      "dst_ip": "10.100.6.1",
+      "status": "ok",
+      "peer_mac_resolved": "fa:42:95:ef:56:59",
+      "neigh_raw": null
+    }
+  ]
+}

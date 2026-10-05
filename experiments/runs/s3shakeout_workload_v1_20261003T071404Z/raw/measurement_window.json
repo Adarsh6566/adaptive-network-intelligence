@@ -1,0 +1,14 @@
+{
+  "window_open_epoch": 1791011756.056934,
+  "window_close_epoch": 1791011860.0571682,
+  "window_duration_s": 104.000234,
+  "window_open_monotonic": 1123.727059053,
+  "window_close_monotonic": 1227.727296123,
+  "window_duration_monotonic_s": 104.000237,
+  "clock_skew_s": -3e-06,
+  "warmup_s_configured": 20,
+  "measurement_duration_s_configured": 100,
+  "quiet_period_s": 2.0,
+  "note": "Traffic runs for warmup_s + duration_s. The window opens only after warm-up, so packets generated during warm-up fall outside it. pcap byte accounting and counter deltas are compared over this interval only; see collect_artifacts docstring.",
+  "clock_note": "window_duration_s is CLOCK_REALTIME and must match window_duration_monotonic_s. A non-trivial clock_skew_s means realtime stepped during the run (host suspend, NTP correction), which invalidates pcap/counter timestamps for binning. Such a run is not repairable; discard it."
+}

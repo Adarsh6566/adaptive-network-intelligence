@@ -1,0 +1,134 @@
+{
+  "R1-c1": {
+    "status": "ok",
+    "node": "R1",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 17823800530577603461",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R2-c1": {
+    "status": "ok",
+    "node": "R2",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 5887324317368718120",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R2-c2": {
+    "status": "ok",
+    "node": "R2",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 13954969419976600437",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R4-c2": {
+    "status": "ok",
+    "node": "R4",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 7523772758630578532",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R1-c3": {
+    "status": "ok",
+    "node": "R1",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 339127430451704696",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R3-c3": {
+    "status": "ok",
+    "node": "R3",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 11948539310881072399",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R3-c4": {
+    "status": "ok",
+    "node": "R3",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 14172326176115468082",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 15Kb cburst 1600b"
+  },
+  "R4-c4": {
+    "status": "ok",
+    "node": "R4",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 10ms seed 4712778007254873355",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 10Mbit ceil 10Mbit burst 15Kb cburst 1600b"
+  },
+  "R1-c5": {
+    "status": "ok",
+    "node": "R1",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed 9960115798009557543",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R5-c5": {
+    "status": "ok",
+    "node": "R5",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed 17131077334358683617",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R5-c6": {
+    "status": "ok",
+    "node": "R5",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed 14093869412440120126",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "R4-c6": {
+    "status": "ok",
+    "node": "R4",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 25ms seed 13730482609073022252",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 20Mbit ceil 20Mbit burst 15Kb cburst 1600b"
+  },
+  "h1-eth0": {
+    "status": "ok",
+    "node": "h1",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 2718482574845229151",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "R1-a1": {
+    "status": "ok",
+    "node": "R1",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 3591774975196299126",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "h2-eth0": {
+    "status": "ok",
+    "node": "h2",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 9675498397482963821",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "R1-a2": {
+    "status": "ok",
+    "node": "R1",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 13321008586071603958",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "h3-eth0": {
+    "status": "ok",
+    "node": "h3",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 14190171910810296336",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "R4-a3": {
+    "status": "ok",
+    "node": "R4",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 15677552130268740480",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "h4-eth0": {
+    "status": "ok",
+    "node": "h4",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 2197806091009759315",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "R4-a4": {
+    "status": "ok",
+    "node": "R4",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 4270081368529328118",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "h5-eth0": {
+    "status": "ok",
+    "node": "h5",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 12302821505337796097",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  },
+  "R3-a5": {
+    "status": "ok",
+    "node": "R3",
+    "qdisc": "qdisc htb 5: root refcnt 9 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000\r\nqdisc netem 10: parent 5:1 limit 1000 delay 1ms seed 16486887036008451895",
+    "class": "class htb 5:1 root leaf 10: prio 0 rate 100Mbit ceil 100Mbit burst 15Kb cburst 1600b"
+  }
+}

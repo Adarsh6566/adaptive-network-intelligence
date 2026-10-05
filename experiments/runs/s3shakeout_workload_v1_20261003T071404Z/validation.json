@@ -1,0 +1,137 @@
+[
+  {
+    "name": "manifest.yaml exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "env.json exists",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "measurement window recorded",
+    "ok": true,
+    "detail": "span=104.000234s, warm-up 20s excluded"
+  },
+  {
+    "name": "realtime and monotonic clocks agree",
+    "ok": true,
+    "detail": "clock_skew_s=-3e-06 (realtime 104.000234s vs monotonic 104.000237s)"
+  },
+  {
+    "name": "capture drop rate <= 0.1%",
+    "ok": true,
+    "detail": "worst 0.0000%; non-zero: {}"
+  },
+  {
+    "name": "pcap present on all 22 interfaces",
+    "ok": true,
+    "detail": "22 captures"
+  },
+  {
+    "name": "no tcpdump exited early",
+    "ok": true,
+    "detail": "all ran to SIGTERM"
+  },
+  {
+    "name": "warm-up link identification resolved every directed core link",
+    "ok": true,
+    "detail": "12/12 in 0.297s"
+  },
+  {
+    "name": "counter sampling cadence healthy",
+    "ok": true,
+    "detail": "1295 samples/iface, min=0.0996s median=0.1000s max=0.1004s"
+  },
+  {
+    "name": "counter timestamps monotonic",
+    "ok": true,
+    "detail": "non-decreasing"
+  },
+  {
+    "name": "host CPU below 90.0% peak",
+    "ok": true,
+    "detail": "mean=1.244% max=11.765% mem_max=5.37%"
+  },
+  {
+    "name": "workload schedule recorded in the artifact",
+    "ok": true,
+    "detail": "/home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T071404Z/raw/workload_schedule.json"
+  },
+  {
+    "name": "master seed and all per-layer sub-seeds recorded",
+    "ok": true,
+    "detail": "master=20261003, 9 sub-seeds"
+  },
+  {
+    "name": "schedule covers warm-up and measurement",
+    "ok": true,
+    "detail": "120 steps = 20 warm-up + 100 measured"
+  },
+  {
+    "name": "every configured UDP layer produced a generator record",
+    "ok": true,
+    "detail": "scheduled=['background', 'burst', 'udp_controlled'] ran=['background', 'burst', 'udp_controlled']"
+  },
+  {
+    "name": "every UDP stream wrote stats",
+    "ok": true,
+    "detail": "12 streams"
+  },
+  {
+    "name": "UDP senders delivered >=98% of their scheduled packets",
+    "ok": true,
+    "detail": "worst 0.999761; per-stream {'bg1': 1.0, 'bg2': 1.000226, 'bg3': 0.999864, 'bg4': 1.000226, 'burst1': 1.000115, 'burst2': 0.999878, 'burst3': 1.000115, 'burst4': 0.999761, 'burst5': 1.0, 'udp1': 1.0, 'udp2': 0.999973, 'udp3': 1.000062}"
+  },
+  {
+    "name": "no UDP sender fell a whole step behind",
+    "ok": true,
+    "detail": "all streams kept their 1 s step grid"
+  },
+  {
+    "name": "no UDP send errors",
+    "ok": true,
+    "detail": "0 errors"
+  },
+  {
+    "name": "short TCP transfers completed >= 95%",
+    "ok": true,
+    "detail": "323/323 = 1.0000; skipped_late=0, failed=0"
+  },
+  {
+    "name": "every long TCP flow connected",
+    "ok": true,
+    "detail": "{'long1': {'connected': True, 'achieved_bps': 1999998.5, 'fidelity': 0.999999, 'stalls': 0}, 'long2': {'connected': True, 'achieved_bps': 1499999.0, 'fidelity': 0.999999, 'stalls': 0}, 'long3': {'connected': True, 'achieved_bps': 2499997.9, 'fidelity': 0.999999, 'stalls': 0}, 'long4': {'connected': True, 'achieved_bps': 799999.5, 'fidelity': 0.999999, 'stalls': 0}}"
+  },
+  {
+    "name": "TCP servers accepted connections",
+    "ok": true,
+    "detail": "{'tcpsrv_h3_7000': 84, 'tcpsrv_h3_7002': 89, 'tcpsrv_h3_7101': 1, 'tcpsrv_h3_7104': 1, 'tcpsrv_h4_7001': 66, 'tcpsrv_h4_7102': 1, 'tcpsrv_h5_7003': 84, 'tcpsrv_h5_7103': 1}"
+  },
+  {
+    "name": "event sequence complete",
+    "ok": true,
+    "detail": "['run_start', 'link_identification', 'traffic_observed', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'workload_intensity_change', 'traffic_stop', 'measurement_window_close', 'run_end']"
+  },
+  {
+    "name": "workload intensity change recorded with timing",
+    "ok": true,
+    "detail": "[{'t_run_s': 74.465873, 'err_ms': 0.154, 'scale': 1.6}]"
+  },
+  {
+    "name": "schedule carries the same event the log records",
+    "ok": true,
+    "detail": "schedule={'at_s_after_window_open': 53.5, 'step_index': 73, 'scale': 1.6, 'layers': ['background', 'burst', 'udp_controlled']}"
+  },
+  {
+    "name": "workload port map derived from config",
+    "ok": true,
+    "detail": "12 UDP dst ports, 8 TCP server ports"
+  },
+  {
+    "name": "no residual Mininet state after cleanup",
+    "ok": true,
+    "detail": "{'netns': '0', 'mn_veths': '0', 'mn_procs': '0', 'tcpdump': '0'}"
+  }
+]

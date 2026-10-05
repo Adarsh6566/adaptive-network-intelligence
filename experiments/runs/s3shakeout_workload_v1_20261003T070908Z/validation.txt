@@ -1,0 +1,38 @@
+
+========================================================================
+RUN 0 VALIDATION
+========================================================================
+  [PASS] manifest.yaml exists                                            
+  [PASS] env.json exists                                                 
+  [PASS] measurement window recorded                                     span=104.000077s, warm-up 20s excluded
+  [PASS] realtime and monotonic clocks agree                             clock_skew_s=-2e-06 (realtime 104.000077s vs monotonic 104.000079s)
+  [PASS] capture drop rate <= 0.1%                                       worst 0.0000%; non-zero: {}
+  [PASS] pcap present on all 22 interfaces                               22 captures
+  [PASS] no tcpdump exited early                                         all ran to SIGTERM
+  [PASS] warm-up link identification resolved every directed core link   12/12 in 0.293s
+  [PASS] counter sampling cadence healthy                                1253 samples/iface, min=0.0981s median=0.1000s max=0.1012s
+  [PASS] counter timestamps monotonic                                    non-decreasing
+  [PASS] host CPU below 90.0% peak                                       mean=1.309% max=12.94% mem_max=5.371%
+  [PASS] workload schedule recorded in the artifact                      /home/bits/ani/experiments/runs/s3shakeout_workload_v1_20261003T070908Z/raw/workload_schedule.json
+  [PASS] master seed and all per-layer sub-seeds recorded                master=20261003, 9 sub-seeds
+  [PASS] schedule covers warm-up and measurement                         120 steps = 20 warm-up + 100 measured
+  [PASS] every configured UDP layer produced a generator record          scheduled=['background', 'burst', 'udp_controlled'] ran=['background', 'burst', 'udp_controlled']
+  [PASS] every UDP stream wrote stats                                    12 streams
+  [PASS] UDP senders delivered >=98% of their scheduled packets          worst 0.999761; per-stream {'bg1': 1.0, 'bg2': 1.000226, 'bg3': 0.999864, 'bg4': 1.000226, 'burst1': 1.000115, 'burst2': 0.999878, 'burst3': 1.000115, 'burst4': 0.999761, 'burst5': 1.0, 'udp1': 1.0, 'udp2': 0.999973, 'udp3': 1.000062}
+  [PASS] no UDP sender fell a whole step behind                          all streams kept their 1 s step grid
+  [PASS] no UDP send errors                                              0 errors
+  [PASS] short TCP transfers completed >= 95%                            323/323 = 1.0000; skipped_late=0, failed=0
+  [PASS] every long TCP flow connected                                   {'long1': {'connected': True, 'achieved_bps': 1999997.8, 'fidelity': 0.999999, 'stalls': 0}, 'long2': {'connected': True, 'achieved_bps': 1499998.7, 'fidelity': 0.999999, 'stalls': 0}, 'long3': {'connected': True, 'achieved_bps': 2499997.4, 'fidelity': 0.999999, 'stalls': 0}, 'long4': {'connected': True, 'achieved_bps': 799999.4, 'fidelity': 0.999999, 'stalls': 0}}
+  [FAIL] TCP servers accepted connections                                {'tcpsrv_h3_7000': None, 'tcpsrv_h3_7002': None, 'tcpsrv_h3_7101': None, 'tcpsrv_h3_7104': None, 'tcpsrv_h4_7001': None, 'tcpsrv_h4_7102': None, 'tcpsrv_h5_7003': None, 'tcpsrv_h5_7103': None}
+  [PASS] event sequence complete                                         ['run_start', 'link_identification', 'traffic_observed', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'workload_intensity_change', 'traffic_stop', 'measurement_window_close', 'run_end']
+  [PASS] workload intensity change recorded with timing                  [{'t_run_s': 74.472517, 'err_ms': 0.193, 'scale': 1.6}]
+  [PASS] schedule carries the same event the log records                 schedule={'at_s_after_window_open': 53.5, 'step_index': 73, 'scale': 1.6, 'layers': ['background', 'burst', 'udp_controlled']}
+  [PASS] workload port map derived from config                           12 UDP dst ports, 8 TCP server ports
+  [FAIL] no residual Mininet state after cleanup                         {'netns': '0', 'mn_procs': '0\n0', 'tcpdump': '0\n0'}
+========================================================================
+RUN 0: FAIL
+
+Reasons:
+  - TCP servers accepted connections: {'tcpsrv_h3_7000': None, 'tcpsrv_h3_7002': None, 'tcpsrv_h3_7101': None, 'tcpsrv_h3_7104': None, 'tcpsrv_h4_7001': None, 'tcpsrv_h4_7102': None, 'tcpsrv_h5_7003': None, 'tcpsrv_h5_7103': None}
+  - no residual Mininet state after cleanup: {'netns': '0', 'mn_procs': '0\n0', 'tcpdump': '0\n0'}
+========================================================================

@@ -1,0 +1,30 @@
+{
+  "derived_at_utc": "2026-10-05T09:58:52.143725+00:00",
+  "source_run_id": "s3pilot_workload_v1_20261005T092544Z",
+  "source_run_dir": "/home/bits/ani/experiments/runs/s3pilot_workload_v1_20261005T092544Z",
+  "source_manifest_sha256": "957a756fdc903c4d72248fc86273781b468b2ecf64f525c22ee316d2c544301d",
+  "derivation": {
+    "aggregation_interval_s": 10.0,
+    "window_open_epoch": 1791192497.6844857,
+    "window_close_epoch": 1791194301.6885157,
+    "window_duration_s": 1804.00403,
+    "bins": 181,
+    "byte_quantity": "pcap orig_len (on-wire Ethernet frame length)",
+    "direction_rule": "egress only: frames whose source MAC is the capturing interface's",
+    "capacity_source": "manifest core_links[].bandwidth_mbps",
+    "total_vs_workload": "_total includes probe ICMP and ARP and is what the kernel counter also sees; _workload is the declared flows only, matched on the full 5-tuple",
+    "incomplete_bins": "bin_complete=0 marks a bin shorter than the aggregation interval; in Run 1 the final bin also falls after traffic stop and must not be used as a utilization sample"
+  },
+  "code_version": {
+    "git_commit": "485395bfbfbba9873096290d4f0fdd752b460670",
+    "module": "derive.py + derive_run.py"
+  },
+  "outputs": {
+    "link_telemetry": "/home/bits/ani/experiments/runs/s3pilot_workload_v1_20261005T092544Z/derived/link_telemetry_10s.csv",
+    "flow_attribution": "/home/bits/ani/experiments/runs/s3pilot_workload_v1_20261005T092544Z/derived/flow_attribution.csv"
+  },
+  "directed_links": 12,
+  "rows": 2172,
+  "direction_unresolved": [],
+  "missing_pcaps": []
+}

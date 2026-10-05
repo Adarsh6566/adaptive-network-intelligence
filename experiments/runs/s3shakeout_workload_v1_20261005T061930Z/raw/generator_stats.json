@@ -1,0 +1,6457 @@
+{
+  "processes": {
+    "udp:bg1": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:bg2": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:bg3": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:bg4": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:burst1": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:burst2": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:burst3": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:burst4": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:burst5": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:udp1": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:udp2": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "udp:udp3": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_client:short_h1": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_client:short_h2": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_client:short_h5": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_client:long1": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_client:long2": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_client:long3": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_client:long4": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h3_7000": {
+      "state": "terminated",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h3_7002": {
+      "state": "terminated",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h3_7101": {
+      "state": "terminated",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h3_7104": {
+      "state": "terminated",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h4_7001": {
+      "state": "terminated",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h4_7102": {
+      "state": "terminated",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h5_7003": {
+      "state": "terminated",
+      "returncode": 0
+    },
+    "tcp_server:tcpsrv_h5_7103": {
+      "state": "terminated",
+      "returncode": 0
+    }
+  },
+  "udp_streams": {
+    "bg1": {
+      "stream_id": "bg1",
+      "layer": "background",
+      "src_port_requested": 5201,
+      "src_port_actual": 5201,
+      "dst_port": 6201,
+      "payload_bytes_per_packet": 512,
+      "t_start_wall_utc": "2026-10-05T06:21:02.093021+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.093168+00:00",
+      "elapsed_s": 120.000074,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 5905,
+      "intended_packets_continuous": 5905.195,
+      "intended_packets_attempted": 5905,
+      "actual_packets_sent": 5905,
+      "actual_payload_bytes_sent": 3023360,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "bg2": {
+      "stream_id": "bg2",
+      "layer": "background",
+      "src_port_requested": 5202,
+      "src_port_actual": 5202,
+      "dst_port": 6202,
+      "payload_bytes_per_packet": 512,
+      "t_start_wall_utc": "2026-10-05T06:21:02.083005+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.083167+00:00",
+      "elapsed_s": 120.000094,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 4427,
+      "intended_packets_continuous": 4425.664,
+      "intended_packets_attempted": 4427,
+      "actual_packets_sent": 4427,
+      "actual_payload_bytes_sent": 2266624,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "bg3": {
+      "stream_id": "bg3",
+      "layer": "background",
+      "src_port_requested": 5203,
+      "src_port_actual": 5203,
+      "dst_port": 6203,
+      "payload_bytes_per_packet": 512,
+      "t_start_wall_utc": "2026-10-05T06:21:02.073454+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.073578+00:00",
+      "elapsed_s": 120.000068,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 14656,
+      "intended_packets_continuous": 14657.748,
+      "intended_packets_attempted": 14656,
+      "actual_packets_sent": 14656,
+      "actual_payload_bytes_sent": 7503872,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "bg4": {
+      "stream_id": "bg4",
+      "layer": "background",
+      "src_port_requested": 5204,
+      "src_port_actual": 5204,
+      "dst_port": 6204,
+      "payload_bytes_per_packet": 512,
+      "t_start_wall_utc": "2026-10-05T06:21:02.078249+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.078406+00:00",
+      "elapsed_s": 120.000086,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 22166,
+      "intended_packets_continuous": 22161.439,
+      "intended_packets_attempted": 22166,
+      "actual_packets_sent": 22166,
+      "actual_payload_bytes_sent": 11348992,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "burst1": {
+      "stream_id": "burst1",
+      "layer": "burst",
+      "src_port_requested": 5211,
+      "src_port_actual": 5211,
+      "dst_port": 6211,
+      "payload_bytes_per_packet": 1400,
+      "t_start_wall_utc": "2026-10-05T06:21:02.072974+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.073119+00:00",
+      "elapsed_s": 120.000061,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 8679,
+      "intended_packets_continuous": 8677.807,
+      "intended_packets_attempted": 8679,
+      "actual_packets_sent": 8679,
+      "actual_payload_bytes_sent": 12150600,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "burst2": {
+      "stream_id": "burst2",
+      "layer": "burst",
+      "src_port_requested": 5212,
+      "src_port_actual": 5212,
+      "dst_port": 6212,
+      "payload_bytes_per_packet": 1400,
+      "t_start_wall_utc": "2026-10-05T06:21:02.094977+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.095164+00:00",
+      "elapsed_s": 120.000097,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 8164,
+      "intended_packets_continuous": 8164.562,
+      "intended_packets_attempted": 8164,
+      "actual_packets_sent": 8164,
+      "actual_payload_bytes_sent": 11429600,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "burst3": {
+      "stream_id": "burst3",
+      "layer": "burst",
+      "src_port_requested": 5213,
+      "src_port_actual": 5213,
+      "dst_port": 6213,
+      "payload_bytes_per_packet": 1400,
+      "t_start_wall_utc": "2026-10-05T06:21:02.092796+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.093027+00:00",
+      "elapsed_s": 120.000151,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 8725,
+      "intended_packets_continuous": 8724.073,
+      "intended_packets_attempted": 8725,
+      "actual_packets_sent": 8725,
+      "actual_payload_bytes_sent": 12215000,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "burst4": {
+      "stream_id": "burst4",
+      "layer": "burst",
+      "src_port_requested": 5214,
+      "src_port_actual": 5214,
+      "dst_port": 6214,
+      "payload_bytes_per_packet": 1400,
+      "t_start_wall_utc": "2026-10-05T06:21:02.113985+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.114159+00:00",
+      "elapsed_s": 120.000105,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 8360,
+      "intended_packets_continuous": 8362.038,
+      "intended_packets_attempted": 8360,
+      "actual_packets_sent": 8360,
+      "actual_payload_bytes_sent": 11704000,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "burst5": {
+      "stream_id": "burst5",
+      "layer": "burst",
+      "src_port_requested": 5215,
+      "src_port_actual": 5215,
+      "dst_port": 6215,
+      "payload_bytes_per_packet": 1400,
+      "t_start_wall_utc": "2026-10-05T06:21:02.113872+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.114013+00:00",
+      "elapsed_s": 120.000065,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 7826,
+      "intended_packets_continuous": 7826.276,
+      "intended_packets_attempted": 7826,
+      "actual_packets_sent": 7826,
+      "actual_payload_bytes_sent": 10956400,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "udp1": {
+      "stream_id": "udp1",
+      "layer": "udp_controlled",
+      "src_port_requested": 5221,
+      "src_port_actual": 5221,
+      "dst_port": 6221,
+      "payload_bytes_per_packet": 1000,
+      "t_start_wall_utc": "2026-10-05T06:21:02.104325+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.104457+00:00",
+      "elapsed_s": 120.000072,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 29485,
+      "intended_packets_continuous": 29484.956,
+      "intended_packets_attempted": 29485,
+      "actual_packets_sent": 29485,
+      "actual_payload_bytes_sent": 29485000,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "udp2": {
+      "stream_id": "udp2",
+      "layer": "udp_controlled",
+      "src_port_requested": 5222,
+      "src_port_actual": 5222,
+      "dst_port": 6222,
+      "payload_bytes_per_packet": 1000,
+      "t_start_wall_utc": "2026-10-05T06:21:02.117731+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.117861+00:00",
+      "elapsed_s": 120.000072,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 36855,
+      "intended_packets_continuous": 36856.195,
+      "intended_packets_attempted": 36855,
+      "actual_packets_sent": 36855,
+      "actual_payload_bytes_sent": 36855000,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    },
+    "udp3": {
+      "stream_id": "udp3",
+      "layer": "udp_controlled",
+      "src_port_requested": 5223,
+      "src_port_actual": 5223,
+      "dst_port": 6223,
+      "payload_bytes_per_packet": 1000,
+      "t_start_wall_utc": "2026-10-05T06:21:02.117904+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.118120+00:00",
+      "elapsed_s": 120.000139,
+      "stopped_by": "schedule",
+      "steps_scheduled": 120,
+      "steps_executed": 120,
+      "steps_reached": 120,
+      "late_steps": 0,
+      "intended_packets": 16218,
+      "intended_packets_continuous": 16216.725,
+      "intended_packets_attempted": 16218,
+      "actual_packets_sent": 16218,
+      "actual_payload_bytes_sent": 16218000,
+      "send_errors": 0,
+      "fidelity": 1.0,
+      "fidelity_of_attempted": 1.0
+    }
+  },
+  "tcp_short": {
+    "short_h1": {
+      "mode": "short",
+      "scheduled": 168,
+      "launched": 168,
+      "skipped_late": 0,
+      "completed": 168,
+      "failed": 0,
+      "completed_frac": 1.0,
+      "bytes_sent_total": 20987334,
+      "still_running": 0,
+      "transfers": [
+        {
+          "index": 2,
+          "t_scheduled_s": 1.6209,
+          "bytes_target": 216338,
+          "server_port": 7000,
+          "t_connected_s": 0.044337,
+          "ok": true,
+          "bytes_sent": 216338,
+          "duration_s": 0.139678,
+          "send_duration_s": 0.09533,
+          "achieved_bps": 12390670.0,
+          "achieved_send_bps": 18154872.5
+        },
+        {
+          "index": 3,
+          "t_scheduled_s": 1.8165,
+          "bytes_target": 15724,
+          "server_port": 7000,
+          "t_connected_s": 0.065568,
+          "ok": true,
+          "bytes_sent": 15724,
+          "duration_s": 0.065617,
+          "send_duration_s": 4.3e-05,
+          "achieved_bps": 1917064.2,
+          "achieved_send_bps": 2925395348.8
+        },
+        {
+          "index": 5,
+          "t_scheduled_s": 2.1181,
+          "bytes_target": 42975,
+          "server_port": 7003,
+          "t_connected_s": 0.024156,
+          "ok": true,
+          "bytes_sent": 42975,
+          "duration_s": 0.024195,
+          "send_duration_s": 3.7e-05,
+          "achieved_bps": 14209547.4,
+          "achieved_send_bps": 9291891891.9
+        },
+        {
+          "index": 4,
+          "t_scheduled_s": 2.1062,
+          "bytes_target": 75811,
+          "server_port": 7003,
+          "t_connected_s": 0.024171,
+          "ok": true,
+          "bytes_sent": 75811,
+          "duration_s": 0.048949,
+          "send_duration_s": 0.024773,
+          "achieved_bps": 12390202.0,
+          "achieved_send_bps": 24481814.9
+        },
+        {
+          "index": 6,
+          "t_scheduled_s": 2.175,
+          "bytes_target": 469723,
+          "server_port": 7000,
+          "t_connected_s": 0.044185,
+          "ok": true,
+          "bytes_sent": 469723,
+          "duration_s": 0.19764,
+          "send_duration_s": 0.153448,
+          "achieved_bps": 19013276.7,
+          "achieved_send_bps": 24488973.5
+        },
+        {
+          "index": 7,
+          "t_scheduled_s": 2.6314,
+          "bytes_target": 264157,
+          "server_port": 7003,
+          "t_connected_s": 0.027335,
+          "ok": true,
+          "bytes_sent": 264157,
+          "duration_s": 0.09979,
+          "send_duration_s": 0.072449,
+          "achieved_bps": 21177031.8,
+          "achieved_send_bps": 29168877.4
+        },
+        {
+          "index": 9,
+          "t_scheduled_s": 3.3172,
+          "bytes_target": 9574,
+          "server_port": 7000,
+          "t_connected_s": 0.044189,
+          "ok": true,
+          "bytes_sent": 9574,
+          "duration_s": 0.044225,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 1731871.1,
+          "achieved_send_bps": 2641103448.3
+        },
+        {
+          "index": 10,
+          "t_scheduled_s": 3.3935,
+          "bytes_target": 30816,
+          "server_port": 7000,
+          "t_connected_s": 0.044217,
+          "ok": true,
+          "bytes_sent": 30816,
+          "duration_s": 0.044266,
+          "send_duration_s": 4.4e-05,
+          "achieved_bps": 5569240.5,
+          "achieved_send_bps": 5602909090.9
+        },
+        {
+          "index": 11,
+          "t_scheduled_s": 3.545,
+          "bytes_target": 52212,
+          "server_port": 7003,
+          "t_connected_s": 0.024163,
+          "ok": true,
+          "bytes_sent": 52212,
+          "duration_s": 0.024201,
+          "send_duration_s": 3.3e-05,
+          "achieved_bps": 17259452.1,
+          "achieved_send_bps": 12657454545.5
+        },
+        {
+          "index": 12,
+          "t_scheduled_s": 4.3282,
+          "bytes_target": 31864,
+          "server_port": 7003,
+          "t_connected_s": 0.030198,
+          "ok": true,
+          "bytes_sent": 31864,
+          "duration_s": 0.030228,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 8432976.0,
+          "achieved_send_bps": 9804307692.3
+        },
+        {
+          "index": 14,
+          "t_scheduled_s": 4.4762,
+          "bytes_target": 82047,
+          "server_port": 7000,
+          "t_connected_s": 0.044206,
+          "ok": true,
+          "bytes_sent": 82047,
+          "duration_s": 0.093283,
+          "send_duration_s": 0.04907,
+          "achieved_bps": 7036394.6,
+          "achieved_send_bps": 13376319.5
+        },
+        {
+          "index": 15,
+          "t_scheduled_s": 4.6538,
+          "bytes_target": 4121,
+          "server_port": 7003,
+          "t_connected_s": 0.024186,
+          "ok": true,
+          "bytes_sent": 4121,
+          "duration_s": 0.02422,
+          "send_duration_s": 2.7e-05,
+          "achieved_bps": 1361189.1,
+          "achieved_send_bps": 1221037037.0
+        },
+        {
+          "index": 19,
+          "t_scheduled_s": 5.9394,
+          "bytes_target": 46402,
+          "server_port": 7000,
+          "t_connected_s": 0.044287,
+          "ok": true,
+          "bytes_sent": 46402,
+          "duration_s": 0.044334,
+          "send_duration_s": 3.9e-05,
+          "achieved_bps": 8373167.3,
+          "achieved_send_bps": 9518358974.4
+        },
+        {
+          "index": 22,
+          "t_scheduled_s": 8.1648,
+          "bytes_target": 270993,
+          "server_port": 7000,
+          "t_connected_s": 0.047607,
+          "ok": true,
+          "bytes_sent": 270993,
+          "duration_s": 0.200696,
+          "send_duration_s": 0.153081,
+          "achieved_bps": 10802128.6,
+          "achieved_send_bps": 14162071.1
+        },
+        {
+          "index": 23,
+          "t_scheduled_s": 8.3275,
+          "bytes_target": 62182,
+          "server_port": 7000,
+          "t_connected_s": 0.050845,
+          "ok": true,
+          "bytes_sent": 62182,
+          "duration_s": 0.050884,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 9776275.5,
+          "achieved_send_bps": 13818222222.2
+        },
+        {
+          "index": 24,
+          "t_scheduled_s": 8.4777,
+          "bytes_target": 49494,
+          "server_port": 7000,
+          "t_connected_s": 0.065375,
+          "ok": true,
+          "bytes_sent": 49494,
+          "duration_s": 0.065438,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 6050796.2,
+          "achieved_send_bps": 12772645161.3
+        },
+        {
+          "index": 28,
+          "t_scheduled_s": 9.869,
+          "bytes_target": 121403,
+          "server_port": 7000,
+          "t_connected_s": 0.055652,
+          "ok": true,
+          "bytes_sent": 121403,
+          "duration_s": 0.106869,
+          "send_duration_s": 0.05121,
+          "achieved_bps": 9087986.2,
+          "achieved_send_bps": 18965514.5
+        },
+        {
+          "index": 29,
+          "t_scheduled_s": 9.9785,
+          "bytes_target": 156903,
+          "server_port": 7003,
+          "t_connected_s": 0.024119,
+          "ok": true,
+          "bytes_sent": 156903,
+          "duration_s": 0.080461,
+          "send_duration_s": 0.056337,
+          "achieved_bps": 15600402.7,
+          "achieved_send_bps": 22280632.6
+        },
+        {
+          "index": 30,
+          "t_scheduled_s": 10.0149,
+          "bytes_target": 130078,
+          "server_port": 7000,
+          "t_connected_s": 0.051949,
+          "ok": true,
+          "bytes_sent": 130078,
+          "duration_s": 0.108422,
+          "send_duration_s": 0.056467,
+          "achieved_bps": 9597904.5,
+          "achieved_send_bps": 18428887.7
+        },
+        {
+          "index": 33,
+          "t_scheduled_s": 11.3894,
+          "bytes_target": 30633,
+          "server_port": 7003,
+          "t_connected_s": 0.024266,
+          "ok": true,
+          "bytes_sent": 30633,
+          "duration_s": 0.024305,
+          "send_duration_s": 3.3e-05,
+          "achieved_bps": 10082863.6,
+          "achieved_send_bps": 7426181818.2
+        },
+        {
+          "index": 34,
+          "t_scheduled_s": 11.3916,
+          "bytes_target": 554529,
+          "server_port": 7003,
+          "t_connected_s": 0.024193,
+          "ok": true,
+          "bytes_sent": 554529,
+          "duration_s": 0.170155,
+          "send_duration_s": 0.14596,
+          "achieved_bps": 26071711.1,
+          "achieved_send_bps": 30393477.7
+        },
+        {
+          "index": 35,
+          "t_scheduled_s": 11.5421,
+          "bytes_target": 65890,
+          "server_port": 7003,
+          "t_connected_s": 0.056977,
+          "ok": true,
+          "bytes_sent": 65890,
+          "duration_s": 0.106038,
+          "send_duration_s": 0.049053,
+          "achieved_bps": 4971048.1,
+          "achieved_send_bps": 10745927.9
+        },
+        {
+          "index": 37,
+          "t_scheduled_s": 11.8442,
+          "bytes_target": 6788,
+          "server_port": 7000,
+          "t_connected_s": 0.044247,
+          "ok": true,
+          "bytes_sent": 6788,
+          "duration_s": 0.044285,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 1226239.1,
+          "achieved_send_bps": 1751741935.5
+        },
+        {
+          "index": 38,
+          "t_scheduled_s": 12.5104,
+          "bytes_target": 21690,
+          "server_port": 7000,
+          "t_connected_s": 0.044271,
+          "ok": true,
+          "bytes_sent": 21690,
+          "duration_s": 0.044299,
+          "send_duration_s": 2.3e-05,
+          "achieved_bps": 3917018.4,
+          "achieved_send_bps": 7544347826.1
+        },
+        {
+          "index": 39,
+          "t_scheduled_s": 12.8365,
+          "bytes_target": 7289,
+          "server_port": 7003,
+          "t_connected_s": 0.024247,
+          "ok": true,
+          "bytes_sent": 7289,
+          "duration_s": 0.024275,
+          "send_duration_s": 2.3e-05,
+          "achieved_bps": 2402142.1,
+          "achieved_send_bps": 2535304347.8
+        },
+        {
+          "index": 42,
+          "t_scheduled_s": 13.8268,
+          "bytes_target": 77372,
+          "server_port": 7003,
+          "t_connected_s": 0.030213,
+          "ok": true,
+          "bytes_sent": 77372,
+          "duration_s": 0.05495,
+          "send_duration_s": 0.024733,
+          "achieved_bps": 11264349.4,
+          "achieved_send_bps": 25026321.1
+        },
+        {
+          "index": 46,
+          "t_scheduled_s": 15.0887,
+          "bytes_target": 1651078,
+          "server_port": 7003,
+          "t_connected_s": 0.024134,
+          "ok": true,
+          "bytes_sent": 1651078,
+          "duration_s": 0.642278,
+          "send_duration_s": 0.61814,
+          "achieved_bps": 20565275.5,
+          "achieved_send_bps": 21368337.3
+        },
+        {
+          "index": 48,
+          "t_scheduled_s": 15.8047,
+          "bytes_target": 19526,
+          "server_port": 7003,
+          "t_connected_s": 0.067557,
+          "ok": true,
+          "bytes_sent": 19526,
+          "duration_s": 0.067582,
+          "send_duration_s": 2.1e-05,
+          "achieved_bps": 2311384.7,
+          "achieved_send_bps": 7438476190.5
+        },
+        {
+          "index": 47,
+          "t_scheduled_s": 15.8017,
+          "bytes_target": 77518,
+          "server_port": 7003,
+          "t_connected_s": 0.067685,
+          "ok": true,
+          "bytes_sent": 77518,
+          "duration_s": 0.151867,
+          "send_duration_s": 0.084177,
+          "achieved_bps": 4083467.8,
+          "achieved_send_bps": 7367143.0
+        },
+        {
+          "index": 49,
+          "t_scheduled_s": 15.974,
+          "bytes_target": 38826,
+          "server_port": 7003,
+          "t_connected_s": 0.06253,
+          "ok": true,
+          "bytes_sent": 38826,
+          "duration_s": 0.062579,
+          "send_duration_s": 4.3e-05,
+          "achieved_bps": 4963454.2,
+          "achieved_send_bps": 7223441860.5
+        },
+        {
+          "index": 51,
+          "t_scheduled_s": 16.5584,
+          "bytes_target": 18038,
+          "server_port": 7000,
+          "t_connected_s": 0.05063,
+          "ok": true,
+          "bytes_sent": 18038,
+          "duration_s": 0.050674,
+          "send_duration_s": 3.4e-05,
+          "achieved_bps": 2847693.1,
+          "achieved_send_bps": 4244235294.1
+        },
+        {
+          "index": 52,
+          "t_scheduled_s": 16.704,
+          "bytes_target": 77054,
+          "server_port": 7000,
+          "t_connected_s": 0.044268,
+          "ok": true,
+          "bytes_sent": 77054,
+          "duration_s": 0.098042,
+          "send_duration_s": 0.053759,
+          "achieved_bps": 6287427.8,
+          "achieved_send_bps": 11466582.3
+        },
+        {
+          "index": 57,
+          "t_scheduled_s": 18.9364,
+          "bytes_target": 47025,
+          "server_port": 7003,
+          "t_connected_s": 0.024225,
+          "ok": true,
+          "bytes_sent": 47025,
+          "duration_s": 0.02428,
+          "send_duration_s": 5e-05,
+          "achieved_bps": 15494233.9,
+          "achieved_send_bps": 7524000000.0
+        },
+        {
+          "index": 58,
+          "t_scheduled_s": 19.41,
+          "bytes_target": 185508,
+          "server_port": 7000,
+          "t_connected_s": 0.044351,
+          "ok": true,
+          "bytes_sent": 185508,
+          "duration_s": 0.146197,
+          "send_duration_s": 0.10184,
+          "achieved_bps": 10151124.9,
+          "achieved_send_bps": 14572505.9
+        },
+        {
+          "index": 60,
+          "t_scheduled_s": 19.7684,
+          "bytes_target": 14508,
+          "server_port": 7000,
+          "t_connected_s": 0.044276,
+          "ok": true,
+          "bytes_sent": 14508,
+          "duration_s": 0.044316,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 2619008.9,
+          "achieved_send_bps": 3868800000.0
+        },
+        {
+          "index": 65,
+          "t_scheduled_s": 21.0479,
+          "bytes_target": 411309,
+          "server_port": 7000,
+          "t_connected_s": 0.052969,
+          "ok": true,
+          "bytes_sent": 411309,
+          "duration_s": 0.201944,
+          "send_duration_s": 0.148966,
+          "achieved_bps": 16293982.5,
+          "achieved_send_bps": 22088745.1
+        },
+        {
+          "index": 67,
+          "t_scheduled_s": 21.7056,
+          "bytes_target": 5596,
+          "server_port": 7003,
+          "t_connected_s": 0.02419,
+          "ok": true,
+          "bytes_sent": 5596,
+          "duration_s": 0.024214,
+          "send_duration_s": 2e-05,
+          "achieved_bps": 1848847.8,
+          "achieved_send_bps": 2238400000.0
+        },
+        {
+          "index": 69,
+          "t_scheduled_s": 21.7899,
+          "bytes_target": 69134,
+          "server_port": 7000,
+          "t_connected_s": 0.044234,
+          "ok": true,
+          "bytes_sent": 69134,
+          "duration_s": 0.089036,
+          "send_duration_s": 0.0448,
+          "achieved_bps": 6211779.5,
+          "achieved_send_bps": 12345357.1
+        },
+        {
+          "index": 68,
+          "t_scheduled_s": 21.7826,
+          "bytes_target": 170725,
+          "server_port": 7000,
+          "t_connected_s": 0.044197,
+          "ok": true,
+          "bytes_sent": 170725,
+          "duration_s": 0.135491,
+          "send_duration_s": 0.091288,
+          "achieved_bps": 10080374.3,
+          "achieved_send_bps": 14961440.7
+        },
+        {
+          "index": 70,
+          "t_scheduled_s": 21.9772,
+          "bytes_target": 73084,
+          "server_port": 7003,
+          "t_connected_s": 0.024159,
+          "ok": true,
+          "bytes_sent": 73084,
+          "duration_s": 0.048859,
+          "send_duration_s": 0.024695,
+          "achieved_bps": 11966515.9,
+          "achieved_send_bps": 23675723.8
+        },
+        {
+          "index": 71,
+          "t_scheduled_s": 22.7712,
+          "bytes_target": 99145,
+          "server_port": 7003,
+          "t_connected_s": 0.024221,
+          "ok": true,
+          "bytes_sent": 99145,
+          "duration_s": 0.051445,
+          "send_duration_s": 0.027219,
+          "achieved_bps": 15417630.5,
+          "achieved_send_bps": 29139939.0
+        },
+        {
+          "index": 72,
+          "t_scheduled_s": 23.6516,
+          "bytes_target": 231810,
+          "server_port": 7000,
+          "t_connected_s": 0.049612,
+          "ok": true,
+          "bytes_sent": 231810,
+          "duration_s": 0.157902,
+          "send_duration_s": 0.108279,
+          "achieved_bps": 11744499.8,
+          "achieved_send_bps": 17126866.7
+        },
+        {
+          "index": 74,
+          "t_scheduled_s": 24.2692,
+          "bytes_target": 5861,
+          "server_port": 7000,
+          "t_connected_s": 0.048533,
+          "ok": true,
+          "bytes_sent": 5861,
+          "duration_s": 0.048586,
+          "send_duration_s": 4.6e-05,
+          "achieved_bps": 965051.7,
+          "achieved_send_bps": 1019304347.8
+        },
+        {
+          "index": 76,
+          "t_scheduled_s": 24.6619,
+          "bytes_target": 169885,
+          "server_port": 7000,
+          "t_connected_s": 0.048392,
+          "ok": true,
+          "bytes_sent": 169885,
+          "duration_s": 0.151312,
+          "send_duration_s": 0.102914,
+          "achieved_bps": 8981971.0,
+          "achieved_send_bps": 13205977.8
+        },
+        {
+          "index": 79,
+          "t_scheduled_s": 27.0673,
+          "bytes_target": 318654,
+          "server_port": 7000,
+          "t_connected_s": 0.04424,
+          "ok": true,
+          "bytes_sent": 318654,
+          "duration_s": 0.241428,
+          "send_duration_s": 0.197181,
+          "achieved_bps": 10558974.1,
+          "achieved_send_bps": 12928385.6
+        },
+        {
+          "index": 82,
+          "t_scheduled_s": 28.1587,
+          "bytes_target": 419113,
+          "server_port": 7003,
+          "t_connected_s": 0.024156,
+          "ok": true,
+          "bytes_sent": 419113,
+          "duration_s": 0.123492,
+          "send_duration_s": 0.09933,
+          "achieved_bps": 27150779.0,
+          "achieved_send_bps": 33755199.8
+        },
+        {
+          "index": 85,
+          "t_scheduled_s": 28.6661,
+          "bytes_target": 5196,
+          "server_port": 7003,
+          "t_connected_s": 0.024277,
+          "ok": true,
+          "bytes_sent": 5196,
+          "duration_s": 0.024308,
+          "send_duration_s": 2.5e-05,
+          "achieved_bps": 1710054.3,
+          "achieved_send_bps": 1662720000.0
+        },
+        {
+          "index": 89,
+          "t_scheduled_s": 30.2279,
+          "bytes_target": 202327,
+          "server_port": 7003,
+          "t_connected_s": 0.030436,
+          "ok": true,
+          "bytes_sent": 202327,
+          "duration_s": 0.08426,
+          "send_duration_s": 0.053817,
+          "achieved_bps": 19209779.3,
+          "achieved_send_bps": 30076295.6
+        },
+        {
+          "index": 90,
+          "t_scheduled_s": 30.3997,
+          "bytes_target": 477506,
+          "server_port": 7003,
+          "t_connected_s": 0.027931,
+          "ok": true,
+          "bytes_sent": 477506,
+          "duration_s": 0.148089,
+          "send_duration_s": 0.120148,
+          "achieved_bps": 25795622.9,
+          "achieved_send_bps": 31794520.1
+        },
+        {
+          "index": 92,
+          "t_scheduled_s": 31.2528,
+          "bytes_target": 41411,
+          "server_port": 7000,
+          "t_connected_s": 0.048403,
+          "ok": true,
+          "bytes_sent": 41411,
+          "duration_s": 0.048441,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 6839000.0,
+          "achieved_send_bps": 10352750000.0
+        },
+        {
+          "index": 95,
+          "t_scheduled_s": 31.6352,
+          "bytes_target": 190510,
+          "server_port": 7000,
+          "t_connected_s": 0.044176,
+          "ok": true,
+          "bytes_sent": 190510,
+          "duration_s": 0.135518,
+          "send_duration_s": 0.091336,
+          "achieved_bps": 11246328.9,
+          "achieved_send_bps": 16686520.1
+        },
+        {
+          "index": 98,
+          "t_scheduled_s": 32.4181,
+          "bytes_target": 408208,
+          "server_port": 7000,
+          "t_connected_s": 0.044228,
+          "ok": true,
+          "bytes_sent": 408208,
+          "duration_s": 0.216964,
+          "send_duration_s": 0.17273,
+          "achieved_bps": 15051639.9,
+          "achieved_send_bps": 18906177.3
+        },
+        {
+          "index": 102,
+          "t_scheduled_s": 34.0097,
+          "bytes_target": 23214,
+          "server_port": 7000,
+          "t_connected_s": 0.044232,
+          "ok": true,
+          "bytes_sent": 23214,
+          "duration_s": 0.044261,
+          "send_duration_s": 2.4e-05,
+          "achieved_bps": 4195838.3,
+          "achieved_send_bps": 7738000000.0
+        },
+        {
+          "index": 103,
+          "t_scheduled_s": 34.3103,
+          "bytes_target": 175104,
+          "server_port": 7000,
+          "t_connected_s": 0.044279,
+          "ok": true,
+          "bytes_sent": 175104,
+          "duration_s": 0.148547,
+          "send_duration_s": 0.104263,
+          "achieved_bps": 9430227.5,
+          "achieved_send_bps": 13435562.0
+        },
+        {
+          "index": 105,
+          "t_scheduled_s": 34.5935,
+          "bytes_target": 79112,
+          "server_port": 7003,
+          "t_connected_s": 0.024142,
+          "ok": true,
+          "bytes_sent": 79112,
+          "duration_s": 0.048886,
+          "send_duration_s": 0.02474,
+          "achieved_bps": 12946365.0,
+          "achieved_send_bps": 25581891.7
+        },
+        {
+          "index": 106,
+          "t_scheduled_s": 35.1976,
+          "bytes_target": 168398,
+          "server_port": 7003,
+          "t_connected_s": 0.024232,
+          "ok": true,
+          "bytes_sent": 168398,
+          "duration_s": 0.086583,
+          "send_duration_s": 0.062345,
+          "achieved_bps": 15559451.6,
+          "achieved_send_bps": 21608533.2
+        },
+        {
+          "index": 108,
+          "t_scheduled_s": 35.4441,
+          "bytes_target": 6826,
+          "server_port": 7000,
+          "t_connected_s": 0.044235,
+          "ok": true,
+          "bytes_sent": 6826,
+          "duration_s": 0.044278,
+          "send_duration_s": 3.7e-05,
+          "achieved_bps": 1233298.7,
+          "achieved_send_bps": 1475891891.9
+        },
+        {
+          "index": 107,
+          "t_scheduled_s": 35.2712,
+          "bytes_target": 507394,
+          "server_port": 7003,
+          "t_connected_s": 0.024116,
+          "ok": true,
+          "bytes_sent": 507394,
+          "duration_s": 0.262586,
+          "send_duration_s": 0.238467,
+          "achieved_bps": 15458371.7,
+          "achieved_send_bps": 17021860.5
+        },
+        {
+          "index": 109,
+          "t_scheduled_s": 35.9342,
+          "bytes_target": 205668,
+          "server_port": 7000,
+          "t_connected_s": 0.044203,
+          "ok": true,
+          "bytes_sent": 205668,
+          "duration_s": 0.138996,
+          "send_duration_s": 0.094786,
+          "achieved_bps": 11837347.8,
+          "achieved_send_bps": 17358512.9
+        },
+        {
+          "index": 114,
+          "t_scheduled_s": 37.9524,
+          "bytes_target": 37525,
+          "server_port": 7003,
+          "t_connected_s": 0.024192,
+          "ok": true,
+          "bytes_sent": 37525,
+          "duration_s": 0.024258,
+          "send_duration_s": 5.7e-05,
+          "achieved_bps": 12375298.9,
+          "achieved_send_bps": 5266666666.7
+        },
+        {
+          "index": 115,
+          "t_scheduled_s": 38.029,
+          "bytes_target": 8082,
+          "server_port": 7003,
+          "t_connected_s": 0.030537,
+          "ok": true,
+          "bytes_sent": 8082,
+          "duration_s": 0.030575,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 2114668.8,
+          "achieved_send_bps": 2020500000.0
+        },
+        {
+          "index": 116,
+          "t_scheduled_s": 38.4298,
+          "bytes_target": 44392,
+          "server_port": 7000,
+          "t_connected_s": 0.044194,
+          "ok": true,
+          "bytes_sent": 44392,
+          "duration_s": 0.044241,
+          "send_duration_s": 3.9e-05,
+          "achieved_bps": 8027305.0,
+          "achieved_send_bps": 9106051282.1
+        },
+        {
+          "index": 119,
+          "t_scheduled_s": 40.5772,
+          "bytes_target": 264666,
+          "server_port": 7003,
+          "t_connected_s": 0.024129,
+          "ok": true,
+          "bytes_sent": 264666,
+          "duration_s": 0.116157,
+          "send_duration_s": 0.092022,
+          "achieved_bps": 18228156.7,
+          "achieved_send_bps": 23008932.6
+        },
+        {
+          "index": 122,
+          "t_scheduled_s": 41.9515,
+          "bytes_target": 201082,
+          "server_port": 7003,
+          "t_connected_s": 0.024222,
+          "ok": true,
+          "bytes_sent": 201082,
+          "duration_s": 0.077977,
+          "send_duration_s": 0.053748,
+          "achieved_bps": 20629878.0,
+          "achieved_send_bps": 29929597.4
+        },
+        {
+          "index": 123,
+          "t_scheduled_s": 42.0726,
+          "bytes_target": 112519,
+          "server_port": 7000,
+          "t_connected_s": 0.155551,
+          "ok": true,
+          "bytes_sent": 112519,
+          "duration_s": 0.231166,
+          "send_duration_s": 0.075606,
+          "achieved_bps": 3893963.6,
+          "achieved_send_bps": 11905827.6
+        },
+        {
+          "index": 124,
+          "t_scheduled_s": 42.804,
+          "bytes_target": 37758,
+          "server_port": 7003,
+          "t_connected_s": 0.024185,
+          "ok": true,
+          "bytes_sent": 37758,
+          "duration_s": 0.024227,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 12468072.8,
+          "achieved_send_bps": 8390666666.7
+        },
+        {
+          "index": 125,
+          "t_scheduled_s": 42.9056,
+          "bytes_target": 140333,
+          "server_port": 7003,
+          "t_connected_s": 0.024235,
+          "ok": true,
+          "bytes_sent": 140333,
+          "duration_s": 0.077549,
+          "send_duration_s": 0.053309,
+          "achieved_bps": 14476834.0,
+          "achieved_send_bps": 21059558.4
+        },
+        {
+          "index": 126,
+          "t_scheduled_s": 43.2554,
+          "bytes_target": 40624,
+          "server_port": 7000,
+          "t_connected_s": 0.05377,
+          "ok": true,
+          "bytes_sent": 40624,
+          "duration_s": 0.053814,
+          "send_duration_s": 3.5e-05,
+          "achieved_bps": 6039172.0,
+          "achieved_send_bps": 9285485714.3
+        },
+        {
+          "index": 129,
+          "t_scheduled_s": 44.8633,
+          "bytes_target": 73137,
+          "server_port": 7003,
+          "t_connected_s": 0.024172,
+          "ok": true,
+          "bytes_sent": 73137,
+          "duration_s": 0.048909,
+          "send_duration_s": 0.02473,
+          "achieved_bps": 11962951.6,
+          "achieved_send_bps": 23659361.1
+        },
+        {
+          "index": 130,
+          "t_scheduled_s": 45.1226,
+          "bytes_target": 60491,
+          "server_port": 7003,
+          "t_connected_s": 0.034627,
+          "ok": true,
+          "bytes_sent": 60491,
+          "duration_s": 0.034663,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 13960938.2,
+          "achieved_send_bps": 15122750000.0
+        },
+        {
+          "index": 132,
+          "t_scheduled_s": 45.2902,
+          "bytes_target": 77516,
+          "server_port": 7003,
+          "t_connected_s": 0.024133,
+          "ok": true,
+          "bytes_sent": 77516,
+          "duration_s": 0.048849,
+          "send_duration_s": 0.024711,
+          "achieved_bps": 12694794.2,
+          "achieved_send_bps": 25095220.8
+        },
+        {
+          "index": 131,
+          "t_scheduled_s": 45.1887,
+          "bytes_target": 516153,
+          "server_port": 7000,
+          "t_connected_s": 0.04418,
+          "ok": true,
+          "bytes_sent": 516153,
+          "duration_s": 0.198446,
+          "send_duration_s": 0.154263,
+          "achieved_bps": 20807796.6,
+          "achieved_send_bps": 26767429.6
+        },
+        {
+          "index": 135,
+          "t_scheduled_s": 47.4695,
+          "bytes_target": 77701,
+          "server_port": 7000,
+          "t_connected_s": 0.044369,
+          "ok": true,
+          "bytes_sent": 77701,
+          "duration_s": 0.089194,
+          "send_duration_s": 0.044818,
+          "achieved_bps": 6969168.3,
+          "achieved_send_bps": 13869606.0
+        },
+        {
+          "index": 140,
+          "t_scheduled_s": 49.6223,
+          "bytes_target": 290545,
+          "server_port": 7003,
+          "t_connected_s": 0.034483,
+          "ok": true,
+          "bytes_sent": 290545,
+          "duration_s": 0.106821,
+          "send_duration_s": 0.072334,
+          "achieved_bps": 21759391.9,
+          "achieved_send_bps": 32133713.1
+        },
+        {
+          "index": 141,
+          "t_scheduled_s": 49.9268,
+          "bytes_target": 67255,
+          "server_port": 7000,
+          "t_connected_s": 0.044222,
+          "ok": true,
+          "bytes_sent": 67255,
+          "duration_s": 0.089078,
+          "send_duration_s": 0.044847,
+          "achieved_bps": 6040099.7,
+          "achieved_send_bps": 11997235.0
+        },
+        {
+          "index": 146,
+          "t_scheduled_s": 51.5434,
+          "bytes_target": 41234,
+          "server_port": 7003,
+          "t_connected_s": 0.02418,
+          "ok": true,
+          "bytes_sent": 41234,
+          "duration_s": 0.024218,
+          "send_duration_s": 3.3e-05,
+          "achieved_bps": 13620943.1,
+          "achieved_send_bps": 9996121212.1
+        },
+        {
+          "index": 147,
+          "t_scheduled_s": 51.6308,
+          "bytes_target": 39776,
+          "server_port": 7003,
+          "t_connected_s": 0.028243,
+          "ok": true,
+          "bytes_sent": 39776,
+          "duration_s": 0.028276,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 11253642.7,
+          "achieved_send_bps": 11364571428.6
+        },
+        {
+          "index": 152,
+          "t_scheduled_s": 53.5151,
+          "bytes_target": 17684,
+          "server_port": 7003,
+          "t_connected_s": 0.024198,
+          "ok": true,
+          "bytes_sent": 17684,
+          "duration_s": 0.024237,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 5837026.0,
+          "achieved_send_bps": 4421000000.0
+        },
+        {
+          "index": 154,
+          "t_scheduled_s": 54.9663,
+          "bytes_target": 46122,
+          "server_port": 7000,
+          "t_connected_s": 0.044674,
+          "ok": true,
+          "bytes_sent": 46122,
+          "duration_s": 0.044731,
+          "send_duration_s": 4.8e-05,
+          "achieved_bps": 8248776.0,
+          "achieved_send_bps": 7687000000.0
+        },
+        {
+          "index": 156,
+          "t_scheduled_s": 56.4448,
+          "bytes_target": 7929,
+          "server_port": 7000,
+          "t_connected_s": 0.044192,
+          "ok": true,
+          "bytes_sent": 7929,
+          "duration_s": 0.044231,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 1434107.3,
+          "achieved_send_bps": 1982250000.0
+        },
+        {
+          "index": 157,
+          "t_scheduled_s": 57.3162,
+          "bytes_target": 94293,
+          "server_port": 7000,
+          "t_connected_s": 0.044273,
+          "ok": true,
+          "bytes_sent": 94293,
+          "duration_s": 0.095624,
+          "send_duration_s": 0.051342,
+          "achieved_bps": 7888647.2,
+          "achieved_send_bps": 14692532.4
+        },
+        {
+          "index": 158,
+          "t_scheduled_s": 57.9554,
+          "bytes_target": 9966,
+          "server_port": 7000,
+          "t_connected_s": 0.054955,
+          "ok": true,
+          "bytes_sent": 9966,
+          "duration_s": 0.054996,
+          "send_duration_s": 3.4e-05,
+          "achieved_bps": 1449705.4,
+          "achieved_send_bps": 2344941176.5
+        },
+        {
+          "index": 161,
+          "t_scheduled_s": 58.2983,
+          "bytes_target": 5009,
+          "server_port": 7003,
+          "t_connected_s": 0.024171,
+          "ok": true,
+          "bytes_sent": 5009,
+          "duration_s": 0.024206,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 1655457.3,
+          "achieved_send_bps": 1431142857.1
+        },
+        {
+          "index": 163,
+          "t_scheduled_s": 58.6292,
+          "bytes_target": 13708,
+          "server_port": 7003,
+          "t_connected_s": 0.029149,
+          "ok": true,
+          "bytes_sent": 13708,
+          "duration_s": 0.029181,
+          "send_duration_s": 2.7e-05,
+          "achieved_bps": 3758061.8,
+          "achieved_send_bps": 4061629629.6
+        },
+        {
+          "index": 164,
+          "t_scheduled_s": 58.9227,
+          "bytes_target": 19458,
+          "server_port": 7003,
+          "t_connected_s": 0.034647,
+          "ok": true,
+          "bytes_sent": 19458,
+          "duration_s": 0.034681,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 4488451.9,
+          "achieved_send_bps": 5367724137.9
+        },
+        {
+          "index": 166,
+          "t_scheduled_s": 60.0136,
+          "bytes_target": 27270,
+          "server_port": 7003,
+          "t_connected_s": 0.024194,
+          "ok": true,
+          "bytes_sent": 27270,
+          "duration_s": 0.024236,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 9001485.4,
+          "achieved_send_bps": 6060000000.0
+        },
+        {
+          "index": 167,
+          "t_scheduled_s": 60.4649,
+          "bytes_target": 4200,
+          "server_port": 7003,
+          "t_connected_s": 0.024131,
+          "ok": true,
+          "bytes_sent": 4200,
+          "duration_s": 0.024163,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 1390555.8,
+          "achieved_send_bps": 1292307692.3
+        },
+        {
+          "index": 169,
+          "t_scheduled_s": 61.0005,
+          "bytes_target": 49171,
+          "server_port": 7003,
+          "t_connected_s": 0.024215,
+          "ok": true,
+          "bytes_sent": 49171,
+          "duration_s": 0.02426,
+          "send_duration_s": 3.7e-05,
+          "achieved_bps": 16214674.4,
+          "achieved_send_bps": 10631567567.6
+        },
+        {
+          "index": 170,
+          "t_scheduled_s": 61.3007,
+          "bytes_target": 22096,
+          "server_port": 7003,
+          "t_connected_s": 0.024208,
+          "ok": true,
+          "bytes_sent": 22096,
+          "duration_s": 0.024271,
+          "send_duration_s": 5.5e-05,
+          "achieved_bps": 7283095.1,
+          "achieved_send_bps": 3213963636.4
+        },
+        {
+          "index": 171,
+          "t_scheduled_s": 61.5583,
+          "bytes_target": 29304,
+          "server_port": 7003,
+          "t_connected_s": 0.024126,
+          "ok": true,
+          "bytes_sent": 29304,
+          "duration_s": 0.024154,
+          "send_duration_s": 2.4e-05,
+          "achieved_bps": 9705721.6,
+          "achieved_send_bps": 9768000000.0
+        },
+        {
+          "index": 172,
+          "t_scheduled_s": 62.7009,
+          "bytes_target": 51481,
+          "server_port": 7000,
+          "t_connected_s": 0.044328,
+          "ok": true,
+          "bytes_sent": 51481,
+          "duration_s": 0.044382,
+          "send_duration_s": 4.7e-05,
+          "achieved_bps": 9279617.9,
+          "achieved_send_bps": 8762723404.3
+        },
+        {
+          "index": 173,
+          "t_scheduled_s": 63.6377,
+          "bytes_target": 13574,
+          "server_port": 7000,
+          "t_connected_s": 0.044194,
+          "ok": true,
+          "bytes_sent": 13574,
+          "duration_s": 0.044226,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 2455388.2,
+          "achieved_send_bps": 4176615384.6
+        },
+        {
+          "index": 176,
+          "t_scheduled_s": 64.4304,
+          "bytes_target": 16377,
+          "server_port": 7003,
+          "t_connected_s": 0.028327,
+          "ok": true,
+          "bytes_sent": 16377,
+          "duration_s": 0.028354,
+          "send_duration_s": 2.3e-05,
+          "achieved_bps": 4620723.7,
+          "achieved_send_bps": 5696347826.1
+        },
+        {
+          "index": 179,
+          "t_scheduled_s": 65.0264,
+          "bytes_target": 64583,
+          "server_port": 7000,
+          "t_connected_s": 0.055295,
+          "ok": true,
+          "bytes_sent": 64583,
+          "duration_s": 0.055355,
+          "send_duration_s": 5.2e-05,
+          "achieved_bps": 9333646.5,
+          "achieved_send_bps": 9935846153.8
+        },
+        {
+          "index": 181,
+          "t_scheduled_s": 66.3846,
+          "bytes_target": 82879,
+          "server_port": 7000,
+          "t_connected_s": 0.044221,
+          "ok": true,
+          "bytes_sent": 82879,
+          "duration_s": 0.089098,
+          "send_duration_s": 0.04487,
+          "achieved_bps": 7441603.6,
+          "achieved_send_bps": 14776732.8
+        },
+        {
+          "index": 185,
+          "t_scheduled_s": 67.1095,
+          "bytes_target": 31872,
+          "server_port": 7000,
+          "t_connected_s": 0.044159,
+          "ok": true,
+          "bytes_sent": 31872,
+          "duration_s": 0.044183,
+          "send_duration_s": 2.1e-05,
+          "achieved_bps": 5770907.4,
+          "achieved_send_bps": 12141714285.7
+        },
+        {
+          "index": 186,
+          "t_scheduled_s": 67.1275,
+          "bytes_target": 19162,
+          "server_port": 7003,
+          "t_connected_s": 0.030231,
+          "ok": true,
+          "bytes_sent": 19162,
+          "duration_s": 0.030256,
+          "send_duration_s": 2.2e-05,
+          "achieved_bps": 5066631.4,
+          "achieved_send_bps": 6968000000.0
+        },
+        {
+          "index": 190,
+          "t_scheduled_s": 68.5494,
+          "bytes_target": 30091,
+          "server_port": 7003,
+          "t_connected_s": 0.024152,
+          "ok": true,
+          "bytes_sent": 30091,
+          "duration_s": 0.024187,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 9952784.6,
+          "achieved_send_bps": 8300965517.2
+        },
+        {
+          "index": 191,
+          "t_scheduled_s": 68.7138,
+          "bytes_target": 229454,
+          "server_port": 7000,
+          "t_connected_s": 0.044242,
+          "ok": true,
+          "bytes_sent": 229454,
+          "duration_s": 0.149554,
+          "send_duration_s": 0.105306,
+          "achieved_bps": 12274041.5,
+          "achieved_send_bps": 17431409.4
+        },
+        {
+          "index": 195,
+          "t_scheduled_s": 70.9686,
+          "bytes_target": 33619,
+          "server_port": 7000,
+          "t_connected_s": 0.044277,
+          "ok": true,
+          "bytes_sent": 33619,
+          "duration_s": 0.044324,
+          "send_duration_s": 3.9e-05,
+          "achieved_bps": 6067863.9,
+          "achieved_send_bps": 6896205128.2
+        },
+        {
+          "index": 197,
+          "t_scheduled_s": 71.117,
+          "bytes_target": 199247,
+          "server_port": 7000,
+          "t_connected_s": 0.04422,
+          "ok": true,
+          "bytes_sent": 199247,
+          "duration_s": 0.143414,
+          "send_duration_s": 0.099188,
+          "achieved_bps": 11114507.6,
+          "achieved_send_bps": 16070250.4
+        },
+        {
+          "index": 198,
+          "t_scheduled_s": 71.4546,
+          "bytes_target": 61729,
+          "server_port": 7000,
+          "t_connected_s": 0.055408,
+          "ok": true,
+          "bytes_sent": 61729,
+          "duration_s": 0.055462,
+          "send_duration_s": 4.4e-05,
+          "achieved_bps": 8903970.3,
+          "achieved_send_bps": 11223454545.5
+        },
+        {
+          "index": 201,
+          "t_scheduled_s": 73.3068,
+          "bytes_target": 64580,
+          "server_port": 7003,
+          "t_connected_s": 0.088775,
+          "ok": true,
+          "bytes_sent": 64580,
+          "duration_s": 0.088815,
+          "send_duration_s": 3.5e-05,
+          "achieved_bps": 5817035.4,
+          "achieved_send_bps": 14761142857.1
+        },
+        {
+          "index": 200,
+          "t_scheduled_s": 73.0226,
+          "bytes_target": 1340171,
+          "server_port": 7003,
+          "t_connected_s": 0.03497,
+          "ok": true,
+          "bytes_sent": 1340171,
+          "duration_s": 0.529968,
+          "send_duration_s": 0.494993,
+          "achieved_bps": 20230217.7,
+          "achieved_send_bps": 21659635.6
+        },
+        {
+          "index": 204,
+          "t_scheduled_s": 74.5075,
+          "bytes_target": 112875,
+          "server_port": 7000,
+          "t_connected_s": 0.044259,
+          "ok": true,
+          "bytes_sent": 112875,
+          "duration_s": 0.09797,
+          "send_duration_s": 0.053705,
+          "achieved_bps": 9217107.3,
+          "achieved_send_bps": 16814076.9
+        },
+        {
+          "index": 207,
+          "t_scheduled_s": 76.8447,
+          "bytes_target": 4188,
+          "server_port": 7003,
+          "t_connected_s": 0.024166,
+          "ok": true,
+          "bytes_sent": 4188,
+          "duration_s": 0.024194,
+          "send_duration_s": 2.3e-05,
+          "achieved_bps": 1384806.2,
+          "achieved_send_bps": 1456695652.2
+        },
+        {
+          "index": 209,
+          "t_scheduled_s": 77.5162,
+          "bytes_target": 78728,
+          "server_port": 7000,
+          "t_connected_s": 0.044203,
+          "ok": true,
+          "bytes_sent": 78728,
+          "duration_s": 0.095699,
+          "send_duration_s": 0.05149,
+          "achieved_bps": 6581301.8,
+          "achieved_send_bps": 12231967.4
+        },
+        {
+          "index": 210,
+          "t_scheduled_s": 78.6269,
+          "bytes_target": 26909,
+          "server_port": 7000,
+          "t_connected_s": 0.044289,
+          "ok": true,
+          "bytes_sent": 26909,
+          "duration_s": 0.044329,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 4856234.1,
+          "achieved_send_bps": 6727250000.0
+        },
+        {
+          "index": 213,
+          "t_scheduled_s": 79.6214,
+          "bytes_target": 681047,
+          "server_port": 7003,
+          "t_connected_s": 0.03644,
+          "ok": true,
+          "bytes_sent": 681047,
+          "duration_s": 0.162155,
+          "send_duration_s": 0.125709,
+          "achieved_bps": 33599802.7,
+          "achieved_send_bps": 43341176.8
+        },
+        {
+          "index": 215,
+          "t_scheduled_s": 80.587,
+          "bytes_target": 25853,
+          "server_port": 7003,
+          "t_connected_s": 0.024305,
+          "ok": true,
+          "bytes_sent": 25853,
+          "duration_s": 0.024357,
+          "send_duration_s": 4.2e-05,
+          "achieved_bps": 8491357.7,
+          "achieved_send_bps": 4924380952.4
+        },
+        {
+          "index": 217,
+          "t_scheduled_s": 81.3666,
+          "bytes_target": 4133,
+          "server_port": 7003,
+          "t_connected_s": 0.024188,
+          "ok": true,
+          "bytes_sent": 4133,
+          "duration_s": 0.024225,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 1364871.0,
+          "achieved_send_bps": 1102133333.3
+        },
+        {
+          "index": 221,
+          "t_scheduled_s": 82.6778,
+          "bytes_target": 40871,
+          "server_port": 7003,
+          "t_connected_s": 0.02418,
+          "ok": true,
+          "bytes_sent": 40871,
+          "duration_s": 0.024234,
+          "send_duration_s": 4.4e-05,
+          "achieved_bps": 13492118.5,
+          "achieved_send_bps": 7431090909.1
+        },
+        {
+          "index": 222,
+          "t_scheduled_s": 82.763,
+          "bytes_target": 232979,
+          "server_port": 7000,
+          "t_connected_s": 0.052201,
+          "ok": true,
+          "bytes_sent": 232979,
+          "duration_s": 0.163443,
+          "send_duration_s": 0.111235,
+          "achieved_bps": 11403559.7,
+          "achieved_send_bps": 16755805.3
+        },
+        {
+          "index": 223,
+          "t_scheduled_s": 82.88,
+          "bytes_target": 238181,
+          "server_port": 7000,
+          "t_connected_s": 0.054176,
+          "ok": true,
+          "bytes_sent": 238181,
+          "duration_s": 0.18948,
+          "send_duration_s": 0.1353,
+          "achieved_bps": 10056195.9,
+          "achieved_send_bps": 14083133.8
+        },
+        {
+          "index": 224,
+          "t_scheduled_s": 83.1772,
+          "bytes_target": 23017,
+          "server_port": 7003,
+          "t_connected_s": 0.024214,
+          "ok": true,
+          "bytes_sent": 23017,
+          "duration_s": 0.024252,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 7592610.9,
+          "achieved_send_bps": 5939870967.7
+        },
+        {
+          "index": 225,
+          "t_scheduled_s": 83.2718,
+          "bytes_target": 385767,
+          "server_port": 7003,
+          "t_connected_s": 0.024165,
+          "ok": true,
+          "bytes_sent": 385767,
+          "duration_s": 0.117699,
+          "send_duration_s": 0.09353,
+          "achieved_bps": 26220579.6,
+          "achieved_send_bps": 32996215.1
+        },
+        {
+          "index": 230,
+          "t_scheduled_s": 83.9372,
+          "bytes_target": 26206,
+          "server_port": 7003,
+          "t_connected_s": 0.024124,
+          "ok": true,
+          "bytes_sent": 26206,
+          "duration_s": 0.024154,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 8679639.0,
+          "achieved_send_bps": 8063384615.4
+        },
+        {
+          "index": 229,
+          "t_scheduled_s": 83.9242,
+          "bytes_target": 112640,
+          "server_port": 7003,
+          "t_connected_s": 0.033457,
+          "ok": true,
+          "bytes_sent": 112640,
+          "duration_s": 0.060833,
+          "send_duration_s": 0.027372,
+          "achieved_bps": 14813012.7,
+          "achieved_send_bps": 32921233.4
+        },
+        {
+          "index": 231,
+          "t_scheduled_s": 84.9782,
+          "bytes_target": 18265,
+          "server_port": 7003,
+          "t_connected_s": 0.024189,
+          "ok": true,
+          "bytes_sent": 18265,
+          "duration_s": 0.02422,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 6033030.6,
+          "achieved_send_bps": 5620000000.0
+        },
+        {
+          "index": 233,
+          "t_scheduled_s": 85.6276,
+          "bytes_target": 156656,
+          "server_port": 7003,
+          "t_connected_s": 0.031333,
+          "ok": true,
+          "bytes_sent": 156656,
+          "duration_s": 0.080185,
+          "send_duration_s": 0.048846,
+          "achieved_bps": 15629456.9,
+          "achieved_send_bps": 25657126.5
+        },
+        {
+          "index": 234,
+          "t_scheduled_s": 86.5246,
+          "bytes_target": 59510,
+          "server_port": 7000,
+          "t_connected_s": 0.04424,
+          "ok": true,
+          "bytes_sent": 59510,
+          "duration_s": 0.044283,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 10750852.5,
+          "achieved_send_bps": 13224444444.4
+        },
+        {
+          "index": 235,
+          "t_scheduled_s": 86.6228,
+          "bytes_target": 137445,
+          "server_port": 7003,
+          "t_connected_s": 0.034662,
+          "ok": true,
+          "bytes_sent": 137445,
+          "duration_s": 0.083915,
+          "send_duration_s": 0.04925,
+          "achieved_bps": 13103259.3,
+          "achieved_send_bps": 22326091.4
+        },
+        {
+          "index": 237,
+          "t_scheduled_s": 87.7403,
+          "bytes_target": 96238,
+          "server_port": 7000,
+          "t_connected_s": 0.044198,
+          "ok": true,
+          "bytes_sent": 96238,
+          "duration_s": 0.089817,
+          "send_duration_s": 0.045611,
+          "achieved_bps": 8571918.5,
+          "achieved_send_bps": 16879787.8
+        },
+        {
+          "index": 238,
+          "t_scheduled_s": 87.925,
+          "bytes_target": 44559,
+          "server_port": 7003,
+          "t_connected_s": 0.033046,
+          "ok": true,
+          "bytes_sent": 44559,
+          "duration_s": 0.033108,
+          "send_duration_s": 4.6e-05,
+          "achieved_bps": 10766944.5,
+          "achieved_send_bps": 7749391304.3
+        },
+        {
+          "index": 240,
+          "t_scheduled_s": 88.5727,
+          "bytes_target": 33925,
+          "server_port": 7000,
+          "t_connected_s": 0.047196,
+          "ok": true,
+          "bytes_sent": 33925,
+          "duration_s": 0.047247,
+          "send_duration_s": 4.5e-05,
+          "achieved_bps": 5744280.1,
+          "achieved_send_bps": 6031111111.1
+        },
+        {
+          "index": 241,
+          "t_scheduled_s": 88.8195,
+          "bytes_target": 16051,
+          "server_port": 7003,
+          "t_connected_s": 0.024901,
+          "ok": true,
+          "bytes_sent": 16051,
+          "duration_s": 0.024942,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 5148264.0,
+          "achieved_send_bps": 3566888888.9
+        },
+        {
+          "index": 243,
+          "t_scheduled_s": 89.3253,
+          "bytes_target": 83620,
+          "server_port": 7000,
+          "t_connected_s": 0.058105,
+          "ok": true,
+          "bytes_sent": 83620,
+          "duration_s": 0.137793,
+          "send_duration_s": 0.079681,
+          "achieved_bps": 4854818.5,
+          "achieved_send_bps": 8395477.0
+        },
+        {
+          "index": 247,
+          "t_scheduled_s": 90.5104,
+          "bytes_target": 192011,
+          "server_port": 7000,
+          "t_connected_s": 0.044146,
+          "ok": true,
+          "bytes_sent": 192011,
+          "duration_s": 0.1502,
+          "send_duration_s": 0.10605,
+          "achieved_bps": 10226950.7,
+          "achieved_send_bps": 14484563.9
+        },
+        {
+          "index": 249,
+          "t_scheduled_s": 90.9693,
+          "bytes_target": 71894,
+          "server_port": 7003,
+          "t_connected_s": 0.02414,
+          "ok": true,
+          "bytes_sent": 71894,
+          "duration_s": 0.0495,
+          "send_duration_s": 0.025355,
+          "achieved_bps": 11619232.3,
+          "achieved_send_bps": 22683967.7
+        },
+        {
+          "index": 250,
+          "t_scheduled_s": 92.1869,
+          "bytes_target": 76599,
+          "server_port": 7000,
+          "t_connected_s": 0.045102,
+          "ok": true,
+          "bytes_sent": 76599,
+          "duration_s": 0.090097,
+          "send_duration_s": 0.04499,
+          "achieved_bps": 6801469.5,
+          "achieved_send_bps": 13620626.8
+        },
+        {
+          "index": 251,
+          "t_scheduled_s": 92.531,
+          "bytes_target": 10919,
+          "server_port": 7003,
+          "t_connected_s": 0.029131,
+          "ok": true,
+          "bytes_sent": 10919,
+          "duration_s": 0.029163,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 2995302.3,
+          "achieved_send_bps": 3119714285.7
+        },
+        {
+          "index": 253,
+          "t_scheduled_s": 93.4108,
+          "bytes_target": 76043,
+          "server_port": 7000,
+          "t_connected_s": 0.04436,
+          "ok": true,
+          "bytes_sent": 76043,
+          "duration_s": 0.104034,
+          "send_duration_s": 0.059668,
+          "achieved_bps": 5847549.8,
+          "achieved_send_bps": 10195481.7
+        },
+        {
+          "index": 254,
+          "t_scheduled_s": 94.0981,
+          "bytes_target": 74909,
+          "server_port": 7000,
+          "t_connected_s": 0.044254,
+          "ok": true,
+          "bytes_sent": 74909,
+          "duration_s": 0.089026,
+          "send_duration_s": 0.044767,
+          "achieved_bps": 6731426.8,
+          "achieved_send_bps": 13386467.7
+        },
+        {
+          "index": 256,
+          "t_scheduled_s": 94.9278,
+          "bytes_target": 150351,
+          "server_port": 7000,
+          "t_connected_s": 0.044195,
+          "ok": true,
+          "bytes_sent": 150351,
+          "duration_s": 0.141065,
+          "send_duration_s": 0.096861,
+          "achieved_bps": 8526622.5,
+          "achieved_send_bps": 12417877.2
+        },
+        {
+          "index": 257,
+          "t_scheduled_s": 95.0769,
+          "bytes_target": 28654,
+          "server_port": 7000,
+          "t_connected_s": 0.065452,
+          "ok": true,
+          "bytes_sent": 28654,
+          "duration_s": 0.065486,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 3500473.4,
+          "achieved_send_bps": 8186857142.9
+        },
+        {
+          "index": 261,
+          "t_scheduled_s": 97.579,
+          "bytes_target": 162082,
+          "server_port": 7003,
+          "t_connected_s": 0.024172,
+          "ok": true,
+          "bytes_sent": 162082,
+          "duration_s": 0.080674,
+          "send_duration_s": 0.056494,
+          "achieved_bps": 16072786.8,
+          "achieved_send_bps": 22952101.1
+        },
+        {
+          "index": 262,
+          "t_scheduled_s": 97.7955,
+          "bytes_target": 48930,
+          "server_port": 7000,
+          "t_connected_s": 0.044202,
+          "ok": true,
+          "bytes_sent": 48930,
+          "duration_s": 0.044236,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 8848901.3,
+          "achieved_send_bps": 13048000000.0
+        },
+        {
+          "index": 263,
+          "t_scheduled_s": 97.8953,
+          "bytes_target": 417348,
+          "server_port": 7003,
+          "t_connected_s": 0.024129,
+          "ok": true,
+          "bytes_sent": 417348,
+          "duration_s": 0.112115,
+          "send_duration_s": 0.08798,
+          "achieved_bps": 29779993.8,
+          "achieved_send_bps": 37949352.1
+        },
+        {
+          "index": 265,
+          "t_scheduled_s": 100.2225,
+          "bytes_target": 39457,
+          "server_port": 7000,
+          "t_connected_s": 0.044437,
+          "ok": true,
+          "bytes_sent": 39457,
+          "duration_s": 0.044483,
+          "send_duration_s": 3.9e-05,
+          "achieved_bps": 7096104.1,
+          "achieved_send_bps": 8093743589.7
+        },
+        {
+          "index": 266,
+          "t_scheduled_s": 100.2725,
+          "bytes_target": 90807,
+          "server_port": 7000,
+          "t_connected_s": 0.049186,
+          "ok": true,
+          "bytes_sent": 90807,
+          "duration_s": 0.099088,
+          "send_duration_s": 0.049895,
+          "achieved_bps": 7331422.6,
+          "achieved_send_bps": 14559695.4
+        },
+        {
+          "index": 267,
+          "t_scheduled_s": 100.5021,
+          "bytes_target": 14736,
+          "server_port": 7003,
+          "t_connected_s": 0.024213,
+          "ok": true,
+          "bytes_sent": 14736,
+          "duration_s": 0.024253,
+          "send_duration_s": 3.5e-05,
+          "achieved_bps": 4860759.5,
+          "achieved_send_bps": 3368228571.4
+        },
+        {
+          "index": 268,
+          "t_scheduled_s": 100.7539,
+          "bytes_target": 174215,
+          "server_port": 7003,
+          "t_connected_s": 0.024207,
+          "ok": true,
+          "bytes_sent": 174215,
+          "duration_s": 0.075954,
+          "send_duration_s": 0.051739,
+          "achieved_bps": 18349527.3,
+          "achieved_send_bps": 26937513.3
+        },
+        {
+          "index": 269,
+          "t_scheduled_s": 100.9594,
+          "bytes_target": 251371,
+          "server_port": 7000,
+          "t_connected_s": 0.052497,
+          "ok": true,
+          "bytes_sent": 251371,
+          "duration_s": 0.162784,
+          "send_duration_s": 0.11028,
+          "achieved_bps": 12353597.4,
+          "achieved_send_bps": 18235110.6
+        },
+        {
+          "index": 276,
+          "t_scheduled_s": 103.8993,
+          "bytes_target": 121776,
+          "server_port": 7000,
+          "t_connected_s": 0.044167,
+          "ok": true,
+          "bytes_sent": 121776,
+          "duration_s": 0.091347,
+          "send_duration_s": 0.047176,
+          "achieved_bps": 10664915.1,
+          "achieved_send_bps": 20650500.3
+        },
+        {
+          "index": 277,
+          "t_scheduled_s": 103.9756,
+          "bytes_target": 140967,
+          "server_port": 7003,
+          "t_connected_s": 0.024216,
+          "ok": true,
+          "bytes_sent": 140967,
+          "duration_s": 0.082688,
+          "send_duration_s": 0.058469,
+          "achieved_bps": 13638448.1,
+          "achieved_send_bps": 19287759.3
+        },
+        {
+          "index": 279,
+          "t_scheduled_s": 104.4549,
+          "bytes_target": 17185,
+          "server_port": 7000,
+          "t_connected_s": 0.054729,
+          "ok": true,
+          "bytes_sent": 17185,
+          "duration_s": 0.054765,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 2510362.5,
+          "achieved_send_bps": 4582666666.7
+        },
+        {
+          "index": 280,
+          "t_scheduled_s": 105.7551,
+          "bytes_target": 14271,
+          "server_port": 7003,
+          "t_connected_s": 0.024242,
+          "ok": true,
+          "bytes_sent": 14271,
+          "duration_s": 0.024275,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 4703110.2,
+          "achieved_send_bps": 4077428571.4
+        },
+        {
+          "index": 283,
+          "t_scheduled_s": 106.87,
+          "bytes_target": 71625,
+          "server_port": 7000,
+          "t_connected_s": 0.044261,
+          "ok": true,
+          "bytes_sent": 71625,
+          "duration_s": 0.089093,
+          "send_duration_s": 0.044826,
+          "achieved_bps": 6431481.7,
+          "achieved_send_bps": 12782760.0
+        },
+        {
+          "index": 284,
+          "t_scheduled_s": 107.2043,
+          "bytes_target": 35863,
+          "server_port": 7003,
+          "t_connected_s": 0.024183,
+          "ok": true,
+          "bytes_sent": 35863,
+          "duration_s": 0.024235,
+          "send_duration_s": 4.2e-05,
+          "achieved_bps": 11838415.5,
+          "achieved_send_bps": 6831047619.0
+        },
+        {
+          "index": 285,
+          "t_scheduled_s": 108.4577,
+          "bytes_target": 60979,
+          "server_port": 7000,
+          "t_connected_s": 0.052771,
+          "ok": true,
+          "bytes_sent": 60979,
+          "duration_s": 0.052836,
+          "send_duration_s": 5.4e-05,
+          "achieved_bps": 9232947.2,
+          "achieved_send_bps": 9033925925.9
+        },
+        {
+          "index": 287,
+          "t_scheduled_s": 108.6982,
+          "bytes_target": 171169,
+          "server_port": 7003,
+          "t_connected_s": 0.024178,
+          "ok": true,
+          "bytes_sent": 171169,
+          "duration_s": 0.087011,
+          "send_duration_s": 0.062827,
+          "achieved_bps": 15737688.3,
+          "achieved_send_bps": 21795597.4
+        },
+        {
+          "index": 289,
+          "t_scheduled_s": 109.2154,
+          "bytes_target": 260595,
+          "server_port": 7003,
+          "t_connected_s": 0.024193,
+          "ok": true,
+          "bytes_sent": 260595,
+          "duration_s": 0.08315,
+          "send_duration_s": 0.058954,
+          "achieved_bps": 25072279.0,
+          "achieved_send_bps": 35362486.0
+        },
+        {
+          "index": 290,
+          "t_scheduled_s": 109.3546,
+          "bytes_target": 30372,
+          "server_port": 7000,
+          "t_connected_s": 0.055466,
+          "ok": true,
+          "bytes_sent": 30372,
+          "duration_s": 0.055514,
+          "send_duration_s": 4e-05,
+          "achieved_bps": 4376841.9,
+          "achieved_send_bps": 6074400000.0
+        },
+        {
+          "index": 292,
+          "t_scheduled_s": 109.8325,
+          "bytes_target": 126927,
+          "server_port": 7003,
+          "t_connected_s": 0.027597,
+          "ok": true,
+          "bytes_sent": 126927,
+          "duration_s": 0.054779,
+          "send_duration_s": 0.027177,
+          "achieved_bps": 18536592.5,
+          "achieved_send_bps": 37363064.4
+        },
+        {
+          "index": 294,
+          "t_scheduled_s": 109.8541,
+          "bytes_target": 5871,
+          "server_port": 7000,
+          "t_connected_s": 0.053666,
+          "ok": true,
+          "bytes_sent": 5871,
+          "duration_s": 0.053687,
+          "send_duration_s": 1.8e-05,
+          "achieved_bps": 874848.7,
+          "achieved_send_bps": 2609333333.3
+        },
+        {
+          "index": 295,
+          "t_scheduled_s": 109.9501,
+          "bytes_target": 33840,
+          "server_port": 7000,
+          "t_connected_s": 0.05171,
+          "ok": true,
+          "bytes_sent": 33840,
+          "duration_s": 0.051744,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 5231910.9,
+          "achieved_send_bps": 9335172413.8
+        },
+        {
+          "index": 297,
+          "t_scheduled_s": 110.7464,
+          "bytes_target": 24555,
+          "server_port": 7000,
+          "t_connected_s": 0.044376,
+          "ok": true,
+          "bytes_sent": 24555,
+          "duration_s": 0.044412,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 4423128.9,
+          "achieved_send_bps": 6548000000.0
+        },
+        {
+          "index": 299,
+          "t_scheduled_s": 111.3144,
+          "bytes_target": 39854,
+          "server_port": 7003,
+          "t_connected_s": 0.024234,
+          "ok": true,
+          "bytes_sent": 39854,
+          "duration_s": 0.02427,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 13136876.8,
+          "achieved_send_bps": 10284903225.8
+        },
+        {
+          "index": 300,
+          "t_scheduled_s": 111.462,
+          "bytes_target": 11003,
+          "server_port": 7000,
+          "t_connected_s": 0.04993,
+          "ok": true,
+          "bytes_sent": 11003,
+          "duration_s": 0.049964,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 1761748.5,
+          "achieved_send_bps": 2934133333.3
+        },
+        {
+          "index": 305,
+          "t_scheduled_s": 113.1822,
+          "bytes_target": 20129,
+          "server_port": 7000,
+          "t_connected_s": 0.044206,
+          "ok": true,
+          "bytes_sent": 20129,
+          "duration_s": 0.044241,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 3639881.6,
+          "achieved_send_bps": 5751142857.1
+        },
+        {
+          "index": 308,
+          "t_scheduled_s": 114.8437,
+          "bytes_target": 138073,
+          "server_port": 7003,
+          "t_connected_s": 0.024173,
+          "ok": true,
+          "bytes_sent": 138073,
+          "duration_s": 0.07302,
+          "send_duration_s": 0.048842,
+          "achieved_bps": 15127143.2,
+          "achieved_send_bps": 22615453.9
+        },
+        {
+          "index": 311,
+          "t_scheduled_s": 116.2125,
+          "bytes_target": 227927,
+          "server_port": 7003,
+          "t_connected_s": 0.024192,
+          "ok": true,
+          "bytes_sent": 227927,
+          "duration_s": 0.078699,
+          "send_duration_s": 0.054503,
+          "achieved_bps": 23169493.9,
+          "achieved_send_bps": 33455332.7
+        },
+        {
+          "index": 314,
+          "t_scheduled_s": 116.8548,
+          "bytes_target": 22274,
+          "server_port": 7000,
+          "t_connected_s": 0.055162,
+          "ok": true,
+          "bytes_sent": 22274,
+          "duration_s": 0.055199,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 3228174.4,
+          "achieved_send_bps": 5939733333.3
+        },
+        {
+          "index": 315,
+          "t_scheduled_s": 117.3379,
+          "bytes_target": 56308,
+          "server_port": 7000,
+          "t_connected_s": 0.044232,
+          "ok": true,
+          "bytes_sent": 56308,
+          "duration_s": 0.04427,
+          "send_duration_s": 3.3e-05,
+          "achieved_bps": 10175378.4,
+          "achieved_send_bps": 13650424242.4
+        },
+        {
+          "index": 317,
+          "t_scheduled_s": 118.0184,
+          "bytes_target": 290091,
+          "server_port": 7003,
+          "t_connected_s": 0.024126,
+          "ok": true,
+          "bytes_sent": 290091,
+          "duration_s": 0.096508,
+          "send_duration_s": 0.072378,
+          "achieved_bps": 24047001.3,
+          "achieved_send_bps": 32063997.3
+        },
+        {
+          "index": 319,
+          "t_scheduled_s": 118.904,
+          "bytes_target": 164259,
+          "server_port": 7003,
+          "t_connected_s": 0.024146,
+          "ok": true,
+          "bytes_sent": 164259,
+          "duration_s": 0.082715,
+          "send_duration_s": 0.058555,
+          "achieved_bps": 15886743.6,
+          "achieved_send_bps": 22441670.2
+        },
+        {
+          "index": 320,
+          "t_scheduled_s": 119.1353,
+          "bytes_target": 149319,
+          "server_port": 7000,
+          "t_connected_s": 0.044314,
+          "ok": true,
+          "bytes_sent": 149319,
+          "duration_s": 0.133783,
+          "send_duration_s": 0.089462,
+          "achieved_bps": 8929026.9,
+          "achieved_send_bps": 13352619.0
+        },
+        {
+          "index": 321,
+          "t_scheduled_s": 119.3288,
+          "bytes_target": 25016,
+          "server_port": 7000,
+          "t_connected_s": 0.055935,
+          "ok": true,
+          "bytes_sent": 25016,
+          "duration_s": 0.055965,
+          "send_duration_s": 2.5e-05,
+          "achieved_bps": 3575949.3,
+          "achieved_send_bps": 8005120000.0
+        }
+      ],
+      "client_id": "short_h1"
+    },
+    "short_h2": {
+      "mode": "short",
+      "scheduled": 66,
+      "launched": 66,
+      "skipped_late": 0,
+      "completed": 66,
+      "failed": 0,
+      "completed_frac": 1.0,
+      "bytes_sent_total": 11479134,
+      "still_running": 0,
+      "transfers": [
+        {
+          "index": 13,
+          "t_scheduled_s": 4.4213,
+          "bytes_target": 206554,
+          "server_port": 7001,
+          "t_connected_s": 0.044354,
+          "ok": true,
+          "bytes_sent": 206554,
+          "duration_s": 0.140853,
+          "send_duration_s": 0.09648,
+          "achieved_bps": 11731606.7,
+          "achieved_send_bps": 17127197.3
+        },
+        {
+          "index": 16,
+          "t_scheduled_s": 4.7229,
+          "bytes_target": 5740,
+          "server_port": 7001,
+          "t_connected_s": 0.04423,
+          "ok": true,
+          "bytes_sent": 5740,
+          "duration_s": 0.044266,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 1037365.0,
+          "achieved_send_bps": 1530666666.7
+        },
+        {
+          "index": 18,
+          "t_scheduled_s": 5.7693,
+          "bytes_target": 16578,
+          "server_port": 7001,
+          "t_connected_s": 0.044207,
+          "ok": true,
+          "bytes_sent": 16578,
+          "duration_s": 0.044242,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 2997694.5,
+          "achieved_send_bps": 4573241379.3
+        },
+        {
+          "index": 26,
+          "t_scheduled_s": 9.1372,
+          "bytes_target": 6958,
+          "server_port": 7001,
+          "t_connected_s": 0.044223,
+          "ok": true,
+          "bytes_sent": 6958,
+          "duration_s": 0.044265,
+          "send_duration_s": 3.5e-05,
+          "achieved_bps": 1257517.2,
+          "achieved_send_bps": 1590400000.0
+        },
+        {
+          "index": 27,
+          "t_scheduled_s": 9.4705,
+          "bytes_target": 546504,
+          "server_port": 7001,
+          "t_connected_s": 0.044219,
+          "ok": true,
+          "bytes_sent": 546504,
+          "duration_s": 0.398354,
+          "send_duration_s": 0.354129,
+          "achieved_bps": 10975243.1,
+          "achieved_send_bps": 12345874.0
+        },
+        {
+          "index": 36,
+          "t_scheduled_s": 11.6642,
+          "bytes_target": 27084,
+          "server_port": 7001,
+          "t_connected_s": 0.046664,
+          "ok": true,
+          "bytes_sent": 27084,
+          "duration_s": 0.046709,
+          "send_duration_s": 3.8e-05,
+          "achieved_bps": 4638763.4,
+          "achieved_send_bps": 5701894736.8
+        },
+        {
+          "index": 40,
+          "t_scheduled_s": 13.3814,
+          "bytes_target": 224128,
+          "server_port": 7001,
+          "t_connected_s": 0.044255,
+          "ok": true,
+          "bytes_sent": 224128,
+          "duration_s": 0.138103,
+          "send_duration_s": 0.093841,
+          "achieved_bps": 12983237.1,
+          "achieved_send_bps": 19107042.8
+        },
+        {
+          "index": 45,
+          "t_scheduled_s": 15.016,
+          "bytes_target": 28090,
+          "server_port": 7001,
+          "t_connected_s": 0.044198,
+          "ok": true,
+          "bytes_sent": 28090,
+          "duration_s": 0.044236,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 5080025.3,
+          "achieved_send_bps": 7249032258.1
+        },
+        {
+          "index": 50,
+          "t_scheduled_s": 16.4734,
+          "bytes_target": 92270,
+          "server_port": 7001,
+          "t_connected_s": 0.044683,
+          "ok": true,
+          "bytes_sent": 92270,
+          "duration_s": 0.089483,
+          "send_duration_s": 0.04479,
+          "achieved_bps": 8249164.6,
+          "achieved_send_bps": 16480464.4
+        },
+        {
+          "index": 53,
+          "t_scheduled_s": 16.8598,
+          "bytes_target": 9260,
+          "server_port": 7001,
+          "t_connected_s": 0.062409,
+          "ok": true,
+          "bytes_sent": 9260,
+          "duration_s": 0.062436,
+          "send_duration_s": 2.3e-05,
+          "achieved_bps": 1186495.0,
+          "achieved_send_bps": 3220869565.2
+        },
+        {
+          "index": 54,
+          "t_scheduled_s": 16.8863,
+          "bytes_target": 88437,
+          "server_port": 7001,
+          "t_connected_s": 0.044213,
+          "ok": true,
+          "bytes_sent": 88437,
+          "duration_s": 0.089388,
+          "send_duration_s": 0.045171,
+          "achieved_bps": 7914887.9,
+          "achieved_send_bps": 15662615.4
+        },
+        {
+          "index": 56,
+          "t_scheduled_s": 18.4056,
+          "bytes_target": 55121,
+          "server_port": 7001,
+          "t_connected_s": 0.044247,
+          "ok": true,
+          "bytes_sent": 55121,
+          "duration_s": 0.044282,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 9958177.1,
+          "achieved_send_bps": 15205793103.4
+        },
+        {
+          "index": 62,
+          "t_scheduled_s": 20.3535,
+          "bytes_target": 265895,
+          "server_port": 7001,
+          "t_connected_s": 0.048671,
+          "ok": true,
+          "bytes_sent": 265895,
+          "duration_s": 0.181057,
+          "send_duration_s": 0.132371,
+          "achieved_bps": 11748565.4,
+          "achieved_send_bps": 16069682.9
+        },
+        {
+          "index": 73,
+          "t_scheduled_s": 24.2079,
+          "bytes_target": 91620,
+          "server_port": 7001,
+          "t_connected_s": 0.044236,
+          "ok": true,
+          "bytes_sent": 91620,
+          "duration_s": 0.095641,
+          "send_duration_s": 0.051396,
+          "achieved_bps": 7663658.9,
+          "achieved_send_bps": 14261032.0
+        },
+        {
+          "index": 75,
+          "t_scheduled_s": 24.4643,
+          "bytes_target": 20783,
+          "server_port": 7001,
+          "t_connected_s": 0.047139,
+          "ok": true,
+          "bytes_sent": 20783,
+          "duration_s": 0.047182,
+          "send_duration_s": 3.5e-05,
+          "achieved_bps": 3523886.2,
+          "achieved_send_bps": 4750400000.0
+        },
+        {
+          "index": 77,
+          "t_scheduled_s": 24.9854,
+          "bytes_target": 22357,
+          "server_port": 7001,
+          "t_connected_s": 0.044231,
+          "ok": true,
+          "bytes_sent": 22357,
+          "duration_s": 0.044266,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 4040482.5,
+          "achieved_send_bps": 6167448275.9
+        },
+        {
+          "index": 78,
+          "t_scheduled_s": 26.1095,
+          "bytes_target": 97952,
+          "server_port": 7001,
+          "t_connected_s": 0.044214,
+          "ok": true,
+          "bytes_sent": 97952,
+          "duration_s": 0.094206,
+          "send_duration_s": 0.049987,
+          "achieved_bps": 8318111.4,
+          "achieved_send_bps": 15676395.9
+        },
+        {
+          "index": 80,
+          "t_scheduled_s": 27.5703,
+          "bytes_target": 142983,
+          "server_port": 7001,
+          "t_connected_s": 0.044198,
+          "ok": true,
+          "bytes_sent": 142983,
+          "duration_s": 0.142031,
+          "send_duration_s": 0.097826,
+          "achieved_bps": 8053622.1,
+          "achieved_send_bps": 11692842.4
+        },
+        {
+          "index": 84,
+          "t_scheduled_s": 28.396,
+          "bytes_target": 7713,
+          "server_port": 7001,
+          "t_connected_s": 0.044275,
+          "ok": true,
+          "bytes_sent": 7713,
+          "duration_s": 0.044308,
+          "send_duration_s": 2.7e-05,
+          "achieved_bps": 1392615.3,
+          "achieved_send_bps": 2285333333.3
+        },
+        {
+          "index": 87,
+          "t_scheduled_s": 29.3356,
+          "bytes_target": 77029,
+          "server_port": 7001,
+          "t_connected_s": 0.04418,
+          "ok": true,
+          "bytes_sent": 77029,
+          "duration_s": 0.088967,
+          "send_duration_s": 0.04478,
+          "achieved_bps": 6926523.3,
+          "achieved_send_bps": 13761322.0
+        },
+        {
+          "index": 91,
+          "t_scheduled_s": 30.964,
+          "bytes_target": 140112,
+          "server_port": 7001,
+          "t_connected_s": 0.048157,
+          "ok": true,
+          "bytes_sent": 140112,
+          "duration_s": 0.14838,
+          "send_duration_s": 0.100216,
+          "achieved_bps": 7554225.6,
+          "achieved_send_bps": 11184800.8
+        },
+        {
+          "index": 96,
+          "t_scheduled_s": 31.7178,
+          "bytes_target": 17627,
+          "server_port": 7001,
+          "t_connected_s": 0.044157,
+          "ok": true,
+          "bytes_sent": 17627,
+          "duration_s": 0.044183,
+          "send_duration_s": 2.2e-05,
+          "achieved_bps": 3191634.8,
+          "achieved_send_bps": 6409818181.8
+        },
+        {
+          "index": 100,
+          "t_scheduled_s": 33.4904,
+          "bytes_target": 38811,
+          "server_port": 7001,
+          "t_connected_s": 0.044196,
+          "ok": true,
+          "bytes_sent": 38811,
+          "duration_s": 0.044243,
+          "send_duration_s": 3.8e-05,
+          "achieved_bps": 7017788.1,
+          "achieved_send_bps": 8170736842.1
+        },
+        {
+          "index": 110,
+          "t_scheduled_s": 36.361,
+          "bytes_target": 120751,
+          "server_port": 7001,
+          "t_connected_s": 0.051715,
+          "ok": true,
+          "bytes_sent": 120751,
+          "duration_s": 0.098977,
+          "send_duration_s": 0.047256,
+          "achieved_bps": 9759924.0,
+          "achieved_send_bps": 20442017.9
+        },
+        {
+          "index": 111,
+          "t_scheduled_s": 37.3589,
+          "bytes_target": 68801,
+          "server_port": 7001,
+          "t_connected_s": 0.054498,
+          "ok": true,
+          "bytes_sent": 68801,
+          "duration_s": 0.099461,
+          "send_duration_s": 0.044957,
+          "achieved_bps": 5533907.8,
+          "achieved_send_bps": 12242987.7
+        },
+        {
+          "index": 112,
+          "t_scheduled_s": 37.7396,
+          "bytes_target": 21317,
+          "server_port": 7001,
+          "t_connected_s": 0.04421,
+          "ok": true,
+          "bytes_sent": 21317,
+          "duration_s": 0.044242,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 3854617.8,
+          "achieved_send_bps": 6559076923.1
+        },
+        {
+          "index": 113,
+          "t_scheduled_s": 37.9255,
+          "bytes_target": 12368,
+          "server_port": 7001,
+          "t_connected_s": 0.044237,
+          "ok": true,
+          "bytes_sent": 12368,
+          "duration_s": 0.044285,
+          "send_duration_s": 3.9e-05,
+          "achieved_bps": 2234255.4,
+          "achieved_send_bps": 2537025641.0
+        },
+        {
+          "index": 118,
+          "t_scheduled_s": 40.5716,
+          "bytes_target": 578829,
+          "server_port": 7001,
+          "t_connected_s": 0.100002,
+          "ok": true,
+          "bytes_sent": 578829,
+          "duration_s": 0.766432,
+          "send_duration_s": 0.666423,
+          "achieved_bps": 6041804.1,
+          "achieved_send_bps": 6948487.7
+        },
+        {
+          "index": 117,
+          "t_scheduled_s": 39.7957,
+          "bytes_target": 3346162,
+          "server_port": 7001,
+          "t_connected_s": 0.044243,
+          "ok": true,
+          "bytes_sent": 3346162,
+          "duration_s": 1.942244,
+          "send_duration_s": 1.897996,
+          "achieved_bps": 13782663.8,
+          "achieved_send_bps": 14103979.1
+        },
+        {
+          "index": 133,
+          "t_scheduled_s": 45.9008,
+          "bytes_target": 5641,
+          "server_port": 7001,
+          "t_connected_s": 0.044278,
+          "ok": true,
+          "bytes_sent": 5641,
+          "duration_s": 0.044308,
+          "send_duration_s": 2.5e-05,
+          "achieved_bps": 1018506.8,
+          "achieved_send_bps": 1805120000.0
+        },
+        {
+          "index": 134,
+          "t_scheduled_s": 45.9951,
+          "bytes_target": 77893,
+          "server_port": 7001,
+          "t_connected_s": 0.044263,
+          "ok": true,
+          "bytes_sent": 77893,
+          "duration_s": 0.089064,
+          "send_duration_s": 0.044795,
+          "achieved_bps": 6996586.7,
+          "achieved_send_bps": 13911016.9
+        },
+        {
+          "index": 136,
+          "t_scheduled_s": 48.2696,
+          "bytes_target": 148472,
+          "server_port": 7001,
+          "t_connected_s": 0.04435,
+          "ok": true,
+          "bytes_sent": 148472,
+          "duration_s": 0.141561,
+          "send_duration_s": 0.097202,
+          "achieved_bps": 8390559.5,
+          "achieved_send_bps": 12219666.3
+        },
+        {
+          "index": 137,
+          "t_scheduled_s": 48.8297,
+          "bytes_target": 172455,
+          "server_port": 7001,
+          "t_connected_s": 0.044225,
+          "ok": true,
+          "bytes_sent": 172455,
+          "duration_s": 0.135623,
+          "send_duration_s": 0.091393,
+          "achieved_bps": 10172610.8,
+          "achieved_send_bps": 15095685.7
+        },
+        {
+          "index": 148,
+          "t_scheduled_s": 51.729,
+          "bytes_target": 21873,
+          "server_port": 7001,
+          "t_connected_s": 0.044238,
+          "ok": true,
+          "bytes_sent": 21873,
+          "duration_s": 0.044267,
+          "send_duration_s": 2.4e-05,
+          "achieved_bps": 3952922.0,
+          "achieved_send_bps": 7291000000.0
+        },
+        {
+          "index": 149,
+          "t_scheduled_s": 51.9234,
+          "bytes_target": 21469,
+          "server_port": 7001,
+          "t_connected_s": 0.04426,
+          "ok": true,
+          "bytes_sent": 21469,
+          "duration_s": 0.044303,
+          "send_duration_s": 3.4e-05,
+          "achieved_bps": 3876757.8,
+          "achieved_send_bps": 5051529411.8
+        },
+        {
+          "index": 150,
+          "t_scheduled_s": 52.7148,
+          "bytes_target": 185966,
+          "server_port": 7001,
+          "t_connected_s": 0.044261,
+          "ok": true,
+          "bytes_sent": 185966,
+          "duration_s": 0.143034,
+          "send_duration_s": 0.098767,
+          "achieved_bps": 10401219.3,
+          "achieved_send_bps": 15063006.9
+        },
+        {
+          "index": 151,
+          "t_scheduled_s": 53.4278,
+          "bytes_target": 102165,
+          "server_port": 7001,
+          "t_connected_s": 0.044192,
+          "ok": true,
+          "bytes_sent": 102165,
+          "duration_s": 0.091418,
+          "send_duration_s": 0.047221,
+          "achieved_bps": 8940471.2,
+          "achieved_send_bps": 17308400.9
+        },
+        {
+          "index": 153,
+          "t_scheduled_s": 54.2361,
+          "bytes_target": 8235,
+          "server_port": 7001,
+          "t_connected_s": 0.044255,
+          "ok": true,
+          "bytes_sent": 8235,
+          "duration_s": 0.044304,
+          "send_duration_s": 4.1e-05,
+          "achieved_bps": 1486998.9,
+          "achieved_send_bps": 1606829268.3
+        },
+        {
+          "index": 174,
+          "t_scheduled_s": 64.1279,
+          "bytes_target": 134788,
+          "server_port": 7001,
+          "t_connected_s": 0.044192,
+          "ok": true,
+          "bytes_sent": 134788,
+          "duration_s": 0.133113,
+          "send_duration_s": 0.088916,
+          "achieved_bps": 8100666.4,
+          "achieved_send_bps": 12127221.2
+        },
+        {
+          "index": 178,
+          "t_scheduled_s": 64.8849,
+          "bytes_target": 1313371,
+          "server_port": 7001,
+          "t_connected_s": 0.044214,
+          "ok": true,
+          "bytes_sent": 1313371,
+          "duration_s": 0.711859,
+          "send_duration_s": 0.667635,
+          "achieved_bps": 14759900.5,
+          "achieved_send_bps": 15737593.1
+        },
+        {
+          "index": 188,
+          "t_scheduled_s": 67.3839,
+          "bytes_target": 80904,
+          "server_port": 7001,
+          "t_connected_s": 0.044283,
+          "ok": true,
+          "bytes_sent": 80904,
+          "duration_s": 0.089356,
+          "send_duration_s": 0.045064,
+          "achieved_bps": 7243296.5,
+          "achieved_send_bps": 14362506.7
+        },
+        {
+          "index": 189,
+          "t_scheduled_s": 68.1941,
+          "bytes_target": 94109,
+          "server_port": 7001,
+          "t_connected_s": 0.044223,
+          "ok": true,
+          "bytes_sent": 94109,
+          "duration_s": 0.08905,
+          "send_duration_s": 0.044812,
+          "achieved_bps": 8454486.2,
+          "achieved_send_bps": 16800678.4
+        },
+        {
+          "index": 194,
+          "t_scheduled_s": 70.7003,
+          "bytes_target": 29647,
+          "server_port": 7001,
+          "t_connected_s": 0.044242,
+          "ok": true,
+          "bytes_sent": 29647,
+          "duration_s": 0.044291,
+          "send_duration_s": 4.4e-05,
+          "achieved_bps": 5354948.0,
+          "achieved_send_bps": 5390363636.4
+        },
+        {
+          "index": 193,
+          "t_scheduled_s": 70.6332,
+          "bytes_target": 157357,
+          "server_port": 7001,
+          "t_connected_s": 0.044218,
+          "ok": true,
+          "bytes_sent": 157357,
+          "duration_s": 0.133167,
+          "send_duration_s": 0.088941,
+          "achieved_bps": 9453212.9,
+          "achieved_send_bps": 14153832.3
+        },
+        {
+          "index": 202,
+          "t_scheduled_s": 73.49,
+          "bytes_target": 180882,
+          "server_port": 7001,
+          "t_connected_s": 0.044223,
+          "ok": true,
+          "bytes_sent": 180882,
+          "duration_s": 0.135572,
+          "send_duration_s": 0.091343,
+          "achieved_bps": 10673708.4,
+          "achieved_send_bps": 15842002.1
+        },
+        {
+          "index": 218,
+          "t_scheduled_s": 81.6156,
+          "bytes_target": 63823,
+          "server_port": 7001,
+          "t_connected_s": 0.044262,
+          "ok": true,
+          "bytes_sent": 63823,
+          "duration_s": 0.044319,
+          "send_duration_s": 5e-05,
+          "achieved_bps": 11520657.1,
+          "achieved_send_bps": 10211680000.0
+        },
+        {
+          "index": 226,
+          "t_scheduled_s": 83.4341,
+          "bytes_target": 89226,
+          "server_port": 7001,
+          "t_connected_s": 0.044191,
+          "ok": true,
+          "bytes_sent": 89226,
+          "duration_s": 0.091452,
+          "send_duration_s": 0.047257,
+          "achieved_bps": 7805274.9,
+          "achieved_send_bps": 15104809.9
+        },
+        {
+          "index": 227,
+          "t_scheduled_s": 83.8752,
+          "bytes_target": 23080,
+          "server_port": 7001,
+          "t_connected_s": 0.048063,
+          "ok": true,
+          "bytes_sent": 23080,
+          "duration_s": 0.048098,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 3838829.1,
+          "achieved_send_bps": 6594285714.3
+        },
+        {
+          "index": 232,
+          "t_scheduled_s": 85.3686,
+          "bytes_target": 29683,
+          "server_port": 7001,
+          "t_connected_s": 0.048704,
+          "ok": true,
+          "bytes_sent": 29683,
+          "duration_s": 0.048752,
+          "send_duration_s": 3.9e-05,
+          "achieved_bps": 4870856.6,
+          "achieved_send_bps": 6088820512.8
+        },
+        {
+          "index": 242,
+          "t_scheduled_s": 89.1271,
+          "bytes_target": 262502,
+          "server_port": 7001,
+          "t_connected_s": 0.044208,
+          "ok": true,
+          "bytes_sent": 262502,
+          "duration_s": 0.188973,
+          "send_duration_s": 0.144758,
+          "achieved_bps": 11112783.3,
+          "achieved_send_bps": 14507080.8
+        },
+        {
+          "index": 246,
+          "t_scheduled_s": 90.313,
+          "bytes_target": 63207,
+          "server_port": 7001,
+          "t_connected_s": 0.044207,
+          "ok": true,
+          "bytes_sent": 63207,
+          "duration_s": 0.044254,
+          "send_duration_s": 4e-05,
+          "achieved_bps": 11426221.4,
+          "achieved_send_bps": 12641400000.0
+        },
+        {
+          "index": 258,
+          "t_scheduled_s": 95.1622,
+          "bytes_target": 6573,
+          "server_port": 7001,
+          "t_connected_s": 0.076678,
+          "ok": true,
+          "bytes_sent": 6573,
+          "duration_s": 0.076707,
+          "send_duration_s": 2.3e-05,
+          "achieved_bps": 685517.6,
+          "achieved_send_bps": 2286260869.6
+        },
+        {
+          "index": 259,
+          "t_scheduled_s": 96.7506,
+          "bytes_target": 27266,
+          "server_port": 7001,
+          "t_connected_s": 0.052444,
+          "ok": true,
+          "bytes_sent": 27266,
+          "duration_s": 0.052483,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 4156164.9,
+          "achieved_send_bps": 6816500000.0
+        },
+        {
+          "index": 264,
+          "t_scheduled_s": 100.1127,
+          "bytes_target": 21577,
+          "server_port": 7001,
+          "t_connected_s": 0.044187,
+          "ok": true,
+          "bytes_sent": 21577,
+          "duration_s": 0.044218,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 3903749.6,
+          "achieved_send_bps": 6164857142.9
+        },
+        {
+          "index": 270,
+          "t_scheduled_s": 102.7032,
+          "bytes_target": 82276,
+          "server_port": 7001,
+          "t_connected_s": 0.04422,
+          "ok": true,
+          "bytes_sent": 82276,
+          "duration_s": 0.089033,
+          "send_duration_s": 0.044808,
+          "achieved_bps": 7392854.3,
+          "achieved_send_bps": 14689519.7
+        },
+        {
+          "index": 273,
+          "t_scheduled_s": 103.7054,
+          "bytes_target": 17515,
+          "server_port": 7001,
+          "t_connected_s": 0.044254,
+          "ok": true,
+          "bytes_sent": 17515,
+          "duration_s": 0.044282,
+          "send_duration_s": 2.3e-05,
+          "achieved_bps": 3164265.4,
+          "achieved_send_bps": 6092173913.0
+        },
+        {
+          "index": 274,
+          "t_scheduled_s": 103.8462,
+          "bytes_target": 19579,
+          "server_port": 7001,
+          "t_connected_s": 0.044213,
+          "ok": true,
+          "bytes_sent": 19579,
+          "duration_s": 0.044245,
+          "send_duration_s": 2.7e-05,
+          "achieved_bps": 3540106.2,
+          "achieved_send_bps": 5801185185.2
+        },
+        {
+          "index": 281,
+          "t_scheduled_s": 105.7974,
+          "bytes_target": 42045,
+          "server_port": 7001,
+          "t_connected_s": 0.04419,
+          "ok": true,
+          "bytes_sent": 42045,
+          "duration_s": 0.044224,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 7605824.9,
+          "achieved_send_bps": 11212000000.0
+        },
+        {
+          "index": 282,
+          "t_scheduled_s": 106.0388,
+          "bytes_target": 886890,
+          "server_port": 7001,
+          "t_connected_s": 0.044238,
+          "ok": true,
+          "bytes_sent": 886890,
+          "duration_s": 0.40991,
+          "send_duration_s": 0.365664,
+          "achieved_bps": 17308970.3,
+          "achieved_send_bps": 19403386.7
+        },
+        {
+          "index": 291,
+          "t_scheduled_s": 109.7803,
+          "bytes_target": 148020,
+          "server_port": 7001,
+          "t_connected_s": 0.044245,
+          "ok": true,
+          "bytes_sent": 148020,
+          "duration_s": 0.133852,
+          "send_duration_s": 0.089598,
+          "achieved_bps": 8846786.0,
+          "achieved_send_bps": 13216366.4
+        },
+        {
+          "index": 301,
+          "t_scheduled_s": 111.4623,
+          "bytes_target": 341899,
+          "server_port": 7001,
+          "t_connected_s": 0.050574,
+          "ok": true,
+          "bytes_sent": 341899,
+          "duration_s": 0.263114,
+          "send_duration_s": 0.212533,
+          "achieved_bps": 10395463.6,
+          "achieved_send_bps": 12869493.2
+        },
+        {
+          "index": 302,
+          "t_scheduled_s": 112.1269,
+          "bytes_target": 115044,
+          "server_port": 7001,
+          "t_connected_s": 0.044174,
+          "ok": true,
+          "bytes_sent": 115044,
+          "duration_s": 0.092611,
+          "send_duration_s": 0.048432,
+          "achieved_bps": 9937826.0,
+          "achieved_send_bps": 19002973.2
+        },
+        {
+          "index": 303,
+          "t_scheduled_s": 112.1602,
+          "bytes_target": 68872,
+          "server_port": 7001,
+          "t_connected_s": 0.053304,
+          "ok": true,
+          "bytes_sent": 68872,
+          "duration_s": 0.098188,
+          "send_duration_s": 0.044878,
+          "achieved_bps": 5611439.3,
+          "achieved_send_bps": 12277196.0
+        },
+        {
+          "index": 309,
+          "t_scheduled_s": 115.183,
+          "bytes_target": 22826,
+          "server_port": 7001,
+          "t_connected_s": 0.044211,
+          "ok": true,
+          "bytes_sent": 22826,
+          "duration_s": 0.044248,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 4126921.0,
+          "achieved_send_bps": 6296827586.2
+        },
+        {
+          "index": 310,
+          "t_scheduled_s": 116.1696,
+          "bytes_target": 20166,
+          "server_port": 7001,
+          "t_connected_s": 0.044422,
+          "ok": true,
+          "bytes_sent": 20166,
+          "duration_s": 0.044459,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 3628691.6,
+          "achieved_send_bps": 5204129032.3
+        },
+        {
+          "index": 312,
+          "t_scheduled_s": 116.5252,
+          "bytes_target": 14004,
+          "server_port": 7001,
+          "t_connected_s": 0.04419,
+          "ok": true,
+          "bytes_sent": 14004,
+          "duration_s": 0.044221,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 2533457.0,
+          "achieved_send_bps": 4308923076.9
+        }
+      ],
+      "client_id": "short_h2"
+    },
+    "short_h5": {
+      "mode": "short",
+      "scheduled": 89,
+      "launched": 89,
+      "skipped_late": 0,
+      "completed": 89,
+      "failed": 0,
+      "completed_frac": 1.0,
+      "bytes_sent_total": 16536172,
+      "still_running": 0,
+      "transfers": [
+        {
+          "index": 0,
+          "t_scheduled_s": 0.6572,
+          "bytes_target": 98423,
+          "server_port": 7002,
+          "t_connected_s": 0.024296,
+          "ok": true,
+          "bytes_sent": 98423,
+          "duration_s": 0.054469,
+          "send_duration_s": 0.030168,
+          "achieved_bps": 14455635.3,
+          "achieved_send_bps": 26099973.5
+        },
+        {
+          "index": 1,
+          "t_scheduled_s": 1.1524,
+          "bytes_target": 2645,
+          "server_port": 7002,
+          "t_connected_s": 0.024253,
+          "ok": true,
+          "bytes_sent": 2645,
+          "duration_s": 0.024313,
+          "send_duration_s": 5.1e-05,
+          "achieved_bps": 870316.3,
+          "achieved_send_bps": 414901960.8
+        },
+        {
+          "index": 8,
+          "t_scheduled_s": 2.9519,
+          "bytes_target": 12374,
+          "server_port": 7002,
+          "t_connected_s": 0.024169,
+          "ok": true,
+          "bytes_sent": 12374,
+          "duration_s": 0.024225,
+          "send_duration_s": 5.1e-05,
+          "achieved_bps": 4086357.1,
+          "achieved_send_bps": 1941019607.8
+        },
+        {
+          "index": 17,
+          "t_scheduled_s": 5.4602,
+          "bytes_target": 1842837,
+          "server_port": 7002,
+          "t_connected_s": 0.024265,
+          "ok": true,
+          "bytes_sent": 1842837,
+          "duration_s": 1.936778,
+          "send_duration_s": 1.912506,
+          "achieved_bps": 7611970.0,
+          "achieved_send_bps": 7708575.0
+        },
+        {
+          "index": 21,
+          "t_scheduled_s": 7.8123,
+          "bytes_target": 78648,
+          "server_port": 7002,
+          "t_connected_s": 0.289908,
+          "ok": true,
+          "bytes_sent": 78648,
+          "duration_s": 0.607475,
+          "send_duration_s": 0.317559,
+          "achieved_bps": 1035736.5,
+          "achieved_send_bps": 1981313.7
+        },
+        {
+          "index": 20,
+          "t_scheduled_s": 7.2805,
+          "bytes_target": 738818,
+          "server_port": 7002,
+          "t_connected_s": 0.226603,
+          "ok": true,
+          "bytes_sent": 738818,
+          "duration_s": 2.132694,
+          "send_duration_s": 1.906083,
+          "achieved_bps": 2771398.1,
+          "achieved_send_bps": 3100884.9
+        },
+        {
+          "index": 25,
+          "t_scheduled_s": 9.1051,
+          "bytes_target": 340710,
+          "server_port": 7002,
+          "t_connected_s": 0.11666,
+          "ok": true,
+          "bytes_sent": 340710,
+          "duration_s": 0.447798,
+          "send_duration_s": 0.331134,
+          "achieved_bps": 6086851.7,
+          "achieved_send_bps": 8231350.5
+        },
+        {
+          "index": 31,
+          "t_scheduled_s": 10.208,
+          "bytes_target": 25913,
+          "server_port": 7002,
+          "t_connected_s": 0.024197,
+          "ok": true,
+          "bytes_sent": 25913,
+          "duration_s": 0.024241,
+          "send_duration_s": 3.8e-05,
+          "achieved_bps": 8551792.4,
+          "achieved_send_bps": 5455368421.1
+        },
+        {
+          "index": 32,
+          "t_scheduled_s": 10.4394,
+          "bytes_target": 191593,
+          "server_port": 7002,
+          "t_connected_s": 0.027647,
+          "ok": true,
+          "bytes_sent": 191593,
+          "duration_s": 0.082349,
+          "send_duration_s": 0.054697,
+          "achieved_bps": 18612782.2,
+          "achieved_send_bps": 28022451.0
+        },
+        {
+          "index": 41,
+          "t_scheduled_s": 13.5859,
+          "bytes_target": 28683,
+          "server_port": 7002,
+          "t_connected_s": 0.024274,
+          "ok": true,
+          "bytes_sent": 28683,
+          "duration_s": 0.024305,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 9441020.4,
+          "achieved_send_bps": 8825538461.5
+        },
+        {
+          "index": 43,
+          "t_scheduled_s": 14.7264,
+          "bytes_target": 69258,
+          "server_port": 7002,
+          "t_connected_s": 0.024181,
+          "ok": true,
+          "bytes_sent": 69258,
+          "duration_s": 0.049496,
+          "send_duration_s": 0.025311,
+          "achieved_bps": 11194116.7,
+          "achieved_send_bps": 21890245.3
+        },
+        {
+          "index": 44,
+          "t_scheduled_s": 15.0128,
+          "bytes_target": 206935,
+          "server_port": 7002,
+          "t_connected_s": 0.024189,
+          "ok": true,
+          "bytes_sent": 206935,
+          "duration_s": 0.088922,
+          "send_duration_s": 0.064725,
+          "achieved_bps": 18617215.1,
+          "achieved_send_bps": 25577134.0
+        },
+        {
+          "index": 55,
+          "t_scheduled_s": 17.4071,
+          "bytes_target": 10424,
+          "server_port": 7002,
+          "t_connected_s": 0.024198,
+          "ok": true,
+          "bytes_sent": 10424,
+          "duration_s": 0.024231,
+          "send_duration_s": 2.7e-05,
+          "achieved_bps": 3441541.8,
+          "achieved_send_bps": 3088592592.6
+        },
+        {
+          "index": 61,
+          "t_scheduled_s": 19.821,
+          "bytes_target": 31477,
+          "server_port": 7002,
+          "t_connected_s": 0.067454,
+          "ok": true,
+          "bytes_sent": 31477,
+          "duration_s": 0.067506,
+          "send_duration_s": 4.6e-05,
+          "achieved_bps": 3730275.8,
+          "achieved_send_bps": 5474260869.6
+        },
+        {
+          "index": 59,
+          "t_scheduled_s": 19.7069,
+          "bytes_target": 687470,
+          "server_port": 7002,
+          "t_connected_s": 0.024212,
+          "ok": true,
+          "bytes_sent": 687470,
+          "duration_s": 0.181617,
+          "send_duration_s": 0.157399,
+          "achieved_bps": 30282187.2,
+          "achieved_send_bps": 34941518.1
+        },
+        {
+          "index": 63,
+          "t_scheduled_s": 20.5717,
+          "bytes_target": 137704,
+          "server_port": 7002,
+          "t_connected_s": 0.024146,
+          "ok": true,
+          "bytes_sent": 137704,
+          "duration_s": 0.073511,
+          "send_duration_s": 0.049359,
+          "achieved_bps": 14985947.7,
+          "achieved_send_bps": 22318766.6
+        },
+        {
+          "index": 64,
+          "t_scheduled_s": 20.7425,
+          "bytes_target": 23047,
+          "server_port": 7002,
+          "t_connected_s": 0.044511,
+          "ok": true,
+          "bytes_sent": 23047,
+          "duration_s": 0.044546,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 4139002.4,
+          "achieved_send_bps": 6357793103.4
+        },
+        {
+          "index": 66,
+          "t_scheduled_s": 21.4805,
+          "bytes_target": 191601,
+          "server_port": 7002,
+          "t_connected_s": 0.024181,
+          "ok": true,
+          "bytes_sent": 191601,
+          "duration_s": 0.078823,
+          "send_duration_s": 0.054637,
+          "achieved_bps": 19446202.3,
+          "achieved_send_bps": 28054395.4
+        },
+        {
+          "index": 81,
+          "t_scheduled_s": 27.8966,
+          "bytes_target": 62486,
+          "server_port": 7002,
+          "t_connected_s": 0.024207,
+          "ok": true,
+          "bytes_sent": 62486,
+          "duration_s": 0.024242,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 20620740.9,
+          "achieved_send_bps": 16662933333.3
+        },
+        {
+          "index": 83,
+          "t_scheduled_s": 28.3646,
+          "bytes_target": 59256,
+          "server_port": 7002,
+          "t_connected_s": 0.024151,
+          "ok": true,
+          "bytes_sent": 59256,
+          "duration_s": 0.024208,
+          "send_duration_s": 5e-05,
+          "achieved_bps": 19582286.8,
+          "achieved_send_bps": 9480960000.0
+        },
+        {
+          "index": 86,
+          "t_scheduled_s": 29.0765,
+          "bytes_target": 10768,
+          "server_port": 7002,
+          "t_connected_s": 0.024214,
+          "ok": true,
+          "bytes_sent": 10768,
+          "duration_s": 0.024262,
+          "send_duration_s": 4.3e-05,
+          "achieved_bps": 3550572.9,
+          "achieved_send_bps": 2003348837.2
+        },
+        {
+          "index": 88,
+          "t_scheduled_s": 30.0462,
+          "bytes_target": 23027,
+          "server_port": 7002,
+          "t_connected_s": 0.024168,
+          "ok": true,
+          "bytes_sent": 23027,
+          "duration_s": 0.024201,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 7611916.9,
+          "achieved_send_bps": 6579142857.1
+        },
+        {
+          "index": 93,
+          "t_scheduled_s": 31.5283,
+          "bytes_target": 5172,
+          "server_port": 7002,
+          "t_connected_s": 0.024211,
+          "ok": true,
+          "bytes_sent": 5172,
+          "duration_s": 0.024237,
+          "send_duration_s": 2.2e-05,
+          "achieved_bps": 1707142.0,
+          "achieved_send_bps": 1880727272.7
+        },
+        {
+          "index": 94,
+          "t_scheduled_s": 31.6227,
+          "bytes_target": 39864,
+          "server_port": 7002,
+          "t_connected_s": 0.024189,
+          "ok": true,
+          "bytes_sent": 39864,
+          "duration_s": 0.024223,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 13165669.0,
+          "achieved_send_bps": 10630400000.0
+        },
+        {
+          "index": 97,
+          "t_scheduled_s": 31.7913,
+          "bytes_target": 52529,
+          "server_port": 7002,
+          "t_connected_s": 0.024166,
+          "ok": true,
+          "bytes_sent": 52529,
+          "duration_s": 0.024203,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 17362806.3,
+          "achieved_send_bps": 13555870967.7
+        },
+        {
+          "index": 99,
+          "t_scheduled_s": 32.7085,
+          "bytes_target": 410115,
+          "server_port": 7002,
+          "t_connected_s": 0.024253,
+          "ok": true,
+          "bytes_sent": 410115,
+          "duration_s": 0.14607,
+          "send_duration_s": 0.121809,
+          "achieved_bps": 22461285.7,
+          "achieved_send_bps": 26934955.5
+        },
+        {
+          "index": 101,
+          "t_scheduled_s": 33.5678,
+          "bytes_target": 77630,
+          "server_port": 7002,
+          "t_connected_s": 0.02416,
+          "ok": true,
+          "bytes_sent": 77630,
+          "duration_s": 0.049499,
+          "send_duration_s": 0.025335,
+          "achieved_bps": 12546516.1,
+          "achieved_send_bps": 24513124.1
+        },
+        {
+          "index": 104,
+          "t_scheduled_s": 34.5481,
+          "bytes_target": 19277,
+          "server_port": 7002,
+          "t_connected_s": 0.024197,
+          "ok": true,
+          "bytes_sent": 19277,
+          "duration_s": 0.024224,
+          "send_duration_s": 2.4e-05,
+          "achieved_bps": 6366248.3,
+          "achieved_send_bps": 6425666666.7
+        },
+        {
+          "index": 120,
+          "t_scheduled_s": 40.7098,
+          "bytes_target": 84533,
+          "server_port": 7002,
+          "t_connected_s": 0.024283,
+          "ok": true,
+          "bytes_sent": 84533,
+          "duration_s": 0.049597,
+          "send_duration_s": 0.025307,
+          "achieved_bps": 13635179.5,
+          "achieved_send_bps": 26722408.8
+        },
+        {
+          "index": 121,
+          "t_scheduled_s": 41.2698,
+          "bytes_target": 22858,
+          "server_port": 7002,
+          "t_connected_s": 0.024199,
+          "ok": true,
+          "bytes_sent": 22858,
+          "duration_s": 0.024234,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 7545762.2,
+          "achieved_send_bps": 6305655172.4
+        },
+        {
+          "index": 127,
+          "t_scheduled_s": 44.2212,
+          "bytes_target": 25035,
+          "server_port": 7002,
+          "t_connected_s": 0.0242,
+          "ok": true,
+          "bytes_sent": 25035,
+          "duration_s": 0.024242,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 8261694.6,
+          "achieved_send_bps": 5563333333.3
+        },
+        {
+          "index": 128,
+          "t_scheduled_s": 44.6683,
+          "bytes_target": 482662,
+          "server_port": 7002,
+          "t_connected_s": 0.024196,
+          "ok": true,
+          "bytes_sent": 482662,
+          "duration_s": 0.199898,
+          "send_duration_s": 0.175697,
+          "achieved_bps": 19316331.3,
+          "achieved_send_bps": 21977017.3
+        },
+        {
+          "index": 138,
+          "t_scheduled_s": 48.8856,
+          "bytes_target": 14016,
+          "server_port": 7002,
+          "t_connected_s": 0.024276,
+          "ok": true,
+          "bytes_sent": 14016,
+          "duration_s": 0.024308,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 4612802.4,
+          "achieved_send_bps": 4004571428.6
+        },
+        {
+          "index": 139,
+          "t_scheduled_s": 49.5088,
+          "bytes_target": 48800,
+          "server_port": 7002,
+          "t_connected_s": 0.024262,
+          "ok": true,
+          "bytes_sent": 48800,
+          "duration_s": 0.024308,
+          "send_duration_s": 3.8e-05,
+          "achieved_bps": 16060556.2,
+          "achieved_send_bps": 10273684210.5
+        },
+        {
+          "index": 142,
+          "t_scheduled_s": 50.6581,
+          "bytes_target": 61657,
+          "server_port": 7002,
+          "t_connected_s": 0.024258,
+          "ok": true,
+          "bytes_sent": 61657,
+          "duration_s": 0.0243,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 20298600.8,
+          "achieved_send_bps": 13701555555.6
+        },
+        {
+          "index": 144,
+          "t_scheduled_s": 50.8124,
+          "bytes_target": 156210,
+          "server_port": 7002,
+          "t_connected_s": 0.02411,
+          "ok": true,
+          "bytes_sent": 156210,
+          "duration_s": 0.134591,
+          "send_duration_s": 0.110476,
+          "achieved_bps": 9285019.1,
+          "achieved_send_bps": 11311778.1
+        },
+        {
+          "index": 145,
+          "t_scheduled_s": 51.0945,
+          "bytes_target": 48768,
+          "server_port": 7002,
+          "t_connected_s": 0.161426,
+          "ok": true,
+          "bytes_sent": 48768,
+          "duration_s": 0.161464,
+          "send_duration_s": 3.4e-05,
+          "achieved_bps": 2416290.9,
+          "achieved_send_bps": 11474823529.4
+        },
+        {
+          "index": 143,
+          "t_scheduled_s": 50.7672,
+          "bytes_target": 655373,
+          "server_port": 7002,
+          "t_connected_s": 0.024171,
+          "ok": true,
+          "bytes_sent": 655373,
+          "duration_s": 0.56714,
+          "send_duration_s": 0.542965,
+          "achieved_bps": 9244602.7,
+          "achieved_send_bps": 9656209.9
+        },
+        {
+          "index": 155,
+          "t_scheduled_s": 55.2774,
+          "bytes_target": 87630,
+          "server_port": 7002,
+          "t_connected_s": 0.024239,
+          "ok": true,
+          "bytes_sent": 87630,
+          "duration_s": 0.049612,
+          "send_duration_s": 0.025369,
+          "achieved_bps": 14130452.3,
+          "achieved_send_bps": 27633726.2
+        },
+        {
+          "index": 159,
+          "t_scheduled_s": 57.9895,
+          "bytes_target": 13609,
+          "server_port": 7002,
+          "t_connected_s": 0.024142,
+          "ok": true,
+          "bytes_sent": 13609,
+          "duration_s": 0.024165,
+          "send_duration_s": 2e-05,
+          "achieved_bps": 4505359.0,
+          "achieved_send_bps": 5443600000.0
+        },
+        {
+          "index": 160,
+          "t_scheduled_s": 58.1242,
+          "bytes_target": 14851,
+          "server_port": 7002,
+          "t_connected_s": 0.024173,
+          "ok": true,
+          "bytes_sent": 14851,
+          "duration_s": 0.024212,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 4906988.3,
+          "achieved_send_bps": 3712750000.0
+        },
+        {
+          "index": 162,
+          "t_scheduled_s": 58.5953,
+          "bytes_target": 15566,
+          "server_port": 7002,
+          "t_connected_s": 0.024178,
+          "ok": true,
+          "bytes_sent": 15566,
+          "duration_s": 0.024212,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 5143234.8,
+          "achieved_send_bps": 4447428571.4
+        },
+        {
+          "index": 165,
+          "t_scheduled_s": 59.6778,
+          "bytes_target": 49233,
+          "server_port": 7002,
+          "t_connected_s": 0.024161,
+          "ok": true,
+          "bytes_sent": 49233,
+          "duration_s": 0.024208,
+          "send_duration_s": 4.1e-05,
+          "achieved_bps": 16269993.4,
+          "achieved_send_bps": 9606439024.4
+        },
+        {
+          "index": 168,
+          "t_scheduled_s": 60.6365,
+          "bytes_target": 543726,
+          "server_port": 7002,
+          "t_connected_s": 0.031362,
+          "ok": true,
+          "bytes_sent": 543726,
+          "duration_s": 0.368828,
+          "send_duration_s": 0.337462,
+          "achieved_bps": 11793594.8,
+          "achieved_send_bps": 12889771.3
+        },
+        {
+          "index": 175,
+          "t_scheduled_s": 64.1317,
+          "bytes_target": 2648,
+          "server_port": 7002,
+          "t_connected_s": 0.024152,
+          "ok": true,
+          "bytes_sent": 2648,
+          "duration_s": 0.024174,
+          "send_duration_s": 1.8e-05,
+          "achieved_bps": 876313.4,
+          "achieved_send_bps": 1176888888.9
+        },
+        {
+          "index": 177,
+          "t_scheduled_s": 64.5873,
+          "bytes_target": 137486,
+          "server_port": 7002,
+          "t_connected_s": 0.024218,
+          "ok": true,
+          "bytes_sent": 137486,
+          "duration_s": 0.081372,
+          "send_duration_s": 0.057148,
+          "achieved_bps": 13516787.1,
+          "achieved_send_bps": 19246307.8
+        },
+        {
+          "index": 180,
+          "t_scheduled_s": 65.3137,
+          "bytes_target": 12839,
+          "server_port": 7002,
+          "t_connected_s": 0.024455,
+          "ok": true,
+          "bytes_sent": 12839,
+          "duration_s": 0.024501,
+          "send_duration_s": 3.9e-05,
+          "achieved_bps": 4192155.4,
+          "achieved_send_bps": 2633641025.6
+        },
+        {
+          "index": 182,
+          "t_scheduled_s": 66.8725,
+          "bytes_target": 45799,
+          "server_port": 7002,
+          "t_connected_s": 0.024153,
+          "ok": true,
+          "bytes_sent": 45799,
+          "duration_s": 0.024187,
+          "send_duration_s": 3e-05,
+          "achieved_bps": 15148302.8,
+          "achieved_send_bps": 12213066666.7
+        },
+        {
+          "index": 183,
+          "t_scheduled_s": 66.8757,
+          "bytes_target": 60343,
+          "server_port": 7002,
+          "t_connected_s": 0.024153,
+          "ok": true,
+          "bytes_sent": 60343,
+          "duration_s": 0.024191,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 19955520.6,
+          "achieved_send_bps": 13409555555.6
+        },
+        {
+          "index": 184,
+          "t_scheduled_s": 66.9903,
+          "bytes_target": 18256,
+          "server_port": 7002,
+          "t_connected_s": 0.058074,
+          "ok": true,
+          "bytes_sent": 18256,
+          "duration_s": 0.058106,
+          "send_duration_s": 2.7e-05,
+          "achieved_bps": 2513475.4,
+          "achieved_send_bps": 5409185185.2
+        },
+        {
+          "index": 187,
+          "t_scheduled_s": 67.3034,
+          "bytes_target": 616976,
+          "server_port": 7002,
+          "t_connected_s": 0.024183,
+          "ok": true,
+          "bytes_sent": 616976,
+          "duration_s": 0.378943,
+          "send_duration_s": 0.354753,
+          "achieved_bps": 13025199.0,
+          "achieved_send_bps": 13913365.1
+        },
+        {
+          "index": 192,
+          "t_scheduled_s": 69.6616,
+          "bytes_target": 55262,
+          "server_port": 7002,
+          "t_connected_s": 0.02423,
+          "ok": true,
+          "bytes_sent": 55262,
+          "duration_s": 0.024313,
+          "send_duration_s": 7.4e-05,
+          "achieved_bps": 18183523.2,
+          "achieved_send_bps": 5974270270.3
+        },
+        {
+          "index": 196,
+          "t_scheduled_s": 71.0018,
+          "bytes_target": 90247,
+          "server_port": 7002,
+          "t_connected_s": 0.024329,
+          "ok": true,
+          "bytes_sent": 90247,
+          "duration_s": 0.049635,
+          "send_duration_s": 0.025302,
+          "achieved_bps": 14545703.6,
+          "achieved_send_bps": 28534345.1
+        },
+        {
+          "index": 199,
+          "t_scheduled_s": 72.9059,
+          "bytes_target": 25662,
+          "server_port": 7002,
+          "t_connected_s": 0.024138,
+          "ok": true,
+          "bytes_sent": 25662,
+          "duration_s": 0.024172,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 8493132.6,
+          "achieved_send_bps": 7079172413.8
+        },
+        {
+          "index": 203,
+          "t_scheduled_s": 74.3185,
+          "bytes_target": 40852,
+          "server_port": 7002,
+          "t_connected_s": 0.024263,
+          "ok": true,
+          "bytes_sent": 40852,
+          "duration_s": 0.024311,
+          "send_duration_s": 4.3e-05,
+          "achieved_bps": 13443132.7,
+          "achieved_send_bps": 7600372093.0
+        },
+        {
+          "index": 205,
+          "t_scheduled_s": 75.1436,
+          "bytes_target": 230439,
+          "server_port": 7002,
+          "t_connected_s": 0.024153,
+          "ok": true,
+          "bytes_sent": 230439,
+          "duration_s": 0.091339,
+          "send_duration_s": 0.067181,
+          "achieved_bps": 20183185.7,
+          "achieved_send_bps": 27440972.9
+        },
+        {
+          "index": 206,
+          "t_scheduled_s": 75.7488,
+          "bytes_target": 135748,
+          "server_port": 7002,
+          "t_connected_s": 0.024209,
+          "ok": true,
+          "bytes_sent": 135748,
+          "duration_s": 0.073662,
+          "send_duration_s": 0.049449,
+          "achieved_bps": 14742798.2,
+          "achieved_send_bps": 21961697.9
+        },
+        {
+          "index": 208,
+          "t_scheduled_s": 77.3893,
+          "bytes_target": 44139,
+          "server_port": 7002,
+          "t_connected_s": 0.024165,
+          "ok": true,
+          "bytes_sent": 44139,
+          "duration_s": 0.024205,
+          "send_duration_s": 3.5e-05,
+          "achieved_bps": 14588390.8,
+          "achieved_send_bps": 10088914285.7
+        },
+        {
+          "index": 211,
+          "t_scheduled_s": 79.0983,
+          "bytes_target": 5377,
+          "server_port": 7002,
+          "t_connected_s": 0.024163,
+          "ok": true,
+          "bytes_sent": 5377,
+          "duration_s": 0.024206,
+          "send_duration_s": 3.4e-05,
+          "achieved_bps": 1777080.1,
+          "achieved_send_bps": 1265176470.6
+        },
+        {
+          "index": 212,
+          "t_scheduled_s": 79.3826,
+          "bytes_target": 95155,
+          "server_port": 7002,
+          "t_connected_s": 0.024222,
+          "ok": true,
+          "bytes_sent": 95155,
+          "duration_s": 0.050616,
+          "send_duration_s": 0.026388,
+          "achieved_bps": 15039513.2,
+          "achieved_send_bps": 28847961.2
+        },
+        {
+          "index": 214,
+          "t_scheduled_s": 80.4472,
+          "bytes_target": 16677,
+          "server_port": 7002,
+          "t_connected_s": 0.024318,
+          "ok": true,
+          "bytes_sent": 16677,
+          "duration_s": 0.024348,
+          "send_duration_s": 2.6e-05,
+          "achieved_bps": 5479546.6,
+          "achieved_send_bps": 5131384615.4
+        },
+        {
+          "index": 219,
+          "t_scheduled_s": 81.9148,
+          "bytes_target": 77119,
+          "server_port": 7002,
+          "t_connected_s": 0.160568,
+          "ok": true,
+          "bytes_sent": 77119,
+          "duration_s": 0.344505,
+          "send_duration_s": 0.183929,
+          "achieved_bps": 1790836.1,
+          "achieved_send_bps": 3354294.3
+        },
+        {
+          "index": 220,
+          "t_scheduled_s": 82.118,
+          "bytes_target": 6219,
+          "server_port": 7002,
+          "t_connected_s": 0.19563,
+          "ok": true,
+          "bytes_sent": 6219,
+          "duration_s": 0.195676,
+          "send_duration_s": 3.8e-05,
+          "achieved_bps": 254257.0,
+          "achieved_send_bps": 1309263157.9
+        },
+        {
+          "index": 216,
+          "t_scheduled_s": 81.0636,
+          "bytes_target": 2367750,
+          "server_port": 7002,
+          "t_connected_s": 0.024175,
+          "ok": true,
+          "bytes_sent": 2367750,
+          "duration_s": 3.25195,
+          "send_duration_s": 3.22777,
+          "achieved_bps": 5824812.8,
+          "achieved_send_bps": 5868447.9
+        },
+        {
+          "index": 228,
+          "t_scheduled_s": 83.8826,
+          "bytes_target": 158807,
+          "server_port": 7002,
+          "t_connected_s": 0.344292,
+          "ok": true,
+          "bytes_sent": 158807,
+          "duration_s": 0.892594,
+          "send_duration_s": 0.548294,
+          "achieved_bps": 1423330.2,
+          "achieved_send_bps": 2317107.2
+        },
+        {
+          "index": 236,
+          "t_scheduled_s": 86.6249,
+          "bytes_target": 49963,
+          "server_port": 7002,
+          "t_connected_s": 0.024147,
+          "ok": true,
+          "bytes_sent": 49963,
+          "duration_s": 0.024194,
+          "send_duration_s": 4.2e-05,
+          "achieved_bps": 16520790.3,
+          "achieved_send_bps": 9516761904.8
+        },
+        {
+          "index": 239,
+          "t_scheduled_s": 88.0097,
+          "bytes_target": 158088,
+          "server_port": 7002,
+          "t_connected_s": 0.024242,
+          "ok": true,
+          "bytes_sent": 158088,
+          "duration_s": 0.084007,
+          "send_duration_s": 0.059758,
+          "achieved_bps": 15054745.4,
+          "achieved_send_bps": 21163760.5
+        },
+        {
+          "index": 244,
+          "t_scheduled_s": 89.6504,
+          "bytes_target": 565070,
+          "server_port": 7002,
+          "t_connected_s": 0.024163,
+          "ok": true,
+          "bytes_sent": 565070,
+          "duration_s": 0.395443,
+          "send_duration_s": 0.371274,
+          "achieved_bps": 11431634.9,
+          "achieved_send_bps": 12175805.5
+        },
+        {
+          "index": 248,
+          "t_scheduled_s": 90.634,
+          "bytes_target": 721611,
+          "server_port": 7002,
+          "t_connected_s": 0.259529,
+          "ok": true,
+          "bytes_sent": 721611,
+          "duration_s": 1.286268,
+          "send_duration_s": 1.026729,
+          "achieved_bps": 4488091.1,
+          "achieved_send_bps": 5622601.5
+        },
+        {
+          "index": 245,
+          "t_scheduled_s": 89.9455,
+          "bytes_target": 592979,
+          "server_port": 7002,
+          "t_connected_s": 0.15237,
+          "ok": true,
+          "bytes_sent": 592979,
+          "duration_s": 2.052837,
+          "send_duration_s": 1.900451,
+          "achieved_bps": 2310866.4,
+          "achieved_send_bps": 2496161.2
+        },
+        {
+          "index": 252,
+          "t_scheduled_s": 92.9655,
+          "bytes_target": 9910,
+          "server_port": 7002,
+          "t_connected_s": 0.482335,
+          "ok": true,
+          "bytes_sent": 9910,
+          "duration_s": 0.482373,
+          "send_duration_s": 3.1e-05,
+          "achieved_bps": 164354.1,
+          "achieved_send_bps": 2557419354.8
+        },
+        {
+          "index": 255,
+          "t_scheduled_s": 94.7384,
+          "bytes_target": 59625,
+          "server_port": 7002,
+          "t_connected_s": 0.029845,
+          "ok": true,
+          "bytes_sent": 59625,
+          "duration_s": 0.029888,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 15959582.4,
+          "achieved_send_bps": 13250000000.0
+        },
+        {
+          "index": 260,
+          "t_scheduled_s": 97.2878,
+          "bytes_target": 23872,
+          "server_port": 7002,
+          "t_connected_s": 0.024152,
+          "ok": true,
+          "bytes_sent": 23872,
+          "duration_s": 0.024192,
+          "send_duration_s": 2.8e-05,
+          "achieved_bps": 7894179.9,
+          "achieved_send_bps": 6820571428.6
+        },
+        {
+          "index": 271,
+          "t_scheduled_s": 103.2509,
+          "bytes_target": 31445,
+          "server_port": 7002,
+          "t_connected_s": 0.02415,
+          "ok": true,
+          "bytes_sent": 31445,
+          "duration_s": 0.024178,
+          "send_duration_s": 2.4e-05,
+          "achieved_bps": 10404500.0,
+          "achieved_send_bps": 10481666666.7
+        },
+        {
+          "index": 272,
+          "t_scheduled_s": 103.4415,
+          "bytes_target": 61243,
+          "server_port": 7002,
+          "t_connected_s": 0.027887,
+          "ok": true,
+          "bytes_sent": 61243,
+          "duration_s": 0.027928,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 17543110.9,
+          "achieved_send_bps": 13609555555.6
+        },
+        {
+          "index": 275,
+          "t_scheduled_s": 103.8721,
+          "bytes_target": 62253,
+          "server_port": 7002,
+          "t_connected_s": 0.024208,
+          "ok": true,
+          "bytes_sent": 62253,
+          "duration_s": 0.024248,
+          "send_duration_s": 3.6e-05,
+          "achieved_bps": 20538766.1,
+          "achieved_send_bps": 13834000000.0
+        },
+        {
+          "index": 278,
+          "t_scheduled_s": 104.3418,
+          "bytes_target": 4535,
+          "server_port": 7002,
+          "t_connected_s": 0.026447,
+          "ok": true,
+          "bytes_sent": 4535,
+          "duration_s": 0.026471,
+          "send_duration_s": 2e-05,
+          "achieved_bps": 1370556.5,
+          "achieved_send_bps": 1814000000.0
+        },
+        {
+          "index": 286,
+          "t_scheduled_s": 108.6151,
+          "bytes_target": 3041,
+          "server_port": 7002,
+          "t_connected_s": 0.024212,
+          "ok": true,
+          "bytes_sent": 3041,
+          "duration_s": 0.024239,
+          "send_duration_s": 2.1e-05,
+          "achieved_bps": 1003671.8,
+          "achieved_send_bps": 1158476190.5
+        },
+        {
+          "index": 288,
+          "t_scheduled_s": 108.8512,
+          "bytes_target": 80898,
+          "server_port": 7002,
+          "t_connected_s": 0.024188,
+          "ok": true,
+          "bytes_sent": 80898,
+          "duration_s": 0.049507,
+          "send_duration_s": 0.025315,
+          "achieved_bps": 13072575.6,
+          "achieved_send_bps": 25565238.0
+        },
+        {
+          "index": 293,
+          "t_scheduled_s": 109.8505,
+          "bytes_target": 87746,
+          "server_port": 7002,
+          "t_connected_s": 0.024172,
+          "ok": true,
+          "bytes_sent": 87746,
+          "duration_s": 0.049486,
+          "send_duration_s": 0.025309,
+          "achieved_bps": 14185183.7,
+          "achieved_send_bps": 27735904.2
+        },
+        {
+          "index": 296,
+          "t_scheduled_s": 110.1635,
+          "bytes_target": 49205,
+          "server_port": 7002,
+          "t_connected_s": 0.024159,
+          "ok": true,
+          "bytes_sent": 49205,
+          "duration_s": 0.024192,
+          "send_duration_s": 2.9e-05,
+          "achieved_bps": 16271494.7,
+          "achieved_send_bps": 13573793103.4
+        },
+        {
+          "index": 298,
+          "t_scheduled_s": 110.7938,
+          "bytes_target": 147412,
+          "server_port": 7002,
+          "t_connected_s": 0.024205,
+          "ok": true,
+          "bytes_sent": 147412,
+          "duration_s": 0.083067,
+          "send_duration_s": 0.058859,
+          "achieved_bps": 14196925.4,
+          "achieved_send_bps": 20035950.3
+        },
+        {
+          "index": 304,
+          "t_scheduled_s": 112.5833,
+          "bytes_target": 30391,
+          "server_port": 7002,
+          "t_connected_s": 0.024332,
+          "ok": true,
+          "bytes_sent": 30391,
+          "duration_s": 0.02437,
+          "send_duration_s": 3.2e-05,
+          "achieved_bps": 9976528.5,
+          "achieved_send_bps": 7597750000.0
+        },
+        {
+          "index": 306,
+          "t_scheduled_s": 113.9568,
+          "bytes_target": 44637,
+          "server_port": 7002,
+          "t_connected_s": 0.024464,
+          "ok": true,
+          "bytes_sent": 44637,
+          "duration_s": 0.024525,
+          "send_duration_s": 5.2e-05,
+          "achieved_bps": 14560489.3,
+          "achieved_send_bps": 6867230769.2
+        },
+        {
+          "index": 307,
+          "t_scheduled_s": 114.8115,
+          "bytes_target": 46200,
+          "server_port": 7002,
+          "t_connected_s": 0.024153,
+          "ok": true,
+          "bytes_sent": 46200,
+          "duration_s": 0.024196,
+          "send_duration_s": 3.7e-05,
+          "achieved_bps": 15275252.1,
+          "achieved_send_bps": 9989189189.2
+        },
+        {
+          "index": 313,
+          "t_scheduled_s": 116.722,
+          "bytes_target": 265944,
+          "server_port": 7002,
+          "t_connected_s": 0.024188,
+          "ok": true,
+          "bytes_sent": 265944,
+          "duration_s": 0.109772,
+          "send_duration_s": 0.085578,
+          "achieved_bps": 19381554.5,
+          "achieved_send_bps": 24860968.9
+        },
+        {
+          "index": 316,
+          "t_scheduled_s": 117.3432,
+          "bytes_target": 788892,
+          "server_port": 7002,
+          "t_connected_s": 0.02841,
+          "ok": true,
+          "bytes_sent": 788892,
+          "duration_s": 0.807299,
+          "send_duration_s": 0.778884,
+          "achieved_bps": 7817594.2,
+          "achieved_send_bps": 8102793.2
+        },
+        {
+          "index": 318,
+          "t_scheduled_s": 118.0184,
+          "bytes_target": 42627,
+          "server_port": 7002,
+          "t_connected_s": 0.205059,
+          "ok": true,
+          "bytes_sent": 42627,
+          "duration_s": 0.205111,
+          "send_duration_s": 4.3e-05,
+          "achieved_bps": 1662592.4,
+          "achieved_send_bps": 7930604651.2
+        },
+        {
+          "index": 322,
+          "t_scheduled_s": 119.8042,
+          "bytes_target": 561574,
+          "server_port": 7002,
+          "t_connected_s": 0.024198,
+          "ok": true,
+          "bytes_sent": 561574,
+          "duration_s": 0.436749,
+          "send_duration_s": 0.412546,
+          "achieved_bps": 10286439.1,
+          "achieved_send_bps": 10889917.7
+        }
+      ],
+      "client_id": "short_h5"
+    }
+  },
+  "tcp_long": {
+    "long1": {
+      "mode": "long",
+      "connected": true,
+      "t_start_wall_utc": "2026-10-05T06:21:04.008313+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.152718+00:00",
+      "start_delay_s": 1.903,
+      "elapsed_s": 118.100111,
+      "stopped_by": "duration",
+      "target_bps": 2000000.0,
+      "bytes_sent": 29525000,
+      "achieved_bps": 1999998.1,
+      "fidelity": 0.999999,
+      "send_stalls": 0,
+      "stall_forfeited_bytes": 0,
+      "send_errors": 0,
+      "client_id": "long1"
+    },
+    "long2": {
+      "mode": "long",
+      "connected": true,
+      "t_start_wall_utc": "2026-10-05T06:21:04.674596+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.258882+00:00",
+      "start_delay_s": 2.549,
+      "elapsed_s": 117.500088,
+      "stopped_by": "duration",
+      "target_bps": 1500000.0,
+      "bytes_sent": 22031250,
+      "achieved_bps": 1499998.9,
+      "fidelity": 0.999999,
+      "send_stalls": 0,
+      "stall_forfeited_bytes": 0,
+      "send_errors": 0,
+      "client_id": "long2"
+    },
+    "long3": {
+      "mode": "long",
+      "connected": true,
+      "t_start_wall_utc": "2026-10-05T06:21:04.289413+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.226126+00:00",
+      "start_delay_s": 2.173,
+      "elapsed_s": 117.900249,
+      "stopped_by": "duration",
+      "target_bps": 2500000.0,
+      "bytes_sent": 36843750,
+      "achieved_bps": 2499994.7,
+      "fidelity": 0.999998,
+      "send_stalls": 0,
+      "stall_forfeited_bytes": 0,
+      "send_errors": 0,
+      "client_id": "long3"
+    },
+    "long4": {
+      "mode": "long",
+      "connected": true,
+      "t_start_wall_utc": "2026-10-05T06:21:05.113215+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:02.237514+00:00",
+      "start_delay_s": 2.989,
+      "elapsed_s": 117.100089,
+      "stopped_by": "duration",
+      "target_bps": 800000.0,
+      "bytes_sent": 11710000,
+      "achieved_bps": 799999.4,
+      "fidelity": 0.999999,
+      "send_stalls": 0,
+      "stall_forfeited_bytes": 0,
+      "send_errors": 0,
+      "client_id": "long4"
+    }
+  },
+  "tcp_servers": {
+    "tcpsrv_h3_7000": {
+      "port": 7000,
+      "t_start_wall_utc": "2026-10-05T06:21:01.564653+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:06.519395+00:00",
+      "elapsed_s": 124.954752,
+      "connections_accepted": 84,
+      "accept_errors": 0,
+      "bytes_received_total": 8684420,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 49824,
+          "bytes_received": 216338,
+          "duration_s": 0.188426
+        },
+        {
+          "peer_port": 49834,
+          "bytes_received": 15724,
+          "duration_s": 0.043943
+        },
+        {
+          "peer_port": 49850,
+          "bytes_received": 469723,
+          "duration_s": 0.36323
+        },
+        {
+          "peer_port": 49864,
+          "bytes_received": 9574,
+          "duration_s": 0.004399
+        },
+        {
+          "peer_port": 49878,
+          "bytes_received": 30816,
+          "duration_s": 0.049833
+        },
+        {
+          "peer_port": 49882,
+          "bytes_received": 82047,
+          "duration_s": 0.139667
+        },
+        {
+          "peer_port": 49892,
+          "bytes_received": 46402,
+          "duration_s": 0.088754
+        },
+        {
+          "peer_port": 47264,
+          "bytes_received": 62182,
+          "duration_s": 0.117089
+        },
+        {
+          "peer_port": 47258,
+          "bytes_received": 270993,
+          "duration_s": 0.307456
+        },
+        {
+          "peer_port": 47274,
+          "bytes_received": 49494,
+          "duration_s": 0.089954
+        },
+        {
+          "peer_port": 47288,
+          "bytes_received": 121403,
+          "duration_s": 0.167025
+        },
+        {
+          "peer_port": 47294,
+          "bytes_received": 130078,
+          "duration_s": 0.144936
+        },
+        {
+          "peer_port": 47306,
+          "bytes_received": 6788,
+          "duration_s": 0.002023
+        },
+        {
+          "peer_port": 47316,
+          "bytes_received": 21690,
+          "duration_s": 0.046052
+        },
+        {
+          "peer_port": 47328,
+          "bytes_received": 18038,
+          "duration_s": 0.052238
+        },
+        {
+          "peer_port": 47342,
+          "bytes_received": 77054,
+          "duration_s": 0.111665
+        },
+        {
+          "peer_port": 35350,
+          "bytes_received": 185508,
+          "duration_s": 0.191683
+        },
+        {
+          "peer_port": 35366,
+          "bytes_received": 14508,
+          "duration_s": 0.052233
+        },
+        {
+          "peer_port": 35368,
+          "bytes_received": 411309,
+          "duration_s": 0.286585
+        },
+        {
+          "peer_port": 35386,
+          "bytes_received": 69134,
+          "duration_s": 0.115237
+        },
+        {
+          "peer_port": 35370,
+          "bytes_received": 170725,
+          "duration_s": 0.173854
+        },
+        {
+          "peer_port": 35398,
+          "bytes_received": 231810,
+          "duration_s": 0.207817
+        },
+        {
+          "peer_port": 35408,
+          "bytes_received": 5861,
+          "duration_s": 0.001638
+        },
+        {
+          "peer_port": 35418,
+          "bytes_received": 169885,
+          "duration_s": 0.206946
+        },
+        {
+          "peer_port": 35434,
+          "bytes_received": 318654,
+          "duration_s": 0.322909
+        },
+        {
+          "peer_port": 58440,
+          "bytes_received": 41411,
+          "duration_s": 0.065109
+        },
+        {
+          "peer_port": 58444,
+          "bytes_received": 190510,
+          "duration_s": 0.198408
+        },
+        {
+          "peer_port": 58448,
+          "bytes_received": 408208,
+          "duration_s": 0.352856
+        },
+        {
+          "peer_port": 58464,
+          "bytes_received": 23214,
+          "duration_s": 0.04799
+        },
+        {
+          "peer_port": 58468,
+          "bytes_received": 175104,
+          "duration_s": 0.179182
+        },
+        {
+          "peer_port": 58480,
+          "bytes_received": 6826,
+          "duration_s": 0.002087
+        },
+        {
+          "peer_port": 58488,
+          "bytes_received": 205668,
+          "duration_s": 0.18329
+        },
+        {
+          "peer_port": 50412,
+          "bytes_received": 44392,
+          "duration_s": 0.094148
+        },
+        {
+          "peer_port": 50428,
+          "bytes_received": 112519,
+          "duration_s": 0.136649
+        },
+        {
+          "peer_port": 50444,
+          "bytes_received": 40624,
+          "duration_s": 0.066487
+        },
+        {
+          "peer_port": 50458,
+          "bytes_received": 516153,
+          "duration_s": 0.35333
+        },
+        {
+          "peer_port": 50462,
+          "bytes_received": 77701,
+          "duration_s": 0.108037
+        },
+        {
+          "peer_port": 45024,
+          "bytes_received": 67255,
+          "duration_s": 0.104337
+        },
+        {
+          "peer_port": 45032,
+          "bytes_received": 46122,
+          "duration_s": 0.097808
+        },
+        {
+          "peer_port": 45034,
+          "bytes_received": 7929,
+          "duration_s": 0.002621
+        },
+        {
+          "peer_port": 45038,
+          "bytes_received": 94293,
+          "duration_s": 0.120835
+        },
+        {
+          "peer_port": 50788,
+          "bytes_received": 9966,
+          "duration_s": 0.003366
+        },
+        {
+          "peer_port": 50800,
+          "bytes_received": 51481,
+          "duration_s": 0.089972
+        },
+        {
+          "peer_port": 50802,
+          "bytes_received": 13574,
+          "duration_s": 0.044041
+        },
+        {
+          "peer_port": 50814,
+          "bytes_received": 64583,
+          "duration_s": 0.19102
+        },
+        {
+          "peer_port": 50826,
+          "bytes_received": 82879,
+          "duration_s": 0.104916
+        },
+        {
+          "peer_port": 50836,
+          "bytes_received": 31872,
+          "duration_s": 0.051949
+        },
+        {
+          "peer_port": 46648,
+          "bytes_received": 229454,
+          "duration_s": 0.219762
+        },
+        {
+          "peer_port": 46664,
+          "bytes_received": 33619,
+          "duration_s": 0.060603
+        },
+        {
+          "peer_port": 46672,
+          "bytes_received": 199247,
+          "duration_s": 0.209088
+        },
+        {
+          "peer_port": 46682,
+          "bytes_received": 61729,
+          "duration_s": 0.106347
+        },
+        {
+          "peer_port": 46686,
+          "bytes_received": 112875,
+          "duration_s": 0.142179
+        },
+        {
+          "peer_port": 46690,
+          "bytes_received": 78728,
+          "duration_s": 0.114647
+        },
+        {
+          "peer_port": 40080,
+          "bytes_received": 26909,
+          "duration_s": 0.048667
+        },
+        {
+          "peer_port": 40084,
+          "bytes_received": 232979,
+          "duration_s": 0.337409
+        },
+        {
+          "peer_port": 40092,
+          "bytes_received": 238181,
+          "duration_s": 0.422487
+        },
+        {
+          "peer_port": 40098,
+          "bytes_received": 59510,
+          "duration_s": 0.103584
+        },
+        {
+          "peer_port": 40566,
+          "bytes_received": 96238,
+          "duration_s": 0.120641
+        },
+        {
+          "peer_port": 40578,
+          "bytes_received": 33925,
+          "duration_s": 0.06017
+        },
+        {
+          "peer_port": 40594,
+          "bytes_received": 83620,
+          "duration_s": 0.13524
+        },
+        {
+          "peer_port": 40604,
+          "bytes_received": 192011,
+          "duration_s": 0.227512
+        },
+        {
+          "peer_port": 40618,
+          "bytes_received": 76599,
+          "duration_s": 0.111274
+        },
+        {
+          "peer_port": 40630,
+          "bytes_received": 76043,
+          "duration_s": 0.118447
+        },
+        {
+          "peer_port": 40642,
+          "bytes_received": 74909,
+          "duration_s": 0.104843
+        },
+        {
+          "peer_port": 40644,
+          "bytes_received": 150351,
+          "duration_s": 0.176014
+        },
+        {
+          "peer_port": 40656,
+          "bytes_received": 28654,
+          "duration_s": 0.061163
+        },
+        {
+          "peer_port": 33836,
+          "bytes_received": 48930,
+          "duration_s": 0.090339
+        },
+        {
+          "peer_port": 33838,
+          "bytes_received": 39457,
+          "duration_s": 0.054395
+        },
+        {
+          "peer_port": 33852,
+          "bytes_received": 90807,
+          "duration_s": 0.110266
+        },
+        {
+          "peer_port": 33866,
+          "bytes_received": 251371,
+          "duration_s": 0.277084
+        },
+        {
+          "peer_port": 33882,
+          "bytes_received": 121776,
+          "duration_s": 0.145152
+        },
+        {
+          "peer_port": 33890,
+          "bytes_received": 17185,
+          "duration_s": 0.052002
+        },
+        {
+          "peer_port": 33904,
+          "bytes_received": 71625,
+          "duration_s": 0.106546
+        },
+        {
+          "peer_port": 58626,
+          "bytes_received": 60979,
+          "duration_s": 0.106248
+        },
+        {
+          "peer_port": 58642,
+          "bytes_received": 30372,
+          "duration_s": 0.062438
+        },
+        {
+          "peer_port": 58658,
+          "bytes_received": 5871,
+          "duration_s": 0.001675
+        },
+        {
+          "peer_port": 58674,
+          "bytes_received": 33840,
+          "duration_s": 0.06137
+        },
+        {
+          "peer_port": 58682,
+          "bytes_received": 24555,
+          "duration_s": 0.046976
+        },
+        {
+          "peer_port": 58688,
+          "bytes_received": 11003,
+          "duration_s": 0.008718
+        },
+        {
+          "peer_port": 58692,
+          "bytes_received": 20129,
+          "duration_s": 0.045545
+        },
+        {
+          "peer_port": 58696,
+          "bytes_received": 22274,
+          "duration_s": 0.058073
+        },
+        {
+          "peer_port": 58712,
+          "bytes_received": 56308,
+          "duration_s": 0.097243
+        },
+        {
+          "peer_port": 43990,
+          "bytes_received": 149319,
+          "duration_s": 0.159638
+        },
+        {
+          "peer_port": 44006,
+          "bytes_received": 25016,
+          "duration_s": 0.047138
+        }
+      ]
+    },
+    "tcpsrv_h3_7002": {
+      "port": 7002,
+      "t_start_wall_utc": "2026-10-05T06:21:01.565287+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:06.949696+00:00",
+      "elapsed_s": 125.38441,
+      "connections_accepted": 89,
+      "accept_errors": 0,
+      "bytes_received_total": 16536172,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 40398,
+          "bytes_received": 98423,
+          "duration_s": 0.105927
+        },
+        {
+          "peer_port": 40408,
+          "bytes_received": 2645,
+          "duration_s": 0.001027
+        },
+        {
+          "peer_port": 40412,
+          "bytes_received": 12374,
+          "duration_s": 0.00892
+        },
+        {
+          "peer_port": 40422,
+          "bytes_received": 1842837,
+          "duration_s": 2.884943
+        },
+        {
+          "peer_port": 44118,
+          "bytes_received": 78648,
+          "duration_s": 0.484039
+        },
+        {
+          "peer_port": 40428,
+          "bytes_received": 738818,
+          "duration_s": 2.301206
+        },
+        {
+          "peer_port": 44126,
+          "bytes_received": 340710,
+          "duration_s": 0.830973
+        },
+        {
+          "peer_port": 44138,
+          "bytes_received": 25913,
+          "duration_s": 0.032369
+        },
+        {
+          "peer_port": 44148,
+          "bytes_received": 191593,
+          "duration_s": 0.205538
+        },
+        {
+          "peer_port": 44154,
+          "bytes_received": 28683,
+          "duration_s": 0.040755
+        },
+        {
+          "peer_port": 44156,
+          "bytes_received": 69258,
+          "duration_s": 0.068896
+        },
+        {
+          "peer_port": 44172,
+          "bytes_received": 206935,
+          "duration_s": 0.193673
+        },
+        {
+          "peer_port": 44188,
+          "bytes_received": 10424,
+          "duration_s": 0.007386
+        },
+        {
+          "peer_port": 43114,
+          "bytes_received": 31477,
+          "duration_s": 0.179038
+        },
+        {
+          "peer_port": 43110,
+          "bytes_received": 687470,
+          "duration_s": 0.765427
+        },
+        {
+          "peer_port": 43126,
+          "bytes_received": 137704,
+          "duration_s": 0.147795
+        },
+        {
+          "peer_port": 43140,
+          "bytes_received": 23047,
+          "duration_s": 0.027602
+        },
+        {
+          "peer_port": 43148,
+          "bytes_received": 191601,
+          "duration_s": 0.212214
+        },
+        {
+          "peer_port": 46400,
+          "bytes_received": 62486,
+          "duration_s": 0.06761
+        },
+        {
+          "peer_port": 46414,
+          "bytes_received": 59256,
+          "duration_s": 0.072527
+        },
+        {
+          "peer_port": 46426,
+          "bytes_received": 10768,
+          "duration_s": 0.007613
+        },
+        {
+          "peer_port": 46434,
+          "bytes_received": 23027,
+          "duration_s": 0.027467
+        },
+        {
+          "peer_port": 46446,
+          "bytes_received": 5172,
+          "duration_s": 0.003777
+        },
+        {
+          "peer_port": 46450,
+          "bytes_received": 39864,
+          "duration_s": 0.043315
+        },
+        {
+          "peer_port": 46454,
+          "bytes_received": 52529,
+          "duration_s": 0.063473
+        },
+        {
+          "peer_port": 46460,
+          "bytes_received": 410115,
+          "duration_s": 0.440536
+        },
+        {
+          "peer_port": 46468,
+          "bytes_received": 77630,
+          "duration_s": 0.086913
+        },
+        {
+          "peer_port": 46476,
+          "bytes_received": 19277,
+          "duration_s": 0.025118
+        },
+        {
+          "peer_port": 54892,
+          "bytes_received": 84533,
+          "duration_s": 0.09457
+        },
+        {
+          "peer_port": 54904,
+          "bytes_received": 22858,
+          "duration_s": 0.027561
+        },
+        {
+          "peer_port": 54908,
+          "bytes_received": 25035,
+          "duration_s": 0.030043
+        },
+        {
+          "peer_port": 54920,
+          "bytes_received": 482662,
+          "duration_s": 0.477155
+        },
+        {
+          "peer_port": 40330,
+          "bytes_received": 14016,
+          "duration_s": 0.024068
+        },
+        {
+          "peer_port": 40346,
+          "bytes_received": 48800,
+          "duration_s": 0.053763
+        },
+        {
+          "peer_port": 40354,
+          "bytes_received": 61657,
+          "duration_s": 0.077825
+        },
+        {
+          "peer_port": 40362,
+          "bytes_received": 156210,
+          "duration_s": 0.51296
+        },
+        {
+          "peer_port": 40378,
+          "bytes_received": 48768,
+          "duration_s": 0.301498
+        },
+        {
+          "peer_port": 40356,
+          "bytes_received": 655373,
+          "duration_s": 1.026907
+        },
+        {
+          "peer_port": 40394,
+          "bytes_received": 87630,
+          "duration_s": 0.098947
+        },
+        {
+          "peer_port": 59498,
+          "bytes_received": 13609,
+          "duration_s": 0.028863
+        },
+        {
+          "peer_port": 59504,
+          "bytes_received": 14851,
+          "duration_s": 0.023903
+        },
+        {
+          "peer_port": 59516,
+          "bytes_received": 15566,
+          "duration_s": 0.027193
+        },
+        {
+          "peer_port": 59518,
+          "bytes_received": 49233,
+          "duration_s": 0.07671
+        },
+        {
+          "peer_port": 59522,
+          "bytes_received": 543726,
+          "duration_s": 0.976292
+        },
+        {
+          "peer_port": 59532,
+          "bytes_received": 2648,
+          "duration_s": 0.000801
+        },
+        {
+          "peer_port": 59536,
+          "bytes_received": 137486,
+          "duration_s": 0.182299
+        },
+        {
+          "peer_port": 59538,
+          "bytes_received": 12839,
+          "duration_s": 0.010557
+        },
+        {
+          "peer_port": 59552,
+          "bytes_received": 45799,
+          "duration_s": 0.101269
+        },
+        {
+          "peer_port": 59564,
+          "bytes_received": 60343,
+          "duration_s": 0.119603
+        },
+        {
+          "peer_port": 59570,
+          "bytes_received": 18256,
+          "duration_s": 0.025369
+        },
+        {
+          "peer_port": 59584,
+          "bytes_received": 616976,
+          "duration_s": 0.822891
+        },
+        {
+          "peer_port": 55860,
+          "bytes_received": 55262,
+          "duration_s": 0.073354
+        },
+        {
+          "peer_port": 55874,
+          "bytes_received": 90247,
+          "duration_s": 0.102528
+        },
+        {
+          "peer_port": 55878,
+          "bytes_received": 25662,
+          "duration_s": 0.032396
+        },
+        {
+          "peer_port": 55894,
+          "bytes_received": 40852,
+          "duration_s": 0.045794
+        },
+        {
+          "peer_port": 55898,
+          "bytes_received": 230439,
+          "duration_s": 0.221336
+        },
+        {
+          "peer_port": 55914,
+          "bytes_received": 135748,
+          "duration_s": 0.137677
+        },
+        {
+          "peer_port": 55920,
+          "bytes_received": 44139,
+          "duration_s": 0.058637
+        },
+        {
+          "peer_port": 35736,
+          "bytes_received": 5377,
+          "duration_s": 0.00369
+        },
+        {
+          "peer_port": 35750,
+          "bytes_received": 95155,
+          "duration_s": 0.118754
+        },
+        {
+          "peer_port": 35754,
+          "bytes_received": 16677,
+          "duration_s": 0.024121
+        },
+        {
+          "peer_port": 35790,
+          "bytes_received": 6219,
+          "duration_s": 0.005068
+        },
+        {
+          "peer_port": 35778,
+          "bytes_received": 77119,
+          "duration_s": 0.497246
+        },
+        {
+          "peer_port": 35770,
+          "bytes_received": 2367750,
+          "duration_s": 4.152922
+        },
+        {
+          "peer_port": 35794,
+          "bytes_received": 158807,
+          "duration_s": 0.834203
+        },
+        {
+          "peer_port": 35800,
+          "bytes_received": 49963,
+          "duration_s": 0.059033
+        },
+        {
+          "peer_port": 37596,
+          "bytes_received": 158088,
+          "duration_s": 0.248044
+        },
+        {
+          "peer_port": 37612,
+          "bytes_received": 565070,
+          "duration_s": 1.141515
+        },
+        {
+          "peer_port": 37618,
+          "bytes_received": 592979,
+          "duration_s": 3.102442
+        },
+        {
+          "peer_port": 37630,
+          "bytes_received": 721611,
+          "duration_s": 2.38275
+        },
+        {
+          "peer_port": 37632,
+          "bytes_received": 9910,
+          "duration_s": 0.008135
+        },
+        {
+          "peer_port": 37636,
+          "bytes_received": 59625,
+          "duration_s": 0.073996
+        },
+        {
+          "peer_port": 37638,
+          "bytes_received": 23872,
+          "duration_s": 0.049904
+        },
+        {
+          "peer_port": 43120,
+          "bytes_received": 31445,
+          "duration_s": 0.037234
+        },
+        {
+          "peer_port": 43136,
+          "bytes_received": 61243,
+          "duration_s": 0.07339
+        },
+        {
+          "peer_port": 43140,
+          "bytes_received": 62253,
+          "duration_s": 0.082544
+        },
+        {
+          "peer_port": 43144,
+          "bytes_received": 4535,
+          "duration_s": 0.003606
+        },
+        {
+          "peer_port": 34716,
+          "bytes_received": 3041,
+          "duration_s": 0.002465
+        },
+        {
+          "peer_port": 34726,
+          "bytes_received": 80898,
+          "duration_s": 0.08829
+        },
+        {
+          "peer_port": 34736,
+          "bytes_received": 87746,
+          "duration_s": 0.103603
+        },
+        {
+          "peer_port": 34750,
+          "bytes_received": 49205,
+          "duration_s": 0.070737
+        },
+        {
+          "peer_port": 34758,
+          "bytes_received": 147412,
+          "duration_s": 0.212193
+        },
+        {
+          "peer_port": 34772,
+          "bytes_received": 30391,
+          "duration_s": 0.048798
+        },
+        {
+          "peer_port": 34782,
+          "bytes_received": 44637,
+          "duration_s": 0.086799
+        },
+        {
+          "peer_port": 34788,
+          "bytes_received": 46200,
+          "duration_s": 0.094614
+        },
+        {
+          "peer_port": 34792,
+          "bytes_received": 265944,
+          "duration_s": 0.355309
+        },
+        {
+          "peer_port": 57018,
+          "bytes_received": 42627,
+          "duration_s": 0.264222
+        },
+        {
+          "peer_port": 34796,
+          "bytes_received": 788892,
+          "duration_s": 1.565276
+        },
+        {
+          "peer_port": 57034,
+          "bytes_received": 561574,
+          "duration_s": 0.58806
+        }
+      ]
+    },
+    "tcpsrv_h3_7101": {
+      "port": 7101,
+      "t_start_wall_utc": "2026-10-05T06:21:01.564857+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:07.177576+00:00",
+      "elapsed_s": 125.612723,
+      "connections_accepted": 1,
+      "accept_errors": 0,
+      "bytes_received_total": 29525000,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 52584,
+          "bytes_received": 29525000,
+          "duration_s": 118.099896
+        }
+      ]
+    },
+    "tcpsrv_h3_7104": {
+      "port": 7104,
+      "t_start_wall_utc": "2026-10-05T06:21:01.567196+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:07.253391+00:00",
+      "elapsed_s": 125.686196,
+      "connections_accepted": 1,
+      "accept_errors": 0,
+      "bytes_received_total": 11710000,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 34406,
+          "bytes_received": 11710000,
+          "duration_s": 117.127503
+        }
+      ]
+    },
+    "tcpsrv_h4_7001": {
+      "port": 7001,
+      "t_start_wall_utc": "2026-10-05T06:21:01.564639+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:07.705890+00:00",
+      "elapsed_s": 126.141248,
+      "connections_accepted": 66,
+      "accept_errors": 0,
+      "bytes_received_total": 11479134,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 57398,
+          "bytes_received": 206554,
+          "duration_s": 0.226264
+        },
+        {
+          "peer_port": 57404,
+          "bytes_received": 5740,
+          "duration_s": 0.002244
+        },
+        {
+          "peer_port": 57406,
+          "bytes_received": 16578,
+          "duration_s": 0.052873
+        },
+        {
+          "peer_port": 46434,
+          "bytes_received": 6958,
+          "duration_s": 0.002479
+        },
+        {
+          "peer_port": 46440,
+          "bytes_received": 546504,
+          "duration_s": 0.512695
+        },
+        {
+          "peer_port": 46442,
+          "bytes_received": 27084,
+          "duration_s": 0.060337
+        },
+        {
+          "peer_port": 46448,
+          "bytes_received": 224128,
+          "duration_s": 0.193961
+        },
+        {
+          "peer_port": 46460,
+          "bytes_received": 28090,
+          "duration_s": 0.048133
+        },
+        {
+          "peer_port": 46472,
+          "bytes_received": 92270,
+          "duration_s": 0.117064
+        },
+        {
+          "peer_port": 46478,
+          "bytes_received": 9260,
+          "duration_s": 0.003042
+        },
+        {
+          "peer_port": 46488,
+          "bytes_received": 88437,
+          "duration_s": 0.106255
+        },
+        {
+          "peer_port": 48470,
+          "bytes_received": 55121,
+          "duration_s": 0.092093
+        },
+        {
+          "peer_port": 48486,
+          "bytes_received": 265895,
+          "duration_s": 0.222077
+        },
+        {
+          "peer_port": 48500,
+          "bytes_received": 91620,
+          "duration_s": 0.126879
+        },
+        {
+          "peer_port": 48510,
+          "bytes_received": 20783,
+          "duration_s": 0.057124
+        },
+        {
+          "peer_port": 48518,
+          "bytes_received": 22357,
+          "duration_s": 0.045907
+        },
+        {
+          "peer_port": 48522,
+          "bytes_received": 97952,
+          "duration_s": 0.129249
+        },
+        {
+          "peer_port": 48532,
+          "bytes_received": 142983,
+          "duration_s": 0.172876
+        },
+        {
+          "peer_port": 53864,
+          "bytes_received": 7713,
+          "duration_s": 0.002777
+        },
+        {
+          "peer_port": 53880,
+          "bytes_received": 77029,
+          "duration_s": 0.102273
+        },
+        {
+          "peer_port": 53896,
+          "bytes_received": 140112,
+          "duration_s": 0.174082
+        },
+        {
+          "peer_port": 53910,
+          "bytes_received": 17627,
+          "duration_s": 0.044638
+        },
+        {
+          "peer_port": 53914,
+          "bytes_received": 38811,
+          "duration_s": 0.054214
+        },
+        {
+          "peer_port": 53924,
+          "bytes_received": 120751,
+          "duration_s": 0.166637
+        },
+        {
+          "peer_port": 53932,
+          "bytes_received": 68801,
+          "duration_s": 0.109678
+        },
+        {
+          "peer_port": 40386,
+          "bytes_received": 21317,
+          "duration_s": 0.045595
+        },
+        {
+          "peer_port": 40392,
+          "bytes_received": 12368,
+          "duration_s": 0.005473
+        },
+        {
+          "peer_port": 40418,
+          "bytes_received": 578829,
+          "duration_s": 1.239557
+        },
+        {
+          "peer_port": 40404,
+          "bytes_received": 3346162,
+          "duration_s": 2.391851
+        },
+        {
+          "peer_port": 40420,
+          "bytes_received": 5641,
+          "duration_s": 0.001495
+        },
+        {
+          "peer_port": 40430,
+          "bytes_received": 77893,
+          "duration_s": 0.101173
+        },
+        {
+          "peer_port": 44508,
+          "bytes_received": 148472,
+          "duration_s": 0.173746
+        },
+        {
+          "peer_port": 44520,
+          "bytes_received": 172455,
+          "duration_s": 0.164687
+        },
+        {
+          "peer_port": 44530,
+          "bytes_received": 21873,
+          "duration_s": 0.04602
+        },
+        {
+          "peer_port": 44532,
+          "bytes_received": 21469,
+          "duration_s": 0.045765
+        },
+        {
+          "peer_port": 44544,
+          "bytes_received": 185966,
+          "duration_s": 0.201209
+        },
+        {
+          "peer_port": 44560,
+          "bytes_received": 102165,
+          "duration_s": 0.138948
+        },
+        {
+          "peer_port": 44570,
+          "bytes_received": 8235,
+          "duration_s": 0.002948
+        },
+        {
+          "peer_port": 34852,
+          "bytes_received": 134788,
+          "duration_s": 0.154037
+        },
+        {
+          "peer_port": 34868,
+          "bytes_received": 1313371,
+          "duration_s": 0.971388
+        },
+        {
+          "peer_port": 34874,
+          "bytes_received": 80904,
+          "duration_s": 0.103007
+        },
+        {
+          "peer_port": 51992,
+          "bytes_received": 94109,
+          "duration_s": 0.109036
+        },
+        {
+          "peer_port": 52016,
+          "bytes_received": 29647,
+          "duration_s": 0.061086
+        },
+        {
+          "peer_port": 52004,
+          "bytes_received": 157357,
+          "duration_s": 0.162174
+        },
+        {
+          "peer_port": 52018,
+          "bytes_received": 180882,
+          "duration_s": 0.178284
+        },
+        {
+          "peer_port": 41584,
+          "bytes_received": 63823,
+          "duration_s": 0.109206
+        },
+        {
+          "peer_port": 41588,
+          "bytes_received": 89226,
+          "duration_s": 0.119098
+        },
+        {
+          "peer_port": 41594,
+          "bytes_received": 23080,
+          "duration_s": 0.053335
+        },
+        {
+          "peer_port": 41608,
+          "bytes_received": 29683,
+          "duration_s": 0.059935
+        },
+        {
+          "peer_port": 59332,
+          "bytes_received": 262502,
+          "duration_s": 0.271156
+        },
+        {
+          "peer_port": 59334,
+          "bytes_received": 63207,
+          "duration_s": 0.108983
+        },
+        {
+          "peer_port": 59344,
+          "bytes_received": 6573,
+          "duration_s": 0.003214
+        },
+        {
+          "peer_port": 59348,
+          "bytes_received": 27266,
+          "duration_s": 0.060188
+        },
+        {
+          "peer_port": 60380,
+          "bytes_received": 21577,
+          "duration_s": 0.046149
+        },
+        {
+          "peer_port": 60396,
+          "bytes_received": 82276,
+          "duration_s": 0.104485
+        },
+        {
+          "peer_port": 60412,
+          "bytes_received": 17515,
+          "duration_s": 0.04451
+        },
+        {
+          "peer_port": 60428,
+          "bytes_received": 19579,
+          "duration_s": 0.044709
+        },
+        {
+          "peer_port": 60442,
+          "bytes_received": 42045,
+          "duration_s": 0.055314
+        },
+        {
+          "peer_port": 60450,
+          "bytes_received": 886890,
+          "duration_s": 0.577732
+        },
+        {
+          "peer_port": 40216,
+          "bytes_received": 148020,
+          "duration_s": 0.163834
+        },
+        {
+          "peer_port": 40232,
+          "bytes_received": 341899,
+          "duration_s": 0.361184
+        },
+        {
+          "peer_port": 40256,
+          "bytes_received": 68872,
+          "duration_s": 0.114539
+        },
+        {
+          "peer_port": 40246,
+          "bytes_received": 115044,
+          "duration_s": 0.164877
+        },
+        {
+          "peer_port": 40264,
+          "bytes_received": 22826,
+          "duration_s": 0.046223
+        },
+        {
+          "peer_port": 40268,
+          "bytes_received": 20166,
+          "duration_s": 0.054622
+        },
+        {
+          "peer_port": 40278,
+          "bytes_received": 14004,
+          "duration_s": 0.044007
+        }
+      ]
+    },
+    "tcpsrv_h4_7102": {
+      "port": 7102,
+      "t_start_wall_utc": "2026-10-05T06:21:01.567800+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:07.897932+00:00",
+      "elapsed_s": 126.33014,
+      "connections_accepted": 1,
+      "accept_errors": 0,
+      "bytes_received_total": 22031250,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 47156,
+          "bytes_received": 22031250,
+          "duration_s": 117.494475
+        }
+      ]
+    },
+    "tcpsrv_h5_7003": {
+      "port": 7003,
+      "t_start_wall_utc": "2026-10-05T06:21:01.569605+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:08.059654+00:00",
+      "elapsed_s": 126.490051,
+      "connections_accepted": 84,
+      "accept_errors": 0,
+      "bytes_received_total": 12302914,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 37236,
+          "bytes_received": 42975,
+          "duration_s": 0.037519
+        },
+        {
+          "peer_port": 37228,
+          "bytes_received": 75811,
+          "duration_s": 0.066308
+        },
+        {
+          "peer_port": 37252,
+          "bytes_received": 264157,
+          "duration_s": 0.169983
+        },
+        {
+          "peer_port": 37254,
+          "bytes_received": 52212,
+          "duration_s": 0.051498
+        },
+        {
+          "peer_port": 37266,
+          "bytes_received": 31864,
+          "duration_s": 0.031253
+        },
+        {
+          "peer_port": 37282,
+          "bytes_received": 4121,
+          "duration_s": 0.000974
+        },
+        {
+          "peer_port": 42302,
+          "bytes_received": 156903,
+          "duration_s": 0.108268
+        },
+        {
+          "peer_port": 42306,
+          "bytes_received": 30633,
+          "duration_s": 0.033698
+        },
+        {
+          "peer_port": 42334,
+          "bytes_received": 65890,
+          "duration_s": 0.140852
+        },
+        {
+          "peer_port": 42320,
+          "bytes_received": 554529,
+          "duration_s": 0.363979
+        },
+        {
+          "peer_port": 42336,
+          "bytes_received": 7289,
+          "duration_s": 0.002341
+        },
+        {
+          "peer_port": 42338,
+          "bytes_received": 77372,
+          "duration_s": 0.061314
+        },
+        {
+          "peer_port": 42344,
+          "bytes_received": 1651078,
+          "duration_s": 0.881124
+        },
+        {
+          "peer_port": 42364,
+          "bytes_received": 19526,
+          "duration_s": 0.073805
+        },
+        {
+          "peer_port": 42354,
+          "bytes_received": 77518,
+          "duration_s": 0.119003
+        },
+        {
+          "peer_port": 42380,
+          "bytes_received": 38826,
+          "duration_s": 0.033678
+        },
+        {
+          "peer_port": 52404,
+          "bytes_received": 47025,
+          "duration_s": 0.048563
+        },
+        {
+          "peer_port": 52408,
+          "bytes_received": 5596,
+          "duration_s": 0.002201
+        },
+        {
+          "peer_port": 52414,
+          "bytes_received": 73084,
+          "duration_s": 0.068123
+        },
+        {
+          "peer_port": 52422,
+          "bytes_received": 99145,
+          "duration_s": 0.081669
+        },
+        {
+          "peer_port": 57476,
+          "bytes_received": 419113,
+          "duration_s": 0.254014
+        },
+        {
+          "peer_port": 57492,
+          "bytes_received": 5196,
+          "duration_s": 0.001415
+        },
+        {
+          "peer_port": 57498,
+          "bytes_received": 202327,
+          "duration_s": 0.140031
+        },
+        {
+          "peer_port": 57514,
+          "bytes_received": 477506,
+          "duration_s": 0.296449
+        },
+        {
+          "peer_port": 57520,
+          "bytes_received": 79112,
+          "duration_s": 0.063243
+        },
+        {
+          "peer_port": 57524,
+          "bytes_received": 168398,
+          "duration_s": 0.12517
+        },
+        {
+          "peer_port": 57536,
+          "bytes_received": 507394,
+          "duration_s": 0.349666
+        },
+        {
+          "peer_port": 55186,
+          "bytes_received": 37525,
+          "duration_s": 0.032245
+        },
+        {
+          "peer_port": 55202,
+          "bytes_received": 8082,
+          "duration_s": 0.002876
+        },
+        {
+          "peer_port": 55212,
+          "bytes_received": 264666,
+          "duration_s": 0.196026
+        },
+        {
+          "peer_port": 55216,
+          "bytes_received": 201082,
+          "duration_s": 0.135592
+        },
+        {
+          "peer_port": 55232,
+          "bytes_received": 37758,
+          "duration_s": 0.034052
+        },
+        {
+          "peer_port": 55234,
+          "bytes_received": 140333,
+          "duration_s": 0.093022
+        },
+        {
+          "peer_port": 55244,
+          "bytes_received": 73137,
+          "duration_s": 0.065273
+        },
+        {
+          "peer_port": 55256,
+          "bytes_received": 60491,
+          "duration_s": 0.053568
+        },
+        {
+          "peer_port": 55262,
+          "bytes_received": 77516,
+          "duration_s": 0.061825
+        },
+        {
+          "peer_port": 51862,
+          "bytes_received": 290545,
+          "duration_s": 0.181216
+        },
+        {
+          "peer_port": 51870,
+          "bytes_received": 41234,
+          "duration_s": 0.035245
+        },
+        {
+          "peer_port": 51874,
+          "bytes_received": 39776,
+          "duration_s": 0.034235
+        },
+        {
+          "peer_port": 51880,
+          "bytes_received": 17684,
+          "duration_s": 0.02457
+        },
+        {
+          "peer_port": 34436,
+          "bytes_received": 5009,
+          "duration_s": 0.002016
+        },
+        {
+          "peer_port": 34444,
+          "bytes_received": 13708,
+          "duration_s": 0.024001
+        },
+        {
+          "peer_port": 34458,
+          "bytes_received": 19458,
+          "duration_s": 0.024541
+        },
+        {
+          "peer_port": 34464,
+          "bytes_received": 27270,
+          "duration_s": 0.028756
+        },
+        {
+          "peer_port": 34480,
+          "bytes_received": 4200,
+          "duration_s": 0.000982
+        },
+        {
+          "peer_port": 34492,
+          "bytes_received": 49171,
+          "duration_s": 0.048836
+        },
+        {
+          "peer_port": 34508,
+          "bytes_received": 22096,
+          "duration_s": 0.026014
+        },
+        {
+          "peer_port": 34510,
+          "bytes_received": 29304,
+          "duration_s": 0.029823
+        },
+        {
+          "peer_port": 34518,
+          "bytes_received": 16377,
+          "duration_s": 0.023993
+        },
+        {
+          "peer_port": 34526,
+          "bytes_received": 19162,
+          "duration_s": 0.024683
+        },
+        {
+          "peer_port": 38352,
+          "bytes_received": 30091,
+          "duration_s": 0.029807
+        },
+        {
+          "peer_port": 38372,
+          "bytes_received": 64580,
+          "duration_s": 0.252369
+        },
+        {
+          "peer_port": 38356,
+          "bytes_received": 1340171,
+          "duration_s": 0.929945
+        },
+        {
+          "peer_port": 38386,
+          "bytes_received": 4188,
+          "duration_s": 0.000903
+        },
+        {
+          "peer_port": 56518,
+          "bytes_received": 681047,
+          "duration_s": 0.452875
+        },
+        {
+          "peer_port": 56522,
+          "bytes_received": 25853,
+          "duration_s": 0.029026
+        },
+        {
+          "peer_port": 56532,
+          "bytes_received": 4133,
+          "duration_s": 0.001322
+        },
+        {
+          "peer_port": 56544,
+          "bytes_received": 40871,
+          "duration_s": 0.043668
+        },
+        {
+          "peer_port": 56552,
+          "bytes_received": 23017,
+          "duration_s": 0.035102
+        },
+        {
+          "peer_port": 56564,
+          "bytes_received": 385767,
+          "duration_s": 0.243715
+        },
+        {
+          "peer_port": 56578,
+          "bytes_received": 26206,
+          "duration_s": 0.036639
+        },
+        {
+          "peer_port": 56568,
+          "bytes_received": 112640,
+          "duration_s": 0.095638
+        },
+        {
+          "peer_port": 56592,
+          "bytes_received": 18265,
+          "duration_s": 0.033181
+        },
+        {
+          "peer_port": 56602,
+          "bytes_received": 156656,
+          "duration_s": 0.115205
+        },
+        {
+          "peer_port": 56610,
+          "bytes_received": 137445,
+          "duration_s": 0.106996
+        },
+        {
+          "peer_port": 54526,
+          "bytes_received": 44559,
+          "duration_s": 0.048117
+        },
+        {
+          "peer_port": 54536,
+          "bytes_received": 16051,
+          "duration_s": 0.023987
+        },
+        {
+          "peer_port": 54542,
+          "bytes_received": 71894,
+          "duration_s": 0.068732
+        },
+        {
+          "peer_port": 54550,
+          "bytes_received": 10919,
+          "duration_s": 0.003993
+        },
+        {
+          "peer_port": 54556,
+          "bytes_received": 162082,
+          "duration_s": 0.118588
+        },
+        {
+          "peer_port": 37698,
+          "bytes_received": 417348,
+          "duration_s": 0.275037
+        },
+        {
+          "peer_port": 37712,
+          "bytes_received": 14736,
+          "duration_s": 0.023902
+        },
+        {
+          "peer_port": 37726,
+          "bytes_received": 174215,
+          "duration_s": 0.138268
+        },
+        {
+          "peer_port": 37732,
+          "bytes_received": 140967,
+          "duration_s": 0.101869
+        },
+        {
+          "peer_port": 37740,
+          "bytes_received": 14271,
+          "duration_s": 0.023994
+        },
+        {
+          "peer_port": 37752,
+          "bytes_received": 35863,
+          "duration_s": 0.031772
+        },
+        {
+          "peer_port": 54624,
+          "bytes_received": 171169,
+          "duration_s": 0.123412
+        },
+        {
+          "peer_port": 54630,
+          "bytes_received": 260595,
+          "duration_s": 0.168644
+        },
+        {
+          "peer_port": 54644,
+          "bytes_received": 126927,
+          "duration_s": 0.104219
+        },
+        {
+          "peer_port": 54660,
+          "bytes_received": 39854,
+          "duration_s": 0.034804
+        },
+        {
+          "peer_port": 54664,
+          "bytes_received": 138073,
+          "duration_s": 0.108375
+        },
+        {
+          "peer_port": 54666,
+          "bytes_received": 227927,
+          "duration_s": 0.154457
+        },
+        {
+          "peer_port": 60646,
+          "bytes_received": 290091,
+          "duration_s": 0.196681
+        },
+        {
+          "peer_port": 60650,
+          "bytes_received": 164259,
+          "duration_s": 0.122224
+        }
+      ]
+    },
+    "tcpsrv_h5_7103": {
+      "port": 7103,
+      "t_start_wall_utc": "2026-10-05T06:21:01.566779+00:00",
+      "t_end_wall_utc": "2026-10-05T06:23:08.437398+00:00",
+      "elapsed_s": 126.870625,
+      "connections_accepted": 1,
+      "accept_errors": 0,
+      "bytes_received_total": 36843750,
+      "threads_still_running": 0,
+      "stopped_by_signal": true,
+      "connections": [
+        {
+          "peer_port": 43720,
+          "bytes_received": 36843750,
+          "duration_s": 117.899718
+        }
+      ]
+    }
+  },
+  "per_flow": {}
+}

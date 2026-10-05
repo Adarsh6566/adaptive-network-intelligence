@@ -1,0 +1,27 @@
+{
+  "note": "Labels, not observations. These are true because we caused them; they must never be inferred from the telemetry they are used to evaluate.",
+  "window_open_epoch": 1791182767.8741791,
+  "topology_version": 1,
+  "routing_profile_before": "primary_r2",
+  "routing_profile_after": "primary_r2",
+  "scheduled": [
+    {
+      "at_s": 903.5,
+      "action": "workload_intensity_change",
+      "fired": true,
+      "result": {
+        "status": "ok",
+        "mechanism": "pre-computed in schedule",
+        "scale": 1.6,
+        "layers": [
+          "background",
+          "burst",
+          "udp_controlled"
+        ],
+        "note": "demand multiplier already applied from this step onward"
+      }
+    }
+  ],
+  "all_events_fired": true,
+  "interventions": []
+}

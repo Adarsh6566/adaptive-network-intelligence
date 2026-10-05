@@ -1,0 +1,44 @@
+{
+  "udp_layers": {
+    "background": {
+      "streams": 4,
+      "mean_pps_in_window": 420.71,
+      "mean_wire_bps_in_window": 1864581.1,
+      "peak_pps": 401.58
+    },
+    "burst": {
+      "streams": 5,
+      "mean_pps_in_window": 381.94,
+      "mean_wire_bps_in_window": 4406043.6,
+      "peak_pps": 630.56
+    },
+    "udp_controlled": {
+      "streams": 3,
+      "mean_pps_in_window": 735.68,
+      "mean_wire_bps_in_window": 6132616.6,
+      "peak_pps": 630.56
+    }
+  },
+  "n_steps": 1860,
+  "short_tcp": {
+    "scheduled_total": 4735,
+    "scheduled_in_window": 4569,
+    "bytes_total_in_window": 629187930,
+    "size_median": 58342,
+    "size_p95": 521430,
+    "size_max": 3514504,
+    "mean_offered_app_bps_in_window": 2796390.8,
+    "mean_offered_wire_bps_in_window_estimated": 2902558.4,
+    "wire_estimate_note": "forward direction only; assumes MSS 1460 B, 54 B/segment, +2 segments per connection"
+  },
+  "long_tcp": {
+    "flows": 4,
+    "target_app_bps_total": 6800000.0,
+    "target_bps_total": 6800000.0
+  },
+  "diurnal": {
+    "min": 0.366411,
+    "max": 1.576403,
+    "mean": 0.998021
+  }
+}
