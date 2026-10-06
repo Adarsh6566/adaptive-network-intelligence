@@ -6,6 +6,70 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-10-06 - Stage 4 Part A: deterministic MCAR observability degradation engine
+
+`code/observability/` (7 modules), `docs/stage4/observability-engine.md`,
+`experiments/observability/` (166 files, 2.4 MB). 36/36 engine tests pass; Stage 3
+suites re-run at 35/35, 40/40 and derivation unit checks 15/15.
+
+Builds and validates the degradation mechanism only. No prediction is performed, no
+conclusion about degradation is drawn, and there is no imputation of any kind: a removed
+observation stays removed.
+
+### Design decisions, with the reason each was forced
+
+- **Value-blindness enforced by signature, not by convention.** `mcar_mask(n_bins, rate,
+  rng)` is never handed the utilization values, so conditioning on what it is about to
+  hide is impossible rather than merely unintended. Re-checked behaviourally: sorting c4
+  descending leaves the mask bit-identical.
+- **Bernoulli per bin, not a fixed-count subsample.** Realized rates therefore scatter
+  (10% -> 10.028%, 80% -> 79.417% over 20 reps x 3 links) and both are reported. Removing
+  exactly round(p*n) bins would read tidier and be the wrong mechanism: a fixed count
+  induces negative dependence between bins.
+- **A separate seed tree.** Degradation master 48260106 against the workload's 20261003,
+  under its own `obsv1:` domain prefix, so even an identical master integer could not
+  reproduce the workload's sub-seeds. Keyed by name, so adding a rate later cannot
+  disturb masks already generated.
+- **`bins_since_last_observed` recorded per bin.** Because Stage 3 recommended
+  persistence as the primary baseline and persistence under missingness *is*
+  forward-fill. Part A does not resolve that collision, but staleness is a function of
+  the mask alone and carries nothing about hidden values, so Part B can state how stale
+  an input was instead of quietly imputing.
+- **20 replicates per condition, and a delta-agnostic engine.** The mask is this stage's
+  stochastic component, so replication is the cheapest route to error bars; and the
+  engine runs unchanged against `link_telemetry_1s.csv` because 180 bins will not carry
+  an 80% condition.
+
+### The integrity bug this commit also fixes
+
+`.gitattributes` covered `experiments/runs/**` and `experiments/prediction/**` with
+`-text` but not `experiments/observability/**`, so the catch-all `* text=auto eol=lf`
+still applied to it. The degraded CSVs are CRLF. Committing them under that rule would
+have normalized every one, and the reported determinism digest -- sha256 `d168c042...`
+at 110,068 bytes -- would not have reproduced from a clone. The same defect cost
+`experiments/prediction/` a 56,913-byte file becoming a 56,738-byte blob on 2026-10-05;
+this time it was caught before the first commit rather than after.
+
+### Verified before commit
+
+Requested vs realized across all 7 rates consistent with the Bernoulli sd (2.24-3.65
+points). Measured mean missing-run length tracks the geometric 1/(1-p) expectation
+(40%: 1.659 against 1.607; 80%: 4.303 against 4.737). Independence diagnostic flat at
+every rate, max |z| 0.58-2.18, all consistent with independence. Determinism:
+regenerating 40% twice gave byte-identical output. Source integrity: all 8 fingerprint
+fields on the canonical `link_telemetry_10s.csv` unchanged, and the 0% control is
+byte-identical to the complete telemetry rendered in the same schema -- produced by the
+same function with an all-False mask, not a parallel code path that could drift.
+
+### Limitations left standing
+
+MCAR only. Independent per-series masks, so no correlated collector outage. Degrading
+c5/c6 is vacuous (zero in 177 of 180 bins). Three distinct loaded series, not twelve.
+180 bins at delta = 10 s. And the independence diagnostic can only fail to contradict
+MCAR, never prove it.
+
+---
+
 ## 2026-10-05 — Full-apparatus audit: 29 defects fixed, 2 false claims corrected, 3 limitations left standing
 
 All 7,173 lines across 30 modules read end to end, looking for anything that makes two

@@ -1,0 +1,2485 @@
+{
+  "source_fingerprint_before": {
+    "source_file": "experiments/runs/s3pilot_workload_v1_20261005T092544Z/derived/link_telemetry_10s.csv",
+    "source_sha256": "d8238ac9e7112e39e655d39ed004d01489dcf4c02c55da3ab34b22453027a60d",
+    "source_bytes": 479402,
+    "n_series": 12,
+    "n_bins_per_series": 180,
+    "series_keys": [
+      "c1 R1->R2",
+      "c1 R2->R1",
+      "c2 R2->R4",
+      "c2 R4->R2",
+      "c3 R1->R3",
+      "c3 R3->R1",
+      "c4 R3->R4",
+      "c4 R4->R3",
+      "c5 R1->R5",
+      "c5 R5->R1",
+      "c6 R4->R5",
+      "c6 R5->R4"
+    ],
+    "capacities_bps": {
+      "c1 R1->R2": 20000000,
+      "c1 R2->R1": 20000000,
+      "c2 R2->R4": 20000000,
+      "c2 R4->R2": 20000000,
+      "c3 R1->R3": 20000000,
+      "c3 R3->R1": 20000000,
+      "c4 R3->R4": 10000000,
+      "c4 R4->R3": 10000000,
+      "c5 R1->R5": 20000000,
+      "c5 R5->R1": 20000000,
+      "c6 R4->R5": 20000000,
+      "c6 R5->R4": 20000000
+    },
+    "first_bin_epoch": {
+      "c1 R1->R2": 1791192497.684486,
+      "c1 R2->R1": 1791192497.684486,
+      "c2 R2->R4": 1791192497.684486,
+      "c2 R4->R2": 1791192497.684486,
+      "c3 R1->R3": 1791192497.684486,
+      "c3 R3->R1": 1791192497.684486,
+      "c4 R3->R4": 1791192497.684486,
+      "c4 R4->R3": 1791192497.684486,
+      "c5 R1->R5": 1791192497.684486,
+      "c5 R5->R1": 1791192497.684486,
+      "c6 R4->R5": 1791192497.684486,
+      "c6 R5->R4": 1791192497.684486
+    },
+    "last_bin_epoch": {
+      "c1 R1->R2": 1791194287.684486,
+      "c1 R2->R1": 1791194287.684486,
+      "c2 R2->R4": 1791194287.684486,
+      "c2 R4->R2": 1791194287.684486,
+      "c3 R1->R3": 1791194287.684486,
+      "c3 R3->R1": 1791194287.684486,
+      "c4 R3->R4": 1791194287.684486,
+      "c4 R4->R3": 1791194287.684486,
+      "c5 R1->R5": 1791194287.684486,
+      "c5 R5->R1": 1791194287.684486,
+      "c6 R4->R5": 1791194287.684486,
+      "c6 R5->R4": 1791194287.684486
+    },
+    "value_checksum": "cd75cff2782eebc433c22c9648958544f6c817630a8efb55cac5d8b0c2a4dd8e"
+  },
+  "source_fingerprint_after": {
+    "source_file": "experiments/runs/s3pilot_workload_v1_20261005T092544Z/derived/link_telemetry_10s.csv",
+    "source_sha256": "d8238ac9e7112e39e655d39ed004d01489dcf4c02c55da3ab34b22453027a60d",
+    "source_bytes": 479402,
+    "n_series": 12,
+    "n_bins_per_series": 180,
+    "series_keys": [
+      "c1 R1->R2",
+      "c1 R2->R1",
+      "c2 R2->R4",
+      "c2 R4->R2",
+      "c3 R1->R3",
+      "c3 R3->R1",
+      "c4 R3->R4",
+      "c4 R4->R3",
+      "c5 R1->R5",
+      "c5 R5->R1",
+      "c6 R4->R5",
+      "c6 R5->R4"
+    ],
+    "capacities_bps": {
+      "c1 R1->R2": 20000000,
+      "c1 R2->R1": 20000000,
+      "c2 R2->R4": 20000000,
+      "c2 R4->R2": 20000000,
+      "c3 R1->R3": 20000000,
+      "c3 R3->R1": 20000000,
+      "c4 R3->R4": 10000000,
+      "c4 R4->R3": 10000000,
+      "c5 R1->R5": 20000000,
+      "c5 R5->R1": 20000000,
+      "c6 R4->R5": 20000000,
+      "c6 R5->R4": 20000000
+    },
+    "first_bin_epoch": {
+      "c1 R1->R2": 1791192497.684486,
+      "c1 R2->R1": 1791192497.684486,
+      "c2 R2->R4": 1791192497.684486,
+      "c2 R4->R2": 1791192497.684486,
+      "c3 R1->R3": 1791192497.684486,
+      "c3 R3->R1": 1791192497.684486,
+      "c4 R3->R4": 1791192497.684486,
+      "c4 R4->R3": 1791192497.684486,
+      "c5 R1->R5": 1791192497.684486,
+      "c5 R5->R1": 1791192497.684486,
+      "c6 R4->R5": 1791192497.684486,
+      "c6 R5->R4": 1791192497.684486
+    },
+    "last_bin_epoch": {
+      "c1 R1->R2": 1791194287.684486,
+      "c1 R2->R1": 1791194287.684486,
+      "c2 R2->R4": 1791194287.684486,
+      "c2 R4->R2": 1791194287.684486,
+      "c3 R1->R3": 1791194287.684486,
+      "c3 R3->R1": 1791194287.684486,
+      "c4 R3->R4": 1791194287.684486,
+      "c4 R4->R3": 1791194287.684486,
+      "c5 R1->R5": 1791194287.684486,
+      "c5 R5->R1": 1791194287.684486,
+      "c6 R4->R5": 1791194287.684486,
+      "c6 R5->R4": 1791194287.684486
+    },
+    "value_checksum": "cd75cff2782eebc433c22c9648958544f6c817630a8efb55cac5d8b0c2a4dd8e"
+  },
+  "source_unchanged": true,
+  "conditions": {
+    "0": {
+      "requested_rate_pct": 0,
+      "replicates": 20,
+      "actual_rate_pct_primary": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "per_series_aggregate": {
+        "c1 R1->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c1 R2->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c2 R2->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c2 R4->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c3 R1->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c3 R3->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c4 R3->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c4 R4->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c5 R1->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c5 R5->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c6 R5->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        },
+        "c6 R4->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "longest_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          },
+          "mean_missing_run_bins": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "sd": 0.0
+          },
+          "n_missing_runs": {
+            "mean": 0.0,
+            "min": 0,
+            "max": 0,
+            "sd": 0.0
+          }
+        }
+      }
+    },
+    "10": {
+      "requested_rate_pct": 10,
+      "replicates": 20,
+      "actual_rate_pct_primary": {
+        "mean": 10.0278,
+        "min": 6.111111,
+        "max": 14.444444
+      },
+      "per_series_aggregate": {
+        "c1 R1->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.101944,
+            "min": 0.083333,
+            "max": 0.138889,
+            "sd": 0.016506
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.0,
+            "min": 1,
+            "max": 3,
+            "sd": 0.632456
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.11573,
+            "min": 1.0,
+            "max": 1.3636,
+            "sd": 0.083174
+          },
+          "n_missing_runs": {
+            "mean": 16.6,
+            "min": 11,
+            "max": 25,
+            "sd": 3.32265
+          }
+        },
+        "c1 R2->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.099722,
+            "min": 0.05,
+            "max": 0.138889,
+            "sd": 0.02097
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.2,
+            "min": 1,
+            "max": 3,
+            "sd": 0.6
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.1369,
+            "min": 1.0,
+            "max": 1.3125,
+            "sd": 0.088665
+          },
+          "n_missing_runs": {
+            "mean": 15.85,
+            "min": 8,
+            "max": 22,
+            "sd": 3.335791
+          }
+        },
+        "c2 R2->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.102222,
+            "min": 0.066667,
+            "max": 0.133333,
+            "sd": 0.021545
+          },
+          "longest_missing_run_bins": {
+            "mean": 1.9,
+            "min": 1,
+            "max": 3,
+            "sd": 0.538516
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.12308,
+            "min": 1.0,
+            "max": 1.4118,
+            "sd": 0.104691
+          },
+          "n_missing_runs": {
+            "mean": 16.4,
+            "min": 11,
+            "max": 22,
+            "sd": 3.2
+          }
+        },
+        "c2 R4->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.104167,
+            "min": 0.05,
+            "max": 0.144444,
+            "sd": 0.023032
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.0,
+            "min": 1,
+            "max": 3,
+            "sd": 0.547723
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.128695,
+            "min": 1.0,
+            "max": 1.2857,
+            "sd": 0.079773
+          },
+          "n_missing_runs": {
+            "mean": 16.6,
+            "min": 8,
+            "max": 23,
+            "sd": 3.512834
+          }
+        },
+        "c3 R1->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.1,
+            "min": 0.066667,
+            "max": 0.138889,
+            "sd": 0.018593
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.3,
+            "min": 1,
+            "max": 4,
+            "sd": 0.714143
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.132055,
+            "min": 1.0,
+            "max": 1.3333,
+            "sd": 0.082911
+          },
+          "n_missing_runs": {
+            "mean": 15.95,
+            "min": 11,
+            "max": 23,
+            "sd": 3.057368
+          }
+        },
+        "c3 R3->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.098333,
+            "min": 0.061111,
+            "max": 0.144444,
+            "sd": 0.023577
+          },
+          "longest_missing_run_bins": {
+            "mean": 1.9,
+            "min": 1,
+            "max": 3,
+            "sd": 0.6245
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.112085,
+            "min": 1.0,
+            "max": 1.3,
+            "sd": 0.0863
+          },
+          "n_missing_runs": {
+            "mean": 15.95,
+            "min": 10,
+            "max": 21,
+            "sd": 3.707762
+          }
+        },
+        "c4 R3->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.098889,
+            "min": 0.061111,
+            "max": 0.144444,
+            "sd": 0.021985
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.1,
+            "min": 1,
+            "max": 3,
+            "sd": 0.538516
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.121495,
+            "min": 1.0,
+            "max": 1.2857,
+            "sd": 0.076883
+          },
+          "n_missing_runs": {
+            "mean": 15.95,
+            "min": 10,
+            "max": 24,
+            "sd": 3.787809
+          }
+        },
+        "c4 R4->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.107778,
+            "min": 0.061111,
+            "max": 0.133333,
+            "sd": 0.017159
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.05,
+            "min": 1,
+            "max": 3,
+            "sd": 0.668954
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.119325,
+            "min": 1.0,
+            "max": 1.3529,
+            "sd": 0.106497
+          },
+          "n_missing_runs": {
+            "mean": 17.4,
+            "min": 10,
+            "max": 22,
+            "sd": 2.727636
+          }
+        },
+        "c5 R1->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.100278,
+            "min": 0.083333,
+            "max": 0.144444,
+            "sd": 0.016337
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.05,
+            "min": 1,
+            "max": 3,
+            "sd": 0.497494
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.14827,
+            "min": 1.0,
+            "max": 1.3684,
+            "sd": 0.10721
+          },
+          "n_missing_runs": {
+            "mean": 15.8,
+            "min": 11,
+            "max": 22,
+            "sd": 2.6
+          }
+        },
+        "c5 R5->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.108056,
+            "min": 0.072222,
+            "max": 0.15,
+            "sd": 0.023926
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.2,
+            "min": 1,
+            "max": 4,
+            "sd": 0.748331
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.13844,
+            "min": 1.0,
+            "max": 1.4545,
+            "sd": 0.110743
+          },
+          "n_missing_runs": {
+            "mean": 17.2,
+            "min": 11,
+            "max": 26,
+            "sd": 4.01995
+          }
+        },
+        "c6 R5->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.105278,
+            "min": 0.072222,
+            "max": 0.144444,
+            "sd": 0.021407
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.05,
+            "min": 1,
+            "max": 3,
+            "sd": 0.668954
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.112505,
+            "min": 1.0,
+            "max": 1.3,
+            "sd": 0.086832
+          },
+          "n_missing_runs": {
+            "mean": 16.95,
+            "min": 13,
+            "max": 23,
+            "sd": 2.783433
+          }
+        },
+        "c6 R4->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.097222,
+            "min": 0.072222,
+            "max": 0.122222,
+            "sd": 0.014751
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.05,
+            "min": 1,
+            "max": 3,
+            "sd": 0.384057
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.11075,
+            "min": 1.0,
+            "max": 1.2222,
+            "sd": 0.051205
+          },
+          "n_missing_runs": {
+            "mean": 15.75,
+            "min": 12,
+            "max": 20,
+            "sd": 2.255549
+          }
+        }
+      }
+    },
+    "20": {
+      "requested_rate_pct": 20,
+      "replicates": 20,
+      "actual_rate_pct_primary": {
+        "mean": 18.8241,
+        "min": 12.777778,
+        "max": 25.555556
+      },
+      "per_series_aggregate": {
+        "c1 R1->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.183056,
+            "min": 0.127778,
+            "max": 0.255556,
+            "sd": 0.031937
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.55,
+            "min": 1,
+            "max": 4,
+            "sd": 0.668954
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.242395,
+            "min": 1.0,
+            "max": 1.5,
+            "sd": 0.128559
+          },
+          "n_missing_runs": {
+            "mean": 26.45,
+            "min": 23,
+            "max": 35,
+            "sd": 3.247691
+          }
+        },
+        "c1 R2->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.207778,
+            "min": 0.172222,
+            "max": 0.25,
+            "sd": 0.022662
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.15,
+            "min": 2,
+            "max": 5,
+            "sd": 0.726292
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.266025,
+            "min": 1.1333,
+            "max": 1.4074,
+            "sd": 0.077471
+          },
+          "n_missing_runs": {
+            "mean": 29.55,
+            "min": 26,
+            "max": 36,
+            "sd": 2.783433
+          }
+        },
+        "c2 R2->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.198333,
+            "min": 0.15,
+            "max": 0.227778,
+            "sd": 0.020344
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.9,
+            "min": 2,
+            "max": 5,
+            "sd": 0.768115
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.246235,
+            "min": 1.08,
+            "max": 1.48,
+            "sd": 0.098433
+          },
+          "n_missing_runs": {
+            "mean": 28.7,
+            "min": 24,
+            "max": 33,
+            "sd": 2.703701
+          }
+        },
+        "c2 R4->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.195556,
+            "min": 0.155556,
+            "max": 0.233333,
+            "sd": 0.022471
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.65,
+            "min": 2,
+            "max": 4,
+            "sd": 0.572276
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.228245,
+            "min": 1.1111,
+            "max": 1.4,
+            "sd": 0.072035
+          },
+          "n_missing_runs": {
+            "mean": 28.65,
+            "min": 23,
+            "max": 34,
+            "sd": 2.779838
+          }
+        },
+        "c3 R1->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.1825,
+            "min": 0.138889,
+            "max": 0.25,
+            "sd": 0.027118
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.75,
+            "min": 2,
+            "max": 4,
+            "sd": 0.698212
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.24613,
+            "min": 1.1111,
+            "max": 1.4444,
+            "sd": 0.100078
+          },
+          "n_missing_runs": {
+            "mean": 26.4,
+            "min": 20,
+            "max": 35,
+            "sd": 3.583295
+          }
+        },
+        "c3 R3->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.201389,
+            "min": 0.144444,
+            "max": 0.255556,
+            "sd": 0.031811
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.15,
+            "min": 2,
+            "max": 5,
+            "sd": 0.852936
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.26796,
+            "min": 1.0357,
+            "max": 1.5769,
+            "sd": 0.127948
+          },
+          "n_missing_runs": {
+            "mean": 28.65,
+            "min": 20,
+            "max": 37,
+            "sd": 4.077683
+          }
+        },
+        "c4 R3->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.199167,
+            "min": 0.155556,
+            "max": 0.238889,
+            "sd": 0.022517
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.05,
+            "min": 2,
+            "max": 5,
+            "sd": 0.973396
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.26273,
+            "min": 1.0741,
+            "max": 1.4783,
+            "sd": 0.104861
+          },
+          "n_missing_runs": {
+            "mean": 28.5,
+            "min": 22,
+            "max": 34,
+            "sd": 3.339162
+          }
+        },
+        "c4 R4->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.204167,
+            "min": 0.155556,
+            "max": 0.255556,
+            "sd": 0.028321
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.75,
+            "min": 2,
+            "max": 5,
+            "sd": 0.698212
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.22802,
+            "min": 1.0714,
+            "max": 1.4333,
+            "sd": 0.095732
+          },
+          "n_missing_runs": {
+            "mean": 30.05,
+            "min": 21,
+            "max": 37,
+            "sd": 4.306681
+          }
+        },
+        "c5 R1->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.205556,
+            "min": 0.177778,
+            "max": 0.266667,
+            "sd": 0.023107
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.8,
+            "min": 2,
+            "max": 5,
+            "sd": 0.812404
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.251965,
+            "min": 1.129,
+            "max": 1.5484,
+            "sd": 0.092009
+          },
+          "n_missing_runs": {
+            "mean": 29.55,
+            "min": 26,
+            "max": 36,
+            "sd": 2.459167
+          }
+        },
+        "c5 R5->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.198333,
+            "min": 0.144444,
+            "max": 0.25,
+            "sd": 0.026417
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.0,
+            "min": 2,
+            "max": 5,
+            "sd": 0.707107
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.255555,
+            "min": 1.1304,
+            "max": 1.44,
+            "sd": 0.084172
+          },
+          "n_missing_runs": {
+            "mean": 28.5,
+            "min": 23,
+            "max": 37,
+            "sd": 3.956008
+          }
+        },
+        "c6 R5->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.207222,
+            "min": 0.144444,
+            "max": 0.261111,
+            "sd": 0.031871
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.1,
+            "min": 2,
+            "max": 4,
+            "sd": 0.6245
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.279965,
+            "min": 1.08,
+            "max": 1.4828,
+            "sd": 0.096717
+          },
+          "n_missing_runs": {
+            "mean": 29.1,
+            "min": 21,
+            "max": 37,
+            "sd": 3.686462
+          }
+        },
+        "c6 R4->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.198056,
+            "min": 0.111111,
+            "max": 0.283333,
+            "sd": 0.035844
+          },
+          "longest_missing_run_bins": {
+            "mean": 2.75,
+            "min": 1,
+            "max": 4,
+            "sd": 0.829156
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.20961,
+            "min": 1.0,
+            "max": 1.3214,
+            "sd": 0.080621
+          },
+          "n_missing_runs": {
+            "mean": 29.4,
+            "min": 20,
+            "max": 41,
+            "sd": 4.71593
+          }
+        }
+      }
+    },
+    "30": {
+      "requested_rate_pct": 30,
+      "replicates": 20,
+      "actual_rate_pct_primary": {
+        "mean": 29.9815,
+        "min": 23.333333,
+        "max": 38.333333
+      },
+      "per_series_aggregate": {
+        "c1 R1->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.296944,
+            "min": 0.233333,
+            "max": 0.383333,
+            "sd": 0.040041
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.75,
+            "min": 2,
+            "max": 5,
+            "sd": 0.766485
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.43772,
+            "min": 1.1667,
+            "max": 1.725,
+            "sd": 0.134541
+          },
+          "n_missing_runs": {
+            "mean": 37.1,
+            "min": 32,
+            "max": 41,
+            "sd": 2.586503
+          }
+        },
+        "c1 R2->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.311667,
+            "min": 0.25,
+            "max": 0.383333,
+            "sd": 0.035088
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.75,
+            "min": 3,
+            "max": 5,
+            "sd": 0.622495
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.46471,
+            "min": 1.2143,
+            "max": 1.8158,
+            "sd": 0.159647
+          },
+          "n_missing_runs": {
+            "mean": 38.4,
+            "min": 32,
+            "max": 43,
+            "sd": 3.072458
+          }
+        },
+        "c2 R2->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.3,
+            "min": 0.266667,
+            "max": 0.344444,
+            "sd": 0.025154
+          },
+          "longest_missing_run_bins": {
+            "mean": 4.0,
+            "min": 2,
+            "max": 7,
+            "sd": 1.095445
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.398335,
+            "min": 1.2632,
+            "max": 1.5641,
+            "sd": 0.087748
+          },
+          "n_missing_runs": {
+            "mean": 38.65,
+            "min": 32,
+            "max": 42,
+            "sd": 2.612949
+          }
+        },
+        "c2 R4->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.299167,
+            "min": 0.222222,
+            "max": 0.35,
+            "sd": 0.037976
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.8,
+            "min": 3,
+            "max": 5,
+            "sd": 0.748331
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.439235,
+            "min": 1.275,
+            "max": 1.6944,
+            "sd": 0.123088
+          },
+          "n_missing_runs": {
+            "mean": 37.35,
+            "min": 31,
+            "max": 42,
+            "sd": 2.954234
+          }
+        },
+        "c3 R1->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.308333,
+            "min": 0.261111,
+            "max": 0.361111,
+            "sd": 0.030857
+          },
+          "longest_missing_run_bins": {
+            "mean": 4.2,
+            "min": 2,
+            "max": 7,
+            "sd": 1.077033
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.47565,
+            "min": 1.2703,
+            "max": 1.8,
+            "sd": 0.124982
+          },
+          "n_missing_runs": {
+            "mean": 37.7,
+            "min": 31,
+            "max": 43,
+            "sd": 3.257299
+          }
+        },
+        "c3 R3->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.3,
+            "min": 0.194444,
+            "max": 0.361111,
+            "sd": 0.042346
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.7,
+            "min": 2,
+            "max": 6,
+            "sd": 1.053565
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.44318,
+            "min": 1.1667,
+            "max": 1.7568,
+            "sd": 0.132565
+          },
+          "n_missing_runs": {
+            "mean": 37.3,
+            "min": 30,
+            "max": 42,
+            "sd": 3.210919
+          }
+        },
+        "c4 R3->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.294167,
+            "min": 0.233333,
+            "max": 0.344444,
+            "sd": 0.033216
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.6,
+            "min": 2,
+            "max": 6,
+            "sd": 0.969536
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.387015,
+            "min": 1.1892,
+            "max": 1.6316,
+            "sd": 0.111279
+          },
+          "n_missing_runs": {
+            "mean": 38.2,
+            "min": 32,
+            "max": 45,
+            "sd": 3.458323
+          }
+        },
+        "c4 R4->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.297778,
+            "min": 0.222222,
+            "max": 0.372222,
+            "sd": 0.039339
+          },
+          "longest_missing_run_bins": {
+            "mean": 4.2,
+            "min": 2,
+            "max": 6,
+            "sd": 1.077033
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.462985,
+            "min": 1.1429,
+            "max": 1.7097,
+            "sd": 0.150472
+          },
+          "n_missing_runs": {
+            "mean": 36.65,
+            "min": 31,
+            "max": 42,
+            "sd": 3.182373
+          }
+        },
+        "c5 R1->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.300833,
+            "min": 0.25,
+            "max": 0.383333,
+            "sd": 0.034214
+          },
+          "longest_missing_run_bins": {
+            "mean": 4.35,
+            "min": 3,
+            "max": 8,
+            "sd": 1.314344
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.4614,
+            "min": 1.2683,
+            "max": 1.6579,
+            "sd": 0.111076
+          },
+          "n_missing_runs": {
+            "mean": 37.15,
+            "min": 32,
+            "max": 45,
+            "sd": 4.077683
+          }
+        },
+        "c5 R5->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.3025,
+            "min": 0.233333,
+            "max": 0.35,
+            "sd": 0.031303
+          },
+          "longest_missing_run_bins": {
+            "mean": 4.15,
+            "min": 3,
+            "max": 8,
+            "sd": 1.314344
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.41958,
+            "min": 1.1667,
+            "max": 1.6944,
+            "sd": 0.139778
+          },
+          "n_missing_runs": {
+            "mean": 38.65,
+            "min": 27,
+            "max": 48,
+            "sd": 4.922144
+          }
+        },
+        "c6 R5->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.296111,
+            "min": 0.261111,
+            "max": 0.372222,
+            "sd": 0.027728
+          },
+          "longest_missing_run_bins": {
+            "mean": 4.0,
+            "min": 3,
+            "max": 6,
+            "sd": 0.948683
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.42769,
+            "min": 1.2195,
+            "max": 1.6875,
+            "sd": 0.1236
+          },
+          "n_missing_runs": {
+            "mean": 37.55,
+            "min": 29,
+            "max": 47,
+            "sd": 4.17702
+          }
+        },
+        "c6 R4->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.304167,
+            "min": 0.233333,
+            "max": 0.372222,
+            "sd": 0.035393
+          },
+          "longest_missing_run_bins": {
+            "mean": 3.95,
+            "min": 3,
+            "max": 7,
+            "sd": 0.920598
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.430895,
+            "min": 1.2105,
+            "max": 1.6053,
+            "sd": 0.093948
+          },
+          "n_missing_runs": {
+            "mean": 38.25,
+            "min": 31,
+            "max": 47,
+            "sd": 3.547887
+          }
+        }
+      }
+    },
+    "40": {
+      "requested_rate_pct": 40,
+      "replicates": 20,
+      "actual_rate_pct_primary": {
+        "mean": 41.0093,
+        "min": 34.444444,
+        "max": 47.777778
+      },
+      "per_series_aggregate": {
+        "c1 R1->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.408889,
+            "min": 0.35,
+            "max": 0.455556,
+            "sd": 0.029471
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.15,
+            "min": 4,
+            "max": 8,
+            "sd": 1.013657
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.64354,
+            "min": 1.3654,
+            "max": 1.825,
+            "sd": 0.113124
+          },
+          "n_missing_runs": {
+            "mean": 44.9,
+            "min": 38,
+            "max": 52,
+            "sd": 3.36006
+          }
+        },
+        "c1 R2->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.3975,
+            "min": 0.361111,
+            "max": 0.483333,
+            "sd": 0.026959
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.15,
+            "min": 3,
+            "max": 7,
+            "sd": 1.013657
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.611465,
+            "min": 1.4,
+            "max": 2.0833,
+            "sd": 0.149982
+          },
+          "n_missing_runs": {
+            "mean": 44.65,
+            "min": 36,
+            "max": 50,
+            "sd": 3.824591
+          }
+        },
+        "c2 R2->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.394444,
+            "min": 0.333333,
+            "max": 0.461111,
+            "sd": 0.03865
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.0,
+            "min": 3,
+            "max": 8,
+            "sd": 1.414214
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.641195,
+            "min": 1.4681,
+            "max": 1.9286,
+            "sd": 0.114208
+          },
+          "n_missing_runs": {
+            "mean": 43.3,
+            "min": 37,
+            "max": 49,
+            "sd": 3.479943
+          }
+        },
+        "c2 R4->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.398333,
+            "min": 0.294444,
+            "max": 0.461111,
+            "sd": 0.040791
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.05,
+            "min": 3,
+            "max": 8,
+            "sd": 1.160819
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.66722,
+            "min": 1.2619,
+            "max": 2.0769,
+            "sd": 0.189701
+          },
+          "n_missing_runs": {
+            "mean": 43.2,
+            "min": 36,
+            "max": 49,
+            "sd": 3.558089
+          }
+        },
+        "c3 R1->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.405833,
+            "min": 0.344444,
+            "max": 0.477778,
+            "sd": 0.030806
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.3,
+            "min": 3,
+            "max": 9,
+            "sd": 1.584298
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.670145,
+            "min": 1.449,
+            "max": 1.8718,
+            "sd": 0.130524
+          },
+          "n_missing_runs": {
+            "mean": 43.9,
+            "min": 36,
+            "max": 50,
+            "sd": 3.604164
+          }
+        },
+        "c3 R3->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.405278,
+            "min": 0.322222,
+            "max": 0.488889,
+            "sd": 0.036408
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.5,
+            "min": 3,
+            "max": 9,
+            "sd": 1.5
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.747955,
+            "min": 1.4314,
+            "max": 2.0541,
+            "sd": 0.138973
+          },
+          "n_missing_runs": {
+            "mean": 41.85,
+            "min": 37,
+            "max": 51,
+            "sd": 3.623189
+          }
+        },
+        "c4 R3->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.415556,
+            "min": 0.35,
+            "max": 0.472222,
+            "sd": 0.03962
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.25,
+            "min": 3,
+            "max": 8,
+            "sd": 1.336974
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.77743,
+            "min": 1.5,
+            "max": 2.0256,
+            "sd": 0.153571
+          },
+          "n_missing_runs": {
+            "mean": 42.15,
+            "min": 38,
+            "max": 49,
+            "sd": 2.937261
+          }
+        },
+        "c4 R4->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.403889,
+            "min": 0.35,
+            "max": 0.516667,
+            "sd": 0.038172
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.45,
+            "min": 3,
+            "max": 9,
+            "sd": 1.430909
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.67475,
+            "min": 1.36,
+            "max": 1.9787,
+            "sd": 0.1494
+          },
+          "n_missing_runs": {
+            "mean": 43.55,
+            "min": 37,
+            "max": 50,
+            "sd": 3.556332
+          }
+        },
+        "c5 R1->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.403611,
+            "min": 0.338889,
+            "max": 0.466667,
+            "sd": 0.036526
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.15,
+            "min": 4,
+            "max": 8,
+            "sd": 1.235921
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.69603,
+            "min": 1.375,
+            "max": 2.2703,
+            "sd": 0.213373
+          },
+          "n_missing_runs": {
+            "mean": 43.1,
+            "min": 37,
+            "max": 48,
+            "sd": 3.144837
+          }
+        },
+        "c5 R5->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.403056,
+            "min": 0.322222,
+            "max": 0.483333,
+            "sd": 0.037411
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.7,
+            "min": 3,
+            "max": 10,
+            "sd": 1.951922
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.72224,
+            "min": 1.381,
+            "max": 2.175,
+            "sd": 0.179388
+          },
+          "n_missing_runs": {
+            "mean": 42.25,
+            "min": 37,
+            "max": 49,
+            "sd": 2.624405
+          }
+        },
+        "c6 R5->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.399444,
+            "min": 0.35,
+            "max": 0.45,
+            "sd": 0.031958
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.65,
+            "min": 3,
+            "max": 11,
+            "sd": 1.851351
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.64309,
+            "min": 1.4255,
+            "max": 2.025,
+            "sd": 0.161995
+          },
+          "n_missing_runs": {
+            "mean": 43.95,
+            "min": 37,
+            "max": 52,
+            "sd": 3.278338
+          }
+        },
+        "c6 R4->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.391389,
+            "min": 0.322222,
+            "max": 0.466667,
+            "sd": 0.031792
+          },
+          "longest_missing_run_bins": {
+            "mean": 5.15,
+            "min": 3,
+            "max": 10,
+            "sd": 1.768474
+          },
+          "mean_missing_run_bins": {
+            "mean": 1.68616,
+            "min": 1.3043,
+            "max": 1.973,
+            "sd": 0.150003
+          },
+          "n_missing_runs": {
+            "mean": 42.05,
+            "min": 31,
+            "max": 51,
+            "sd": 4.364344
+          }
+        }
+      }
+    },
+    "60": {
+      "requested_rate_pct": 60,
+      "replicates": 20,
+      "actual_rate_pct_primary": {
+        "mean": 60.213,
+        "min": 53.333333,
+        "max": 70.0
+      },
+      "per_series_aggregate": {
+        "c1 R1->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.611111,
+            "min": 0.538889,
+            "max": 0.7,
+            "sd": 0.041013
+          },
+          "longest_missing_run_bins": {
+            "mean": 9.5,
+            "min": 6,
+            "max": 13,
+            "sd": 2.179449
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.500305,
+            "min": 2.0851,
+            "max": 3.2308,
+            "sd": 0.285383
+          },
+          "n_missing_runs": {
+            "mean": 44.3,
+            "min": 39,
+            "max": 51,
+            "sd": 3.333167
+          }
+        },
+        "c1 R2->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.600278,
+            "min": 0.538889,
+            "max": 0.65,
+            "sd": 0.032178
+          },
+          "longest_missing_run_bins": {
+            "mean": 10.05,
+            "min": 7,
+            "max": 17,
+            "sd": 2.729011
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.44842,
+            "min": 2.06,
+            "max": 3.0526,
+            "sd": 0.285089
+          },
+          "n_missing_runs": {
+            "mean": 44.5,
+            "min": 38,
+            "max": 50,
+            "sd": 3.5
+          }
+        },
+        "c2 R2->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.584444,
+            "min": 0.522222,
+            "max": 0.633333,
+            "sd": 0.028142
+          },
+          "longest_missing_run_bins": {
+            "mean": 8.75,
+            "min": 6,
+            "max": 15,
+            "sd": 2.277608
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.400355,
+            "min": 2.0,
+            "max": 2.85,
+            "sd": 0.253931
+          },
+          "n_missing_runs": {
+            "mean": 44.2,
+            "min": 38,
+            "max": 50,
+            "sd": 3.957272
+          }
+        },
+        "c2 R4->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.597778,
+            "min": 0.522222,
+            "max": 0.655556,
+            "sd": 0.034801
+          },
+          "longest_missing_run_bins": {
+            "mean": 10.15,
+            "min": 6,
+            "max": 14,
+            "sd": 2.725344
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.51587,
+            "min": 2.1633,
+            "max": 2.8718,
+            "sd": 0.205061
+          },
+          "n_missing_runs": {
+            "mean": 42.9,
+            "min": 39,
+            "max": 49,
+            "sd": 2.343075
+          }
+        },
+        "c3 R1->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.603333,
+            "min": 0.533333,
+            "max": 0.7,
+            "sd": 0.038426
+          },
+          "longest_missing_run_bins": {
+            "mean": 8.6,
+            "min": 5,
+            "max": 12,
+            "sd": 1.624808
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.53555,
+            "min": 2.102,
+            "max": 3.6,
+            "sd": 0.330507
+          },
+          "n_missing_runs": {
+            "mean": 43.2,
+            "min": 35,
+            "max": 49,
+            "sd": 3.218695
+          }
+        },
+        "c3 R3->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.6,
+            "min": 0.527778,
+            "max": 0.677778,
+            "sd": 0.04231
+          },
+          "longest_missing_run_bins": {
+            "mean": 8.8,
+            "min": 6,
+            "max": 14,
+            "sd": 2.181742
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.51904,
+            "min": 2.1111,
+            "max": 3.5588,
+            "sd": 0.365094
+          },
+          "n_missing_runs": {
+            "mean": 43.35,
+            "min": 34,
+            "max": 49,
+            "sd": 3.74533
+          }
+        },
+        "c4 R3->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.591944,
+            "min": 0.55,
+            "max": 0.655556,
+            "sd": 0.028245
+          },
+          "longest_missing_run_bins": {
+            "mean": 8.75,
+            "min": 5,
+            "max": 17,
+            "sd": 2.680951
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.448375,
+            "min": 2.0204,
+            "max": 3.2286,
+            "sd": 0.338249
+          },
+          "n_missing_runs": {
+            "mean": 44.05,
+            "min": 35,
+            "max": 51,
+            "sd": 4.005933
+          }
+        },
+        "c4 R4->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.61,
+            "min": 0.566667,
+            "max": 0.7,
+            "sd": 0.031749
+          },
+          "longest_missing_run_bins": {
+            "mean": 9.3,
+            "min": 6,
+            "max": 20,
+            "sd": 3.001666
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.59083,
+            "min": 2.2083,
+            "max": 3.4848,
+            "sd": 0.34943
+          },
+          "n_missing_runs": {
+            "mean": 42.85,
+            "min": 33,
+            "max": 48,
+            "sd": 3.636963
+          }
+        },
+        "c5 R1->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.590833,
+            "min": 0.5,
+            "max": 0.661111,
+            "sd": 0.040379
+          },
+          "longest_missing_run_bins": {
+            "mean": 8.15,
+            "min": 5,
+            "max": 14,
+            "sd": 2.351064
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.42652,
+            "min": 2.0,
+            "max": 2.9024,
+            "sd": 0.247473
+          },
+          "n_missing_runs": {
+            "mean": 44.05,
+            "min": 38,
+            "max": 50,
+            "sd": 2.991237
+          }
+        },
+        "c5 R5->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.5975,
+            "min": 0.488889,
+            "max": 0.677778,
+            "sd": 0.045252
+          },
+          "longest_missing_run_bins": {
+            "mean": 8.65,
+            "min": 5,
+            "max": 13,
+            "sd": 1.9564
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.50528,
+            "min": 1.76,
+            "max": 3.2162,
+            "sd": 0.338205
+          },
+          "n_missing_runs": {
+            "mean": 43.35,
+            "min": 37,
+            "max": 50,
+            "sd": 3.567562
+          }
+        },
+        "c6 R5->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.599444,
+            "min": 0.522222,
+            "max": 0.672222,
+            "sd": 0.041496
+          },
+          "longest_missing_run_bins": {
+            "mean": 9.25,
+            "min": 5,
+            "max": 13,
+            "sd": 2.021757
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.500575,
+            "min": 2.087,
+            "max": 3.3611,
+            "sd": 0.297073
+          },
+          "n_missing_runs": {
+            "mean": 43.45,
+            "min": 36,
+            "max": 49,
+            "sd": 3.106042
+          }
+        },
+        "c6 R4->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.603889,
+            "min": 0.544444,
+            "max": 0.661111,
+            "sd": 0.031774
+          },
+          "longest_missing_run_bins": {
+            "mean": 9.9,
+            "min": 5,
+            "max": 20,
+            "sd": 3.50571
+          },
+          "mean_missing_run_bins": {
+            "mean": 2.55864,
+            "min": 2.0588,
+            "max": 3.1622,
+            "sd": 0.2845
+          },
+          "n_missing_runs": {
+            "mean": 42.8,
+            "min": 37,
+            "max": 51,
+            "sd": 3.218695
+          }
+        }
+      }
+    },
+    "80": {
+      "requested_rate_pct": 80,
+      "replicates": 20,
+      "actual_rate_pct_primary": {
+        "mean": 79.4167,
+        "min": 75.0,
+        "max": 86.111111
+      },
+      "per_series_aggregate": {
+        "c1 R1->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.785,
+            "min": 0.75,
+            "max": 0.827778,
+            "sd": 0.025706
+          },
+          "longest_missing_run_bins": {
+            "mean": 16.85,
+            "min": 11,
+            "max": 26,
+            "sd": 3.940495
+          },
+          "mean_missing_run_bins": {
+            "mean": 4.745465,
+            "min": 3.7027,
+            "max": 6.4783,
+            "sd": 0.840659
+          },
+          "n_missing_runs": {
+            "mean": 30.5,
+            "min": 23,
+            "max": 37,
+            "sd": 4.141256
+          }
+        },
+        "c1 R2->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.798889,
+            "min": 0.75,
+            "max": 0.861111,
+            "sd": 0.025006
+          },
+          "longest_missing_run_bins": {
+            "mean": 16.2,
+            "min": 9,
+            "max": 25,
+            "sd": 4.142463
+          },
+          "mean_missing_run_bins": {
+            "mean": 4.877825,
+            "min": 3.75,
+            "max": 6.4583,
+            "sd": 0.670313
+          },
+          "n_missing_runs": {
+            "mean": 29.9,
+            "min": 24,
+            "max": 36,
+            "sd": 3.112876
+          }
+        },
+        "c2 R2->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.799722,
+            "min": 0.705556,
+            "max": 0.855556,
+            "sd": 0.034671
+          },
+          "longest_missing_run_bins": {
+            "mean": 17.15,
+            "min": 9,
+            "max": 28,
+            "sd": 4.628985
+          },
+          "mean_missing_run_bins": {
+            "mean": 5.047835,
+            "min": 3.0976,
+            "max": 7.3333,
+            "sd": 1.01742
+          },
+          "n_missing_runs": {
+            "mean": 29.45,
+            "min": 21,
+            "max": 41,
+            "sd": 4.716726
+          }
+        },
+        "c2 R4->R2": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.796389,
+            "min": 0.744444,
+            "max": 0.833333,
+            "sd": 0.023784
+          },
+          "longest_missing_run_bins": {
+            "mean": 15.7,
+            "min": 11,
+            "max": 22,
+            "sd": 3.257299
+          },
+          "mean_missing_run_bins": {
+            "mean": 4.71444,
+            "min": 3.6757,
+            "max": 5.7308,
+            "sd": 0.557481
+          },
+          "n_missing_runs": {
+            "mean": 30.75,
+            "min": 26,
+            "max": 37,
+            "sd": 2.930444
+          }
+        },
+        "c3 R1->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.799444,
+            "min": 0.755556,
+            "max": 0.861111,
+            "sd": 0.028594
+          },
+          "longest_missing_run_bins": {
+            "mean": 18.1,
+            "min": 9,
+            "max": 32,
+            "sd": 5.7
+          },
+          "mean_missing_run_bins": {
+            "mean": 5.10124,
+            "min": 3.425,
+            "max": 7.381,
+            "sd": 0.96479
+          },
+          "n_missing_runs": {
+            "mean": 29.05,
+            "min": 21,
+            "max": 40,
+            "sd": 4.620335
+          }
+        },
+        "c3 R3->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.796389,
+            "min": 0.75,
+            "max": 0.827778,
+            "sd": 0.020659
+          },
+          "longest_missing_run_bins": {
+            "mean": 17.25,
+            "min": 12,
+            "max": 28,
+            "sd": 3.985913
+          },
+          "mean_missing_run_bins": {
+            "mean": 4.700145,
+            "min": 3.8889,
+            "max": 5.3704,
+            "sd": 0.377765
+          },
+          "n_missing_runs": {
+            "mean": 30.65,
+            "min": 27,
+            "max": 36,
+            "sd": 1.9564
+          }
+        },
+        "c4 R3->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.798056,
+            "min": 0.755556,
+            "max": 0.844444,
+            "sd": 0.02279
+          },
+          "longest_missing_run_bins": {
+            "mean": 16.5,
+            "min": 11,
+            "max": 24,
+            "sd": 3.485685
+          },
+          "mean_missing_run_bins": {
+            "mean": 4.88181,
+            "min": 4.0,
+            "max": 6.4783,
+            "sd": 0.671265
+          },
+          "n_missing_runs": {
+            "mean": 29.85,
+            "min": 23,
+            "max": 35,
+            "sd": 3.150794
+          }
+        },
+        "c4 R4->R3": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.798611,
+            "min": 0.722222,
+            "max": 0.833333,
+            "sd": 0.02605
+          },
+          "longest_missing_run_bins": {
+            "mean": 16.7,
+            "min": 12,
+            "max": 29,
+            "sd": 3.861347
+          },
+          "mean_missing_run_bins": {
+            "mean": 5.004305,
+            "min": 3.5135,
+            "max": 6.8182,
+            "sd": 0.676106
+          },
+          "n_missing_runs": {
+            "mean": 29.15,
+            "min": 22,
+            "max": 37,
+            "sd": 3.213643
+          }
+        },
+        "c5 R1->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.810556,
+            "min": 0.755556,
+            "max": 0.883333,
+            "sd": 0.032102
+          },
+          "longest_missing_run_bins": {
+            "mean": 18.55,
+            "min": 11,
+            "max": 33,
+            "sd": 5.920093
+          },
+          "mean_missing_run_bins": {
+            "mean": 5.29812,
+            "min": 4.0882,
+            "max": 7.5714,
+            "sd": 0.986816
+          },
+          "n_missing_runs": {
+            "mean": 28.25,
+            "min": 21,
+            "max": 34,
+            "sd": 3.897114
+          }
+        },
+        "c5 R5->R1": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.799722,
+            "min": 0.744444,
+            "max": 0.833333,
+            "sd": 0.023732
+          },
+          "longest_missing_run_bins": {
+            "mean": 19.3,
+            "min": 10,
+            "max": 29,
+            "sd": 5.235456
+          },
+          "mean_missing_run_bins": {
+            "mean": 4.86517,
+            "min": 3.8889,
+            "max": 6.5217,
+            "sd": 0.610385
+          },
+          "n_missing_runs": {
+            "mean": 29.95,
+            "min": 23,
+            "max": 36,
+            "sd": 2.957617
+          }
+        },
+        "c6 R5->R4": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.803611,
+            "min": 0.755556,
+            "max": 0.838889,
+            "sd": 0.025232
+          },
+          "longest_missing_run_bins": {
+            "mean": 17.65,
+            "min": 11,
+            "max": 29,
+            "sd": 4.362052
+          },
+          "mean_missing_run_bins": {
+            "mean": 5.07367,
+            "min": 3.7778,
+            "max": 6.04,
+            "sd": 0.605859
+          },
+          "n_missing_runs": {
+            "mean": 28.85,
+            "min": 25,
+            "max": 36,
+            "sd": 2.920188
+          }
+        },
+        "c6 R4->R5": {
+          "n_replicates": 20,
+          "missing_fraction": {
+            "mean": 0.799722,
+            "min": 0.75,
+            "max": 0.85,
+            "sd": 0.023206
+          },
+          "longest_missing_run_bins": {
+            "mean": 16.85,
+            "min": 10,
+            "max": 22,
+            "sd": 3.166623
+          },
+          "mean_missing_run_bins": {
+            "mean": 5.072805,
+            "min": 3.8571,
+            "max": 6.12,
+            "sd": 0.553596
+          },
+          "n_missing_runs": {
+            "mean": 28.65,
+            "min": 25,
+            "max": 35,
+            "sd": 2.554897
+          }
+        }
+      }
+    }
+  },
+  "determinism": {
+    "condition": "40% MCAR replicate 0",
+    "regenerated_byte_identical": true,
+    "different_seed_changes_mask": true,
+    "bins_changed_by_seed_switch": 92
+  },
+  "control_equals_complete": true
+}

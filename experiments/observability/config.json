@@ -1,0 +1,73 @@
+{
+  "stage": "4A",
+  "checkpoint": "A",
+  "created_utc": "2026-10-06T05:56:56.293236+00:00",
+  "scientific_question": "how does prediction reliability change when network behaviour is fixed but the telemetry available to the predictor becomes incomplete",
+  "part_a_scope": "build and validate the degradation engine only. No prediction evaluation, no imputation, no MAR/MNAR, no drift detection.",
+  "independent_variable": "observability quality (MCAR missing fraction)",
+  "canonical_source": {
+    "run_id": "s3pilot_workload_v1_20261005T092544Z",
+    "run_dir": "/home/bits/ani/experiments/runs/s3pilot_workload_v1_20261005T092544Z",
+    "file": "derived/link_telemetry_10s.csv",
+    "sha256": "d8238ac9e7112e39e655d39ed004d01489dcf4c02c55da3ab34b22453027a60d",
+    "bytes": 479402,
+    "n_series": 12,
+    "n_bins": 180,
+    "delta_s": 10,
+    "workload_master_seed": 20261003
+  },
+  "series_classes": {
+    "c1 R1->R2": "loaded",
+    "c1 R2->R1": "reverse",
+    "c2 R2->R4": "loaded",
+    "c2 R4->R2": "reverse",
+    "c3 R1->R3": "loaded",
+    "c3 R3->R1": "reverse",
+    "c4 R3->R4": "loaded",
+    "c4 R4->R3": "reverse",
+    "c5 R1->R5": "idle",
+    "c5 R5->R1": "idle",
+    "c6 R5->R4": "idle",
+    "c6 R4->R5": "idle"
+  },
+  "primary_validation_series": [
+    "c1 R1->R2",
+    "c3 R1->R3",
+    "c4 R3->R4"
+  ],
+  "distinct_loaded_series": [
+    "c1 R1->R2 (= c2 R2->R4)",
+    "c3 R1->R3",
+    "c4 R3->R4"
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "available": {
+      "PyYAML": "6.0.3"
+    },
+    "absent": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "scikit-learn",
+      "statsmodels",
+      "matplotlib"
+    ],
+    "constraint": "standard library only; this host has no outbound TCP from WSL"
+  },
+  "git": {
+    "commit": "0542fbe71cdeefed8470ccfa0e290cd4396bb766",
+    "commit_short": "0542fbe",
+    "subject": "artifacts: preserve CRLF in experiments/prediction/, and fix a third copy of a false integrity claim"
+  },
+  "code_sha256_16": {
+    "degrade.py": "5e22bfdefe62d98d",
+    "diagnostics.py": "47e76c52543d6c61",
+    "gapstats.py": "f75262cae4c7325e",
+    "generate_mcar.py": "056393466f82e616",
+    "obs_plots.py": "4a5d618785d24d10",
+    "obs_seeds.py": "f93ec4bd248b35c8"
+  },
+  "reproduce": "python3 code/observability/generate_mcar.py --delta 10 --replicates 20"
+}

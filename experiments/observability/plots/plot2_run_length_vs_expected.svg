@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="DejaVu Sans, Verdana, sans-serif">
+<rect width="900" height="380" fill="#ffffff"/>
+<text x="70" y="22" font-size="15" font-weight="600" fill="#1b2733">Mean missing-run length against the MCAR expectation (c4 R3-&gt;R4)</text>
+<text x="70" y="37" font-size="11" fill="#5b6770">Q: is the clustering of gaps chance? Under MCAR gap lengths are geometric with mean 1/(1-p); measured near expected is the intended behaviour.</text>
+<line x1="70" y1="328.00" x2="750" y2="328.00" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="332.00" font-size="10" text-anchor="end" fill="#44505c">0.0</text>
+<line x1="70" y1="231.39" x2="750" y2="231.39" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="235.39" font-size="10" text-anchor="end" fill="#44505c">2.0</text>
+<line x1="70" y1="134.79" x2="750" y2="134.79" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="138.79" font-size="10" text-anchor="end" fill="#44505c">4.0</text>
+<rect x="70" y="42" width="680" height="286" fill="none" stroke="#44505c" stroke-width="1.2"/>
+<text x="16" y="185" font-size="11" text-anchor="middle" fill="#1b2733" transform="rotate(-90 16 185)">mean run length (bins)</text>
+<rect x="85.87" y="277.28" width="36.72" height="50.72" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="126.67" y="273.32" width="36.72" height="54.68" fill="#1f4e79" fill-opacity="0.88"/>
+<text x="126.67" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">10%</text>
+<rect x="199.20" y="261.12" width="36.72" height="66.88" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="240.00" y="267.62" width="36.72" height="60.38" fill="#1f4e79" fill-opacity="0.88"/>
+<text x="240.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">20%</text>
+<rect x="312.53" y="262.79" width="36.72" height="65.21" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="353.33" y="258.99" width="36.72" height="69.01" fill="#1f4e79" fill-opacity="0.88"/>
+<text x="353.33" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">30%</text>
+<rect x="425.87" y="247.89" width="36.72" height="80.11" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="466.67" y="250.37" width="36.72" height="77.63" fill="#1f4e79" fill-opacity="0.88"/>
+<text x="466.67" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">40%</text>
+<rect x="539.20" y="193.96" width="36.72" height="134.04" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="580.00" y="201.99" width="36.72" height="126.01" fill="#1f4e79" fill-opacity="0.88"/>
+<text x="580.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">60%</text>
+<rect x="652.53" y="120.15" width="36.72" height="207.85" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="693.33" y="99.20" width="36.72" height="228.80" fill="#1f4e79" fill-opacity="0.88"/>
+<text x="693.33" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">80%</text>
+<line x1="762" y1="48" x2="782" y2="48" stroke="#c0392b" stroke-width="2.6"/>
+<text x="787" y="51.5" font-size="10" fill="#1b2733">measured</text>
+<line x1="762" y1="63" x2="782" y2="63" stroke="#1f4e79" stroke-width="2.6"/>
+<text x="787" y="66.5" font-size="10" fill="#1b2733">expected 1/(1-p)</text>
+</svg>

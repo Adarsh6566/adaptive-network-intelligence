@@ -1,0 +1,344 @@
+{
+  "10": {
+    "overall_missing_rate": 0.110648,
+    "n_quantiles": 5,
+    "profile": [
+      {
+        "quantile": 1,
+        "n": 432,
+        "n_missing": 48,
+        "missing_rate": 0.111111,
+        "expected_sd_of_rate": 0.015093,
+        "z": 0.031
+      },
+      {
+        "quantile": 2,
+        "n": 432,
+        "n_missing": 44,
+        "missing_rate": 0.101852,
+        "expected_sd_of_rate": 0.015093,
+        "z": -0.583
+      },
+      {
+        "quantile": 3,
+        "n": 432,
+        "n_missing": 49,
+        "missing_rate": 0.113426,
+        "expected_sd_of_rate": 0.015093,
+        "z": 0.184
+      },
+      {
+        "quantile": 4,
+        "n": 432,
+        "n_missing": 49,
+        "missing_rate": 0.113426,
+        "expected_sd_of_rate": 0.015093,
+        "z": 0.184
+      },
+      {
+        "quantile": 5,
+        "n": 432,
+        "n_missing": 49,
+        "missing_rate": 0.113426,
+        "expected_sd_of_rate": 0.015093,
+        "z": 0.184
+      }
+    ],
+    "pooled_over_series": "non-constant series only",
+    "pooling_rule": "by within-series quantile rank, not absolute utilization",
+    "verdict": {
+      "assessable": true,
+      "observed_spread": 0.011574,
+      "mean_expected_sd": 0.015093,
+      "spread_in_sd_units": 0.767,
+      "max_abs_z": 0.583,
+      "consistent_with_independence": true,
+      "interpretation": "a flat profile is CONSISTENT with value-independent removal; it is not a proof. Independence is guaranteed upstream because mcar_mask() never receives the values. This check would catch a misaligned join or a mechanism mislabelled as MCAR."
+    }
+  },
+  "20": {
+    "overall_missing_rate": 0.19213,
+    "n_quantiles": 5,
+    "profile": [
+      {
+        "quantile": 1,
+        "n": 432,
+        "n_missing": 92,
+        "missing_rate": 0.212963,
+        "expected_sd_of_rate": 0.018955,
+        "z": 1.099
+      },
+      {
+        "quantile": 2,
+        "n": 432,
+        "n_missing": 88,
+        "missing_rate": 0.203704,
+        "expected_sd_of_rate": 0.018955,
+        "z": 0.611
+      },
+      {
+        "quantile": 3,
+        "n": 432,
+        "n_missing": 79,
+        "missing_rate": 0.18287,
+        "expected_sd_of_rate": 0.018955,
+        "z": -0.488
+      },
+      {
+        "quantile": 4,
+        "n": 432,
+        "n_missing": 79,
+        "missing_rate": 0.18287,
+        "expected_sd_of_rate": 0.018955,
+        "z": -0.488
+      },
+      {
+        "quantile": 5,
+        "n": 432,
+        "n_missing": 77,
+        "missing_rate": 0.178241,
+        "expected_sd_of_rate": 0.018955,
+        "z": -0.733
+      }
+    ],
+    "pooled_over_series": "non-constant series only",
+    "pooling_rule": "by within-series quantile rank, not absolute utilization",
+    "verdict": {
+      "assessable": true,
+      "observed_spread": 0.034722,
+      "mean_expected_sd": 0.018955,
+      "spread_in_sd_units": 1.832,
+      "max_abs_z": 1.099,
+      "consistent_with_independence": true,
+      "interpretation": "a flat profile is CONSISTENT with value-independent removal; it is not a proof. Independence is guaranteed upstream because mcar_mask() never receives the values. This check would catch a misaligned join or a mechanism mislabelled as MCAR."
+    }
+  },
+  "30": {
+    "overall_missing_rate": 0.306019,
+    "n_quantiles": 5,
+    "profile": [
+      {
+        "quantile": 1,
+        "n": 432,
+        "n_missing": 134,
+        "missing_rate": 0.310185,
+        "expected_sd_of_rate": 0.022172,
+        "z": 0.188
+      },
+      {
+        "quantile": 2,
+        "n": 432,
+        "n_missing": 124,
+        "missing_rate": 0.287037,
+        "expected_sd_of_rate": 0.022172,
+        "z": -0.856
+      },
+      {
+        "quantile": 3,
+        "n": 432,
+        "n_missing": 133,
+        "missing_rate": 0.30787,
+        "expected_sd_of_rate": 0.022172,
+        "z": 0.084
+      },
+      {
+        "quantile": 4,
+        "n": 432,
+        "n_missing": 144,
+        "missing_rate": 0.333333,
+        "expected_sd_of_rate": 0.022172,
+        "z": 1.232
+      },
+      {
+        "quantile": 5,
+        "n": 432,
+        "n_missing": 126,
+        "missing_rate": 0.291667,
+        "expected_sd_of_rate": 0.022172,
+        "z": -0.647
+      }
+    ],
+    "pooled_over_series": "non-constant series only",
+    "pooling_rule": "by within-series quantile rank, not absolute utilization",
+    "verdict": {
+      "assessable": true,
+      "observed_spread": 0.046296,
+      "mean_expected_sd": 0.022172,
+      "spread_in_sd_units": 2.088,
+      "max_abs_z": 1.232,
+      "consistent_with_independence": true,
+      "interpretation": "a flat profile is CONSISTENT with value-independent removal; it is not a proof. Independence is guaranteed upstream because mcar_mask() never receives the values. This check would catch a misaligned join or a mechanism mislabelled as MCAR."
+    }
+  },
+  "40": {
+    "overall_missing_rate": 0.402315,
+    "n_quantiles": 5,
+    "profile": [
+      {
+        "quantile": 1,
+        "n": 432,
+        "n_missing": 156,
+        "missing_rate": 0.361111,
+        "expected_sd_of_rate": 0.023593,
+        "z": -1.746
+      },
+      {
+        "quantile": 2,
+        "n": 432,
+        "n_missing": 196,
+        "missing_rate": 0.453704,
+        "expected_sd_of_rate": 0.023593,
+        "z": 2.178
+      },
+      {
+        "quantile": 3,
+        "n": 432,
+        "n_missing": 174,
+        "missing_rate": 0.402778,
+        "expected_sd_of_rate": 0.023593,
+        "z": 0.02
+      },
+      {
+        "quantile": 4,
+        "n": 432,
+        "n_missing": 172,
+        "missing_rate": 0.398148,
+        "expected_sd_of_rate": 0.023593,
+        "z": -0.177
+      },
+      {
+        "quantile": 5,
+        "n": 432,
+        "n_missing": 171,
+        "missing_rate": 0.395833,
+        "expected_sd_of_rate": 0.023593,
+        "z": -0.275
+      }
+    ],
+    "pooled_over_series": "non-constant series only",
+    "pooling_rule": "by within-series quantile rank, not absolute utilization",
+    "verdict": {
+      "assessable": true,
+      "observed_spread": 0.092593,
+      "mean_expected_sd": 0.023593,
+      "spread_in_sd_units": 3.925,
+      "max_abs_z": 2.178,
+      "consistent_with_independence": true,
+      "interpretation": "a flat profile is CONSISTENT with value-independent removal; it is not a proof. Independence is guaranteed upstream because mcar_mask() never receives the values. This check would catch a misaligned join or a mechanism mislabelled as MCAR."
+    }
+  },
+  "60": {
+    "overall_missing_rate": 0.618056,
+    "n_quantiles": 5,
+    "profile": [
+      {
+        "quantile": 1,
+        "n": 432,
+        "n_missing": 262,
+        "missing_rate": 0.606481,
+        "expected_sd_of_rate": 0.023376,
+        "z": -0.495
+      },
+      {
+        "quantile": 2,
+        "n": 432,
+        "n_missing": 278,
+        "missing_rate": 0.643519,
+        "expected_sd_of_rate": 0.023376,
+        "z": 1.089
+      },
+      {
+        "quantile": 3,
+        "n": 432,
+        "n_missing": 268,
+        "missing_rate": 0.62037,
+        "expected_sd_of_rate": 0.023376,
+        "z": 0.099
+      },
+      {
+        "quantile": 4,
+        "n": 432,
+        "n_missing": 272,
+        "missing_rate": 0.62963,
+        "expected_sd_of_rate": 0.023376,
+        "z": 0.495
+      },
+      {
+        "quantile": 5,
+        "n": 432,
+        "n_missing": 255,
+        "missing_rate": 0.590278,
+        "expected_sd_of_rate": 0.023376,
+        "z": -1.188
+      }
+    ],
+    "pooled_over_series": "non-constant series only",
+    "pooling_rule": "by within-series quantile rank, not absolute utilization",
+    "verdict": {
+      "assessable": true,
+      "observed_spread": 0.053241,
+      "mean_expected_sd": 0.023376,
+      "spread_in_sd_units": 2.278,
+      "max_abs_z": 1.188,
+      "consistent_with_independence": true,
+      "interpretation": "a flat profile is CONSISTENT with value-independent removal; it is not a proof. Independence is guaranteed upstream because mcar_mask() never receives the values. This check would catch a misaligned join or a mechanism mislabelled as MCAR."
+    }
+  },
+  "80": {
+    "overall_missing_rate": 0.805556,
+    "n_quantiles": 5,
+    "profile": [
+      {
+        "quantile": 1,
+        "n": 432,
+        "n_missing": 354,
+        "missing_rate": 0.819444,
+        "expected_sd_of_rate": 0.019042,
+        "z": 0.729
+      },
+      {
+        "quantile": 2,
+        "n": 432,
+        "n_missing": 353,
+        "missing_rate": 0.81713,
+        "expected_sd_of_rate": 0.019042,
+        "z": 0.608
+      },
+      {
+        "quantile": 3,
+        "n": 432,
+        "n_missing": 350,
+        "missing_rate": 0.810185,
+        "expected_sd_of_rate": 0.019042,
+        "z": 0.243
+      },
+      {
+        "quantile": 4,
+        "n": 432,
+        "n_missing": 345,
+        "missing_rate": 0.798611,
+        "expected_sd_of_rate": 0.019042,
+        "z": -0.365
+      },
+      {
+        "quantile": 5,
+        "n": 432,
+        "n_missing": 338,
+        "missing_rate": 0.782407,
+        "expected_sd_of_rate": 0.019042,
+        "z": -1.216
+      }
+    ],
+    "pooled_over_series": "non-constant series only",
+    "pooling_rule": "by within-series quantile rank, not absolute utilization",
+    "verdict": {
+      "assessable": true,
+      "observed_spread": 0.037037,
+      "mean_expected_sd": 0.019042,
+      "spread_in_sd_units": 1.945,
+      "max_abs_z": 1.216,
+      "consistent_with_independence": true,
+      "interpretation": "a flat profile is CONSISTENT with value-independent removal; it is not a proof. Independence is guaranteed upstream because mcar_mask() never receives the values. This check would catch a misaligned join or a mechanism mislabelled as MCAR."
+    }
+  }
+}

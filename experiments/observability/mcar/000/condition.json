@@ -1,0 +1,348 @@
+{
+  "mechanism": "mcar",
+  "requested_rate_pct": 0,
+  "replicates": 20,
+  "delta_s": 10,
+  "n_bins": 180,
+  "source_run_id": "s3pilot_workload_v1_20261005T092544Z",
+  "source_sha256": "d8238ac9e7112e39e655d39ed004d01489dcf4c02c55da3ab34b22453027a60d",
+  "degradation_master_seed": 48260106,
+  "model_facing_file": "telemetry_observed_10s.csv",
+  "model_facing_note": "renders replicate 0. Any replicate is regenerable from its mask file plus the canonical source; the mask is the primitive artifact, the CSV is a convenience rendering.",
+  "ground_truth_note": "the canonical value of a removed bin appears NOWHERE in this directory. Ground truth stays in the canonical artifact, referenced by sha256.",
+  "summary": {
+    "requested_rate_pct": 0,
+    "replicates": 20,
+    "actual_rate_pct_primary": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "per_series_aggregate": {
+      "c1 R1->R2": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c1 R2->R1": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c2 R2->R4": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c2 R4->R2": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c3 R1->R3": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c3 R3->R1": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c4 R3->R4": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c4 R4->R3": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c5 R1->R5": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c5 R5->R1": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c6 R5->R4": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      },
+      "c6 R4->R5": {
+        "n_replicates": 20,
+        "missing_fraction": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "longest_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        },
+        "mean_missing_run_bins": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "sd": 0.0
+        },
+        "n_missing_runs": {
+          "mean": 0.0,
+          "min": 0,
+          "max": 0,
+          "sd": 0.0
+        }
+      }
+    }
+  }
+}

@@ -28,5 +28,19 @@ experiments/runs/** -text
 # disk became a 56,738-byte blob.
 experiments/prediction/** -text
 
+# Same reasoning again, for the Stage 4 observability tree. The degraded
+# telemetry renderings are written with Python's csv module, so they are CRLF
+# (2,161 CR in the 40% file alone), while the mask, condition and diagnostic
+# JSON are LF. -text pins BOTH to whatever the generator actually wrote.
+#
+# This is load-bearing for a specific claim. The Part A determinism result is
+# "40% MCAR regenerated twice gives sha256 d168c042... at 110,068 bytes". Under
+# the `* text=auto eol=lf` rule above, committing would normalize those CRLFs
+# away and a clone would hold a 107,907-byte file with a different digest --
+# making the determinism proof uncheckable from the repository that asserts it.
+# Caught before the first commit this time; for experiments/prediction/ it was
+# caught only after a 56,913-byte file became a 56,738-byte blob.
+experiments/observability/** -text
+
 *.pcap binary
 *.pcapng binary

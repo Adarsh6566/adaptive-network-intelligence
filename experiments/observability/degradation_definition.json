@@ -1,0 +1,54 @@
+{
+  "mechanism": "mcar",
+  "definition": "each telemetry bin is independently marked unavailable with probability p; the timestamp remains known and the value is absent",
+  "missing_observation_means": "one unavailable 10-second telemetry bin; NOT zero traffic and NOT a shorter interval",
+  "draw": "independent Bernoulli per bin",
+  "not_used": [
+    "fixed-count subsample (induces negative dependence between bins)",
+    "forward fill",
+    "backward fill",
+    "interpolation",
+    "Kalman or learned imputation",
+    "zero substitution"
+  ],
+  "value_blindness": "mcar_mask(n_bins, rate, rng) receives no utilization values, so conditioning on the hidden value is impossible by signature rather than by convention",
+  "rates_pct": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    60,
+    80
+  ],
+  "control": "the 0% condition consumes no randomness and is identical for every replicate",
+  "replicates_per_rate": 20,
+  "seed_derivation": {
+    "function": "BLAKE2b-64 over 'obsv1:<master>:<mechanism>:<rate>:<series>:<replicate>', masked to 63 bits",
+    "master": 48260106,
+    "independent_of_workload": {
+      "workload_master_seed": 20261003,
+      "degradation_master_seed": 48260106,
+      "distinct": true,
+      "domain_prefix": "obsv1",
+      "note": "the degradation tree is keyed by its own master and its own domain prefix, so even an identical master integer could not produce the same sub-seeds as code/run0/seeds.py"
+    }
+  },
+  "link_handling": "one independent mask per directed series. No correlated or collector-level missingness in this implementation.",
+  "columns": [
+    "link_id",
+    "direction",
+    "bin_index",
+    "bin_start_epoch",
+    "capacity_bps",
+    "utilization_observed",
+    "is_missing",
+    "bins_since_last_observed"
+  ],
+  "column_notes": {
+    "utilization_observed": "empty when missing; never 0",
+    "is_missing": "1 when the observation was removed",
+    "bins_since_last_observed": "staleness of the most recent observation, a function of the mask only. Not leakage: it carries no information about hidden values. Recorded because a persistence forecast under missingness depends on exactly this."
+  },
+  "leakage_control": "the canonical value of a removed bin is written nowhere in experiments/observability/. Ground truth is obtained by joining to the canonical artifact, identified by sha256."
+}

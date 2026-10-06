@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="380" viewBox="0 0 980 380" font-family="DejaVu Sans, Verdana, sans-serif">
+<rect width="980" height="380" fill="#ffffff"/>
+<text x="70" y="22" font-size="15" font-weight="600" fill="#1b2733">P(missing | utilization quantile) -- the MCAR diagnostic</text>
+<text x="70" y="37" font-size="11" fill="#5b6770">Q: does removal depend on the value it hides? Flat across quantiles is consistent with independence. Dashed lines are the requested rates.</text>
+<line x1="70" y1="328.00" x2="830" y2="328.00" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="332.00" font-size="10" text-anchor="end" fill="#44505c">0</text>
+<line x1="70" y1="268.84" x2="830" y2="268.84" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="272.84" font-size="10" text-anchor="end" fill="#44505c">20</text>
+<line x1="70" y1="209.69" x2="830" y2="209.69" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="213.69" font-size="10" text-anchor="end" fill="#44505c">40</text>
+<line x1="70" y1="150.53" x2="830" y2="150.53" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="154.53" font-size="10" text-anchor="end" fill="#44505c">60</text>
+<line x1="70" y1="91.38" x2="830" y2="91.38" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="95.38" font-size="10" text-anchor="end" fill="#44505c">80</text>
+<rect x="70" y="42" width="760" height="286" fill="none" stroke="#44505c" stroke-width="1.2"/>
+<text x="450" y="368" font-size="11" text-anchor="middle" fill="#1b2733">utilization quantile (low to high)</text>
+<text x="16" y="185" font-size="11" text-anchor="middle" fill="#1b2733" transform="rotate(-90 16 185)">removal rate (%)</text>
+<rect x="91.28" y="295.14" width="16.42" height="32.86" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="109.52" y="265.01" width="16.42" height="62.99" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="127.76" y="236.25" width="16.42" height="91.75" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="146.00" y="221.19" width="16.42" height="106.81" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="164.24" y="148.62" width="16.42" height="179.38" fill="#d68910" fill-opacity="0.88"/>
+<rect x="182.48" y="85.63" width="16.42" height="242.37" fill="#17a589" fill-opacity="0.88"/>
+<text x="146.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">Q1</text>
+<rect x="243.28" y="297.87" width="16.42" height="30.13" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="261.52" y="267.75" width="16.42" height="60.25" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="279.76" y="243.10" width="16.42" height="84.90" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="298.00" y="193.80" width="16.42" height="134.20" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="316.24" y="137.66" width="16.42" height="190.34" fill="#d68910" fill-opacity="0.88"/>
+<rect x="334.48" y="86.31" width="16.42" height="241.69" fill="#17a589" fill-opacity="0.88"/>
+<text x="298.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">Q2</text>
+<rect x="395.28" y="294.45" width="16.42" height="33.55" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="413.52" y="273.91" width="16.42" height="54.09" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="431.76" y="236.94" width="16.42" height="91.06" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="450.00" y="208.87" width="16.42" height="119.13" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="468.24" y="144.51" width="16.42" height="183.49" fill="#d68910" fill-opacity="0.88"/>
+<rect x="486.48" y="88.37" width="16.42" height="239.63" fill="#17a589" fill-opacity="0.88"/>
+<text x="450.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">Q3</text>
+<rect x="547.28" y="294.45" width="16.42" height="33.55" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="565.52" y="273.91" width="16.42" height="54.09" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="583.76" y="229.41" width="16.42" height="98.59" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="602.00" y="210.24" width="16.42" height="117.76" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="620.24" y="141.77" width="16.42" height="186.23" fill="#d68910" fill-opacity="0.88"/>
+<rect x="638.48" y="91.79" width="16.42" height="236.21" fill="#17a589" fill-opacity="0.88"/>
+<text x="602.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">Q4</text>
+<rect x="699.28" y="294.45" width="16.42" height="33.55" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="717.52" y="275.28" width="16.42" height="52.72" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="735.76" y="241.73" width="16.42" height="86.27" fill="#1e8449" fill-opacity="0.88"/>
+<rect x="754.00" y="210.92" width="16.42" height="117.08" fill="#8e44ad" fill-opacity="0.88"/>
+<rect x="772.24" y="153.41" width="16.42" height="174.59" fill="#d68910" fill-opacity="0.88"/>
+<rect x="790.48" y="96.58" width="16.42" height="231.42" fill="#17a589" fill-opacity="0.88"/>
+<text x="754.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">Q5</text>
+<line x1="842" y1="48" x2="862" y2="48" stroke="#1f4e79" stroke-width="2.6"/>
+<text x="867" y="51.5" font-size="10" fill="#1b2733">10%</text>
+<line x1="842" y1="63" x2="862" y2="63" stroke="#c0392b" stroke-width="2.6"/>
+<text x="867" y="66.5" font-size="10" fill="#1b2733">20%</text>
+<line x1="842" y1="78" x2="862" y2="78" stroke="#1e8449" stroke-width="2.6"/>
+<text x="867" y="81.5" font-size="10" fill="#1b2733">30%</text>
+<line x1="842" y1="93" x2="862" y2="93" stroke="#8e44ad" stroke-width="2.6"/>
+<text x="867" y="96.5" font-size="10" fill="#1b2733">40%</text>
+<line x1="842" y1="108" x2="862" y2="108" stroke="#d68910" stroke-width="2.6"/>
+<text x="867" y="111.5" font-size="10" fill="#1b2733">60%</text>
+<line x1="842" y1="123" x2="862" y2="123" stroke="#17a589" stroke-width="2.6"/>
+<text x="867" y="126.5" font-size="10" fill="#1b2733">80%</text>
+<line x1="70" y1="298.42" x2="830" y2="298.42" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="70" y1="268.84" x2="830" y2="268.84" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="70" y1="239.27" x2="830" y2="239.27" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="70" y1="209.69" x2="830" y2="209.69" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="70" y1="150.53" x2="830" y2="150.53" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="3,3"/>
+<line x1="70" y1="91.38" x2="830" y2="91.38" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="3,3"/>
+</svg>
