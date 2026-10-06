@@ -42,5 +42,12 @@ experiments/prediction/** -text
 # caught only after a 56,913-byte file became a 56,738-byte blob.
 experiments/observability/** -text
 
+# And again for the Stage 4 Part B results. results_raw.csv (2,760 rows) and
+# results_aggregated.csv come from Python's csv module, so they are CRLF while the
+# JSON and SVG beside them are LF. Same rule, same reason, stated a third time rather
+# than left to be rediscovered: the catch-all above would normalize the CSVs and the
+# committed bytes would stop matching the run that produced them.
+experiments/prediction_degraded/** -text
+
 *.pcap binary
 *.pcapng binary

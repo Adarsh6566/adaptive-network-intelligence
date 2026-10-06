@@ -1,0 +1,41 @@
+{
+  "generated_by": "code/stage4b/pb_run.py",
+  "n_files": 7,
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 3160,
+      "sha256": "09e74474543eee69cdac266b68ffeb31bb632bd2511a98c77f9c58e99be9b6a6"
+    },
+    {
+      "path": "degradation_curve.json",
+      "bytes": 242467,
+      "sha256": "193023a2408171514be36c3d566f3bce39d6347ac73457c892f273b1af5f1a3c"
+    },
+    {
+      "path": "feature_definition.json",
+      "bytes": 5035,
+      "sha256": "d4af7eb6c0668ad5cbf4d6d9a4b811683d48dd656a5983f08c68b20e370ec1b0"
+    },
+    {
+      "path": "hyperparameters.json",
+      "bytes": 5681,
+      "sha256": "0cff996f2dbaa7314b04e7fc851f3e729fb148a201e325842c02a4696476614d"
+    },
+    {
+      "path": "logs/run.txt",
+      "bytes": 1025,
+      "sha256": "9343cf20ad1cf79c9635d43d8bfb3d551d03ec833da95fd9431bbb27f5d907f8"
+    },
+    {
+      "path": "results_aggregated.csv",
+      "bytes": 51037,
+      "sha256": "be117ac6f8cff756da2040b64c44124983eb16f776ff88bb656dff5f735af77b"
+    },
+    {
+      "path": "results_raw.csv",
+      "bytes": 1037950,
+      "sha256": "c88166879ace4442c7b5e60bd8e498ed745c3a279b724db93bfd51c685a260a1"
+    }
+  ]
+}

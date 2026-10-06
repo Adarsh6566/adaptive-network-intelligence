@@ -6,6 +6,103 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-10-06 - Stage 4 Part B: prediction under incomplete observability
+
+`code/stage4b/` (5 modules), `docs/stage4/prediction-under-missingness.md`,
+`docs/stage4/part-b-design-decisions.md`, `experiments/prediction_degraded/` (13 files).
+39/39 Part B tests pass; Part A 36/36 and Stage 3 35/35 and 40/40 re-verified. Runtime
+127 s for 7 rates x 20 replicates x 3 series x 2 strategies x 8 models.
+
+### The result
+
+Missing telemetry degrades prediction in two different currencies, and which one is paid
+is a design choice rather than a property of the data.
+
+Under `strict` -- predict only when every required input was observed -- the paired MAE
+change is **exactly 0.00e+00** at every rate for every point-lag model. That is an
+identity, not a null result: a strict lag either reads the true observed value, giving a
+prediction bit-identical to the complete-telemetry one, or it abstains. All of the damage
+lands on availability, and it lands exactly where the required-input count predicts.
+Persistence needs one bin and covers `1-p` (measured 0.899/0.799/0.608/0.199 against
+0.900/0.800/0.600/0.200). Drift needs two and covers `(1-p)^2` (0.808/0.637/0.369/0.040
+against 0.810/0.640/0.360/0.040). The selected AR order for c4 is 45, needing 45
+CONSECUTIVE observed bins, so at 10 % removal it already covers 0 of 360 test bins: a
+dense-lag model under MCAR does not degrade gracefully, it stops.
+
+Under `lofc` -- last observation carried forward, staleness recorded -- coverage stays at
+1.000 everywhere and the error moves instead. The degradation is resolvable (95 % CI
+excludes zero) for `ewma` from 20 %, `window_mean` from 40 %, and `ar_ols`, `ridge_full`
+and `drift` at 80 %. For `persistence`, `seasonal_naive` and `ridge_short` every interval
+straddles zero at every rate.
+
+### The finding worth keeping
+
+**The model chosen on complete telemetry is not the model that should have been chosen
+under heavy missingness.** `ewma` is the most accurate model at 0 % (MAE 0.16383) and the
+most fragile: +15.3 % by 80 %, which drops it from 1st to 5th. `window_mean` was 2nd at
+0.16398 -- a 0.09 % difference from `ewma`, far below anything Stage 3 could resolve -- and
+barely degrades, so it is 1st at 80 % (0.17252 against `ewma`'s 0.18891). Two models that
+look interchangeable on complete data are not interchangeable under degraded
+observability. The ladder also converges: spread narrows from 0.04720 to 0.03420.
+
+Forward-filled persistence, meanwhile, loses nothing measurable; its 80 % point estimate
+is NEGATIVE, because carrying a stale value forward is itself a crude smoother and this
+series benefits from smoothing. That also means Part A's worry was the wrong shape:
+forward-fill does not wreck persistence, it quietly turns it into a different model.
+
+### Design decisions recorded before any code was written
+
+Delta = 1 s telemetry with the horizon held at 10 s, because the 180-bin 10 s series
+cannot support the high-missingness conditions. Everything Stage 3 expressed as a bin
+count is re-expressed in SECONDS and converted, since copying bin indices across a 10x
+resolution change would have shrunk every model's temporal reach tenfold: lags 10-130 s
+rather than bins 1-13, bootstrap blocks of 60 s, a 600 s seasonal lag, a +/-30 s event
+guard, and splits on wall-clock boundaries (1080/360/360 s) so train/val/test cover the
+same stretches of the run as Stage 3's 108/36/36 bins.
+
+Part A left one question open -- persistence under missingness IS forward-fill -- and Part
+B answers it by promoting the missingness-handling strategy to an explicit experimental
+factor instead of choosing one silently. Both strategies are index maps satisfying
+`src[i] <= i`, so causality is a property of the map rather than of each model's good
+behaviour.
+
+### Two things the measurement had to get right
+
+**The paired comparison.** Coverage shrinks as the rate rises, so comparing each
+condition's own MAE across rates would compare different evaluation sets and confuse
+"worse predictions" with "different surviving bins". Every degradation number is instead
+one model against ITSELF over the SAME covered bins, with complete inputs as the
+reference. The rate-0 case is a test: every model's paired delta must be exactly zero,
+and is.
+
+**Scoring on a fixed window.** Predictions are scored against canonical ground truth on
+all 360 test bins at every rate. Part A's report had framed the power problem as needing
+"input and target present"; that framing is superseded, because requiring the target to be
+observed would shrink the test set from 360 to ~72 bins at 80 % and confound degradation
+with selection. Only inputs are degraded. Ground truth is never a model input, which the
+leakage tests check directly rather than by convention.
+
+### Corrections made before publishing the numbers
+
+Three claims computed by hand for the stage record were wrong and were corrected against
+the artifact: the ladder was said to compress "without reordering" when `ewma` in fact
+falls from 1st to 5th; the spread was given as 0.0393 -> 0.0206 against a measured
+0.04720 -> 0.03420; and "three of eight models" at 40 % strict was five of eight. Also
+fixed: a `source_fingerprint` key read as `sha256` instead of `source_sha256`, which made
+an integrity test pass vacuously, and a grid-edge test written with an `or` that
+short-circuited before checking AR order.
+
+### Limitations left standing
+
+MCAR only, so nothing here speaks to a collector that drops polls when load is highest.
+Three distinct loaded series. The 1 s surface is noisier than the 10 s one, so these MAEs
+are not comparable to Stage 3's. `ar_ols` order selection for c3 chose 90, still the top
+of its grid after two widenings. Hyperparameters are not re-tuned per rate, deliberately,
+so the operationally realistic variant is not measured. `ewma` and `window_mean` are
+strategy-invariant by construction and reported once. One run, one workload, one topology.
+
+---
+
 ## 2026-10-06 - Stage 4 Part A: deterministic MCAR observability degradation engine
 
 `code/observability/` (7 modules), `docs/stage4/observability-engine.md`,
