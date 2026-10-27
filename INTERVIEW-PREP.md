@@ -56,7 +56,8 @@ telemetry reorders which model you should pick.*
    Ground truth survives degradation, so I always score against truth, even when the
    model's inputs are 80% missing. A whole factorial of missingness conditions costs
    **one** emulator run.
-4. **The instrument is proven.** Calibration within 0.007% per link, zero capture drops.
+4. **The instrument is proven.** In the best Run 1 run, calibration error was ≤ 0.007% per
+   link (0.004–0.021% across all three runs), with zero capture drops in every run.
    A controlled link failure produced every predicted value to six decimal places
    (c4: 31.26% → 93.78%).
 5. **The first research results.**
@@ -80,7 +81,7 @@ Tell it as five stages, each one sentence for the question and one for the answe
 | Stage | Question | Answer |
 |---|---|---|
 | 0–1 | What exactly should I study, and what instrument does that need? | Research question with 5 falsifiable hypotheses; Diamond-plus testbed with PCAP ground truth |
-| 2 | Is the instrument honest? Can it record a controlled change? | Yes: 0.007% calibration error, zero drops; c1 failure → c4 at 0.9378 exactly |
+| 2 | Is the instrument honest? Can it record a controlled change? | Yes: ≤ 0.007% calibration error in the best Run 1 run (0.004–0.021% across all three), zero drops; c1 failure → c4 at 0.9378 exactly |
 | 3 | How predictable is the network with *complete* telemetry? | Moderately, and mostly through inertia: nothing beats persistence resolvably |
 | 4 | How does prediction degrade as telemetry goes missing (MCAR)? | Two currencies (coverage vs accuracy); a fitted model is most fragile, by 57–83% with complete-data tuning and 14–25% re-tuned |
 | next | MNAR, drift, and telling them apart | Not started; that is the central question |
