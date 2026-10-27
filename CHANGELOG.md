@@ -94,6 +94,63 @@ complete rate-0 validation data and never re-tuned per rate.
 
 ---
 
+## 2026-10-27 - Milestone 2: run provenance, enforced validation gates, streamed pcap reader, re-validation
+
+Commits `24526bc`, `d9d4355`, `b4f2919`, `5a0c043`, `1c5f15a`, `538c201`. Full record:
+`docs/stage2/milestone2-provenance-and-validation.md`. No apparatus behaviour, topology,
+traffic, capture or threshold changed.
+
+### Provenance (`24526bc`)
+
+Every run before this date recorded `"not a git repository"` in `env.json`, with status
+`ok`, including the frozen Run 1, Run 2 and the Stage 3 pilots. The harness runs as root
+against a checkout owned by the working user; git refuses that ("dubious ownership"), and
+`env_record._git_state` read any non-zero exit as "not a repository". The commit is now
+read with a per-command `safe.directory`, and a genuine refusal is recorded as
+*unavailable* with git's own error. Derived datasets were never affected, because
+`derive_run.py` already passed `safe.directory`. Also recorded: the CPU model and
+clock-synchronisation state. Historical runs cannot be repaired.
+
+### Enforced validation gates (`d9d4355`, `538c201`)
+
+`code/run0/gates.py` replaces drifted copies in the three validators.
+- A missing drop statistic is *unavailable*, not zero drops.
+- The "sustained > 70 %" half of the Stage 2 CPU criterion (A.5 #4) is now enforced. It
+  measures elapsed time (≥ 10 s in the measurement window), after a review found that the
+  first version counted samples and passed a 15 s sampler stall.
+- `manifest.sha256` is verified against the file, for both checksum generations.
+- A missing input or an exception becomes an explicit failed check instead of a crash.
+- The Run 0 validator now requires sender = sink and checks every flow packet's exact
+  wire size.
+
+No threshold was loosened. Tests: `code/run0/test_validation.py`, 50/50.
+
+### Streamed pcap reader (`b4f2919`, `538c201`)
+
+`read()` and `iter_packets()` stream in 8 MB chunks instead of loading whole files: peak
+memory on a 312 MB capture went from 406 MB to 53 MB at the same speed. A partial final
+record is now reported (`complete`, `trailing_bytes`, `scan()`) and fails validation.
+Reads are capped at the bytes left in the file, so a corrupt length field cannot trigger
+a multi-gigabyte allocation. Old and new readers agree on every on-disk capture of Runs
+0–2 and the canonical Stage 3 pilot (481 captures), and re-deriving the pilot's telemetry
+is byte-identical.
+
+### Re-validation of history (`5a0c043`)
+
+Every run directory was re-validated through a read-only overlay; all 2,711 historical
+files are byte-identical before and after. Compared with the pre-Milestone-2 validators
+on the same data, no check that exists in both changed status. The frozen reference runs
+still pass. Results: `docs/stage2/revalidation/`.
+
+### First run with recorded provenance (`1c5f15a`)
+
+`run0_smoke_20261027T071842Z`, from a clean tree at `5a0c043`: 41/41.
+- sender = sink = 9,000, and tcpdump's own count matches on every interface;
+- 0 kernel drops; PCAP vs counters byte-exact on 4/4 interfaces;
+- the final counter sample lands 0.269 s after the last tcpdump stop.
+
+---
+
 ## 2026-10-06 - Stage 4 Part B: prediction under incomplete observability
 
 `code/stage4b/` (5 modules), `docs/stage4/prediction-under-missingness.md`,

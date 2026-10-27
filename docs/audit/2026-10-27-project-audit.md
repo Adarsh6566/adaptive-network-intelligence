@@ -1,4 +1,4 @@
-> **Provenance note (added on import):** this audit was written against a stale Windows-side copy of the project (`C:\Users\DELL\Projects\AdaptiveNetworkIntelligence`), forked from this repository's 2026-09-25 initial commit. Its file and line references are to that copy, and several findings were already resolved here. The verification against this repository, and the resulting Milestone 2 work, is recorded in `docs/stage2/milestone2-provenance-and-validation.md`.
+> **Provenance note (added on import):** this audit was written against a stale copy of the project outside this repository, on the Windows side of the same machine, forked from this repository's 2026-09-25 initial commit. Its file and line references are to that copy, and several findings were already resolved here. The verification against this repository, and the resulting Milestone 2 work, is recorded in `docs/stage2/milestone2-provenance-and-validation.md`.
 
 # Project audit — Adaptive Network Intelligence
 

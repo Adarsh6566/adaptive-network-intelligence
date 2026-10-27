@@ -97,10 +97,10 @@ See §2.
 |---|---|---|---|
 | 09-21 | **Stage 0** — foundation | What is the research question? | Primary RQ + 5 falsifiable hypotheses (H1–H5), metrics, scope boundaries |
 | 09-24 | **Stage 1** — testbed design | What instrument answers it? | Diamond-plus topology, PCAP ground truth, counters as validator, offline degradation |
-| 09-25 | **Run 0** | Does the plumbing work? | PASS 30/30; two bugs found by a 10 s shakeout |
-| 09-25 | **Run 0-TC** | Does link shaping (HTB + netem) behave? | PASS 41/41; RTT 40.119 ms vs predicted 40 |
+| 09-25 | **Run 0** | Does the plumbing work? | PASS 29/29 (`run0_smoke_20260925T054452Z`); two bugs found by a 10 s shakeout |
+| 09-25 | **Run 0-TC** | Does link shaping (HTB + netem) behave? | PASS 43/43 (`run0tc_calib_20260925T062749Z`); RTT 40.119 ms vs predicted 40 |
 | 09-25 | **Diamond-plus topology** | Do static routes do what the manifest says? | PASS 14/14 × 3 routing profiles |
-| 09-25/29 | **Run 1** — calibration | Does the measurement chain report what happened? | PASS 35/35; ≤0.007% per-link error; zero drops; reproduced 4 days later |
+| 09-25/29 | **Run 1** — calibration | Does the measurement chain report what happened? | PASS on all three runs: 09-25 31/31, then 09-29 31/31 and 33/33; per-link error 0.017–0.021%, 0.014–0.017% and 0.004–0.007%; zero drops in all three; reproduced 4 days later |
 | 09-29 | **Stage 2 Part B** — derivation | Can I turn PCAP into a trustworthy link × time table? | PASS 41/41; byte-exact against an independent implementation |
 | 09-30 | **Run 2** — first controlled event | Can I inject a behaviour change and record it faithfully? | PASS 50/50; c1 fails → c4 0.3126 → 0.9378, sd 0 |
 | 10-05 | **Stage 3 Part A** — workload | Can I make traffic worth forecasting? | 7-layer seeded workload; canonical run 30/30; 29 apparatus defects fixed in an audit |
@@ -1062,7 +1062,7 @@ nothing is foreclosed.
 | Capture drops | **0** on all 22 interfaces |
 | RTT h1→h3 | min 44.083 ms (theory 44) |
 | Counter cadence | 100 ms nominal; 0.019–0.181 s measured |
-| Run 1 / derivation / Run 2 | **35/35 · 41/41 · 50/50** |
+| Run 1 (best run) / derivation / Run 2 | **33/33 · 41/41 · 50/50** |
 | Independent vs original validator | **0.0000%** (234,401,026 B both) |
 | Run 2: c4 after c1 fails | predicted 0.9378, measured **0.937800**, sd 0 |
 | Transition bin | 0.37 × 0.3126 = 0.115662, measured **0.115662** |

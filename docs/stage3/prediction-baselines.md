@@ -265,7 +265,11 @@ event bins genuinely out-of-sample. Persistence MAE by segment:
 Error rises through the regime change on all three links — by 17–79 % for persistence —
 and falls back afterwards. The effect is real but modest, and seven bins is far too few
 to characterise it; this is a baseline for Stage 5 to improve on, not a drift result.
-`ridge_full` degrades worst here (ratio 2.4–2.9), consistent with its overfitting.
+`ridge_full`'s event/pre ratio is the largest of the eight models on c4 (2.89) and the
+second largest on c1 (2.41, behind `seasonal_naive_60` at 3.90), consistent with its
+overfitting. On c3 it does not degrade at all (0.98). *(Corrected 2026-10-27; this line
+previously read "degrades worst here (ratio 2.4–2.9)", which `event_analysis.csv` does
+not support for c1 or c3.)*
 
 ## 11. Per-link behaviour
 

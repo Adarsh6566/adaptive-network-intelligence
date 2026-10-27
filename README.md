@@ -2,7 +2,7 @@
 
 A research project on short-horizon network forecasting when telemetry is incomplete **and** network behaviour is changing — and on whether a system can tell those two apart.
 
-**Status (2026-10-06): Stage 4 Part B complete.**
+**Status (2026-10-27): Stage 4 Part B complete; its results were corrected for a training-label leak and followed up with a per-condition re-tuning experiment.**
 
 - **The apparatus is calibrated and frozen** (Stage 2): ≤ 0.007% per-link error, zero capture drops, and a controlled link failure reproduced to six decimal places.
 - **Stage 3:** a seven-layer seeded workload; on it, **no model in an eight-model ladder beats persistence by a margin the data can resolve.**
@@ -45,11 +45,11 @@ Full framing, hypotheses and metrics: [`STAGE0-FOUNDATION.md`](STAGE0-FOUNDATION
 | **Stage 0** | Conceptual foundation: research question, 5 falsifiable hypotheses, definitions, metrics, scope | ✅ Complete |
 | **Stage 1** | Testbed design: topology, ground truth, tools, experimental architecture | ✅ Complete |
 | **Stage 2 · Part A** | First controlled run design | ✅ Complete |
-| **Run 0** | Plumbing validation (`h1 — s1 — h2`, 1 flow) | ✅ PASS 30/30 |
-| **Run 0-TC** | TCLink calibration (shaping + delay) | ✅ PASS 41/41 |
+| **Run 0** | Plumbing validation (`h1 — s1 — h2`, 1 flow) | ✅ PASS 29/29 (`run0_smoke_20260925T054452Z`) |
+| **Run 0-TC** | TCLink calibration (shaping + delay) | ✅ PASS 43/43 (`run0tc_calib_20260925T062749Z`) |
 | **Hardening** | Deterministic source ports, 30 s warm-up | ✅ PASS (both regressions) |
 | **Diamond-plus** | 5-router topology + static routing | ✅ PASS 14/14 × 3 profiles |
-| **Run 1** | Diamond-plus calibration, 3 flows | ✅ **PASS 35/35** |
+| **Run 1** | Diamond-plus calibration, 3 flows | ✅ **PASS on all three runs: 09-25 31/31, then 09-29 31/31 and 33/33** |
 | **Reproducibility** | Run 1 re-executed 4 days later, after a reboot | ✅ PASS, 0.017% per-link error |
 | **Stage 2 · Part B** | Offline derivation: PCAP → bins → rate → utilization | ✅ **PASS 41/41** |
 | **Link identification** | Warm-up ARP sweep; direction derivable on all 12 directed links | ✅ PASS 12/12 |
@@ -155,7 +155,7 @@ Warm-up bounds the window's *start*; the quiet period bounds its *end*. Captures
 
 ## 4. Results so far
 
-### Run 1 — Diamond-plus calibration (35/35 PASS)
+### Run 1 — Diamond-plus calibration (`run1_diamond_20260925T085845Z`, 31/31 PASS)
 
 Three deterministic CBR UDP flows, `primary_r2`, 30 s warm-up + 300 s measured.
 
@@ -627,6 +627,7 @@ run1_diamond_20260929T062930Z/
 | 24 | Missingness is MCAR only | **OPEN, deliberate** — the reference case. Real collectors drop polls when load is highest (MNAR), and nothing yet speaks to that |
 | 25 | Forecasting results rest on one run, one topology, three distinct series | **OPEN** — c1 ≡ c2, four reverse directions near zero, c5/c6 idle. No replication across workload seeds |
 | 26 | Stage 4 B: `ar_ols` order for c3 selected 90, the top of its grid | **OPEN** — grid widened twice; widening further on 1,019 training rows trades one problem for another |
+| 27 | `capture.py` parses tcpdump's exit statistics with plural-only patterns (`(\d+)\s+packets captured`, `… packets received by filter`, `… packets dropped by kernel`) | **OPEN** — tcpdump prints the singular ("1 packet captured") for a count of exactly one, so that field is recorded as missing, as on four near-idle interfaces in `run1_shakeout_20260925T085355Z`. The validators' drop gate treats a recorded 0 drops as 0 % whatever the captured count, and a missing drop count as *unavailable* rather than zero, so a single dropped packet can no longer pass as none. The parser itself is frozen apparatus and is unchanged; the fix is `packets?` in all three patterns, as a reviewed apparatus change |
 
 ---
 
