@@ -52,31 +52,77 @@ def _sysctl(name):
     return _read_text("/proc/sys/" + name.replace(".", "/"))
 
 
+def _git(repo_dir, *args):
+    # The harness runs as root; the repository is owned by the working user. Without
+    # an explicit safe.directory, git refuses ("dubious ownership") and every run
+    # before 2026-10-27 recorded that refusal as "not a git repository". Scoped to
+    # this one invocation -- no global config is touched.
+    return subprocess.run(
+        ["git", "-c", f"safe.directory={repo_dir}", "-C", str(repo_dir), *args],
+        capture_output=True, text=True, timeout=15,
+    )
+
+
 def _git_state(repo_dir):
     if shutil.which("git") is None:
         return {"available": _unavailable("git not on PATH")}
+    repo_dir = Path(repo_dir).resolve()
     try:
-        inside = subprocess.run(
-            ["git", "-C", str(repo_dir), "rev-parse", "--is-inside-work-tree"],
-            capture_output=True, text=True, timeout=15,
-        )
+        inside = _git(repo_dir, "rev-parse", "--is-inside-work-tree")
         if inside.returncode != 0:
-            return {"available": _ok(False), "note": "not a git repository"}
-        commit = subprocess.run(
-            ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
-            capture_output=True, text=True, timeout=15,
-        ).stdout.strip()
-        status = subprocess.run(
-            ["git", "-C", str(repo_dir), "status", "--porcelain"],
-            capture_output=True, text=True, timeout=15,
-        ).stdout
+            err = (inside.stderr or "").strip()
+            if "not a git repository" in err:
+                return {"available": _ok(False), "note": "not a git repository"}
+            # Any other refusal is a failure to observe, not an observation.
+            return {"available": _unavailable(f"git rev-parse failed (rc={inside.returncode}): {err}")}
+        head = _git(repo_dir, "rev-parse", "HEAD")
+        if head.returncode != 0:
+            return {"available": _unavailable(f"git rev-parse HEAD failed: {head.stderr.strip()}")}
+        # Tracked modifications decide `dirty`. Untracked files are counted separately:
+        # run output lands inside the repo, so they say nothing about the code.
+        tracked = _git(repo_dir, "status", "--porcelain", "--untracked-files=no")
+        untracked = _git(repo_dir, "status", "--porcelain", "--untracked-files=normal")
+        if tracked.returncode != 0 or untracked.returncode != 0:
+            return {"available": _unavailable(f"git status failed: {tracked.stderr.strip()}")}
+        changed = [l for l in tracked.stdout.splitlines() if l.strip()]
+        n_untracked = sum(1 for l in untracked.stdout.splitlines() if l.startswith("??"))
         return {
             "available": _ok(True),
-            "commit": _ok(commit),
-            "dirty": _ok(bool(status.strip())),
+            "commit": _ok(head.stdout.strip()),
+            "dirty": _ok(bool(changed)),
+            "dirty_files": _ok(changed[:50]),
+            "untracked_count": _ok(n_untracked),
         }
     except Exception as exc:                                   # noqa: BLE001
         return {"available": _unavailable(exc)}
+
+
+def _cpu_model():
+    try:
+        for line in Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines():
+            if line.startswith("model name"):
+                return _ok(line.split(":", 1)[1].strip())
+        return _unavailable("no 'model name' line in /proc/cpuinfo")
+    except Exception as exc:                                   # noqa: BLE001
+        return _unavailable(exc)
+
+
+def _clock_sync():
+    """Clock-synchronisation state as reported by the OS, never inferred.
+
+    pcap timestamps are CLOCK_REALTIME, so whether something was steering that clock
+    during a run is relevant to every realtime-derived bin boundary.
+    """
+    td = _run(["timedatectl", "show", "-p", "NTP", "-p", "NTPSynchronized",
+               "-p", "Timezone"], first_line=False)
+    if td["status"] == "ok":
+        fields = dict(l.split("=", 1) for l in td["value"].splitlines() if "=" in l)
+        td = _ok(fields) if fields else _unavailable(f"unparseable timedatectl output: {td['value']!r}")
+    return {
+        "timedatectl": td,
+        "chronyc_tracking": _run(["chronyc", "-n", "tracking"], first_line=False),
+        "clocksource": _read_text("/sys/devices/system/clocksource/clocksource0/current_clocksource"),
+    }
 
 
 def _mem_total_kb():
@@ -113,7 +159,9 @@ def collect(repo_dir: Path) -> dict:
         "brctl_present": _ok(shutil.which("brctl") is not None),
         "ovs_present": _ok(shutil.which("ovs-vsctl") is not None),
         "cpu_count": _ok(os.cpu_count()),
+        "cpu_model": _cpu_model(),
         "mem_total_kb": _mem_total_kb(),
+        "clock_sync": _clock_sync(),
         "kernel_net_settings": {
             # Mininet warns about these when creating a LinuxBridge switch; they put
             # bridged frames through netfilter hooks. Recorded so a later behaviour
