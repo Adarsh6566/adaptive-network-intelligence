@@ -6,7 +6,11 @@ A research project on short-horizon network forecasting when telemetry is incomp
 
 - **The apparatus is calibrated and frozen** (Stage 2): ≤ 0.007% per-link error, zero capture drops, and a controlled link failure reproduced to six decimal places.
 - **Stage 3:** a seven-layer seeded workload; on it, **no model in an eight-model ladder beats persistence by a margin the data can resolve.**
-- **Stage 4:** a validated MCAR telemetry-degradation engine. Under forward-filled missing telemetry, **the fitted models are the most fragile and window-averaging the most robust**: at 80% missingness the worst ridge model on each link has 57–83% higher error than with complete inputs, and both ridge models fall below persistence on c4. *(Corrected 2026-10-27: an earlier version trained the fitted models on labels the mask had hidden; see the Stage 4 Part B section.)*
+- **Stage 4:** a validated MCAR telemetry-degradation engine. Under forward-filled missing telemetry, **a fitted model is the most fragile on every link**. How fragile depends on tuning:
+  - with hyperparameters tuned on complete data, the worst ridge model's error at 80% missingness is 57–83% higher than with complete inputs;
+  - re-tuned for each missingness condition from that condition's own observed data, it is 14–25% higher (`ridge_full`), and `ridge_short` is no longer worse than persistence anywhere.
+
+  *(Corrected 2026-10-27: an earlier version trained the fitted models on labels the mask had hidden. See the Stage 4 Part B section and the re-tuning follow-up.)*
 
 Not yet built: MAR/MNAR missingness, drift detection, adaptation, uncertainty estimation, and neural or graph models.
 
@@ -54,7 +58,7 @@ Full framing, hypotheses and metrics: [`STAGE0-FOUNDATION.md`](STAGE0-FOUNDATION
 | **Stage 3 · Part A** | Seven-layer seeded workload; canonical run `s3pilot_workload_v1_20261005T092544Z` | ✅ **PASS 30/30** |
 | **Stage 3 · Part B** | Prediction baselines, complete telemetry, H = 10 s | ✅ 75/75 tests — nothing beats persistence resolvably |
 | **Stage 4 · Part A** | MCAR degradation engine, 7 rates × 20 replicates | ✅ 36/36 tests |
-| **Stage 4 · Part B** | Prediction under incomplete observability | ✅ 45/45 tests — fitted models most fragile under forward-fill (corrected 2026-10-27) |
+| **Stage 4 · Part B** | Prediction under incomplete observability | ✅ 45/45 tests — fitted models most fragile under forward-fill (corrected 2026-10-27); size depends on tuning (re-tuning follow-up, 8/8 tests) |
 | MAR / MNAR | Missingness that depends on load | ⬜ Next |
 | Drift · adaptation · uncertainty | Detect behaviour change; tell it apart from observability change | ⬜ Not started |
 
@@ -355,14 +359,25 @@ Every number is a **paired** comparison of a model against itself on the same bi
   - Under `strict`, the point-lag models' ΔMAE is **exactly 0** at every rate. That is an identity: a lag is either observed, or the model abstains. Their damage is all to coverage, which falls exactly as the input count predicts: persistence 1−p, drift (1−p)².
   - AR(45) on c4 needs 45 consecutive observed bins, so it has **zero coverage at 10% MCAR**.
   - Under `lofc`, coverage stays at 1.000 and the error moves instead.
+The next three findings use Part B's protocol: hyperparameters selected once on **complete** validation data and held fixed at every rate.
+
 - **The fitted models are the most fragile.** Trained only on what was collected, at 80% `lofc` the most fragile model on every link is a ridge model (ΔMAE +83% on c1, +61% on c3, +57% on c4), and `ridge_short` ends below persistence on all three links.
 - **Window-averaging is the most robust.** `window_mean` is the least-degraded non-naive model on every link (+3.0% to +7.9%) and the best model at 80% on c3 and c4. On c4 EWMA, best at 0% by 0.09%, falls to 2nd behind it.
 - **Model choice matters more under missingness, not less.** On c4 the ladder's MAE spread widens from 0.047 at 0% to 0.105 at 80%.
+
+**Re-tuning follow-up (2026-10-27).** The hyperparameters were then re-selected for every condition, using only that condition's observed training labels and validation targets. The test window was never read during selection, and the protocol and decision rule were committed before the run. Results:
+- **What holds:** a fitted model is still the most fragile on every link, now `ridge_full` (+25% c1, +14% c3, +19% c4), and it is still worse than persistence on c3 and c4. The pre-declared verdict is SUPPORTS.
+- **What shrinks or reverses:**
+  - the worst case falls from 57–83% to 14–25%;
+  - `ridge_short` is above persistence on every link: its complete-data λ = 100 was the problem, and re-tuned it mostly picks λ = 10;
+  - `window_mean` gets resolvably *worse* with re-tuning on c3 and c4, consistent with noisy selection on ~72 observed validation bins.
+
+So the size of the fragility is specific to complete-data tuning. The spread figure above was not re-measured under re-tuning. Detail: [`docs/stage4/retuning-under-missingness.md`](docs/stage4/retuning-under-missingness.md).
 - **Forward-filled persistence loses nothing measurable.** Carrying a stale value forward acts as a crude smoother.
 
 **Correction (2026-10-27).** The first version trained the fitted models on labels taken from the complete series, including bins the mask had removed, which made them look far more robust than they are. Its headline — "the complete-data winner is the most fragile", EWMA falling from 1st to 5th — is withdrawn. Fixed in `b8aeccf`; the superseded outputs are kept in `experiments/prediction_degraded_v1_label_leak/`.
 
-Not claimed: anything about MNAR, drift, adaptation, real Internet traffic, or fitted models in general (hyperparameters are fixed at their complete-data values and never re-tuned per rate). Detail: [`docs/stage4/prediction-under-missingness.md`](docs/stage4/prediction-under-missingness.md).
+Not claimed: anything about MNAR, drift, adaptation, real Internet traffic, or fitted models in general (one workload, linear models, and a fragility whose size depends on how hyperparameters are tuned). Detail: [`docs/stage4/prediction-under-missingness.md`](docs/stage4/prediction-under-missingness.md).
 
 ---
 
@@ -456,6 +471,11 @@ cd /home/bits/ani && python3 code/observability/generate_mcar.py --delta 10 --re
 cd /home/bits/ani && python3 code/stage4b/pb_run.py && python3 code/stage4b/pb_plots.py . && python3 code/stage4b/test_stage4b.py
 ```
 
+```bash
+# Stage 4 Part B follow-up - per-condition re-tuning (~70 s); refuses to overwrite its evidence
+cd /home/bits/ani && python3 code/stage4b/test_retune.py && python3 code/stage4b/pb_retune.py
+```
+
 ---
 
 ## 6. Repository layout
@@ -509,8 +529,9 @@ ani/
 |   |- degrade.py obs_seeds.py generate_mcar.py   value-blind masks, seed tree, generator
 |   |- gapstats.py diagnostics.py obs_plots.py    run lengths, staleness, independence check
 |
-|- code/stage4b/                  STAGE 4 B: prediction under missingness (5 modules, ~1,500 lines)
+|- code/stage4b/                  STAGE 4 B: prediction under missingness (7 modules)
 |   |- pb_core.py pb_ladder.py pb_run.py pb_plots.py test_stage4b.py
+|   |- pb_retune.py test_retune.py           follow-up: per-condition re-tuning
 |
 |- configs/                       every experimental constant lives here
 |   |- diamond_plus.yaml          topology, addressing, routing profiles, link identification
@@ -527,6 +548,7 @@ ani/
 |   |             + run2-final-summary.json (machine-readable, measured values)
 |   |- stage3/    workload-design.md . prediction-baselines.md
 |   |- stage4/    observability-engine.md . part-b-design-decisions.md . prediction-under-missingness.md
+|   |             . retuning-under-missingness.md
 |   |- environment/offline_packages.md
 |
 |- experiments/
@@ -534,6 +556,8 @@ ani/
 |   |- prediction/                Stage 3 B results, predictions, plots
 |   |- observability/             Stage 4 A masks, diagnostics, plots (2.4 MB)
 |   |- prediction_degraded/       Stage 4 B degradation curves, results, plots
+|   |- prediction_degraded_retuned/   Stage 4 B follow-up: fixed vs per-condition re-tuned
+|   |- prediction_degraded_v1_label_leak/   superseded first Part B run, kept as evidence
 ```
 
 59 Python modules, ~14,300 lines, and no dependency beyond PyYAML. WSL has no outbound TCP, so numpy and friends can't be installed: linear algebra is hand-written and plots are hand-written SVG.

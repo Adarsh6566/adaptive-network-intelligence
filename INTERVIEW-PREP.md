@@ -39,9 +39,9 @@ telemetry reorders which model you should pick.*
 > testbed where I can change network behaviour and telemetry quality **independently**,
 > with exact packet-level ground truth. So far: on complete telemetry, no model in an
 > eight-model ladder beats persistence by a margin the data can resolve; and under missing
-> telemetry, the fitted models are the most fragile — trained only on what was actually
-> collected, the ridge models end up worse than persistence — while simple
-> window-averaging is the most robust.
+> telemetry, a fitted model is the most fragile on every link. How fragile depends on how
+> it is tuned. With complete-data hyperparameters the error grows 57–83%; re-tuned on
+> what the degraded telemetry actually offers, it grows 14–25%.
 
 ### 2 minutes — add, in this order
 
@@ -65,10 +65,13 @@ telemetry reorders which model you should pick.*
      crossed zero.
    - **Stage 4:** I degraded the telemetry with a validated MCAR engine. Missingness costs
      either *coverage* or *accuracy*, depending on how you handle gaps, and that is a
-     design choice. Under forward-fill the fitted models degrade most: at 80%
-     missingness the worst ridge model on each link has 57–83% higher error, while
-     window-averaging loses 3–8%. (Say that this was corrected: the first version
-     trained the fitted models on labels the mask had hidden, and an audit caught it.)
+     design choice. Under forward-fill a fitted model degrades most on every link. With
+     hyperparameters tuned on complete data, the worst ridge model's error at 80%
+     missingness is 57–83% higher. A pre-registered follow-up re-tuned every model for
+     each missingness condition from that condition's own observed data. The fitted model
+     was still the most fragile, but by 14–25%: much of the size was the tuning. (Also say
+     that the first version trained the fitted models on labels the mask had hidden, and
+     an audit caught it.)
 
 ### 5-minute version (for "walk me through your project")
 
@@ -79,7 +82,7 @@ Tell it as five stages, each one sentence for the question and one for the answe
 | 0–1 | What exactly should I study, and what instrument does that need? | Research question with 5 falsifiable hypotheses; Diamond-plus testbed with PCAP ground truth |
 | 2 | Is the instrument honest? Can it record a controlled change? | Yes: 0.007% calibration error, zero drops; c1 failure → c4 at 0.9378 exactly |
 | 3 | How predictable is the network with *complete* telemetry? | Moderately, and mostly through inertia: nothing beats persistence resolvably |
-| 4 | How does prediction degrade as telemetry goes missing (MCAR)? | Two currencies (coverage vs accuracy); fitted models most fragile, window-averaging most robust |
+| 4 | How does prediction degrade as telemetry goes missing (MCAR)? | Two currencies (coverage vs accuracy); a fitted model is most fragile, by 57–83% with complete-data tuning and 14–25% re-tuned |
 | next | MNAR, drift, and telling them apart | Not started; that is the central question |
 
 ### If they hand you a whiteboard
@@ -104,6 +107,7 @@ See §2.
 | 10-05 | **Stage 3 Part B** — baselines | How predictable is it with complete telemetry? | Nothing beats persistence resolvably (75/75 tests) |
 | 10-06 | **Stage 4 Part A** — MCAR engine | Can I degrade telemetry reproducibly, without leakage? | Value-blind Bernoulli masks, 7 rates × 20 replicates, 36/36 tests |
 | 10-06 | **Stage 4 Part B** — prediction under missingness | How does prediction degrade as telemetry is removed? | Coverage-vs-accuracy trade-off; fitted models most fragile under forward-fill (45/45 tests; corrected 10-27 for training-label leakage) |
+| 10-27 | **Stage 4 Part B follow-up** — re-tuning | Is that fragility an artifact of complete-data tuning? | Partly. Re-tuned per condition, a fitted model is still most fragile on every link, but by 14–25% rather than 57–83% (pre-registered; 8/8 tests) |
 
 **Not yet done (and you must say so):** MAR/MNAR masks, drift detection, adaptation,
 uncertainty estimation, neural or graph models, multiple runs/topologies, and the
@@ -607,7 +611,8 @@ abstains. All damage is to coverage, exactly as the input count predicts:
 - Only window aggregators (`ewma`, `window_mean`) keep full coverage. At 40%, only five
   of eight models predict on more than 5% of the window.
 
-**2. The fitted models are the most fragile** (`lofc`, c4):
+**2. The fitted models are the most fragile** (`lofc`, c4; Part B's hyperparameters, chosen
+once on *complete* validation data — see point 5 for what re-tuning does):
 
 | rank at 80% | model | MAE at 80% | MAE at 0% | rank at 0% |
 |---:|---|---:|---:|---:|
@@ -647,6 +652,27 @@ Resolvable degradation (95% CI above zero, c4): `ewma`, `ridge_short`, `ridge_fu
 10%, `ar_ols` from 20%, `window_mean` from 40%; `seasonal_naive` (60%) and `drift` (80%)
 resolvably *improve*. 45/45 tests; 7 rates × 20 replicates × 3 series × 2 strategies ×
 8 models in about 85 s.
+
+**5. Re-tuning per condition shrinks the effect but keeps its direction.** Points 2 and 4
+use hyperparameters chosen once on complete data, which a practitioner facing missing
+telemetry would not have.
+- **Method.** A separate experiment re-selects every hyperparameter for each (link, rate,
+  replicate, strategy), using only that condition's observed training labels and
+  validation targets. The test window is never read during selection, and the protocol and
+  decision rule were committed *before* the run. The fixed configuration, recomputed on
+  the same masks, reproduced all 5,784 Part B rows exactly.
+- **What holds.** A fitted model is still the most fragile on every link (`ridge_full`
+  +25% c1, +14% c3, +19% c4), and still worse than persistence on c3 and c4. The
+  pre-declared verdict is SUPPORTS.
+- **What changes.** The worst case drops from 57–83% to 14–25%. `ridge_short` stops being
+  worse than persistence anywhere: its complete-data λ = 100 was the problem, and re-tuned
+  it mostly picks λ = 10. `window_mean` gets resolvably *worse* with re-tuning on c3 and
+  c4, which is selection noise on ~72 observed validation bins.
+- **Not re-measured.** The spread in point 4.
+
+*How to say it:* "Under missing telemetry the fitted models are the most fragile. How
+fragile is partly a tuning question, and I tested that rather than assuming it."
+(`docs/stage4/retuning-under-missingness.md`)
 
 ### What is *not* claimed (say this before they ask)
 
@@ -913,7 +939,8 @@ the mask had removed, under a comment saying "for scoring only". At 80% missingn
 80% of their labels were values the collector never delivered, so they looked robust. The
 headline built on that ("the complete-data winner is the most fragile, 1st → 5th") was
 withdrawn; corrected, the fitted models are the most fragile and the spread *widens*
-(0.04720 → 0.10502). The fix test rewrites every hidden value and requires bit-identical
+(0.04720 → 0.10502, with complete-data tuning; a later re-tuning follow-up shrank the
+fragility without reversing it). The fix test rewrites every hidden value and requires bit-identical
 fits, with a positive control that an observed-label change does move the fit. **Lesson:**
 a leakage test must cover every path into the model — inputs, labels and preprocessing —
 and a comment stating intent is not a check.
@@ -951,8 +978,10 @@ more than a positive one without them.
 ### "Isn't MCAR too easy to be interesting?"
 
 Yes, and that is why it came first. MCAR is the reference: if a method breaks under MCAR,
-MNAR won't save it. Even MCAR produced a non-obvious result (the fitted models, trained on
-what was collected, fall below persistence, while plain window-averaging barely moves).
+MNAR won't save it. Even MCAR produced a non-obvious result: the fitted models, trained on
+what was collected, are the most fragile. With complete-data tuning they fall below
+persistence. Re-tuned per condition they still degrade most, but by much less, so part of
+the effect is a tuning question.
 MNAR — the realistic case — is the next mechanism, and it's what H1 is about.
 
 ### "Your test window is 36 points. How can you claim anything?"
@@ -1068,10 +1097,11 @@ nothing is foreclosed.
 | Surface for Part B | Δ = 1 s, 1,804 bins; horizon 10 s; split 1080/360/360 s |
 | `strict` ΔMAE | **exactly 0** at every rate (identity) |
 | Coverage | persistence ≈ 1−p; drift ≈ (1−p)²; AR(45) on c4 → 0 at 10% |
-| `lofc` at 80% (c4) | window_mean 0.17256 (1st); ewma 0.16383 → +15.3% → 2nd; ridge_full +56.9% → last |
-| Most fragile per link | ridge_short +83% (c1), ridge_short +61% (c3), ridge_full +57% (c4) |
-| Ladder spread (c4) | 0.04720 → 0.10502 (0% → 80%) |
-| Tests / runtime | Part A 36/36 · Part B 45/45 · about 85 s for the full grid |
+| `lofc` at 80% (c4), complete-data tuning | window_mean 0.17256 (1st); ewma 0.16383 → +15.3% → 2nd; ridge_full +56.9% → last |
+| Most fragile per link, complete-data tuning | ridge_short +83% (c1), ridge_short +61% (c3), ridge_full +57% (c4) |
+| Most fragile per link, re-tuned per condition | ridge_full +25% (c1), +14% (c3), +19% (c4); verdict SUPPORTS |
+| Ladder spread (c4), complete-data tuning | 0.04720 → 0.10502 (0% → 80%) |
+| Tests / runtime | Part A 36/36 · Part B 45/45 · re-tuning 8/8 · about 85 s + 70 s |
 
 ### Project
 
@@ -1085,8 +1115,9 @@ nothing is foreclosed.
 **If you remember one number:** 31.26% on three links from different rates and capacities —
 designed so a hardcoded capacity would show c4 at 15.63%.
 **If you remember two:** +0.96% — the best gain over persistence, and unresolvable.
-**If you remember three:** +57% — ridge_full's error growth on c4 at 80% missingness, once
-it is trained only on what was collected (and the leak that first hid it).
+**If you remember three:** 57–83% → 14–25%. That is the fitted models' worst-case error
+growth at 80% missingness, with complete-data tuning and then re-tuned per condition.
+The direction held and the size did not.
 
 ---
 
@@ -1107,6 +1138,9 @@ it is trained only on what was collected (and the leak that first hid it).
   overtaken by window_mean at 80% missingness.
 - ❌ **"The complete-data winner is the most fragile."** → Withdrawn. That came from a
   training-label leak; the corrected result is that the fitted models are most fragile.
+- ❌ **"Ridge models lose 57–83% under missing telemetry."** (unqualified) → That is with
+  hyperparameters tuned on complete data. Re-tuned per condition, the worst case is 14–25%,
+  and `ridge_short` is no longer worse than persistence.
 - ❌ **"I tested missing telemetry"** (unqualified). → "MCAR only; MNAR is next."
 - ❌ **"The workload is realistic Internet traffic."** → "A controlled synthetic workload
   with realistic traffic characteristics."
