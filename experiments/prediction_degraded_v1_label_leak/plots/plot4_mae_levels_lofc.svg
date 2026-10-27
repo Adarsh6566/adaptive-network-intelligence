@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="380" viewBox="0 0 980 380" font-family="DejaVu Sans, Verdana, sans-serif">
+<rect width="980" height="380" fill="#ffffff"/>
+<text x="70" y="22" font-size="15" font-weight="600" fill="#1b2733">Absolute MAE by model and rate under lofc (c4 R3-&gt;R4)</text>
+<text x="70" y="37" font-size="11" fill="#5b6770">Q: does the ordering of the ladder change as telemetry is lost? Bars are each model&#x27;s MAE on the bins it covered, so compare WITHIN a rate; across rates use plot 2.</text>
+<line x1="70" y1="328.00" x2="830" y2="328.00" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="332.00" font-size="10" text-anchor="end" fill="#44505c">0.000</text>
+<line x1="70" y1="215.50" x2="830" y2="215.50" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="219.50" font-size="10" text-anchor="end" fill="#44505c">0.100</text>
+<line x1="70" y1="103.01" x2="830" y2="103.01" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="107.01" font-size="10" text-anchor="end" fill="#44505c">0.200</text>
+<rect x="70" y="42" width="760" height="286" fill="none" stroke="#44505c" stroke-width="1.2"/>
+<text x="16" y="185" font-size="11" text-anchor="middle" fill="#1b2733" transform="rotate(-90 16 185)">MAE (utilization)</text>
+<rect x="85.20" y="99.45" width="23.45" height="228.55" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="111.26" y="102.30" width="23.45" height="225.70" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="137.31" y="105.65" width="23.45" height="222.35" fill="#1e8449" fill-opacity="0.88"/>
+<text x="124.29" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">persistence</text>
+<rect x="193.77" y="90.60" width="23.45" height="237.40" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="219.83" y="89.67" width="23.45" height="238.33" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="245.89" y="95.45" width="23.45" height="232.55" fill="#1e8449" fill-opacity="0.88"/>
+<text x="232.86" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">seasonal_naive</text>
+<rect x="302.34" y="143.69" width="23.45" height="184.31" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="328.40" y="135.92" width="23.45" height="192.08" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="354.46" y="115.48" width="23.45" height="212.52" fill="#1e8449" fill-opacity="0.88"/>
+<text x="341.43" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">ewma</text>
+<rect x="410.91" y="143.53" width="23.45" height="184.47" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="436.97" y="141.60" width="23.45" height="186.40" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="463.03" y="133.87" width="23.45" height="194.13" fill="#1e8449" fill-opacity="0.88"/>
+<text x="450.00" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">window_mean</text>
+<rect x="519.49" y="137.06" width="23.45" height="190.94" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="545.54" y="135.76" width="23.45" height="192.24" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="571.60" y="130.63" width="23.45" height="197.37" fill="#1e8449" fill-opacity="0.88"/>
+<text x="558.57" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">ar_ols</text>
+<rect x="628.06" y="130.62" width="23.45" height="197.38" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="654.11" y="130.40" width="23.45" height="197.60" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="680.17" y="126.39" width="23.45" height="201.61" fill="#1e8449" fill-opacity="0.88"/>
+<text x="667.14" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">ridge_short</text>
+<rect x="736.63" y="128.96" width="23.45" height="199.04" fill="#1f4e79" fill-opacity="0.88"/>
+<rect x="762.69" y="128.31" width="23.45" height="199.69" fill="#c0392b" fill-opacity="0.88"/>
+<rect x="788.74" y="121.56" width="23.45" height="206.44" fill="#1e8449" fill-opacity="0.88"/>
+<text x="775.71" y="344.00" font-size="9.5" text-anchor="middle" fill="#44505c">ridge_full</text>
+<line x1="842" y1="48" x2="862" y2="48" stroke="#1f4e79" stroke-width="2.6"/>
+<text x="867" y="51.5" font-size="10" fill="#1b2733">0%</text>
+<line x1="842" y1="63" x2="862" y2="63" stroke="#c0392b" stroke-width="2.6"/>
+<text x="867" y="66.5" font-size="10" fill="#1b2733">40%</text>
+<line x1="842" y1="78" x2="862" y2="78" stroke="#1e8449" stroke-width="2.6"/>
+<text x="867" y="81.5" font-size="10" fill="#1b2733">80%</text>
+</svg>

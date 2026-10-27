@@ -165,6 +165,13 @@ Part A's report framed the power problem as needing "input and target present". 
 conservative framing is superseded here: requiring the target to be observed is the wrong
 choice for this question, and only inputs are degraded.
 
+> **Clarification, 2026-10-27.** The decision above is about **scoring** the test window.
+> It was implemented as if it also covered **training**, which it does not: the fitted
+> models were trained on complete-series labels, including bins the mask had removed. A
+> model can only learn from labels that were collected, so training rows now require an
+> observed target (`pb_ladder.training_rows`), while test scoring keeps the full 360-bin
+> window exactly as decided here. See `prediction-under-missingness.md` §8.
+
 ---
 
 ## Scope boundaries for Part B

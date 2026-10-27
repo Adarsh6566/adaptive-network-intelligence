@@ -2,16 +2,12 @@
 <rect width="980" height="380" fill="#ffffff"/>
 <text x="70" y="22" font-size="15" font-weight="600" fill="#1b2733">Accuracy cost of missing telemetry under lofc (c4 R3-&gt;R4)</text>
 <text x="70" y="37" font-size="11" fill="#5b6770">Q: holding the evaluated bins fixed, how much does MAE rise? Each point is MAE(condition) - MAE(complete inputs) over the SAME bins and the same model, so coverage differences cannot leak into it. Band = 95% CI over 20 replicates.</text>
-<line x1="70" y1="299.58" x2="830" y2="299.58" stroke="#d8dde3" stroke-width="1"/>
-<text x="62" y="303.58" font-size="10" text-anchor="end" fill="#44505c">-0.0100</text>
-<line x1="70" y1="240.21" x2="830" y2="240.21" stroke="#d8dde3" stroke-width="1"/>
-<text x="62" y="244.21" font-size="10" text-anchor="end" fill="#44505c">0.0000</text>
-<line x1="70" y1="180.84" x2="830" y2="180.84" stroke="#d8dde3" stroke-width="1"/>
-<text x="62" y="184.84" font-size="10" text-anchor="end" fill="#44505c">0.0100</text>
-<line x1="70" y1="121.47" x2="830" y2="121.47" stroke="#d8dde3" stroke-width="1"/>
-<text x="62" y="125.47" font-size="10" text-anchor="end" fill="#44505c">0.0200</text>
-<line x1="70" y1="62.10" x2="830" y2="62.10" stroke="#d8dde3" stroke-width="1"/>
-<text x="62" y="66.10" font-size="10" text-anchor="end" fill="#44505c">0.0300</text>
+<line x1="70" y1="299.82" x2="830" y2="299.82" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="303.82" font-size="10" text-anchor="end" fill="#44505c">0.0000</text>
+<line x1="70" y1="204.52" x2="830" y2="204.52" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="208.52" font-size="10" text-anchor="end" fill="#44505c">0.0500</text>
+<line x1="70" y1="109.23" x2="830" y2="109.23" stroke="#d8dde3" stroke-width="1"/>
+<text x="62" y="113.23" font-size="10" text-anchor="end" fill="#44505c">0.1000</text>
 <line x1="88.10" y1="42" x2="88.10" y2="328" stroke="#d8dde3" stroke-width="1"/>
 <text x="88.10" y="344.00" font-size="10" text-anchor="middle" fill="#44505c">0</text>
 <line x1="269.05" y1="42" x2="269.05" y2="328" stroke="#d8dde3" stroke-width="1"/>
@@ -25,83 +21,83 @@
 <rect x="70" y="42" width="760" height="286" fill="none" stroke="#44505c" stroke-width="1.2"/>
 <text x="450" y="368" font-size="11" text-anchor="middle" fill="#1b2733">requested missing rate (%)</text>
 <text x="16" y="185" font-size="11" text-anchor="middle" fill="#1b2733" transform="rotate(-90 16 185)">MAE increase vs complete inputs</text>
-<line x1="70" y1="240.21" x2="830" y2="240.21" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4,3"/>
-<text x="826" y="236.21" font-size="9.5" text-anchor="end" fill="#9aa5b1">no change</text>
-<polygon points="88.10,240.21 178.57,251.03 269.05,247.23 359.52,253.19 450.00,271.49 630.95,259.34 811.90,313.37 811.90,228.91 630.95,214.89 450.00,238.18 359.52,226.77 269.05,229.32 178.57,239.79 88.10,240.21" fill="#1f4e79" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,240.21 178.57,245.51 269.05,237.96 359.52,240.32 450.00,255.22 630.95,235.38 811.90,272.94" fill="none" stroke="#1f4e79" stroke-width="1.8"/>
+<line x1="70" y1="299.82" x2="830" y2="299.82" stroke="#9aa5b1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="826" y="295.82" font-size="9.5" text-anchor="end" fill="#9aa5b1">no change</text>
+<polygon points="88.10,299.82 178.57,303.29 269.05,302.07 359.52,303.99 450.00,309.86 630.95,305.96 811.90,323.30 811.90,296.19 630.95,291.69 450.00,299.17 359.52,295.50 269.05,296.32 178.57,299.68 88.10,299.82" fill="#1f4e79" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,299.82 178.57,301.52 269.05,299.10 359.52,299.85 450.00,304.64 630.95,298.27 811.90,310.32" fill="none" stroke="#1f4e79" stroke-width="1.8"/>
 <line x1="842" y1="48" x2="862" y2="48" stroke="#1f4e79" stroke-width="2.6"/>
 <text x="867" y="51.5" font-size="10" fill="#1b2733">persistence</text>
-<circle cx="88.10" cy="240.21" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="178.57" cy="245.51" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="269.05" cy="237.96" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="359.52" cy="240.32" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="450.00" cy="255.22" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="630.95" cy="235.38" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="811.90" cy="272.94" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<polygon points="88.10,240.21 178.57,247.81 269.05,253.82 359.52,253.65 450.00,247.66 630.95,284.32 811.90,301.69 811.90,225.74 630.95,244.17 450.00,221.70 359.52,233.02 269.05,237.39 178.57,238.27 88.10,240.21" fill="#c0392b" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,240.21 178.57,243.03 269.05,245.73 359.52,243.63 450.00,235.29 630.95,264.95 811.90,265.80" fill="none" stroke="#c0392b" stroke-width="1.8"/>
+<circle cx="88.10" cy="299.82" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="178.57" cy="301.52" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="269.05" cy="299.10" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="359.52" cy="299.85" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="450.00" cy="304.64" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="630.95" cy="298.27" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="811.90" cy="310.32" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<polygon points="88.10,299.82 178.57,302.26 269.05,304.19 359.52,304.13 450.00,302.21 630.95,313.98 811.90,319.55 811.90,295.17 630.95,301.09 450.00,293.88 359.52,297.51 269.05,298.91 178.57,299.19 88.10,299.82" fill="#c0392b" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,299.82 178.57,300.72 269.05,301.59 359.52,300.91 450.00,298.24 630.95,307.76 811.90,308.03" fill="none" stroke="#c0392b" stroke-width="1.8"/>
 <line x1="842" y1="63" x2="862" y2="63" stroke="#c0392b" stroke-width="2.6"/>
 <text x="867" y="66.5" font-size="10" fill="#1b2733">seasonal_naive</text>
-<circle cx="88.10" cy="240.21" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
-<circle cx="178.57" cy="243.03" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
-<circle cx="269.05" cy="245.73" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
-<circle cx="359.52" cy="243.63" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
-<circle cx="450.00" cy="235.29" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
-<circle cx="630.95" cy="264.95" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
-<circle cx="811.90" cy="265.80" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
-<polygon points="88.10,240.21 178.57,236.13 269.05,226.52 359.52,214.90 450.00,204.08 630.95,164.69 811.90,106.72 811.90,75.04 630.95,145.71 450.00,194.37 359.52,202.78 269.05,215.10 178.57,228.75 88.10,240.21" fill="#1e8449" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,240.21 178.57,232.43 269.05,220.68 359.52,208.84 450.00,199.16 630.95,155.28 811.90,91.34" fill="none" stroke="#1e8449" stroke-width="1.8"/>
+<circle cx="88.10" cy="299.82" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
+<circle cx="178.57" cy="300.72" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
+<circle cx="269.05" cy="301.59" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
+<circle cx="359.52" cy="300.91" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
+<circle cx="450.00" cy="298.24" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
+<circle cx="630.95" cy="307.76" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
+<circle cx="811.90" cy="308.03" r="2.2" fill="#c0392b" fill-opacity="0.85"/>
+<polygon points="88.10,299.82 178.57,298.51 269.05,295.42 359.52,291.69 450.00,288.22 630.95,275.57 811.90,256.96 811.90,246.79 630.95,269.48 450.00,285.10 359.52,287.80 269.05,291.76 178.57,296.14 88.10,299.82" fill="#1e8449" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,299.82 178.57,297.32 269.05,293.55 359.52,289.75 450.00,286.64 630.95,272.55 811.90,252.03" fill="none" stroke="#1e8449" stroke-width="1.8"/>
 <line x1="842" y1="78" x2="862" y2="78" stroke="#1e8449" stroke-width="2.6"/>
 <text x="867" y="81.5" font-size="10" fill="#1b2733">ewma</text>
-<circle cx="88.10" cy="240.21" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
-<circle cx="178.57" cy="232.43" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
-<circle cx="269.05" cy="220.68" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
-<circle cx="359.52" cy="208.84" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
-<circle cx="450.00" cy="199.16" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
-<circle cx="630.95" cy="155.28" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
-<circle cx="811.90" cy="91.34" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
-<polygon points="88.10,240.21 178.57,243.18 269.05,241.75 359.52,242.49 450.00,236.70 630.95,225.79 811.90,218.28 811.90,155.48 630.95,201.33 450.00,224.19 359.52,228.26 269.05,228.57 178.57,235.55 88.10,240.21" fill="#8e44ad" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,240.21 178.57,239.22 269.05,234.89 359.52,235.41 450.00,230.04 630.95,214.44 811.90,189.51" fill="none" stroke="#8e44ad" stroke-width="1.8"/>
+<circle cx="88.10" cy="299.82" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
+<circle cx="178.57" cy="297.32" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
+<circle cx="269.05" cy="293.55" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
+<circle cx="359.52" cy="289.75" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
+<circle cx="450.00" cy="286.64" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
+<circle cx="630.95" cy="272.55" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
+<circle cx="811.90" cy="252.03" r="2.2" fill="#1e8449" fill-opacity="0.85"/>
+<polygon points="88.10,299.82 178.57,300.77 269.05,300.31 359.52,300.55 450.00,298.69 630.95,295.19 811.90,292.78 811.90,272.62 630.95,287.34 450.00,294.68 359.52,295.98 269.05,296.08 178.57,298.32 88.10,299.82" fill="#8e44ad" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,299.82 178.57,299.50 269.05,298.11 359.52,298.28 450.00,296.55 630.95,291.54 811.90,283.54" fill="none" stroke="#8e44ad" stroke-width="1.8"/>
 <line x1="842" y1="93" x2="862" y2="93" stroke="#8e44ad" stroke-width="2.6"/>
 <text x="867" y="96.5" font-size="10" fill="#1b2733">window_mean</text>
-<circle cx="88.10" cy="240.21" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
-<circle cx="178.57" cy="239.22" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
-<circle cx="269.05" cy="234.89" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
-<circle cx="359.52" cy="235.41" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
-<circle cx="450.00" cy="230.04" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
-<circle cx="630.95" cy="214.44" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
-<circle cx="811.90" cy="189.51" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
-<polygon points="88.10,240.21 178.57,245.87 269.05,236.99 359.52,241.42 450.00,242.50 630.95,232.97 811.90,231.86 811.90,180.17 630.95,184.26 450.00,224.21 359.52,227.20 269.05,223.81 178.57,237.70 88.10,240.21" fill="#d68910" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,240.21 178.57,241.96 269.05,230.20 359.52,233.95 450.00,233.34 630.95,209.13 811.90,206.25" fill="none" stroke="#d68910" stroke-width="1.8"/>
+<circle cx="88.10" cy="299.82" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
+<circle cx="178.57" cy="299.50" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
+<circle cx="269.05" cy="298.11" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
+<circle cx="359.52" cy="298.28" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
+<circle cx="450.00" cy="296.55" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
+<circle cx="630.95" cy="291.54" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
+<circle cx="811.90" cy="283.54" r="2.2" fill="#8e44ad" fill-opacity="0.85"/>
+<polygon points="88.10,299.82 178.57,300.53 269.05,296.52 359.52,299.43 450.00,296.61 630.95,286.35 811.90,263.44 811.90,244.61 630.95,271.83 450.00,290.36 359.52,294.23 269.05,291.55 178.57,297.49 88.10,299.82" fill="#d68910" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,299.82 178.57,299.07 269.05,293.96 359.52,296.79 450.00,293.64 630.95,278.78 811.90,253.85" fill="none" stroke="#d68910" stroke-width="1.8"/>
 <line x1="842" y1="108" x2="862" y2="108" stroke="#d68910" stroke-width="2.6"/>
 <text x="867" y="111.5" font-size="10" fill="#1b2733">ar_ols</text>
-<circle cx="88.10" cy="240.21" r="2.2" fill="#d68910" fill-opacity="0.85"/>
-<circle cx="178.57" cy="241.96" r="2.2" fill="#d68910" fill-opacity="0.85"/>
-<circle cx="269.05" cy="230.20" r="2.2" fill="#d68910" fill-opacity="0.85"/>
-<circle cx="359.52" cy="233.95" r="2.2" fill="#d68910" fill-opacity="0.85"/>
-<circle cx="450.00" cy="233.34" r="2.2" fill="#d68910" fill-opacity="0.85"/>
-<circle cx="630.95" cy="209.13" r="2.2" fill="#d68910" fill-opacity="0.85"/>
-<circle cx="811.90" cy="206.25" r="2.2" fill="#d68910" fill-opacity="0.85"/>
-<polygon points="88.10,240.21 178.57,242.36 269.05,242.61 359.52,239.86 450.00,247.26 630.95,241.94 811.90,240.32 811.90,195.84 630.95,191.40 450.00,230.81 359.52,223.60 269.05,231.23 178.57,236.88 88.10,240.21" fill="#17a589" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,240.21 178.57,239.73 269.05,237.07 359.52,231.71 450.00,239.04 630.95,218.55 811.90,217.93" fill="none" stroke="#17a589" stroke-width="1.8"/>
+<circle cx="88.10" cy="299.82" r="2.2" fill="#d68910" fill-opacity="0.85"/>
+<circle cx="178.57" cy="299.07" r="2.2" fill="#d68910" fill-opacity="0.85"/>
+<circle cx="269.05" cy="293.96" r="2.2" fill="#d68910" fill-opacity="0.85"/>
+<circle cx="359.52" cy="296.79" r="2.2" fill="#d68910" fill-opacity="0.85"/>
+<circle cx="450.00" cy="293.64" r="2.2" fill="#d68910" fill-opacity="0.85"/>
+<circle cx="630.95" cy="278.78" r="2.2" fill="#d68910" fill-opacity="0.85"/>
+<circle cx="811.90" cy="253.85" r="2.2" fill="#d68910" fill-opacity="0.85"/>
+<polygon points="88.10,299.82 178.57,299.41 269.05,297.17 359.52,295.84 450.00,291.64 630.95,274.15 811.90,217.69 811.90,199.83 630.95,260.46 450.00,287.13 359.52,289.96 269.05,293.45 178.57,297.35 88.10,299.82" fill="#17a589" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,299.82 178.57,298.43 269.05,295.47 359.52,292.89 450.00,289.41 630.95,267.24 811.90,208.53" fill="none" stroke="#17a589" stroke-width="1.8"/>
 <line x1="842" y1="123" x2="862" y2="123" stroke="#17a589" stroke-width="2.6"/>
 <text x="867" y="126.5" font-size="10" fill="#1b2733">ridge_short</text>
-<circle cx="88.10" cy="240.21" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<circle cx="178.57" cy="239.73" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<circle cx="269.05" cy="237.07" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<circle cx="359.52" cy="231.71" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<circle cx="450.00" cy="239.04" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<circle cx="630.95" cy="218.55" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<circle cx="811.90" cy="217.93" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<polygon points="88.10,240.21 178.57,246.78 269.05,243.55 359.52,249.39 450.00,251.73 630.95,239.37 811.90,236.32 811.90,163.51 630.95,198.95 450.00,220.31 359.52,218.25 269.05,223.89 178.57,234.52 88.10,240.21" fill="#1f4e79" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,240.21 178.57,240.25 269.05,234.00 359.52,234.28 450.00,236.76 630.95,219.10 811.90,201.15" fill="none" stroke="#1f4e79" stroke-width="1.8"/>
+<circle cx="88.10" cy="299.82" r="2.2" fill="#17a589" fill-opacity="0.85"/>
+<circle cx="178.57" cy="298.43" r="2.2" fill="#17a589" fill-opacity="0.85"/>
+<circle cx="269.05" cy="295.47" r="2.2" fill="#17a589" fill-opacity="0.85"/>
+<circle cx="359.52" cy="292.89" r="2.2" fill="#17a589" fill-opacity="0.85"/>
+<circle cx="450.00" cy="289.41" r="2.2" fill="#17a589" fill-opacity="0.85"/>
+<circle cx="630.95" cy="267.24" r="2.2" fill="#17a589" fill-opacity="0.85"/>
+<circle cx="811.90" cy="208.53" r="2.2" fill="#17a589" fill-opacity="0.85"/>
+<polygon points="88.10,299.82 178.57,299.00 269.05,295.26 359.52,290.73 450.00,281.01 630.95,244.67 811.90,132.27 811.90,84.97 630.95,212.93 450.00,267.92 359.52,277.62 269.05,287.39 178.57,293.27 88.10,299.82" fill="#1f4e79" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,299.82 178.57,295.99 269.05,291.30 359.52,284.40 450.00,274.75 630.95,229.81 811.90,107.97" fill="none" stroke="#1f4e79" stroke-width="1.8"/>
 <line x1="842" y1="138" x2="862" y2="138" stroke="#1f4e79" stroke-width="2.6"/>
 <text x="867" y="141.5" font-size="10" fill="#1b2733">ridge_full</text>
-<circle cx="88.10" cy="240.21" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="178.57" cy="240.25" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="269.05" cy="234.00" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="359.52" cy="234.28" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="450.00" cy="236.76" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="630.95" cy="219.10" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="811.90" cy="201.15" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="88.10" cy="299.82" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="178.57" cy="295.99" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="269.05" cy="291.30" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="359.52" cy="284.40" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="450.00" cy="274.75" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="630.95" cy="229.81" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="811.90" cy="107.97" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
 </svg>

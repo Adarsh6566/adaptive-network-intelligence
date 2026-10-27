@@ -39,8 +39,9 @@ telemetry reorders which model you should pick.*
 > testbed where I can change network behaviour and telemetry quality **independently**,
 > with exact packet-level ground truth. So far: on complete telemetry, no model in an
 > eight-model ladder beats persistence by a margin the data can resolve; and under missing
-> telemetry, the model that wins on complete data is the most fragile and drops from
-> first to fifth.
+> telemetry, the fitted models are the most fragile — trained only on what was actually
+> collected, the ridge models end up worse than persistence — while simple
+> window-averaging is the most robust.
 
 ### 2 minutes — add, in this order
 
@@ -64,8 +65,10 @@ telemetry reorders which model you should pick.*
      crossed zero.
    - **Stage 4:** I degraded the telemetry with a validated MCAR engine. Missingness costs
      either *coverage* or *accuracy*, depending on how you handle gaps, and that is a
-     design choice. And EWMA, the most accurate model on complete data, degraded most:
-     it fell from 1st to 5th by 80% missingness.
+     design choice. Under forward-fill the fitted models degrade most: at 80%
+     missingness the worst ridge model on each link has 57–83% higher error, while
+     window-averaging loses 3–8%. (Say that this was corrected: the first version
+     trained the fitted models on labels the mask had hidden, and an audit caught it.)
 
 ### 5-minute version (for "walk me through your project")
 
@@ -76,7 +79,7 @@ Tell it as five stages, each one sentence for the question and one for the answe
 | 0–1 | What exactly should I study, and what instrument does that need? | Research question with 5 falsifiable hypotheses; Diamond-plus testbed with PCAP ground truth |
 | 2 | Is the instrument honest? Can it record a controlled change? | Yes: 0.007% calibration error, zero drops; c1 failure → c4 at 0.9378 exactly |
 | 3 | How predictable is the network with *complete* telemetry? | Moderately, and mostly through inertia: nothing beats persistence resolvably |
-| 4 | How does prediction degrade as telemetry goes missing (MCAR)? | Two currencies (coverage vs accuracy); the complete-data winner is the most fragile |
+| 4 | How does prediction degrade as telemetry goes missing (MCAR)? | Two currencies (coverage vs accuracy); fitted models most fragile, window-averaging most robust |
 | next | MNAR, drift, and telling them apart | Not started; that is the central question |
 
 ### If they hand you a whiteboard
@@ -100,7 +103,7 @@ See §2.
 | 10-05 | **Stage 3 Part A** — workload | Can I make traffic worth forecasting? | 7-layer seeded workload; canonical run 30/30; 29 apparatus defects fixed in an audit |
 | 10-05 | **Stage 3 Part B** — baselines | How predictable is it with complete telemetry? | Nothing beats persistence resolvably (75/75 tests) |
 | 10-06 | **Stage 4 Part A** — MCAR engine | Can I degrade telemetry reproducibly, without leakage? | Value-blind Bernoulli masks, 7 rates × 20 replicates, 36/36 tests |
-| 10-06 | **Stage 4 Part B** — prediction under missingness | How does prediction degrade as telemetry is removed? | Coverage-vs-accuracy trade-off; the complete-data winner drops 1st → 5th (39/39 tests) |
+| 10-06 | **Stage 4 Part B** — prediction under missingness | How does prediction degrade as telemetry is removed? | Coverage-vs-accuracy trade-off; fitted models most fragile under forward-fill (45/45 tests; corrected 10-27 for training-label leakage) |
 
 **Not yet done (and you must say so):** MAR/MNAR masks, drift detection, adaptation,
 uncertainty estimation, neural or graph models, multiple runs/topologies, and the
@@ -574,14 +577,17 @@ picking; Part B resolved it.
 
   Both are index maps satisfying `src[i] ≤ i`, so **causality is a property of the map,
   not of each model's good behaviour.**
-- **Scored against ground truth on the full 360-bin test window at every rate.** Only
-  inputs are degraded. Requiring an observed target would shrink the test set to ~72 at
-  80% and confound degradation with selection.
+- **Scored against ground truth on the full 360-bin test window at every rate.** At test
+  time only inputs are degraded; requiring an observed *test* target would shrink the test
+  set to ~72 at 80% and confound degradation with selection. (Training is different: a
+  fitted model only ever learns from targets that were observed.)
 - **Every degradation number is paired:** ΔMAE = one model vs *itself* over the *same*
   covered bins. Comparing each condition's own MAE would mix "worse predictions" with
   "different surviving bins". At rate 0, every paired delta must be exactly zero — it is.
 - **Hyperparameters chosen once at rate 0 and frozen** (one effect per curve). Models are
-  refit on degraded *training* data, because a practitioner trains on what was collected.
+  refit on degraded *training* data — degraded inputs and only the labels that were
+  observed — because a practitioner trains on what was collected. (The first version took
+  training labels from the complete series; see "the correction" below.)
 - **CIs are plain percentile bootstraps over the 20 replicates.** A replicate-level MAE
   is an independent draw, so blocking (needed in Stage 3) would be *wrong* here, not
   conservative.
@@ -601,22 +607,32 @@ abstains. All damage is to coverage, exactly as the input count predicts:
 - Only window aggregators (`ewma`, `window_mean`) keep full coverage. At 40%, only five
   of eight models predict on more than 5% of the window.
 
-**2. The complete-data winner is the most fragile** (`lofc`, c4):
+**2. The fitted models are the most fragile** (`lofc`, c4):
 
 | rank at 80% | model | MAE at 80% | MAE at 0% | rank at 0% |
 |---:|---|---:|---:|---:|
-| 1 | window_mean | 0.17252 | 0.16398 | 2 |
-| 2 | ar_ols | 0.17545 | 0.16973 | 3 |
-| 3 | ridge_short | 0.17921 | 0.17546 | 4 |
-| 4 | ridge_full | 0.18350 | 0.17692 | 5 |
-| **5** | **ewma** | 0.18891 | **0.16383** | **1** |
-| 6 | persistence | 0.19765 | 0.20316 | 6 |
-| 7 | seasonal_naive | 0.20672 | 0.21103 | 7 |
+| 1 | window_mean | 0.17256 | 0.16398 | 2 |
+| 2 | ewma | 0.18891 | 0.16383 | 1 |
+| 3 | ar_ols | 0.19384 | 0.16973 | 3 |
+| 4 | persistence | 0.19765 | 0.20316 | 6 |
+| 5 | seasonal_naive | 0.20672 | 0.21103 | 7 |
+| **6** | **ridge_short** | 0.22335 | 0.17546 | 4 |
+| **7** | **ridge_full** | 0.27759 | 0.17692 | 5 |
 
-`ewma` is best at 0% and degrades +15.3% by 80%; `window_mean` trailed it by **0.09%** —
-far below anything Stage 3 could resolve — and barely degrades. **The choice between them
-looks arbitrary on complete data and isn't.** EWMA's degradation has the same sign and
-size on c1, c3 and c4, so it is a property of the method.
+Trained only on the labels that were collected, both ridge models end **below
+persistence** at 80% (ridge_full +56.9%). On every link the most fragile model is a ridge
+model (+83% c1, +61% c3, +57% c4), and `ridge_short` ends below persistence on all three.
+`window_mean` is the least-degraded non-naive model everywhere (+3–8%). `ewma` is best at
+0% by **0.09%** — far below anything Stage 3 could resolve — and loses its lead to
+`window_mean` at 80%: **the choice between them looks arbitrary on complete data and
+isn't.**
+
+**The correction (say it before they find it).** The first version reported "the
+complete-data winner is the most fragile, EWMA falls 1st → 5th". It came from a leak:
+the fitted models' *training labels* were taken from the complete series, including bins
+the mask had hidden, which made them look robust. The final readiness audit found it; the
+fix trains only on observed labels, with tests that rewrite every hidden value and require
+bit-identical fits. Non-fitted models and all rate-0 numbers were unaffected.
 
 **3. Forward-filled persistence loses nothing measurable.** Its 80% point estimate is
 *negative*: carrying a stale value forward is a crude smoother, and this series benefits
@@ -624,12 +640,13 @@ from smoothing. *Forward-fill doesn't wreck persistence; it quietly turns it int
 different model.* (Not consistent across links: + on c1/c3, − on c4. Its CI straddles
 zero everywhere.)
 
-**4. The ladder converges as telemetry is lost:** the spread narrows from 0.04720 at 0% to
-0.03420 at 80%, even while the order changes.
+**4. Model choice matters more as telemetry is lost:** on c4 the ladder's spread widens
+from 0.04720 at 0% to 0.10502 at 80%.
 
-Resolvable (95% CI excludes zero): `ewma` from 20%, `window_mean` from 40%, `ar_ols`,
-`ridge_full` and `drift` at 80%. 39/39 tests; 7 rates × 20 replicates × 3 series × 2
-strategies × 8 models in 127 s.
+Resolvable degradation (95% CI above zero, c4): `ewma`, `ridge_short`, `ridge_full` from
+10%, `ar_ols` from 20%, `window_mean` from 40%; `seasonal_naive` (60%) and `drift` (80%)
+resolvably *improve*. 45/45 tests; 7 rates × 20 replicates × 3 series × 2 strategies ×
+8 models in about 85 s.
 
 ### What is *not* claimed (say this before they ask)
 
@@ -878,7 +895,8 @@ don't.
 
 ### (o) Hand-computed claims vs the artifact (Stage 4B)
 
-Three numbers written by hand for the stage record were wrong against the artifact:
+Three numbers written by hand for the stage record were wrong against the artifact (the
+first, since-superseded run — see (p)):
 - the ladder **reorders**, not merely compresses;
 - the spread is 0.04720 → 0.03420, not 0.0393 → 0.0206;
 - **five** (not three) of eight models clear 5% coverage at 40% strict.
@@ -886,6 +904,19 @@ Three numbers written by hand for the stage record were wrong against the artifa
 Two tests also passed vacuously: one read a fingerprint key `sha256` instead of
 `source_sha256`; one used an `or` that short-circuited before testing AR order. **Lesson:**
 quote numbers from the artifact, never from memory, and check that each test can fail.
+
+### (p) Hidden labels in the training set (Stage 4B, found 10-27)
+
+The leakage tests checked that no removed value reached a *feature*. Nothing checked the
+*labels*: the fitted models trained on `util[b]` for every training bin, including bins
+the mask had removed, under a comment saying "for scoring only". At 80% missingness about
+80% of their labels were values the collector never delivered, so they looked robust. The
+headline built on that ("the complete-data winner is the most fragile, 1st → 5th") was
+withdrawn; corrected, the fitted models are the most fragile and the spread *widens*
+(0.04720 → 0.10502). The fix test rewrites every hidden value and requires bit-identical
+fits, with a positive control that an observed-label change does move the fit. **Lesson:**
+a leakage test must cover every path into the model — inputs, labels and preprocessing —
+and a comment stating intent is not a check.
 
 ---
 
@@ -920,9 +951,9 @@ more than a positive one without them.
 ### "Isn't MCAR too easy to be interesting?"
 
 Yes, and that is why it came first. MCAR is the reference: if a method breaks under MCAR,
-MNAR won't save it. Even MCAR produced a non-obvious result (the complete-data winner is
-most fragile). MNAR — the realistic case — is the next mechanism, and it's what H1 is
-about.
+MNAR won't save it. Even MCAR produced a non-obvious result (the fitted models, trained on
+what was collected, fall below persistence, while plain window-averaging barely moves).
+MNAR — the realistic case — is the next mechanism, and it's what H1 is about.
 
 ### "Your test window is 36 points. How can you claim anything?"
 
@@ -1037,9 +1068,10 @@ nothing is foreclosed.
 | Surface for Part B | Δ = 1 s, 1,804 bins; horizon 10 s; split 1080/360/360 s |
 | `strict` ΔMAE | **exactly 0** at every rate (identity) |
 | Coverage | persistence ≈ 1−p; drift ≈ (1−p)²; AR(45) on c4 → 0 at 10% |
-| `lofc` winner flip | ewma 0.16383 (1st) → +15.3% → 5th; window_mean 0.16398 → 0.17252 (1st) |
-| Ladder spread | 0.04720 → 0.03420 (0% → 80%) |
-| Tests / runtime | Part A 36/36 · Part B 39/39 · 127 s for the full grid |
+| `lofc` at 80% (c4) | window_mean 0.17256 (1st); ewma 0.16383 → +15.3% → 2nd; ridge_full +56.9% → last |
+| Most fragile per link | ridge_short +83% (c1), ridge_short +61% (c3), ridge_full +57% (c4) |
+| Ladder spread (c4) | 0.04720 → 0.10502 (0% → 80%) |
+| Tests / runtime | Part A 36/36 · Part B 45/45 · about 85 s for the full grid |
 
 ### Project
 
@@ -1053,7 +1085,8 @@ nothing is foreclosed.
 **If you remember one number:** 31.26% on three links from different rates and capacities —
 designed so a hardcoded capacity would show c4 at 15.63%.
 **If you remember two:** +0.96% — the best gain over persistence, and unresolvable.
-**If you remember three:** 1st → 5th — EWMA's fall from 0% to 80% missingness.
+**If you remember three:** +57% — ridge_full's error growth on c4 at 80% missingness, once
+it is trained only on what was collected (and the leak that first hid it).
 
 ---
 
@@ -1071,7 +1104,9 @@ designed so a hardcoded capacity would show c4 at 15.63%.
 - ❌ **"Missing data doesn't hurt persistence."** → Under `lofc` the effect is
   unresolvable; under `strict` it loses coverage at exactly 1−p.
 - ❌ **"EWMA is the best model."** → Best on complete data by 0.09%, which is unresolvable;
-  most fragile under missingness.
+  overtaken by window_mean at 80% missingness.
+- ❌ **"The complete-data winner is the most fragile."** → Withdrawn. That came from a
+  training-label leak; the corrected result is that the fitted models are most fragile.
 - ❌ **"I tested missing telemetry"** (unqualified). → "MCAR only; MNAR is next."
 - ❌ **"The workload is realistic Internet traffic."** → "A controlled synthetic workload
   with realistic traffic characteristics."

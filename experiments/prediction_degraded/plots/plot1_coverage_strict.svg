@@ -91,15 +91,15 @@
 <circle cx="450.00" cy="305.98" r="2.2" fill="#17a589" fill-opacity="0.85"/>
 <circle cx="630.95" cy="317.79" r="2.2" fill="#17a589" fill-opacity="0.85"/>
 <circle cx="811.90" cy="317.79" r="2.2" fill="#17a589" fill-opacity="0.85"/>
-<polygon points="88.10,62.43 178.57,216.46 269.05,278.74 359.52,308.92 450.00,317.79 630.95,317.79 811.90,317.79 811.90,317.79 630.95,317.79 450.00,317.47 359.52,303.07 269.05,269.73 178.57,204.61 88.10,62.43" fill="#1f4e79" fill-opacity="0.13" stroke="none"/>
-<polyline points="88.10,62.43 178.57,210.57 269.05,274.48 359.52,305.94 450.00,317.68 630.95,317.79 811.90,317.79" fill="none" stroke="#1f4e79" stroke-width="1.8"/>
+<polygon points="88.10,62.43 178.57,216.46 269.05,278.74 359.52,312.86 450.00,317.79 630.95,317.79 811.90,317.79 811.90,317.79 630.95,317.79 450.00,317.79 359.52,306.22 269.05,269.73 178.57,204.61 88.10,62.43" fill="#1f4e79" fill-opacity="0.13" stroke="none"/>
+<polyline points="88.10,62.43 178.57,210.57 269.05,274.48 359.52,309.63 450.00,317.79 630.95,317.79 811.90,317.79" fill="none" stroke="#1f4e79" stroke-width="1.8"/>
 <line x1="842" y1="138" x2="862" y2="138" stroke="#1f4e79" stroke-width="2.6"/>
 <text x="867" y="141.5" font-size="10" fill="#1b2733">ridge_full</text>
 <circle cx="88.10" cy="62.43" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
 <circle cx="178.57" cy="210.57" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
 <circle cx="269.05" cy="274.48" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="359.52" cy="305.94" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
-<circle cx="450.00" cy="317.68" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="359.52" cy="309.63" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
+<circle cx="450.00" cy="317.79" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
 <circle cx="630.95" cy="317.79" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
 <circle cx="811.90" cy="317.79" r="2.2" fill="#1f4e79" fill-opacity="0.85"/>
 </svg>

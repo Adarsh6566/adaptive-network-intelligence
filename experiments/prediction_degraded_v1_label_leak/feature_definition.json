@@ -1,0 +1,198 @@
+{
+  "short": {
+    "name": "short",
+    "delta_s": 1,
+    "horizon_s": 10,
+    "horizon_bins": 10,
+    "target": "u(b); every feature index is <= b - H, enforced per row",
+    "lags": [
+      {
+        "column": "lag10s",
+        "lag_bins": 10,
+        "lag_s": 10,
+        "reads": "u(b-10)",
+        "why": "the most recent observation the horizon allows; alone it is persistence"
+      },
+      {
+        "column": "lag20s",
+        "lag_bins": 20,
+        "lag_s": 20,
+        "reads": "u(b-20)",
+        "why": "one bin further back: first-difference information"
+      },
+      {
+        "column": "lag30s",
+        "lag_bins": 30,
+        "lag_s": 30,
+        "reads": "u(b-30)",
+        "why": "short-memory decay"
+      },
+      {
+        "column": "lag40s",
+        "lag_bins": 40,
+        "lag_s": 40,
+        "reads": "u(b-40)",
+        "why": "last lag before Stage 3's 10 s acf fell below ~0.6"
+      },
+      {
+        "column": "lag70s",
+        "lag_bins": 70,
+        "lag_s": 70,
+        "reads": "u(b-70)",
+        "why": "one minute back"
+      },
+      {
+        "column": "lag130s",
+        "lag_bins": 130,
+        "lag_s": 130,
+        "reads": "u(b-130)",
+        "why": "two minutes back, near the knee of the Stage 3 decay"
+      }
+    ],
+    "rolling": [
+      {
+        "columns": [
+          "roll60s_mean",
+          "roll60s_sd"
+        ],
+        "window_bins": 60,
+        "window_s": 60,
+        "reads": "u(b-69) .. u(b-10)",
+        "ends_at_forecast_origin": true,
+        "why": "one-minute causal mean/sd: level and local volatility"
+      }
+    ],
+    "seasonal_lag_bins": null,
+    "cycle_encoding": null,
+    "columns": [
+      "lag10s",
+      "lag20s",
+      "lag30s",
+      "lag40s",
+      "lag70s",
+      "lag130s",
+      "roll60s_mean",
+      "roll60s_sd"
+    ],
+    "max_lag_bins": 130,
+    "first_valid_target_bin": 130,
+    "min_window_observations": 2,
+    "excluded_by_design": [
+      "any index > b - H",
+      "other links' series",
+      "intended demand (workload_schedule.json, offered_load.csv)",
+      "the event label and its timing",
+      "the canonical value of any bin the mask removed"
+    ]
+  },
+  "full": {
+    "name": "full",
+    "delta_s": 1,
+    "horizon_s": 10,
+    "horizon_bins": 10,
+    "target": "u(b); every feature index is <= b - H, enforced per row",
+    "lags": [
+      {
+        "column": "lag10s",
+        "lag_bins": 10,
+        "lag_s": 10,
+        "reads": "u(b-10)",
+        "why": "the most recent observation the horizon allows; alone it is persistence"
+      },
+      {
+        "column": "lag20s",
+        "lag_bins": 20,
+        "lag_s": 20,
+        "reads": "u(b-20)",
+        "why": "one bin further back: first-difference information"
+      },
+      {
+        "column": "lag30s",
+        "lag_bins": 30,
+        "lag_s": 30,
+        "reads": "u(b-30)",
+        "why": "short-memory decay"
+      },
+      {
+        "column": "lag40s",
+        "lag_bins": 40,
+        "lag_s": 40,
+        "reads": "u(b-40)",
+        "why": "last lag before Stage 3's 10 s acf fell below ~0.6"
+      },
+      {
+        "column": "lag70s",
+        "lag_bins": 70,
+        "lag_s": 70,
+        "reads": "u(b-70)",
+        "why": "one minute back"
+      },
+      {
+        "column": "lag130s",
+        "lag_bins": 130,
+        "lag_s": 130,
+        "reads": "u(b-130)",
+        "why": "two minutes back, near the knee of the Stage 3 decay"
+      },
+      {
+        "column": "lag310s",
+        "lag_bins": 310,
+        "lag_s": 310,
+        "reads": "u(b-310)",
+        "why": "five minutes back, near the half-period acf trough"
+      }
+    ],
+    "rolling": [
+      {
+        "columns": [
+          "roll60s_mean",
+          "roll60s_sd"
+        ],
+        "window_bins": 60,
+        "window_s": 60,
+        "reads": "u(b-69) .. u(b-10)",
+        "ends_at_forecast_origin": true,
+        "why": "one-minute causal mean/sd: level and local volatility"
+      },
+      {
+        "columns": [
+          "roll300s_mean",
+          "roll300s_sd"
+        ],
+        "window_bins": 300,
+        "window_s": 300,
+        "reads": "u(b-309) .. u(b-10)",
+        "ends_at_forecast_origin": true,
+        "why": "five-minute causal mean/sd: slow level, half the cycle"
+      }
+    ],
+    "seasonal_lag_bins": 600,
+    "cycle_encoding": "sin/cos of the forecast origin's phase, from the bin index alone -- a clock, not an observation",
+    "columns": [
+      "lag10s",
+      "lag20s",
+      "lag30s",
+      "lag40s",
+      "lag70s",
+      "lag130s",
+      "lag310s",
+      "roll60s_mean",
+      "roll60s_sd",
+      "roll300s_mean",
+      "roll300s_sd",
+      "seasonal600",
+      "cycle_sin",
+      "cycle_cos"
+    ],
+    "max_lag_bins": 600,
+    "first_valid_target_bin": 600,
+    "min_window_observations": 2,
+    "excluded_by_design": [
+      "any index > b - H",
+      "other links' series",
+      "intended demand (workload_schedule.json, offered_load.csv)",
+      "the event label and its timing",
+      "the canonical value of any bin the mask removed"
+    ]
+  }
+}

@@ -5,10 +5,10 @@ event bin 903, guard +/-30 bins
   c1 R1->R2: alpha=0.05 window=20bins ar_order=20 lambdas={'ridge_short': 100.0, 'ridge_full': 10.0}
   c3 R1->R3: alpha=0.05 window=30bins ar_order=90 lambdas={'ridge_short': 100.0, 'ridge_full': 10.0}
   c4 R3->R4: alpha=0.05 window=30bins ar_order=45 lambdas={'ridge_short': 100.0, 'ridge_full': 100.0}
-rate  0%: 1 replicate(s) x 3 series x 1 strategy(ies) done  [3.8s]
-rate 10%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [29.7s]
-rate 20%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [51.4s]
-rate 30%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [70.8s]
-rate 40%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [89.3s]
-rate 60%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [107.3s]
-rate 80%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [124.7s]
+rate  0%: 1 replicate(s) x 3 series x 1 strategy(ies) done  [3.6s]
+rate 10%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [24.1s]
+rate 20%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [40.0s]
+rate 30%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [53.4s]
+rate 40%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [65.1s]
+rate 60%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [74.5s]
+rate 80%: 20 replicate(s) x 3 series x 2 strategy(ies) done  [81.3s]

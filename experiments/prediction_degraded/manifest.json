@@ -4,13 +4,13 @@
   "files": [
     {
       "path": "config.json",
-      "bytes": 3160,
-      "sha256": "09e74474543eee69cdac266b68ffeb31bb632bd2511a98c77f9c58e99be9b6a6"
+      "bytes": 3159,
+      "sha256": "3e5571eea25522708ffcc87a5d269678d958c3615c989c88bf8645a50af29676"
     },
     {
       "path": "degradation_curve.json",
-      "bytes": 242467,
-      "sha256": "193023a2408171514be36c3d566f3bce39d6347ac73457c892f273b1af5f1a3c"
+      "bytes": 242153,
+      "sha256": "2ab03c2fb9b69964cfc8d586bf451a43d8a93b8779cbe781e40cb40a5b31032d"
     },
     {
       "path": "feature_definition.json",
@@ -24,18 +24,18 @@
     },
     {
       "path": "logs/run.txt",
-      "bytes": 1025,
-      "sha256": "9343cf20ad1cf79c9635d43d8bfb3d551d03ec833da95fd9431bbb27f5d907f8"
+      "bytes": 1023,
+      "sha256": "96533b8ad2b97de46d19459fc5ea7fe1ceeb1e452fbd075cbd790338ea01abed"
     },
     {
       "path": "results_aggregated.csv",
-      "bytes": 51037,
-      "sha256": "be117ac6f8cff756da2040b64c44124983eb16f776ff88bb656dff5f735af77b"
+      "bytes": 50802,
+      "sha256": "1cfae9afbc88f3cca0d1f2eb42cdee52b5f86814fe84aeec10fa61130fb160dc"
     },
     {
       "path": "results_raw.csv",
-      "bytes": 1037950,
-      "sha256": "c88166879ace4442c7b5e60bd8e498ed745c3a279b724db93bfd51c685a260a1"
+      "bytes": 1034382,
+      "sha256": "148d196f4701be45ef36f37bff07f2924e6c84888a5ecac7f896fd4e7353df75"
     }
   ]
 }

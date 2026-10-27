@@ -1,0 +1,135 @@
+{
+  "stage": "4B",
+  "checkpoint": "B",
+  "question": "how does 10-second-ahead prediction reliability change as telemetry becomes incomplete, with the network held fixed?",
+  "canonical_run": "experiments/runs/s3pilot_workload_v1_20261005T092544Z",
+  "delta_s": 1,
+  "horizon_s": 10,
+  "horizon_bins": 10,
+  "rates_pct": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    60,
+    80
+  ],
+  "replicates": 20,
+  "series": [
+    "c1 R1->R2",
+    "c3 R1->R3",
+    "c4 R3->R4"
+  ],
+  "strategies": [
+    "strict",
+    "lofc"
+  ],
+  "models": [
+    "persistence",
+    "seasonal_naive",
+    "drift",
+    "ewma",
+    "window_mean",
+    "ar_ols",
+    "ridge_short",
+    "ridge_full"
+  ],
+  "strategy_invariant_models": [
+    "ewma",
+    "window_mean"
+  ],
+  "split": {
+    "delta_s": 1,
+    "horizon_bins": 10,
+    "horizon_s": 10,
+    "boundaries_s": {
+      "train": [
+        0,
+        1080
+      ],
+      "val": [
+        1080,
+        1440
+      ],
+      "test": [
+        1440,
+        1800
+      ]
+    },
+    "boundaries_bins": {
+      "train": [
+        0,
+        1080
+      ],
+      "val": [
+        1080,
+        1440
+      ],
+      "test": [
+        1440,
+        1800
+      ]
+    },
+    "n_train_bins": 1080,
+    "n_train_bins_after_guard": 1019,
+    "n_val_bins": 360,
+    "n_test_bins": 360,
+    "bins_available": 1804,
+    "bins_dropped_tail": 4,
+    "event_guard": {
+      "event_bin": 903,
+      "guard_bins": 30,
+      "excluded_range": [
+        873,
+        933
+      ],
+      "excluded": 61
+    },
+    "equivalent_stage3_bins_at_10s": {
+      "train": [
+        0,
+        108
+      ],
+      "val": [
+        108,
+        144
+      ],
+      "test": [
+        144,
+        180
+      ]
+    },
+    "note": "boundaries are defined in seconds so train/val/test cover the identical wall-clock stretches as the Stage 3 split; the test window is 360 bins here against 36 there, same 360 seconds"
+  },
+  "scoring": {
+    "ground_truth": "canonical complete telemetry",
+    "test_window_bins": 360,
+    "degradation_metric": "delta_mae = mae(condition) - mae(complete inputs) over the SAME covered bins, same model",
+    "coverage": "fraction of the 360 test bins where a prediction was producible",
+    "bootstrap": {
+      "kind": "percentile over independent replicates",
+      "resamples": 2000,
+      "seed": 48260106,
+      "why_not_moving_block": "the resampling unit is a replicate, which is independent by construction"
+    }
+  },
+  "hyperparameter_policy": "selected once on rate-0 validation, held fixed across rates; models refit on degraded training data; the test window is never used for selection",
+  "degradation_engine": {
+    "mechanism": "mcar",
+    "master_seed": 48260106,
+    "domain": "obsv1",
+    "note": "masks are regenerated for this surface from the same name-keyed seeds; the seed does not depend on bin count, so the Part A masks and these are the same stream truncated differently"
+  },
+  "not_implemented": [
+    "MAR",
+    "MNAR",
+    "drift detection",
+    "adaptation",
+    "neural models",
+    "GNNs",
+    "new network experiments"
+  ],
+  "git_commit": "f704cf69ab8aed5d3454ecc52a863960833869b2",
+  "wall_clock_s": 127.11
+}

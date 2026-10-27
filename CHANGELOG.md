@@ -6,6 +6,67 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-10-27 - Stage 4 Part B corrected: fitted models trained on hidden labels
+
+Commit `b8aeccf` (fix and tests) and the commit that adds this entry (regenerated
+results and documents). Found by the final research-readiness audit.
+
+### The defect
+
+The fitted models (`ar_ols`, `ridge_short`, `ridge_full`) were trained on rows whose
+**label** came from the complete series even when the mask had removed that bin.
+`pb_core.build_rows` appended `util[b]` for every target bin, with the comment "ground
+truth, for scoring only", and `pb_ladder.predict_all` used those same targets to fit. The
+features were observed-only, and the Part B leakage tests checked exactly that -- so the
+tests passed while the labels leaked. At 80 % missingness about 80 % of training labels
+were values the collector never delivered, and the standardiser was fitted on those rows.
+
+### Wrong hypothesis it produced
+
+The 2026-10-06 entry below concluded "the best model on complete telemetry is the most
+fragile": `ewma` degrading +15.3 % and falling 1st -> 5th on c4 while the fitted models
+barely moved (+2-4 %). The fitted models' apparent robustness was the leak. **Withdrawn.**
+
+### The fix
+
+`build_rows(..., target_mask=None)`: with a mask, a removed target makes the row unusable
+(`target_unobserved`) and its value is never read. `pb_ladder.training_rows` is now the
+only source of training data for fitted models and always passes the mask; under `lofc`
+a missing label is not forward-filled either. Test rows keep canonical targets, used only
+for scoring.
+
+Tests, `test_stage4b.py` section 8b (6 new, 45/45): no training row has a removed target;
+rewriting every hidden value while keeping every observed one leaves the training design,
+the fitted coefficients and all eight models' test predictions bit-identical; a positive
+control shows an observed-label change does move the fit. Run against the previous code,
+the same rewrite changes the fitted models' predictions.
+
+### Results, regenerated from `b8aeccf`
+
+- **Unchanged, byte for byte:** every row for persistence, seasonal_naive, drift, ewma and
+  window_mean; every rate-0 row; the selected hyperparameters; point-lag coverage.
+- **Changed:** the fitted models at every rate above 0. `lofc`, 80 %, c4: `ar_ols`
+  +0.00572 -> +0.02412, `ridge_short` +0.00375 -> +0.04790, `ridge_full` +0.00658 ->
+  +0.10066. Under `strict`, `ridge_full` coverage at 30 % fell 0.046 -> 0.032 (8 of 20
+  replicates now have too few labelled rows to fit, against 3).
+- **New headline:** under forward-fill the fitted models are the most fragile -- on every
+  link the most fragile model is a ridge model (+83 % c1, +61 % c3, +57 % c4) and
+  `ridge_short` ends below persistence on all three -- while `window_mean` is the
+  least-degraded non-naive model everywhere (+3-8 %). `ewma` falls 1st -> 2nd on c4, not
+  5th. The ladder's spread on c4 widens 0.04720 -> 0.10502 instead of narrowing to 0.03420.
+- Two errors independent of the leak are also corrected in the record: `window_mean` at
+  80 % was 0.17256, not 0.17252, and the list of resolvable degradations omitted several
+  intervals that excluded zero.
+
+The superseded outputs are kept unchanged in `experiments/prediction_degraded_v1_label_leak/`
+with a `SUPERSEDED.md`. Regeneration is deterministic: two independent recomputes
+produced byte-identical `results_aggregated.csv` and `results_raw.csv`.
+
+Still open, and stated in the Part B limitations: hyperparameters are selected on
+complete rate-0 validation data and never re-tuned per rate.
+
+---
+
 ## 2026-10-06 - Stage 4 Part B: prediction under incomplete observability
 
 `code/stage4b/` (5 modules), `docs/stage4/prediction-under-missingness.md`,
