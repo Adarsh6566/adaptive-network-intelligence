@@ -15,7 +15,8 @@ from pathlib import Path
 
 import yaml
 
-from pcap_reader import read as read_pcap
+import gates
+from pcap_reader import iter_packets, read as read_pcap
 from tabular import read_table
 
 
@@ -23,21 +24,34 @@ class Result:
     def __init__(self):
         self.checks = []
 
-    def add(self, name, ok, detail=""):
-        self.checks.append({"name": name, "ok": bool(ok), "detail": str(detail)})
+    def add(self, name, ok, detail="", status=None):
+        # status is "pass", "fail" or "unavailable". Unavailable is never ok: a check
+        # that could not be evaluated has not been passed.
+        status = status or ("pass" if ok else "fail")
+        ok = bool(ok) and status == "pass"
+        self.checks.append({"name": name, "ok": ok, "status": status, "detail": str(detail)})
         return ok
 
     @property
     def passed(self):
-        return all(c["ok"] for c in self.checks)
+        return bool(self.checks) and all(c["ok"] for c in self.checks)
+
+    def counts(self):
+        n = {"pass": 0, "fail": 0, "unavailable": 0}
+        for c in self.checks:
+            n[c.get("status", "pass" if c["ok"] else "fail")] += 1
+        return n
 
     def render(self):
         width = max(len(c["name"]) for c in self.checks) + 2
         lines = ["", "=" * 72, "RUN 0 VALIDATION", "=" * 72]
         for c in self.checks:
-            mark = "PASS" if c["ok"] else "FAIL"
+            mark = {"pass": "PASS", "fail": "FAIL", "unavailable": "UNAV"}[c["status"]]
             lines.append(f"  [{mark}] {c['name']:<{width}} {c['detail']}")
         lines.append("=" * 72)
+        n = self.counts()
+        lines.append(f"{len(self.checks)} checks: {n['pass']} pass, {n['fail']} fail, "
+                     f"{n['unavailable']} unavailable")
         lines.append(f"RUN 0: {'PASS' if self.passed else 'FAIL'}")
         if not self.passed:
             lines.append("")
@@ -70,9 +84,12 @@ def _shell(cmd):
 
 
 def validate(run_dir: Path) -> Result:
-    run_dir = Path(run_dir)
     r = Result()
+    gates.run_guarded(r, _validate, Path(run_dir))
+    return r
 
+
+def _validate(r: Result, run_dir: Path):
     # ---------- artifacts exist ----------
     r.add("run directory exists", run_dir.is_dir(), str(run_dir))
     man_path = run_dir / "manifest.yaml"
@@ -81,7 +98,8 @@ def validate(run_dir: Path) -> Result:
     r.add("env.json exists", (run_dir / "env.json").is_file())
 
     if not man_path.is_file():
-        return r
+        return
+    gates.manifest_integrity(r, run_dir)
     manifest = yaml.safe_load(man_path.read_text(encoding="utf-8"))
     traffic = manifest.get("traffic", {})
     link = manifest.get("link") or {}
@@ -114,14 +132,16 @@ def validate(run_dir: Path) -> Result:
     pcap_dir = raw / "pcap"
     if r.add("capture_stats.json exists", stats_path.is_file()):
         cap_stats = json.loads(stats_path.read_text(encoding="utf-8"))
-        early = [c["iface"] for c in cap_stats if c.get("exit_status") not in (0, None)
-                 and c.get("stop_method") == "already-exited"]
+        # Any tcpdump that had already exited before teardown stopped it is an early
+        # exit, whatever its exit code: one whose interface vanished exits 0.
+        early = {c["iface"]: c.get("exit_status") for c in cap_stats
+                 if c.get("stop_method") == "already-exited"}
         r.add("tcpdump: none terminated unexpectedly", not early,
-              f"unexpected early exits: {early}" if early else "all ran to SIGTERM")
-        dropped = {c["iface"]: (c.get("stats") or {}).get("packets_dropped_by_kernel")
-                   for c in cap_stats}
-        r.add("tcpdump: drop stats available", all(v is not None for v in dropped.values()),
-              f"{dropped}")
+              f"exited before teardown (iface: exit code): {early}" if early
+              else "all ran to SIGTERM")
+        gates.capture_drops(r, cap_stats,
+                            float((manifest.get("validation") or {})
+                                  .get("max_capture_drop_pct", 0.1)))
 
     pcaps = sorted(pcap_dir.glob("*.pcap")) if pcap_dir.is_dir() else []
     r.add("pcap files exist", len(pcaps) > 0, f"{len(pcaps)} file(s): {[p.name for p in pcaps]}")
@@ -210,11 +230,24 @@ def validate(run_dir: Path) -> Result:
           worst_inv_us < 1000.0,
           f"worst inversion {worst_inv_us} us :: {inv}")
 
+    # Every packet of the flow, on every interface, must be exactly the predicted wire
+    # size. The previous form -- any interface's largest frame equals it -- passed as
+    # long as one interface carried one such frame.
     expected_wire = traffic.get("wire_bytes_per_packet")
-    observed_max = {k: v.get("max_orig_len") for k, v in per_iface.items()}
-    r.add("packet sizes match expected wire size",
-          any(v == expected_wire for v in observed_max.values()),
-          f"expected {expected_wire}, observed max orig_len {observed_max}")
+    flow_sizes = {}
+    for p in pcaps:
+        seen = {}
+        for _ts, orig, frame in iter_packets(p):
+            if len(frame) >= 38 and frame[12:14] == b"\x08\x00" and frame[23] == 17:
+                ihl = (frame[14] & 0x0F) * 4
+                if len(frame) >= 14 + ihl + 4 and \
+                        int.from_bytes(frame[14 + ihl + 2:14 + ihl + 4], "big") == expect_port:
+                    seen[orig] = seen.get(orig, 0) + 1
+        flow_sizes[p.stem] = seen
+    r.add("flow packets are exactly the expected wire size on every interface",
+          bool(flow_sizes) and expected_wire is not None
+          and all(s and set(s) == {expected_wire} for s in flow_sizes.values()),
+          f"expected {expected_wire}; observed orig_len histogram per interface {flow_sizes}")
 
     # ---------- counters ----------
     cpath = raw / "counters_100ms" / "iface_counters_100ms.csv"
@@ -369,15 +402,8 @@ def validate(run_dir: Path) -> Result:
                       f"min={ps.get('rtt_min_ms')} max={ps.get('rtt_max_ms')}")
 
     # ---------- host resource validity ----------
-    hpath = raw / "host_metrics" / "host_metrics_summary.json"
-    if r.add("host_metrics summary exists", hpath.is_file(), str(hpath)):
-        hs = json.loads(hpath.read_text(encoding="utf-8"))
-        cpu_max = hs.get("cpu_percent_max")
-        # Stage-1 validity threshold: sustained >70% or any spike >90% invalidates.
-        r.add("host CPU within validity threshold (<90% peak)",
-              cpu_max is not None and cpu_max < 90.0,
-              f"mean={hs.get('cpu_percent_mean')}% max={cpu_max}% "
-              f"mem_max={hs.get('mem_used_percent_max')}%")
+    # Stage 2 A.5 #4: sustained > 70 % or any sample > 90 % invalidates.
+    gates.host_cpu(r, raw, win_open, win_close)
 
     # ---------- offered load ----------
     opath = raw / "offered_load.csv"
@@ -392,20 +418,14 @@ def validate(run_dir: Path) -> Result:
         recvd = (g.get("sink") or {}).get("packets_received")
         r.add("sender reported packets sent", isinstance(sent, int) and sent > 0, f"sent={sent}")
         r.add("sink reported packets received", isinstance(recvd, int) and recvd > 0, f"received={recvd}")
+        # An unshaped, uncongested single link loses nothing; any gap is a fault.
+        r.add("sink received every packet the sender sent",
+              isinstance(sent, int) and sent == recvd, f"sent={sent} received={recvd}")
 
     # ---------- no residual Mininet state ----------
     # The bracket trick ([m]ininet) stops pgrep matching the `sh -c` wrapper that is
     # running this very command -- its own cmdline would otherwise contain the pattern.
-    residue = {
-        "netns": _shell("ip netns list 2>/dev/null | wc -l"),
-        "bridges": _shell("brctl show 2>/dev/null | tail -n +2 | grep -c . || true"),
-        "mn_veths": _shell("ip -o link show 2>/dev/null | grep -cE '[-_.[:alnum:]]+-eth[0-9]+' || true"),
-        "mn_procs": _shell("pgrep -c -f '[m]ininet:' 2>/dev/null || true"),
-    }
-    clean = all((v or "0").strip() in ("0", "") for v in residue.values())
-    r.add("no residual Mininet state after cleanup", clean, residue)
-
-    return r
+    gates.residual_state(r, "[-_.[:alnum:]]+-eth[0-9]+")
 
 
 if __name__ == "__main__":

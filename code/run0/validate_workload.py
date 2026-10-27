@@ -26,15 +26,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yaml                                                        # noqa: E402
 
 import derive                                                      # noqa: E402
+import gates                                                       # noqa: E402
 from tabular import read_table                                     # noqa: E402
-from validate import Result, _epoch, _shell                        # noqa: E402
+from validate import Result, _epoch                                # noqa: E402
 
 MIN_BUSY_BYTES = 1_000_000
 
 
+REQUIRED = ["manifest.yaml", "env.json", "raw/measurement_window.json",
+            "raw/events.jsonl", "raw/capture_stats.json", "raw/generator_stats.json",
+            "raw/counters_100ms/iface_counters_100ms.csv",
+            "raw/host_metrics/host_metrics.csv"]
+
+
 def validate(run_dir: Path) -> Result:
-    run_dir = Path(run_dir)
     r = Result()
+    run_dir = Path(run_dir)
+    if gates.required_inputs(r, run_dir, REQUIRED):
+        gates.run_guarded(r, _validate, run_dir)
+    return r
+
+
+def _validate(r: Result, run_dir: Path):
     raw = run_dir / "raw"
     cfg = yaml.safe_load((run_dir / "manifest.yaml").read_text(encoding="utf-8"))
     v = cfg.get("validation") or {}
@@ -42,6 +55,7 @@ def validate(run_dir: Path) -> Result:
 
     r.add("manifest.yaml exists", (run_dir / "manifest.yaml").is_file())
     r.add("env.json exists", (run_dir / "env.json").is_file())
+    gates.manifest_integrity(r, run_dir)
 
     # ---------------- measurement window + clock integrity ----------------
     w = json.loads((raw / "measurement_window.json").read_text(encoding="utf-8"))
@@ -55,17 +69,7 @@ def validate(run_dir: Path) -> Result:
 
     # ---------------- capture health ----------------
     cap = json.loads((raw / "capture_stats.json").read_text(encoding="utf-8"))
-    drops = {c["iface"]: (c.get("stats") or {}).get("packets_dropped_by_kernel")
-             for c in cap}
-    worst = 0.0
-    for c in cap:
-        st = c.get("stats") or {}
-        d, got = st.get("packets_dropped_by_kernel") or 0, st.get("packets_captured") or 0
-        if d + got:
-            worst = max(worst, 100.0 * d / (d + got))
-    r.add(f"capture drop rate <= {v.get('max_capture_drop_pct', 0.1)}%",
-          worst <= float(v.get("max_capture_drop_pct", 0.1)),
-          f"worst {worst:.4f}%; non-zero: { {k: d for k, d in drops.items() if d} }")
+    gates.capture_drops(r, cap, float(v.get("max_capture_drop_pct", 0.1)))
     r.add(f"pcap present on all {len(cap)} interfaces",
           all(Path(c["pcap"]).is_file() and c["pcap_bytes"] for c in cap),
           f"{len(cap)} captures")
@@ -99,17 +103,14 @@ def validate(run_dir: Path) -> Result:
           == sorted(float(x["t_run_s"]) for x in counters), "non-decreasing")
 
     # ---------------- host validity ----------------
-    hs = json.loads((raw / "host_metrics" / "host_metrics_summary.json").read_text(encoding="utf-8"))
-    r.add(f"host CPU below {v.get('max_cpu_percent', 90.0)}% peak",
-          (hs.get("cpu_percent_max") or 0) < float(v.get("max_cpu_percent", 90.0)),
-          f"mean={hs.get('cpu_percent_mean')}% max={hs.get('cpu_percent_max')}% "
-          f"mem_max={hs.get('mem_used_percent_max')}%")
+    gates.host_cpu(r, raw, t0, t1,
+                   peak_max=float(v.get("max_cpu_percent", gates.CPU_PEAK_MAX_PCT)))
 
     # ---------------- workload configuration and seeds are recorded ----------------
     sched_p = raw / "workload_schedule.json"
     r.add("workload schedule recorded in the artifact", sched_p.is_file(), str(sched_p))
     if not sched_p.is_file():
-        return r
+        return
     sched = json.loads(sched_p.read_text(encoding="utf-8"))
     meta = sched["meta"]
     r.add("master seed and all per-layer sub-seeds recorded",
@@ -266,12 +267,4 @@ def validate(run_dir: Path) -> Result:
     # `|| true`, not `|| echo 0`: pgrep -c prints "0" AND exits non-zero when it finds
     # nothing, so `|| echo 0` appends a second zero and the check compares "0\n0"
     # against "0". Matches validate_run1 exactly so both report residue the same way.
-    residue = {
-        "netns": _shell("ip netns list 2>/dev/null | wc -l"),
-        "mn_veths": _shell("ip -o link show 2>/dev/null | grep -cE '(R[0-9]|h[0-9])-' || true"),
-        "mn_procs": _shell("pgrep -c -f '[m]ininet:' 2>/dev/null || true"),
-        "tcpdump": _shell("pgrep -c -x tcpdump 2>/dev/null || true"),
-    }
-    r.add("no residual Mininet state after cleanup",
-          all(x.strip() in ("0", "") for x in residue.values()), residue)
-    return r
+    gates.residual_state(r, "(R[0-9]|h[0-9])-")

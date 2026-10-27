@@ -43,13 +43,15 @@ from tabular import read_table                                     # noqa: E402
 LOADED_DIR = {"c1": "R1->R2", "c2": "R2->R4", "c3": "R1->R3", "c4": "R3->R4"}
 
 
-def validate(run_dir: Path) -> "validate_run1.Result":
+def validate(run_dir: Path, write_artifacts: bool = True) -> "validate_run1.Result":
     run_dir = Path(run_dir)
-    r = validate_run1.validate(run_dir, events_expected=True)
+    r = validate_run1.validate(run_dir, events_expected=True,
+                               write_artifacts=write_artifacts)
     try:
         _event_checks(r, run_dir)
     except Exception as exc:                                       # noqa: BLE001
-        r.add("event validation completed", False, f"{type(exc).__name__}: {exc}")
+        r.add("event validation completed", False, f"{type(exc).__name__}: {exc}",
+              status="unavailable")
     return r
 
 

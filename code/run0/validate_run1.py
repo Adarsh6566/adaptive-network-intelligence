@@ -15,9 +15,10 @@ from pathlib import Path
 
 import yaml
 
+import gates
 from pcap_reader import read as read_pcap
 from tabular import read_table
-from validate import Result, _epoch, _shell
+from validate import Result, _epoch
 
 _FLOWKEY = re.compile(r"^([\d.]+):(\d+)->([\d.]+):(\d+)/UDP$")
 
@@ -32,8 +33,18 @@ def _flow_key(cfg, f):
     return f"{ips[f['sender']]}:{f['source_port']}->{ips[f['receiver']]}:{f['dst_port']}/UDP"
 
 
-def validate(run_dir: Path, events_expected: bool = False) -> Result:
+REQUIRED = ["manifest.yaml", "env.json", "raw/measurement_window.json",
+            "raw/events.jsonl", "raw/capture_stats.json", "raw/generator_stats.json",
+            "raw/counters_100ms/iface_counters_100ms.csv", "raw/probes/ping_summary.json",
+            "raw/host_metrics/host_metrics.csv"]
+
+
+def validate(run_dir: Path, events_expected: bool = False,
+             write_artifacts: bool = True) -> Result:
     """Validate a Diamond-plus run.
+
+    write_artifacts=False suppresses link_attribution.json, so a historical run can be
+    re-validated without anything being written into its directory.
 
     events_expected=True is for runs with scheduled interventions. It does not
     weaken any threshold; it disables four checks whose PREMISE stops holding once
@@ -50,15 +61,20 @@ def validate(run_dir: Path, events_expected: bool = False) -> Result:
 
     Default False, so Run 1 and every existing artifact validate exactly as before.
     """
-    run_dir = Path(run_dir)
     r = Result()
+    run_dir = Path(run_dir)
+    if gates.required_inputs(r, run_dir, REQUIRED):
+        gates.run_guarded(r, _validate, run_dir, events_expected, write_artifacts)
+    return r
+
+
+def _validate(r: Result, run_dir: Path, events_expected: bool, write_artifacts: bool):
     raw = run_dir / "raw"
 
     man_path = run_dir / "manifest.yaml"
     r.add("manifest.yaml exists", man_path.is_file())
     r.add("env.json exists", (run_dir / "env.json").is_file())
-    if not man_path.is_file():
-        return r
+    gates.manifest_integrity(r, run_dir)
     cfg = yaml.safe_load(man_path.read_text(encoding="utf-8"))
     flows = cfg["flows"]
     link_exp = cfg["link_expectations"]
@@ -84,18 +100,7 @@ def validate(run_dir: Path, events_expected: bool = False) -> Result:
 
     # ---------------- capture health ----------------
     cap_stats = json.loads((raw / "capture_stats.json").read_text(encoding="utf-8"))
-    drops = {c["iface"]: (c.get("stats") or {}).get("packets_dropped_by_kernel")
-             for c in cap_stats}
-    caught = {c["iface"]: (c.get("stats") or {}).get("packets_captured") or 0
-              for c in cap_stats}
-    max_drop_pct = 0.0
-    for iface, d in drops.items():
-        tot = (d or 0) + caught.get(iface, 0)
-        if tot:
-            max_drop_pct = max(max_drop_pct, 100.0 * (d or 0) / tot)
-    r.add(f"capture drop rate <= {v.get('max_capture_drop_pct', 0.1)}%",
-          max_drop_pct <= float(v.get("max_capture_drop_pct", 0.1)),
-          f"worst {max_drop_pct:.4f}%; per-iface drops {drops}")
+    gates.capture_drops(r, cap_stats, float(v.get("max_capture_drop_pct", 0.1)))
     early = [c["iface"] for c in cap_stats if c.get("stop_method") == "already-exited"]
     r.add("no tcpdump exited early", not early, early or "all ran to SIGTERM")
     r.add(f"pcap present on all {len(cap_stats)} interfaces",
@@ -385,22 +390,12 @@ def validate(run_dir: Path, events_expected: bool = False) -> Result:
                   for x in ps.values()), ps_detail)
 
     # ---------------- resources ----------------
-    hs = json.loads((raw / "host_metrics" / "host_metrics_summary.json").read_text(encoding="utf-8"))
-    r.add(f"host CPU below {v.get('max_cpu_percent', 90.0)}% peak",
-          (hs.get("cpu_percent_max") or 0) < float(v.get("max_cpu_percent", 90.0)),
-          f"mean={hs.get('cpu_percent_mean')}% max={hs.get('cpu_percent_max')}% "
-          f"mem_max={hs.get('mem_used_percent_max')}%")
+    gates.host_cpu(r, raw, win_open, win_close,
+                   peak_max=float(v.get("max_cpu_percent", gates.CPU_PEAK_MAX_PCT)))
 
-    residue = {
-        "netns": _shell("ip netns list 2>/dev/null | wc -l"),
-        "mn_veths": _shell("ip -o link show 2>/dev/null | grep -cE '(R[0-9]|h[0-9])-' || true"),
-        "mn_procs": _shell("pgrep -c -f '[m]ininet:' 2>/dev/null || true"),
-        "tcpdump": _shell("pgrep -c -x tcpdump 2>/dev/null || true"),
-    }
-    r.add("no residual Mininet state after cleanup",
-          all((x or "0").strip() in ("0", "") for x in residue.values()), residue)
+    gates.residual_state(r, "(R[0-9]|h[0-9])-")
 
-    (run_dir / "link_attribution.json").write_text(
-        json.dumps({"window_span_s": span, "expected": link_exp,
-                    "measured": link_measured}, indent=2), encoding="utf-8")
-    return r
+    if write_artifacts:
+        (run_dir / "link_attribution.json").write_text(
+            json.dumps({"window_span_s": span, "expected": link_exp,
+                        "measured": link_measured}, indent=2), encoding="utf-8")
