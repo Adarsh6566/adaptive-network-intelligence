@@ -1,0 +1,92 @@
+{
+  "stage": "4B follow-up",
+  "question": "does fitted-model fragility under missingness persist when hyperparameters are selected per condition, using only that condition's observed data?",
+  "protocol": "Stage 4 Part B follow-up: are fitted models still fragile when re-tuned per condition?\n\n    python3 code/stage4b/pb_retune.py\n\nWrites experiments/prediction_degraded_retuned/. Reads the canonical run and\nexperiments/prediction_degraded/ read-only. Does not change the canonical Part B protocol;\nit reuses its masks, splits, models, scoring and reference unchanged and differs in one\nthing only: WHERE THE HYPERPARAMETERS COME FROM.\n\nPROTOCOL (fixed before the first run, 2026-10-27)\n\nCanonical Part B (\"fixed\"): EWMA alpha, window width, AR order and both ridge lambdas are\nselected once per series on the COMPLETE rate-0 validation window and reused at every\nrate. A practitioner facing missing telemetry would not have that complete window.\n\nThis follow-up (\"retuned\"): for every condition (series, rate, replicate, strategy) the\nsame hyperparameters are selected again, over the same grids, using only what that\ncondition observed:\n  - candidates are FIT on the training window as in Part B: degraded inputs via the\n    strategy map and observed labels only (pb_ladder.training_rows);\n  - candidates are SCORED on the validation window [1080, 1440) s with degraded inputs via\n    the same strategy map, against validation targets that were OBSERVED under the same\n    mask (target_mask). A removed validation bin is neither an input nor a score;\n  - EWMA and window-mean read observed bins only, as in Part B, and are scored on the\n    same observed validation targets;\n  - a candidate is valid only if it produces predictions on at least MIN_VAL_SCORED\n    observed validation bins; among valid candidates the lowest validation MAE wins, ties\n    to the earlier grid entry (as in Part B);\n  - if no candidate is valid, the model is UNSELECTABLE for that condition and makes no\n    test predictions. There is no fallback to the complete-data choice: that choice was\n    made with information the condition does not have.\nThe test window [1440, 1800) s is never read during selection. After selection the model\nis fit on the training window only (Part B does not refit on train+val, nor does this),\nthen scored exactly as in Part B: against complete ground truth on the full 360-bin test\nwindow, paired against the same complete-input reference.\n\nBoth configurations are evaluated here on the same masks, so the comparison is paired per\ncondition: the fixed-configuration numbers are recomputed and asserted equal to the\ncommitted Part B results before anything is written.\n\nDECISION RULE for the Part B claim \"under forward-fill the fitted models are the most\nfragile\", read on lofc at 80 % on c1, c3 and c4, retuned configuration:\n  SUPPORTS   on every link the model with the largest delta-MAE is a fitted model\n             (ar_ols, ridge_short, ridge_full), and on at least two links at least one\n             ridge model has a higher MAE than persistence;\n  WEAKENS    on at least two links the largest delta-MAE belongs to a non-fitted model,\n             or on no link does any ridge model have a higher MAE than persistence;\n  otherwise  UNRESOLVED.\nReported alongside, not part of the rule: paired retuned-minus-fixed MAE per model with a\n95 % bootstrap interval over replicates, and how often each model was unselectable.\n",
+  "canonical_run": "experiments/runs/s3pilot_workload_v1_20261005T092544Z",
+  "fixed_configuration_source": "pb_ladder.select_hyper (complete rate-0 validation), as in experiments/prediction_degraded",
+  "canonical_results_checked": "experiments/prediction_degraded/results_raw.csv",
+  "rates_pct": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    60,
+    80
+  ],
+  "replicates": 20,
+  "series": [
+    "c1 R1->R2",
+    "c3 R1->R3",
+    "c4 R3->R4"
+  ],
+  "strategies": [
+    "strict",
+    "lofc"
+  ],
+  "models": [
+    "persistence",
+    "seasonal_naive",
+    "drift",
+    "ewma",
+    "window_mean",
+    "ar_ols",
+    "ridge_short",
+    "ridge_full"
+  ],
+  "tuned_models": [
+    "ewma",
+    "window_mean",
+    "ar_ols",
+    "ridge_short",
+    "ridge_full"
+  ],
+  "min_val_scored": 20,
+  "grids": {
+    "ewma_alpha": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.0
+    ],
+    "window_s": [
+      10,
+      20,
+      30,
+      60,
+      120,
+      300
+    ],
+    "ar_order": [
+      3,
+      6,
+      12,
+      20,
+      30,
+      45,
+      60,
+      90
+    ],
+    "ridge_lambda": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0
+    ]
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 48260106
+  },
+  "git_commit": "c4921e374aa9639d23f3ffe4cbb900efdde90231",
+  "wall_clock_s": 68.5
+}

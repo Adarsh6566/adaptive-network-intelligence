@@ -1,0 +1,29 @@
+{
+  "verdict": "SUPPORTS",
+  "per_link": {
+    "c1 R1->R2": {
+      "most_fragile": "ridge_full",
+      "most_fragile_delta": 0.02456956260429633,
+      "most_fragile_is_fitted": true,
+      "ridge_worse_than_persistence": []
+    },
+    "c3 R1->R3": {
+      "most_fragile": "ridge_full",
+      "most_fragile_delta": 0.02152691217957043,
+      "most_fragile_is_fitted": true,
+      "ridge_worse_than_persistence": [
+        "ridge_short",
+        "ridge_full"
+      ]
+    },
+    "c4 R3->R4": {
+      "most_fragile": "ridge_full",
+      "most_fragile_delta": 0.03434020458317015,
+      "most_fragile_is_fitted": true,
+      "ridge_worse_than_persistence": [
+        "ridge_full"
+      ]
+    }
+  },
+  "rule": "see code/stage4b/pb_retune.py module docstring"
+}

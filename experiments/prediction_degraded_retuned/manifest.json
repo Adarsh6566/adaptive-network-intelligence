@@ -1,0 +1,30 @@
+{
+  "generated_by": "code/stage4b/pb_retune.py",
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 4894,
+      "sha256": "84149c4b03580e0fbeeba84b3ab257b5fa122017b2cd76316ba62d03adc30b9d"
+    },
+    {
+      "path": "logs/run.txt",
+      "bytes": 296,
+      "sha256": "3800c697f2747a9a5d984b63c21bb42a58bb20e55f7f0bdb701a59631ce997ec"
+    },
+    {
+      "path": "results_aggregated.csv",
+      "bytes": 99896,
+      "sha256": "6e4afcaf9fae57292cc6a438b1437f054726038933f429588a1c3e81b3d82c4b"
+    },
+    {
+      "path": "results_raw.csv",
+      "bytes": 1001953,
+      "sha256": "23a91ff67f7c8ae859af4f257ce82b692d522be377e4b3b5ebcae72ff1a7ec0d"
+    },
+    {
+      "path": "verdict.json",
+      "bytes": 757,
+      "sha256": "8b0d7f0867f650d07acb021998de74804c090fb5f88aad0df3f2c6e9446cc66e"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Stage 4B follow-up: per-condition re-tuning; 363 jobs, min validation bins 20
+conditions done in 64.4s, 5784 rows
+fixed configuration vs committed Part B results: 5784 rows checked against 5784; mismatches 0
+verdict: SUPPORTS
+wrote /home/bits/ani/experiments/prediction_degraded_retuned in 68.5s

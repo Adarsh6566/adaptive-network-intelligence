@@ -223,6 +223,11 @@ randomness only — one workload realisation, no correction for the many compari
    validation data that a degraded practitioner would not have. Re-tuning on degraded
    validation data was rejected to keep one effect per curve; the comparison is not made,
    and it is the first thing to test before calling the fitted models' fragility general.
+   **Tested since** in a separate follow-up (`retuning-under-missingness.md`): with
+   hyperparameters re-selected per condition from that condition's observed data, a
+   fitted model (`ridge_full`) is still the most fragile on every link, but the worst
+   case falls from +57–83 % to +14–25 %, and `ridge_short` no longer ends below
+   persistence anywhere. The magnitudes in §3 are specific to complete-data tuning.
 6. **`ewma` and `window_mean` are strategy-invariant by construction** and reported once.
    Carrying an observed value forward and then averaging it in again would weight one
    measurement by the length of the outage after it — an artifact of the mask.

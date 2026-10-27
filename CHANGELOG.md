@@ -6,6 +6,33 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-10-27 - Stage 4 Part B follow-up: per-condition re-tuning
+
+`code/stage4b/pb_retune.py`, `code/stage4b/test_retune.py` (8/8),
+`experiments/prediction_degraded_retuned/`, `docs/stage4/retuning-under-missingness.md`.
+Protocol and decision rule committed before the first run (`c4921e3`).
+
+**Question.** Part B selects hyperparameters once on complete rate-0 validation data. Is
+the fitted models' fragility under forward-fill real, or an artifact of that choice?
+
+**Method.** Re-select every hyperparameter per (series, rate, replicate, strategy). Fitting
+uses degraded training inputs and observed labels. Scoring uses observed validation
+targets only. The test window is never read, and there is no fallback when nothing is
+selectable. The fixed configuration recomputed on the same masks reproduced all 5,784
+committed Part B rows exactly.
+
+**Result.** Pre-declared verdict SUPPORTS, narrowly: the most fragile model at 80 %
+`lofc` is `ridge_full` on every link, and it is worse than persistence on c3 and c4. But
+the size does not survive.
+- The worst case falls from +57–83 % to +14–25 %.
+- `ridge_short` improves by −0.043 to −0.080 MAE at 80 % and is above persistence on every
+  link. Its complete-data λ = 100 was the problem; retuned it mostly picks λ = 10.
+- `window_mean` gets resolvably worse after retuning on c3 and c4, which is consistent with
+  noisy selection on about 72 observed validation bins.
+- The Part B report's limitation 5 now points here.
+
+---
+
 ## 2026-10-27 - Stage 4 Part B corrected: fitted models trained on hidden labels
 
 Commit `b8aeccf` (fix and tests) and the commit that adds this entry (regenerated
