@@ -12,7 +12,8 @@ validation, or the capture *reader*.
 | `d9d4355` | Shared acceptance gates (`code/run0/gates.py`) enforced by all validators; 34 tests |
 | `b4f2919` | Streamed pcap reader; partial captures detected and failed; 43 tests |
 | `5a0c043` | Read-only re-validation of every historical run ([`revalidation/`](revalidation/)) |
-| this commit | New Run 0 on committed code, and this record |
+| `1c5f15a` | New Run 0 on committed code, and this record |
+| follow-up | Review fixes: sustained CPU measured as time; non-increasing timestamps reported, not raised; pcap reads capped at the bytes left in the file; this document's §2–§4 corrected; 50 tests |
 
 ## 1. The provenance defect
 
@@ -41,10 +42,18 @@ date against `git log`. From `run0_smoke_20261027T071842Z` on, `env.json` carrie
 | Flow wire size (Run 0) | pcap `orig_len` of every packet to the flow's port | set of sizes per interface | — | exactly {payload + 42} | Part A arithmetic (1000 + 8 + 20 + 14 = 1042) |
 | PCAP vs counters | pcap `orig_len` sum vs Δ(rx_bytes + tx_bytes) between the first and last counter samples in the window | \|pcap − counter\| ÷ counter | counter bytes | ≤ 0.5 %; Run 1 also ≤ 3 packets skew | Stage 1 rule (existing, unchanged) |
 | Host CPU peak | `raw/host_metrics/host_metrics.csv` (`/proc/stat` jiffy deltas, 1 s) | max sample over the whole run | busy ÷ total jiffies per sample | < 90 % | A.5 #4 (existing); config `max_cpu_percent` |
-| Host CPU sustained | same | longest run of consecutive in-window samples > 70 %, length from the measured median spacing | — | spans < 10 s | A.5 #4 says "sustained > 70 %" without defining *sustained*. **10 s = one derivation bin: Milestone 2 decision D1** |
+| Host CPU sustained | same | longest unbroken stretch of samples > 70 %, measured as **elapsed time**: each sample covers (t[i−1], t[i]], since it is a jiffy delta since the previous read, clipped to the measurement window | — | < 10 s (a stretch of exactly 10 s fails) | A.5 #4 says "sustained > 70 %" without defining *sustained*. **10 s = one derivation bin: Milestone 2 decision D1.** Non-increasing timestamps → unavailable |
 | Required inputs | file presence | missing list | — | none | New; a missing file used to crash the validator |
 | Validator completion | exception guard | exception type and message | — | none | New |
 | Residual state | live host: Mininet links, `s<N>` bridges, Mininet processes, tcpdump | counts | — | 0 | Existing; `ip netns list` removed (always 0 under Mininet) |
+
+*Review correction.* The sustained gate as first committed (`d9d4355`) counted consecutive
+samples against a limit derived from the median spacing. That let through exactly the case it
+exists for. Under load the sampler is delayed, so a 15 s stall at 80 % arrives as one sample. A
+1 s-sampled stretch inside a 0.1 s-sampled run needed 101 samples. Float noise also let exactly
+10.0 s pass. A median gap of 0 raised `ZeroDivisionError` and skipped every later check.
+Tests for each case fail against `d9d4355`–`1c5f15a` and pass now. Re-validated with the
+corrected gate, no historical run changed the status of any check.
 
 Unchanged and still enforced where they were: link rates ≤ 2 %, probe loss 0 % (Run 1) and RTT
 band (Run 0-TC), clock-step detection, warm-up exclusion, counter cadence and resets.
@@ -65,7 +74,27 @@ outputs: whole-file `read()`, `read()` over the middle half of the capture, and 
 every `(ts, orig_len, frame)` from `iter_packets()`. All three were identical on every file;
 6 empty captures have no window to compare. Re-deriving `s3pilot_workload_v1_20261005T092544Z`
 with the new reader reproduces the committed `link_telemetry_10s.csv` (sha256 `d8238ac9…`)
-and `flow_attribution.csv` byte for byte. None of the 477 captures is partial.
+and `flow_attribution.csv` byte for byte. None of the 477 captures is partial. After the
+review fix below, the comparison was repeated on 481 captures (the same 477 plus the new run's
+4), with the same result.
+
+**What the real captures do not exercise.** They are all little-endian, microsecond-resolution
+files that end cleanly. During the review, synthetic files were compared old against new with
+identical results:
+- big-endian and nanosecond formats;
+- empty, header-only and bad-magic files;
+- zero-length records, and records larger than the chunk;
+- partial headers and bodies at end of file;
+- non-monotonic timestamps;
+- chunk sizes of 1–4096 bytes.
+
+The committed tests cover chunk-boundary independence, truncation, partial headers and the
+corrupt-length case below. They do not cover the other formats.
+
+*Review correction.* A corrupt record header claiming ~4 GB made the first streamed version
+request that much in one `read()`: a 4.3 GB allocation on a 500-byte file, where the whole-file
+reader simply stopped. Reads are now capped at the bytes left in the file. The case reports
+`complete: false` with the same packets as before, at 8 MiB peak.
 
 ## 4. Re-validation of history
 
@@ -78,8 +107,19 @@ re-validation, and after the new run.
 The pre-Milestone-2 validators (`7e2a972`) were run on the same data in the same way, and the
 two compared check by check ([`revalidation/comparison_vs_7e2a972.txt`](revalidation/comparison_vs_7e2a972.txt)):
 
-- **No check that passed before now fails, and none that failed before now passes.** The
-  differences are added checks only.
+- **Among checks with the same name in both versions, none changed status.** No check that
+  passed now fails, and none that failed now passes.
+- **The other differences are added or replaced checks**, and every replacement is stricter. In
+  the Run 0 validator:
+  - `tcpdump: drop stats available` became `capture drop rate <= 0.1%`;
+  - `packet sizes match expected wire size` (any interface's largest frame) became
+    `flow packets are exactly the expected wire size on every interface`;
+  - `host_metrics summary exists` and `host CPU within validity threshold (<90% peak)` became
+    the two CPU gates.
+
+  The comparison file matches checks by name and lists a removed check only when it had
+  failed. So removed checks that passed do not appear there; they are the replacements just
+  listed.
 - **Frozen reference runs still pass:** `run1_diamond_20260929T062930Z` 38/38,
   `run2_c1_failure_20260930T095742Z` 54/54, `s3pilot_workload_v1_20261005T092544Z` 33/33
   (artifact checks).

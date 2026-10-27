@@ -138,6 +138,14 @@
     "not_ok_new_check": []
   },
   {
+    "run_id": "run0_smoke_20261027T071842Z",
+    "validator": "validate",
+    "stored": "41/41 PASS",
+    "new": "41/41 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
     "run_id": "run0tc_calib_20260925T062351Z",
     "validator": "validate",
     "stored": "41/43 FAIL",

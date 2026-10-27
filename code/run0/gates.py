@@ -13,7 +13,6 @@ the reason, so "the data is bad" and "the evidence is missing" stay distinguisha
 
 import hashlib
 import json
-import math
 from datetime import datetime
 from pathlib import Path
 
@@ -151,10 +150,16 @@ def host_cpu(r, raw: Path, win_open=None, win_close=None,
     """Both halves of A.5 #4, from the per-sample host-metrics table.
 
     Peak: every sample over the whole run must be below `peak_max` (unchanged from the
-    previous validators, which used the summary maximum). Sustained: no run of
-    consecutive samples above `sustained_pct` spanning `sustained_s` or more inside
-    the measurement window. The run length in samples comes from the MEASURED sample
-    spacing, not the configured interval.
+    previous validators, which used the summary maximum). Sustained: no stretch of
+    consecutive samples above `sustained_pct` lasting `sustained_s` or more of TIME
+    inside the measurement window.
+
+    Duration is measured, not counted. Each sample is a /proc/stat jiffy delta since
+    the previous successful read, so it describes the interval (t[i-1], t[i]] however
+    long that was. Counting samples instead let exactly the case this gate exists for
+    through: under load the sampler is delayed, so a 15 s stall at 80 % arrived as ONE
+    sample and passed. Intervals are clipped to the window. The first sample in the
+    file has no known start and contributes no duration.
     """
     raw = Path(raw)
     peak_name = f"host CPU below {peak_max}% peak"
@@ -179,21 +184,35 @@ def host_cpu(r, raw: Path, win_open=None, win_close=None,
     if win_open is None or win_close is None:
         r.add(sus_name, False, "measurement window not recorded", status="unavailable")
         return
-    inwin = [(t, v) for t, v in cpu if win_open <= t <= win_close]
-    if len(inwin) < 2:
-        r.add(sus_name, False, f"{len(inwin)} samples inside the window",
+    # (start, end, cpu) for every sample whose interval overlaps the window.
+    spans, bad = [], []
+    for (t_prev, _), (t, v) in zip(cpu, cpu[1:]):
+        if t <= win_open or t_prev >= win_close:
+            continue
+        if t <= t_prev:
+            bad.append(f"{t_prev:.3f} -> {t:.3f}")
+            continue
+        spans.append((max(t_prev, win_open), min(t, win_close), v))
+    if bad:
+        # A non-increasing wall clock gives no usable duration. Reported, not raised,
+        # so the checks after this one still run.
+        r.add(sus_name, False, f"non-increasing sample timestamps in the window: {bad[:3]}",
               status="unavailable")
         return
-    gaps = sorted(b[0] - a[0] for a, b in zip(inwin, inwin[1:]))
-    spacing = gaps[len(gaps) // 2]
-    need = max(1, math.ceil(sustained_s / spacing))
-    longest = cur = 0
-    for _, v in inwin:
-        cur = cur + 1 if v > sustained_pct else 0
+    if len(spans) < 2:
+        r.add(sus_name, False, f"{len(spans)} sample intervals inside the window",
+              status="unavailable")
+        return
+    longest = cur = 0.0
+    for start, end, v in spans:
+        cur = cur + (end - start) if v > sustained_pct else 0.0
         longest = max(longest, cur)
-    r.add(sus_name, longest < need,
-          f"{len(inwin)} in-window samples at median spacing {spacing:.3f}s; "
-          f"longest run above {sustained_pct}% = {longest} samples (limit {need})")
+    # Epoch seconds near 1.8e9 carry ~1e-7 s of float noise; without the tolerance a
+    # stretch of exactly sustained_s can sum to just under it and pass.
+    r.add(sus_name, longest < sustained_s - 1e-6,
+          f"{len(spans)} in-window sample intervals covering "
+          f"{sum(e - s for s, e, _ in spans):.1f}s; longest stretch above "
+          f"{sustained_pct}% = {longest:.3f}s (limit {sustained_s:.0f}s)")
 
 
 def residual_state(r, link_pattern: str):

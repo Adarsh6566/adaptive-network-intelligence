@@ -17,6 +17,7 @@ whole-file implementation on every committed capture of Runs 0-2 and the canonic
 Stage 3 pilot, field by field (docs/stage2/milestone2-provenance-and-validation.md).
 """
 
+import os
 import struct
 from pathlib import Path
 
@@ -58,8 +59,13 @@ def _records(fh, endian, tick, state):
     A partial record at end of file -- a capture cut off mid-write -- is not yielded,
     exactly as before, but its size is left in state["trailing_bytes"] so that a
     partial capture can be told apart from a complete one.
+
+    Reads never ask for more than the file still holds. A corrupt header can claim an
+    incl_len near 4 GB, and fh.read(n) allocates n bytes before reading: on a 500-byte
+    file that was a 4.3 GB allocation where the whole-file reader simply stopped.
     """
     hdr = struct.Struct(endian + "IIII")
+    size = os.fstat(fh.fileno()).st_size
     buf, off = fh.read(CHUNK), 0
     state["trailing_bytes"] = 0
     while True:
@@ -73,9 +79,11 @@ def _records(fh, endian, tick, state):
         ts_s, ts_frac, incl, orig = hdr.unpack_from(buf, off)
         end = off + 16 + incl
         if end > len(buf):
-            more = fh.read(max(CHUNK, end - len(buf)))
+            need, left = end - len(buf), max(0, size - fh.tell())
+            more = fh.read(max(CHUNK, need)) if need <= left else b""
             if not more:
-                state["trailing_bytes"] = len(buf) - off   # truncated final record
+                # truncated final record: everything from its header to end of file
+                state["trailing_bytes"] = len(buf) - off + left
                 return
             buf, off = buf[off:] + more, 0
             continue

@@ -1,12 +1,15 @@
 # Re-validation of historical runs (Milestone 2, 2026-10-27)
 
-Every run under `experiments/runs/` re-validated with the validators at commit
-`b4f2919`, without modifying any run directory. Procedure and interpretation:
+Every run under `experiments/runs/` re-validated without modifying any run directory. The
+per-run files and `summary.json` come from the validators after the review fix that follows
+`1c5f15a` (time-based sustained CPU, capped pcap reads). They first ran at `b4f2919`, and no
+check changed status between the two. `comparison_vs_7e2a972.txt` is from the `b4f2919` run;
+statuses are unchanged since, and only the CPU gate's detail wording differs. Procedure and interpretation:
 [`../milestone2-provenance-and-validation.md`](../milestone2-provenance-and-validation.md) §4.
 
 | File | Contents |
 |---|---|
-| `<run_id>.json` | Stored verdict (the run's own `validation.json`), new result with every check's status and detail, and the checks that are not ok split into `regressed` (passed when first validated) and `not_ok_new_check` (did not exist then) |
+| `<run_id>.json` | One per run, including `run0_smoke_20261027T071842Z`, which was added after the comparison was made. Each holds the stored verdict (the run's own `validation.json`), new result with every check's status and detail, and the checks that are not ok split into `regressed` (passed when first validated) and `not_ok_new_check` (did not exist then) |
 | `summary.json` | One row per run |
 | `comparison_vs_7e2a972.txt` | The same runs validated **today** by the pre-Milestone-2 validators (`7e2a972`) and by the new ones, check by check. This isolates the effect of this milestone's changes from the validator changes made between each run's date and 2026-10-06 |
 

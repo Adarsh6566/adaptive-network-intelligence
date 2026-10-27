@@ -223,7 +223,7 @@
         "name": "host CPU not sustained above 70.0% for >= 10s",
         "ok": true,
         "status": "pass",
-        "detail": "303 in-window samples at median spacing 1.000s; longest run above 70.0% = 0 samples (limit 11)"
+        "detail": "304 in-window sample intervals covering 303.1s; longest stretch above 70.0% = 0.000s (limit 10s)"
       },
       {
         "name": "no residual Mininet state after cleanup",

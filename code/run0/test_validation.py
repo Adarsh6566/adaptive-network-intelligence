@@ -15,6 +15,7 @@ import shutil
 import struct
 import sys
 import tempfile
+import tracemalloc
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -50,15 +51,17 @@ def _copy_fixture(tmp: Path) -> Path:
     return dst
 
 
-def _cpu_csv(raw: Path, start: datetime, values, spacing_s=1.0):
+def _cpu_csv(raw: Path, start: datetime, values, spacing_s=1.0, times=None):
+    """times: explicit offsets in seconds; otherwise i * spacing_s."""
     d = raw / "host_metrics"
     d.mkdir(parents=True, exist_ok=True)
+    times = times if times is not None else [i * spacing_s for i in range(len(values))]
     with open(d / "host_metrics.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["t_run_s", "t_wall_utc", "cpu_percent"])
         w.writeheader()
-        for i, v in enumerate(values):
-            w.writerow({"t_run_s": i * spacing_s,
-                        "t_wall_utc": (start + timedelta(seconds=i * spacing_s)).isoformat(),
+        for off, v in zip(times, values):
+            w.writerow({"t_run_s": off,
+                        "t_wall_utc": (start + timedelta(seconds=off)).isoformat(),
                         "cpu_percent": v})
 
 
@@ -140,6 +143,43 @@ def test_cpu(t, tmp: Path):
     t.add("missing host-metrics table makes both CPU gates UNAVAILABLE",
           [c["status"] for c in r.checks] == ["unavailable", "unavailable"],
           [c["detail"] for c in r.checks])
+
+    # Sustained is TIME above 70 %, not a sample count (review finding, 2026-10-27).
+    wide = (start.timestamp(), start.timestamp() + 1000)
+
+    def run_t(times, values):
+        raw = tmp / f"cpu_{len(list(tmp.iterdir()))}"
+        _cpu_csv(raw, start, values, times=times)
+        r = validate.Result()
+        gates.host_cpu(r, raw, *wide)
+        return _find(r, "host CPU not sustained"), r
+
+    # Sampler stalled under load: one sample reports 80 % over the 15 s since the last.
+    times = [float(i) for i in range(20)] + [34.0] + [35.0 + i for i in range(10)]
+    values = [20.0] * 20 + [80.0] + [20.0] * 10
+    s, _ = run_t(times, values)
+    t.add("a single sample covering a 15 s stall at 80% fails", s["status"] == "fail",
+          s["detail"])
+    # Uneven spacing: 0.1 s sampling, then 30 s of 1 s samples at 80 %.
+    fast = [i * 0.1 for i in range(200)]
+    slow = [20.0 + i for i in range(1, 31)]
+    s, _ = run_t(fast + slow, [20.0] * 200 + [80.0] * 30)
+    t.add("30 s at 80% fails even when the rest of the run is sampled faster",
+          s["status"] == "fail", s["detail"])
+    # Exactly 10.0 s at 70.1 % in 0.1 s steps: float noise must not let it pass.
+    ts = [i * 0.1 for i in range(150)]
+    vals = [20.0] * 20 + [70.1] * 100 + [20.0] * 30
+    s, _ = run_t(ts, vals)
+    t.add("exactly 10.0 s above 70% at 0.1 s spacing fails (gate is >= 10 s)",
+          s["status"] == "fail", s["detail"])
+    s, _ = run_t(ts, [20.0] * 20 + [70.1] * 99 + [20.0] * 31)
+    t.add("9.9 s above 70% at 0.1 s spacing passes", s["status"] == "pass", s["detail"])
+    s, _ = run_t(ts, [20.0] * 20 + [70.0] * 120 + [20.0] * 10)
+    t.add("exactly 70.0% is not above 70%", s["status"] == "pass", s["detail"])
+    # Duplicate or backwards timestamps: no duration, reported as UNAVAILABLE, no crash.
+    s, r = run_t([0.0, 1.0, 1.0, 2.0, 3.0], [20.0] * 5)
+    t.add("a non-increasing timestamp makes the sustained gate UNAVAILABLE, not a crash",
+          s["status"] == "unavailable" and len(r.checks) == 2, s["detail"])
 
 
 def test_manifest(t, tmp: Path):
@@ -328,6 +368,25 @@ def test_pcap_streaming(t, tmp: Path):
     t.add("a partial record header at EOF is flagged incomplete",
           not h["complete"] and h["trailing_bytes"] == 7 and h["packets"] == ref["packets"],
           f"trailing {h['trailing_bytes']}")
+
+    # A corrupt header claiming ~4 GB must not make the reader try to allocate it.
+    data = src.read_bytes()
+    off = 24
+    for _ in range(2):                                  # keep two genuine records
+        off += 16 + struct.unpack("<I", data[off + 8:off + 12])[0]
+    huge = tmp / "huge_incl.pcap"
+    huge.write_bytes(data[:off] + struct.pack("<IIII", 1, 0, 0xFFFFFFF0, 60) + b"\x00" * 40)
+    tracemalloc.start()
+    hres = pcap_reader.read(huge)
+    hcount = len(list(pcap_reader.iter_packets(huge)))
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    t.add("a corrupt ~4 GB record length is reported as truncation without allocating it",
+          hres["packets"] == 2 and hcount == 2 and not hres["complete"]
+          and hres["trailing_bytes"] == 56
+          and pcap_reader.scan(huge)["trailing_bytes"] == 56 and peak < 64 * 2**20,
+          f"packets {hres['packets']}, trailing {hres['trailing_bytes']}, "
+          f"peak traced allocation {peak / 2**20:.1f} MiB")
 
     d = _copy_fixture(tmp / "partial")
     p = d / "raw/pcap/s1-eth2.pcap"
