@@ -5,6 +5,7 @@ causality (nothing reads past the forecast origin), leakage (no removed value re
 model), and the exactness of the paired comparison at rate 0.
 """
 
+import copy
 import math
 import random
 import statistics
@@ -250,6 +251,68 @@ check("under lofc accuracy can change, unlike strict",
       any(v["delta_mae"] is not None and abs(v["delta_mae"]) > 1e-9
           for v in r40l.values()),
       "stale inputs move the error; strict cannot")
+
+# =====================================================================================
+print("\n== 8b. hidden labels cannot reach a fitted model ==")
+
+# Section 6 shows removed values never reach FEATURES. Labels need their own check: until
+# 2026-10-27 training rows took util[b] for removed b. Strategy: keep every observed value
+# identical, rewrite every hidden one, and require that nothing a fitted model learns from
+# -- rows, labels, standardiser, coefficients -- or predicts changes.
+specs = ladder.model_specs(hyper["ar_order"])
+train_bins, _ = surface.guarded_train_bins()
+hidden_in_design, design_diff, fit_diff, pred_diff = [], [], [], []
+for rate in (40, 80):
+    msk, _ = degrade.mask_for_series(key, n, rate, 0)
+    util2 = [(0.9 - u) * 0.5 + 0.37 if m else u for u, m in zip(util, msk)]
+    surface2 = copy.deepcopy(surface)
+    surface2.series[key].util = util2
+    for strat in core.STRATEGIES:
+        src = core.resolver(strat, msk)
+        for label, spec in specs.items():
+            d1 = ladder.training_rows(util, src, msk, spec, train_bins)
+            d2 = ladder.training_rows(util2, src, msk, spec, train_bins)
+            hidden_in_design += [(rate, strat, label, b) for b in d1["tbins"] if msk[b]]
+            if (d1["rows"], d1["targets"], d1["tbins"]) != (d2["rows"], d2["targets"],
+                                                            d2["tbins"]):
+                design_diff.append((rate, strat, label))
+            lam = hyper["lambdas"].get(label, 0.0)
+            f1 = ladder._fit_linear(d1["rows"], d1["targets"], lam)
+            f2 = ladder._fit_linear(d2["rows"], d2["targets"], lam)
+            if (f1 or {}).get("beta") != (f2 or {}).get("beta"):
+                fit_diff.append((rate, strat, label))
+        p1 = ladder.predict_all(surface, key, msk, strat, hyper, specs)
+        p2 = ladder.predict_all(surface2, key, msk, strat, hyper, specs)
+        pred_diff += [(rate, strat, m) for m in ladder.MODEL_ORDER if p1.get(m) != p2.get(m)]
+
+check("no training row has a removed target bin", not hidden_in_design,
+      "rates 40/80 x strict/lofc x ar_ols/ridge_short/ridge_full")
+check("rewriting hidden values leaves every training design identical", not design_diff,
+      "same rows, labels and target bins")
+check("rewriting hidden values leaves every fitted coefficient identical", not fit_diff,
+      "bit-for-bit equal beta, standardiser fitted on the same rows")
+check("rewriting hidden values leaves every model's test predictions identical",
+      not pred_diff, f"all {len(ladder.MODEL_ORDER)} models; differing: {pred_diff[:4]}")
+
+# Positive control: the same comparison must notice a change to an OBSERVED label.
+msk, _ = degrade.mask_for_series(key, n, 40, 0)
+src = core.resolver("lofc", msk)
+spec = specs["ridge_short"]
+d1 = ladder.training_rows(util, src, msk, spec, train_bins)
+b_obs = d1["tbins"][len(d1["tbins"]) // 2]
+util3 = list(util)
+util3[b_obs] += 0.25
+d3 = ladder.training_rows(util3, src, msk, spec, train_bins)
+lam = hyper["lambdas"]["ridge_short"]
+check("positive control: changing one observed label does change the fit",
+      ladder._fit_linear(d1["rows"], d1["targets"], lam)["beta"]
+      != ladder._fit_linear(d3["rows"], d3["targets"], lam)["beta"],
+      f"bin {b_obs} (observed) +0.25 -> different coefficients")
+check("at rate 0 the training design is unchanged by the label mask",
+      ladder.training_rows(util, core.resolve_strict([False] * n), [False] * n, spec,
+                           train_bins)["tbins"]
+      == core.build_rows(util, core.resolve_strict([False] * n), spec, train_bins)["tbins"],
+      "nothing is hidden, so rate-0 results cannot move")
 
 # =====================================================================================
 print("\n== 9. determinism ==")

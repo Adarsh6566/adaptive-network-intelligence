@@ -25,7 +25,10 @@ is never used for selection under either option.
 
 MODELS ARE REFIT ON DEGRADED TRAINING DATA. Only the hyperparameters are inherited. A
 practitioner at 40% missingness trains on what was actually collected, so that is what is
-done here.
+done here -- inputs AND labels. A training row whose target bin was removed is dropped
+(see training_rows). Until 2026-10-27 the labels were taken from the complete series, so
+at 80% removal about 80% of training labels were values the collector never delivered;
+results produced before then overstate the fitted models' robustness.
 """
 
 import sys
@@ -112,6 +115,17 @@ def _point_lag_preds(util, src, lag, bins):
     return out
 
 
+def training_rows(util, src, mask, spec, train_bins):
+    """The design a fitted model is trained on: observed inputs AND observed labels.
+
+    Everything fitting sees -- rows, labels, and the standardiser fitted on those rows
+    -- comes from this, so a removed bin's value cannot reach a fitted model by any
+    route. Under lofc the label is not forward-filled either: an imputed label would
+    teach the model to predict the imputation.
+    """
+    return core.build_rows(util, src, spec, train_bins, target_mask=mask)
+
+
 def predict_all(surface, key, mask, strategy, hyper, specs):
     """Every model's predictions on the test window, as {model: {bin: yhat}}."""
     s = surface.series[key]
@@ -147,10 +161,12 @@ def predict_all(surface, key, mask, strategy, hyper, specs):
     preds["window_mean"] = wm
 
     # --- fitted models ----------------------------------------------------------------
+    # Training rows need an OBSERVED target as well as observed inputs; test rows keep
+    # canonical targets because those are only ever used for scoring.
     train_bins, _ = surface.guarded_train_bins()
     for label, spec in specs.items():
         lam = hyper["lambdas"].get(label, 0.0)
-        tr = core.build_rows(util, src, spec, train_bins)
+        tr = training_rows(util, src, mask, spec, train_bins)
         te = core.build_rows(util, src, spec, test)
         if not tr["rows"] or not te["rows"]:
             preds[label] = {}

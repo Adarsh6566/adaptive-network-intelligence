@@ -327,13 +327,20 @@ def _gather(src, util, idx):
     return util[s], idx - s
 
 
-def build_rows(util, src, spec, target_bins):
+def build_rows(util, src, spec, target_bins, target_mask=None):
     """Build the design matrix under one strategy.
 
     Returns a dict with parallel lists over USABLE rows only, plus the bins that were
     not usable and why. A row is usable when every feature it needs resolved to some
     observed bin; `strict` therefore loses rows as the missing rate climbs, and that
     loss is the `coverage` result rather than something to paper over.
+
+    `targets` are canonical util[b]. That is right for SCORING, which is always against
+    complete ground truth. It is wrong for FITTING when bin b was removed: the label
+    would be a value the collector never delivered. Rows built for fitting must
+    therefore pass the mask as `target_mask`; a removed target then makes the row
+    unusable ("target_unobserved") and its value is never read. Until 2026-10-27 the
+    training path did not pass the mask, so fitted models learned from hidden labels.
     """
     n = len(util)
     h = spec.h
@@ -345,6 +352,9 @@ def build_rows(util, src, spec, target_bins):
     for b in target_bins:
         if b < lo or b >= n:
             unusable.append((b, "warm_in"))
+            continue
+        if target_mask is not None and target_mask[b]:
+            unusable.append((b, "target_unobserved"))
             continue
 
         feats = []
@@ -410,7 +420,7 @@ def build_rows(util, src, spec, target_bins):
                 f"causality violation: row for target {b} read index {used} > {b - h}")
 
         rows.append(feats)
-        targets.append(util[b])          # ground truth, for scoring only
+        targets.append(util[b])          # observed if target_mask was given; see docstring
         tbins.append(b)
         maxsrc.append(used)
         stale_max.append(worst_stale)
