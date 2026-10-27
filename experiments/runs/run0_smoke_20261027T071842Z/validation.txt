@@ -1,0 +1,49 @@
+
+========================================================================
+RUN 0 VALIDATION
+========================================================================
+  [PASS] run directory exists                                                 /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z
+  [PASS] manifest.yaml exists                                                 /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/manifest.yaml
+  [PASS] manifest.sha256 exists                                               
+  [PASS] env.json exists                                                      
+  [PASS] manifest.sha256 verifies manifest.yaml                               file-checksum generation: recorded 31707acff8a8adba..., file 31707acff8a8adba...
+  [PASS] measurement window recorded                                          open=1793085554.6588376 close=1793085617.6589146 span=63.0s
+  [PASS] events.jsonl exists                                                  /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/events.jsonl
+  [PASS] events: run_start present                                            events=['run_start', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'traffic_stop', 'measurement_window_close', 'run_end']
+  [PASS] events: run_end present                                              
+  [PASS] events: t_run_s monotonic                                            [0.102608, 0.604236, 0.604308, 30.604347, 30.60447, 92.604357, 93.604569, 94.042052]
+  [PASS] capture_stats.json exists                                            
+  [PASS] tcpdump: none terminated unexpectedly                                all ran to SIGTERM
+  [PASS] capture drop rate <= 0.1%                                            worst 0.0000% (dropped / (captured + dropped)); non-zero: none
+  [PASS] pcap files exist                                                     4 file(s): ['h1-eth0.pcap', 'h2-eth0.pcap', 's1-eth1.pcap', 's1-eth2.pcap']
+  [PASS] pcap files non-zero                                                  {'h1-eth0.pcap': 1011098, 'h2-eth0.pcap': 1011098, 's1-eth1.pcap': 1011098, 's1-eth2.pcap': 1011098}
+  [PASS] pcaps end on a record boundary (no partial capture)                  4 captures, 36148 records
+  [PASS] pcap parse ok                                                        {'h1-eth0': 'ok', 'h2-eth0': 'ok', 's1-eth1': 'ok', 's1-eth2': 'ok'}
+  [PASS] traffic occurred (packets captured)                                  {'h1-eth0': 6014, 'h2-eth0': 6015, 's1-eth1': 6014, 's1-eth2': 6015}
+  [PASS] h1->h2 UDP flow visible (dst port 5001)                              {'h1-eth0': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 6003}, 'h2-eth0': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 6003}, 's1-eth1': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 6003}, 's1-eth2': {'10.0.0.1:5101->10.0.0.2:5001/UDP': 6003}}
+  [PASS] flow visible on all 4 interfaces                                     visible on 4/4
+  [PASS] source port is the configured 5101 on every interface                observed src ports {'h1-eth0': [5101], 'h2-eth0': [5101], 's1-eth1': [5101], 's1-eth2': [5101]} (evidence read from the PCAP 5-tuple)
+  [PASS] warm-up packets excluded from measurement window (~3000 expected)    {'h1-eth0': {'whole_capture': 9000, 'in_window': 6003, 'excluded': 2997}, 'h2-eth0': {'whole_capture': 9000, 'in_window': 6003, 'excluded': 2997}, 's1-eth1': {'whole_capture': 9000, 'in_window': 6003, 'excluded': 2997}, 's1-eth2': {'whole_capture': 9000, 'in_window': 6003, 'excluded': 2997}}
+  [PASS] measurement window contains the intended packet count                intended 6000 in-window; observed {'h1-eth0': 6003, 'h2-eth0': 6003, 's1-eth1': 6003, 's1-eth2': 6003}
+  [PASS] pcap timestamp inversions below 1 ms (clock-step check)              worst inversion 0 us :: {'h1-eth0': {'count': 0, 'max_us': 0.0}, 'h2-eth0': {'count': 0, 'max_us': 0.0}, 's1-eth1': {'count': 0, 'max_us': 0.0}, 's1-eth2': {'count': 0, 'max_us': 0.0}}
+  [PASS] flow packets are exactly the expected wire size on every interface   expected 1042; observed orig_len histogram per interface {'h1-eth0': {1042: 9000}, 'h2-eth0': {1042: 9000}, 's1-eth1': {1042: 9000}, 's1-eth2': {1042: 9000}}
+  [PASS] counter file exists                                                  /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/counters_100ms/iface_counters_100ms.csv
+  [PASS] counters contain samples                                             3760 rows (min 10)
+  [PASS] counter timestamps monotonic                                         non-decreasing
+  [PASS] counters increased on every interface                                {'h1-eth0': {'rx_bytes_delta': 1770, 'tx_bytes_delta': 9378740}, 's1-eth1': {'rx_bytes_delta': 9378740, 'tx_bytes_delta': 1770}, 's1-eth2': {'rx_bytes_delta': 740, 'tx_bytes_delta': 9379770}, 'h2-eth0': {'rx_bytes_delta': 9379770, 'tx_bytes_delta': 740}}
+  [PASS] PCAP vs counters agree within window (<=0.5%)                        worst |diff|=0.0% :: {'h1-eth0': {'pcap_orig_bytes': 6245308, 'counter_rx_plus_tx': 6245308, 'diff_bytes': 0, 'diff_pct': 0.0}, 'h2-eth0': {'pcap_orig_bytes': 6245378, 'counter_rx_plus_tx': 6245378, 'diff_bytes': 0, 'diff_pct': 0.0}, 's1-eth1': {'pcap_orig_bytes': 6245308, 'counter_rx_plus_tx': 6245308, 'diff_bytes': 0, 'diff_pct': 0.0}, 's1-eth2': {'pcap_orig_bytes': 6245378, 'counter_rx_plus_tx': 6245378, 'diff_bytes': 0, 'diff_pct': 0.0}}
+  [PASS] PCAP vs counters byte-exact on all interfaces                        exact on 4/4: ['h1-eth0', 'h2-eth0', 's1-eth1', 's1-eth2']
+  [PASS] host CPU below 90.0% peak                                            93 samples, max 1.124%, mean 0.091%
+  [PASS] host CPU not sustained above 70.0% for >= 10s                        63 in-window samples at median spacing 1.000s; longest run above 70.0% = 0 samples (limit 10)
+  [PASS] offered_load record exists                                           /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/offered_load.csv
+  [PASS] offered_load has rows                                                90 rows
+  [PASS] generator_stats.json exists                                          
+  [PASS] sender reported packets sent                                         sent=9000
+  [PASS] sink reported packets received                                       received=9000
+  [PASS] sink received every packet the sender sent                           sent=9000 received=9000
+  [PASS] no residual Mininet state after cleanup                              {'mn_links': '0', 'mn_bridges': '0', 'mn_procs': '0', 'tcpdump': '0'}
+  [PASS] validator ran to completion                                          no exception
+========================================================================
+41 checks: 41 pass, 0 fail, 0 unavailable
+RUN 0: PASS
+========================================================================

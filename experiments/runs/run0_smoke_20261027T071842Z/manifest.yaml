@@ -1,0 +1,163 @@
+capture:
+  buffer_kb: 4096
+  enabled: true
+  interfaces: all
+  snaplen: 96
+discovered:
+  connectivity_check_ok: true
+  host_pids: &id001
+    h1: 730
+    h2: 732
+  interfaces:
+    host_pids: *id001
+    interface_names:
+    - h1-eth0
+    - h2-eth0
+    - s1-eth1
+    - s1-eth2
+    links:
+    - endpoint_a:
+        in_namespace: true
+        intf: h1-eth0
+        ip: 10.0.0.1
+        mac: 00:00:00:00:00:01
+        node: h1
+        ns_pid: 730
+      endpoint_b:
+        in_namespace: false
+        intf: s1-eth1
+        ip: null
+        mac: 12:5b:0a:f6:df:8b
+        node: s1
+        ns_pid: null
+      link_id: l1
+    - endpoint_a:
+        in_namespace: true
+        intf: h2-eth0
+        ip: 10.0.0.2
+        mac: 00:00:00:00:00:02
+        node: h2
+        ns_pid: 732
+      endpoint_b:
+        in_namespace: false
+        intf: s1-eth2
+        ip: null
+        mac: e6:c6:80:ea:2c:00
+        node: s1
+        ns_pid: null
+      link_id: l2
+    monitored_interfaces:
+    - iface: h1-eth0
+      node: h1
+      ns_pid: 730
+    - iface: s1-eth1
+      node: s1
+      ns_pid: null
+    - iface: h2-eth0
+      node: h2
+      ns_pid: 732
+    - iface: s1-eth2
+      node: s1
+      ns_pid: null
+    switch_node: s1
+  tc_config:
+    h1-eth0:
+      class: ''
+      node: h1
+      qdisc: 'qdisc noqueue 0: root refcnt 2'
+      status: ok
+    h2-eth0:
+      class: ''
+      node: h2
+      qdisc: 'qdisc noqueue 0: root refcnt 2'
+      status: ok
+    s1-eth1:
+      class: ''
+      node: s1
+      qdisc: 'qdisc noqueue 0: root refcnt 2'
+      status: ok
+    s1-eth2:
+      class: ''
+      node: s1
+      qdisc: 'qdisc noqueue 0: root refcnt 2'
+      status: ok
+flows:
+- dst_port: 5001
+  flow_id: f1
+  id: f1
+  intended_packets_including_warmup: 9000
+  intended_packets_total: 6000
+  intended_packets_warmup: 3000
+  intended_wire_bps: 833600
+  intended_wire_bytes_total: 6252000
+  packets_per_second: 100
+  payload_bytes: 1000
+  receiver: h2
+  sender: h1
+  source_port: 5101
+  type: cbr_udp
+  wire_bytes_per_packet: 1042
+link:
+  capacity_bps: null
+  expected_utilization: null
+  type: default
+link_expectations: {}
+measurement:
+  quiet_period_s: 1.0
+output:
+  root: /home/bits/ani/experiments/runs
+probes:
+  enabled: false
+  interval_s: 1.0
+  link_identification:
+    count: 2
+    enabled: true
+    flush_neighbors: true
+run:
+  config_source: /home/bits/ani/configs/run0.yaml
+  duration_s: 60
+  id: run0_smoke_20261027T071842Z
+  id_prefix: run0_smoke
+  seed: 20260925
+  traffic_duration_s: 90
+  utc_end: '2026-10-27T07:20:18.096453+00:00'
+  utc_start: '2026-10-27T07:18:42.699760+00:00'
+  warmup_s: 30
+software:
+  iproute2: ip utility, iproute2-6.19.0, libbpf 1.6.3
+  kernel: 6.18.33.2-microsoft-standard-WSL2
+  mininet: 2.3.0
+  python: 3.14.4 (main, Apr  8 2026, 04:02:31) [GCC 15.2.0]
+  tcpdump: tcpdump version 4.99.6
+telemetry:
+  counter_interval_s: 0.1
+  host_metrics_interval_s: 1.0
+topology:
+  controller: none
+  hosts:
+  - ip: 10.0.0.1/24
+    name: h1
+  - ip: 10.0.0.2/24
+    name: h2
+  switch_kind: lxbr
+  switch_name: s1
+  type: single_switch
+traffic:
+  dst_port: 5001
+  flow_id: f1
+  id: f1
+  intended_packets_including_warmup: 9000
+  intended_packets_total: 6000
+  intended_packets_warmup: 3000
+  intended_wire_bps: 833600
+  intended_wire_bytes_total: 6252000
+  packets_per_second: 100
+  payload_bytes: 1000
+  receiver: h2
+  sender: h1
+  source_port: 5101
+  type: cbr_udp
+  wire_bytes_per_packet: 1042
+validation:
+  min_counter_samples: 10
+  min_packets_captured: 1

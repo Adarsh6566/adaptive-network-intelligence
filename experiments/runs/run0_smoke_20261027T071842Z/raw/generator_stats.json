@@ -1,0 +1,72 @@
+{
+  "processes": {
+    "sender:f1": {
+      "state": "exited",
+      "returncode": 0
+    },
+    "sink:f1": {
+      "state": "terminated",
+      "returncode": 0
+    }
+  },
+  "per_flow": {
+    "f1": {
+      "sender": {
+        "flow_id": "f1",
+        "stopped_by": "duration",
+        "src_port_requested": 5101,
+        "src_port_actual": 5101,
+        "dst_port": 5001,
+        "t_start_wall_utc": "2026-10-27T07:18:44.693718+00:00",
+        "t_end_wall_utc": "2026-10-27T07:20:14.693931+00:00",
+        "elapsed_s": 90.00015,
+        "intended_pps": 100.0,
+        "intended_packets": 9000,
+        "actual_packets_sent": 9000,
+        "actual_payload_bytes_sent": 9000000,
+        "payload_bytes_per_packet": 1000,
+        "send_errors": 0,
+        "late_ticks": 0,
+        "achieved_pps": 100.0
+      },
+      "sink": {
+        "t_start_wall_utc": "2026-10-27T07:18:44.188293+00:00",
+        "t_end_wall_utc": "2026-10-27T07:20:17.687348+00:00",
+        "listen_port": 5001,
+        "stopped_by": "signal",
+        "packets_received": 9000,
+        "payload_bytes_received": 9000000,
+        "first_rx_t_run_s": 0.505585,
+        "last_rx_t_run_s": 90.495735
+      }
+    }
+  },
+  "sender": {
+    "flow_id": "f1",
+    "stopped_by": "duration",
+    "src_port_requested": 5101,
+    "src_port_actual": 5101,
+    "dst_port": 5001,
+    "t_start_wall_utc": "2026-10-27T07:18:44.693718+00:00",
+    "t_end_wall_utc": "2026-10-27T07:20:14.693931+00:00",
+    "elapsed_s": 90.00015,
+    "intended_pps": 100.0,
+    "intended_packets": 9000,
+    "actual_packets_sent": 9000,
+    "actual_payload_bytes_sent": 9000000,
+    "payload_bytes_per_packet": 1000,
+    "send_errors": 0,
+    "late_ticks": 0,
+    "achieved_pps": 100.0
+  },
+  "sink": {
+    "t_start_wall_utc": "2026-10-27T07:18:44.188293+00:00",
+    "t_end_wall_utc": "2026-10-27T07:20:17.687348+00:00",
+    "listen_port": 5001,
+    "stopped_by": "signal",
+    "packets_received": 9000,
+    "payload_bytes_received": 9000000,
+    "first_rx_t_run_s": 0.505585,
+    "last_rx_t_run_s": 90.495735
+  }
+}

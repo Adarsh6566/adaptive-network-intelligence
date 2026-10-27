@@ -1,0 +1,82 @@
+[
+  {
+    "iface": "h1-eth0",
+    "node": "h1",
+    "pcap": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/h1-eth0.pcap",
+    "pcap_bytes": 1011098,
+    "stderr_log": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/logs/tcpdump_h1-eth0.log",
+    "command": "tcpdump -i h1-eth0 -s 96 -n -B 4096 -U -w /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/h1-eth0.pcap",
+    "started_utc": "2026-10-27T07:18:44.054839+00:00",
+    "stopped_utc": "2026-10-27T07:20:17.787600+00:00",
+    "t_start_run_s": 0.000475,
+    "t_stop_run_s": 93.733252,
+    "exit_status": 0,
+    "stop_method": "SIGTERM",
+    "stats": {
+      "packets_captured": 9037,
+      "packets_received_by_filter": 9037,
+      "packets_dropped_by_kernel": 0,
+      "status": "ok"
+    }
+  },
+  {
+    "iface": "s1-eth1",
+    "node": "s1",
+    "pcap": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/s1-eth1.pcap",
+    "pcap_bytes": 1011098,
+    "stderr_log": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/logs/tcpdump_s1-eth1.log",
+    "command": "tcpdump -i s1-eth1 -s 96 -n -B 4096 -U -w /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/s1-eth1.pcap",
+    "started_utc": "2026-10-27T07:18:44.055229+00:00",
+    "stopped_utc": "2026-10-27T07:20:17.787649+00:00",
+    "t_start_run_s": 0.000862,
+    "t_stop_run_s": 93.733276,
+    "exit_status": 0,
+    "stop_method": "SIGTERM",
+    "stats": {
+      "packets_captured": 9037,
+      "packets_received_by_filter": 9037,
+      "packets_dropped_by_kernel": 0,
+      "status": "ok"
+    }
+  },
+  {
+    "iface": "h2-eth0",
+    "node": "h2",
+    "pcap": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/h2-eth0.pcap",
+    "pcap_bytes": 1011098,
+    "stderr_log": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/logs/tcpdump_h2-eth0.log",
+    "command": "tcpdump -i h2-eth0 -s 96 -n -B 4096 -U -w /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/h2-eth0.pcap",
+    "started_utc": "2026-10-27T07:18:44.055611+00:00",
+    "stopped_utc": "2026-10-27T07:20:17.787655+00:00",
+    "t_start_run_s": 0.001241,
+    "t_stop_run_s": 93.733282,
+    "exit_status": 0,
+    "stop_method": "SIGTERM",
+    "stats": {
+      "packets_captured": 9037,
+      "packets_received_by_filter": 9037,
+      "packets_dropped_by_kernel": 0,
+      "status": "ok"
+    }
+  },
+  {
+    "iface": "s1-eth2",
+    "node": "s1",
+    "pcap": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/s1-eth2.pcap",
+    "pcap_bytes": 1011098,
+    "stderr_log": "/home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/logs/tcpdump_s1-eth2.log",
+    "command": "tcpdump -i s1-eth2 -s 96 -n -B 4096 -U -w /home/bits/ani/experiments/runs/run0_smoke_20261027T071842Z/raw/pcap/s1-eth2.pcap",
+    "started_utc": "2026-10-27T07:18:44.055908+00:00",
+    "stopped_utc": "2026-10-27T07:20:17.787661+00:00",
+    "t_start_run_s": 0.00154,
+    "t_stop_run_s": 93.733287,
+    "exit_status": 0,
+    "stop_method": "SIGTERM",
+    "stats": {
+      "packets_captured": 9037,
+      "packets_received_by_filter": 9037,
+      "packets_dropped_by_kernel": 0,
+      "status": "ok"
+    }
+  }
+]
