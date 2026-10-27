@@ -1,8 +1,30 @@
 # Interview Preparation — Adaptive Network Intelligence
 
-Everything you need to defend this project in an interview. Every answer here is **true to what was actually built** — no embellishment. If you don't know something, the honest answer is always better than a guess, and this project gives you plenty of real material.
+A study guide for defending this project in an interview. Everything here is **true to what
+was built and measured**, with the number and its source. Where something was not done,
+this guide says so; the honest answer always beats a confident guess, and this project
+gives you plenty of real material.
 
-**The single most important framing:** this is a *research apparatus*, deliberately built before any ML. If an interviewer expects "and then I trained a model", the answer is that building a trustworthy instrument first is the point, and you can explain exactly why.
+**Up to date with:** Stage 4 Part B (commit `d15b5f9`, 2026-10-06).
+
+---
+
+## How to use this guide
+
+Read it in three passes. Don't try to memorise it in one sitting.
+
+| Pass | Read | Goal | Done when |
+|---|---|---|---|
+| **1. The story** | §0 Pitches, §1 Project map, §2 Whiteboard | Tell the whole project end to end in 2 minutes, without notes | You can say what each stage asked and what it found, in one sentence each |
+| **2. The depth** | §3–§6 concepts, §7 results, §8 war stories | Answer "why?" for every design decision | You can explain any decision *and the alternative you rejected* |
+| **3. The pressure** | §9 Hard questions, §10 Numbers, §11 Don'ts, §13 Self-test | Survive follow-ups and traps | You score 80%+ on §13 out loud, without peeking |
+
+Before each interview: re-read §0, §10 and §11 (about 15 minutes).
+
+**The one-sentence frame to carry into every answer:** *I built a measurement instrument
+first, proved it was honest, and only then asked forecasting questions of it. The two
+results so far are that nothing beats persistence on complete telemetry, and that losing
+telemetry reorders which model you should pick.*
 
 ---
 
@@ -10,564 +32,1145 @@ Everything you need to defend this project in an interview. Every answer here is
 
 ### 30 seconds
 
-> Network forecasting models run on telemetry. When telemetry degrades — missed polls, sampling, collector failures — the model's inputs change even if the network itself is perfectly stable. So *observability change looks exactly like behaviour change*, and an adaptive system will retrain in response to its own broken plumbing. I'm building a controlled testbed where I can manipulate network behaviour and telemetry quality **independently**, with exact ground truth, to measure whether those two can be told apart. Right now the instrument is calibrated to within 0.02%; the machine learning comes after.
+> Network forecasting models run on telemetry. When telemetry degrades — missed polls,
+> collector failures — the model's inputs change even if the network is perfectly stable.
+> So *observability change looks exactly like behaviour change*, and an adaptive system
+> will retrain in response to its own broken plumbing. I built a controlled emulated
+> testbed where I can change network behaviour and telemetry quality **independently**,
+> with exact packet-level ground truth. So far: on complete telemetry, no model in an
+> eight-model ladder beats persistence by a margin the data can resolve; and under missing
+> telemetry, the model that wins on complete data is the most fragile and drops from
+> first to fifth.
 
-### 2 minutes
+### 2 minutes — add, in this order
 
-Add, in this order:
+1. **Why it's hard.** Forecasting under clean data is well studied. So are drift detection
+   and missing-data imputation. Their *interaction* is under-examined, and that is where
+   real systems fail.
+2. **Why a testbed and not a public dataset.** You can't inject a controlled link failure
+   into a historical trace. I need interventions *and* ground truth, which only an
+   emulator gives.
+3. **The key experimental-design move.** Capture packets once as immutable ground truth.
+   Then generate every degraded telemetry view *offline*, as a seeded, reproducible mask.
+   Ground truth survives degradation, so I always score against truth, even when the
+   model's inputs are 80% missing. A whole factorial of missingness conditions costs
+   **one** emulator run.
+4. **The instrument is proven.** Calibration within 0.007% per link, zero capture drops.
+   A controlled link failure produced every predicted value to six decimal places
+   (c4: 31.26% → 93.78%).
+5. **The first research results.**
+   - **Stage 3:** on a realistic seven-layer workload, nothing beat persistence by a
+     resolvable margin. The best macro gain was +0.96%, and every bootstrap interval
+     crossed zero.
+   - **Stage 4:** I degraded the telemetry with a validated MCAR engine. Missingness costs
+     either *coverage* or *accuracy*, depending on how you handle gaps, and that is a
+     design choice. And EWMA, the most accurate model on complete data, degraded most:
+     it fell from 1st to 5th by 80% missingness.
 
-1. **Why it's hard.** Forecasting under clean data is solved-ish. Drift detection is mature. Missing-data imputation is mature. The *interaction* is under-examined — and it's where real systems fail.
-2. **Why a testbed and not a public dataset.** You can't inject a controlled link failure into a historical trace. I need interventions and ground truth, which only an emulator gives.
-3. **The key experimental-design move.** Capture full packet data once as immutable ground truth, then generate every degraded telemetry view *offline* as a seeded, reproducible mask. Ground truth survives degradation, so I can always score against truth even when the model's inputs are 60% missing. And a whole factorial of missingness regimes costs **one** emulator run, not one run per cell.
-4. **Where it stands.** Topology verified on three routing profiles, three-flow calibration passing at ≤0.007% per-link error with zero capture drops, and an offline derivation layer (packets → 10 s bins → rate → utilization) validated against a known answer. Calibration reproduced four days later after a reboot.
-5. **Why the derivation layer got its own validation.** A second, independently written implementation of the same arithmetic reproduced the original validator's byte totals **exactly** — 234,401,026 against 234,401,026 — once both were given the same measurement window. That is the strongest evidence I have that the numbers are real and not an artifact of one code path.
-6. **The first controlled event.** I fail a link mid-run and the traffic reroutes onto a deliberately half-capacity link. Every predicted value came out exactly: the rerouted link goes from 31.26% to **93.78%** utilization, standard deviation zero across thirteen bins, while the flow that was already on it was never touched. That is a non-local change — a link fails and a *different* link congests — which is the case a per-link model cannot see coming.
+### 5-minute version (for "walk me through your project")
+
+Tell it as five stages, each one sentence for the question and one for the answer:
+
+| Stage | Question | Answer |
+|---|---|---|
+| 0–1 | What exactly should I study, and what instrument does that need? | Research question with 5 falsifiable hypotheses; Diamond-plus testbed with PCAP ground truth |
+| 2 | Is the instrument honest? Can it record a controlled change? | Yes: 0.007% calibration error, zero drops; c1 failure → c4 at 0.9378 exactly |
+| 3 | How predictable is the network with *complete* telemetry? | Moderately, and mostly through inertia: nothing beats persistence resolvably |
+| 4 | How does prediction degrade as telemetry goes missing (MCAR)? | Two currencies (coverage vs accuracy); the complete-data winner is the most fragile |
+| next | MNAR, drift, and telling them apart | Not started; that is the central question |
 
 ### If they hand you a whiteboard
 
-Draw this and talk through it:
-
-```
-        R2                  c1,c2: 20 Mbps        A: h1->h3  500 pps  via c1,c2
-      /    \                c3:    20 Mbps        B: h2->h4  250 pps  via c1,c2
-    R1      R4              c4:    10 Mbps  <--   C: h5->h3  375 pps  via c4
-      \    /                c5,c6: 20 Mbps
-        R3
-   R1 -- R5 -- R4     h1,h2->R1   h3,h4->R4   h5->R3
-```
-
-Then say the two sentences that show you designed it rather than copied it:
-
-- **"c4 is deliberately half capacity, so when c1 fails and traffic reroutes through R3, a link failure congests a link that *didn't* fail."** That's a non-local, spatially structured change — the case where a per-link model should fail and a structure-aware one might not.
-- **"h5 hangs off R3, which is also a transit router, so c3 and c4 carry two processes with different drivers."** Without that, every link's load has exactly one explanation and the cross-link correlation matrix is degenerate — nothing for a multivariate model to exploit.
+See §2.
 
 ---
 
-## 1. Networking fundamentals
+## 1. Project map — what was done, in order
 
-### What is a network namespace? What is a veth pair?
+| Date | Stage / commit | What it asked | What it found |
+|---|---|---|---|
+| 09-21 | **Stage 0** — foundation | What is the research question? | Primary RQ + 5 falsifiable hypotheses (H1–H5), metrics, scope boundaries |
+| 09-24 | **Stage 1** — testbed design | What instrument answers it? | Diamond-plus topology, PCAP ground truth, counters as validator, offline degradation |
+| 09-25 | **Run 0** | Does the plumbing work? | PASS 30/30; two bugs found by a 10 s shakeout |
+| 09-25 | **Run 0-TC** | Does link shaping (HTB + netem) behave? | PASS 41/41; RTT 40.119 ms vs predicted 40 |
+| 09-25 | **Diamond-plus topology** | Do static routes do what the manifest says? | PASS 14/14 × 3 routing profiles |
+| 09-25/29 | **Run 1** — calibration | Does the measurement chain report what happened? | PASS 35/35; ≤0.007% per-link error; zero drops; reproduced 4 days later |
+| 09-29 | **Stage 2 Part B** — derivation | Can I turn PCAP into a trustworthy link × time table? | PASS 41/41; byte-exact against an independent implementation |
+| 09-30 | **Run 2** — first controlled event | Can I inject a behaviour change and record it faithfully? | PASS 50/50; c1 fails → c4 0.3126 → 0.9378, sd 0 |
+| 10-05 | **Stage 3 Part A** — workload | Can I make traffic worth forecasting? | 7-layer seeded workload; canonical run 30/30; 29 apparatus defects fixed in an audit |
+| 10-05 | **Stage 3 Part B** — baselines | How predictable is it with complete telemetry? | Nothing beats persistence resolvably (75/75 tests) |
+| 10-06 | **Stage 4 Part A** — MCAR engine | Can I degrade telemetry reproducibly, without leakage? | Value-blind Bernoulli masks, 7 rates × 20 replicates, 36/36 tests |
+| 10-06 | **Stage 4 Part B** — prediction under missingness | How does prediction degrade as telemetry is removed? | Coverage-vs-accuracy trade-off; the complete-data winner drops 1st → 5th (39/39 tests) |
 
-A **network namespace** partitions the kernel's networking: its own interfaces, routing table, ARP table, firewall rules, socket space. Two processes in different namespaces see completely separate networks on one kernel. A Mininet "host" is a shell in its own network namespace — *not* a VM, *not* a container. They share the filesystem, CPUs and clock.
+**Not yet done (and you must say so):** MAR/MNAR masks, drift detection, adaptation,
+uncertainty estimation, neural or graph models, multiple runs/topologies, and the
+literature survey with citations.
 
-A **veth pair** is the virtual cable: two interfaces created together, where anything transmitted into one end appears at the other. Put one end in h1's namespace and the other in R1's, and you have a link. One Mininet link = one veth pair.
+---
 
-*Follow-up they may ask:* "What does sharing the clock buy you?" — **Timestamps from different interfaces are directly comparable with no NTP, no PTP, no skew correction.** On real hardware, aligning timestamps across devices to millisecond accuracy is its own research project. It's a genuine gift of emulation.
+## 2. Whiteboard: the testbed
+
+```
+        R2                  c1,c2: 20 Mbps / 10 ms   primary path
+      /    \                c3:    20 Mbps / 10 ms   secondary, leg 1
+    R1      R4              c4:    10 Mbps / 10 ms   <-- BOTTLENECK
+      \    /                c5,c6: 20 Mbps / 25 ms   tertiary (long)
+        R3
+   R1 -- R5 -- R4     h1,h2 -> R1    h3,h4 -> R4    h5 -> R3
+```
+
+5 routers (namespaces with `ip_forward=1`), 5 hosts, 6 core links (12 directed series),
+5 access links (100 Mbps / 1 ms), **22 captured interfaces, no switch.**
+
+Say the two sentences that show you *designed* it rather than copied it:
+
+- **"c4 is deliberately half capacity."** When c1 fails and traffic reroutes through R3,
+  a link failure congests a link that *didn't* fail. That is a non-local, spatially
+  structured change, the case where a per-link model should fail.
+- **"h5 hangs off R3, which is also a transit router."** So c3/c4 carry two processes
+  with different drivers. Without that, every link's load has one explanation and the
+  cross-link correlation matrix is degenerate.
+
+Then the pipeline:
+
+```
+ traffic (seeded) -> Mininet + TCLink -> tcpdump x22 (GROUND TRUTH) + counters @100 ms (VALIDATOR)
+                                              |
+                     raw/ (immutable) -> derived/ link x time table -> observability/ masks
+                                                        |                      |
+                                                 Stage 3 baselines     Stage 4 prediction
+                                                                       under missingness
+```
+
+---
+
+## 3. Networking fundamentals
+
+### What is a network namespace? A veth pair?
+
+A **network namespace** partitions the kernel's networking: its own interfaces, routing
+table, ARP table, firewall rules and sockets. A Mininet "host" is a shell in its own
+namespace — *not* a VM, *not* a container. They share the filesystem, CPUs and clock.
+
+A **veth pair** is the virtual cable: two interfaces created together, where anything
+transmitted into one end appears at the other. One Mininet link = one veth pair.
+
+*Follow-up:* "What does sharing the clock buy you?" — **Timestamps from different
+interfaces are directly comparable, with no NTP, PTP or skew correction.** On real
+hardware, aligning timestamps across devices to millisecond accuracy is its own research
+project.
 
 ### What are TCLink, HTB and netem?
 
-`TCLink` is Mininet's shaped link. Underneath it attaches Linux queueing disciplines to the veth interfaces:
-- **HTB** (Hierarchical Token Bucket) enforces a bandwidth cap — `rate 20Mbit`.
-- **netem** adds delay, jitter and loss — `delay 10ms`.
+`TCLink` is Mininet's shaped link. It attaches Linux queueing disciplines to the veths:
+- **HTB** (Hierarchical Token Bucket) enforces a bandwidth cap, e.g. `rate 20Mbit`.
+- **netem** adds delay, jitter and loss, e.g. `delay 10ms`.
 
-I set `max_queue_size` explicitly because **netem's default packet limit is 1000 and it silently tail-drops** — a default you inherit rather than choose.
+I set `max_queue_size` explicitly, because **netem's default packet limit is 1000 and it
+silently tail-drops** — a default you inherit rather than choose.
 
 ### Why is your measured RTT 40 ms when you configured 10 ms?
 
-This is the best single question to be ready for, because it shows you understand the tool rather than trusting it.
+The best single question to be ready for: it shows you understand the tool rather than
+trust it.
 
-**TCLink applies its parameters to *both* interfaces of a link, and netem acts on *egress*.** On `h1 — s1 — h2`, a packet crosses two shaped egress points in each direction. So one-way delay is 2 × 10 = 20 ms and RTT is 4 × 10 = **40 ms**.
+**TCLink applies its parameters to *both* interfaces of a link, and netem acts on
+*egress*.** On `h1 — s1 — h2` a packet crosses two shaped egress points each way. So
+one-way delay is 2 × 10 = 20 ms and RTT is 4 × 10 = **40 ms**. I stated that *before*
+running and measured 40.119 ms. If only one end were shaped it would be ≈20 ms, so the
+measurement tells the two cases apart. On Diamond-plus the same arithmetic gives 44 ms
+for h1→h3 (1+10+10+1, doubled); measured min 44.083 ms.
 
-I stated that prediction *before* running and measured 40.119 ms. If Mininet had shaped only one interface per link, it would have been ≈20 ms — so the measurement distinguishes the two cases. On Diamond-plus the same arithmetic gives 44 ms for h1→h3 (1+10+10+1, doubled) and I measured 44.083 ms min.
-
-*Why min and not average?* The **first probe of a pair also pays for ARP resolution at every hop**, so `max ≈ 2 × min` and a short average is inflated. Min is the clean propagation figure.
+*Why min and not mean?* The first probe also pays for ARP at every hop, so a short mean is
+inflated. Min is the clean propagation figure.
 
 ### Why LinuxBridge and not Open vSwitch?
 
-For Run 0 I needed a switch. OVS on WSL2 means loading a kernel datapath module and running `ovs-vswitchd` under systemd — a known friction point, and pointless risk for a smoke test. LinuxBridge is a MAC-learning bridge that needs no controller.
-
-**And more importantly: Diamond-plus has no switches at all.** R1–R5 are routers — namespaces with `ip_forward=1` — with hosts attached directly. So OVS was never needed by this project.
-
-*Gotcha worth mentioning:* the switch name is `lxbr`, not `lb`, and `--controller none` is required, because Mininet's default controller lookup searches for a binary that ships with OVS.
+OVS on WSL2 needs a kernel datapath module and `ovs-vswitchd` under systemd: friction and
+risk for a smoke test. LinuxBridge is a MAC-learning bridge that needs no controller.
+**And Diamond-plus has no switches at all** — R1–R5 are routers with hosts attached
+directly — so OVS was never needed. Gotcha: the switch name is `lxbr`, not `lb`, and
+`--controller none` is required.
 
 ### Why static routes instead of OSPF?
 
-This looks like the less serious choice. It isn't.
+**Protocol convergence timing is an uncontrolled variable.** With OSPF I wouldn't *know*
+when routing changed; I'd infer it from telemetry. But **inferring change from telemetry
+is exactly what this project evaluates**, so an inferred label would be circular.
 
-**Protocol convergence timing is an uncontrolled variable.** With OSPF, a link failure produces a reroute at some time determined by hello intervals, dead timers and SPF hold-downs. I wouldn't *know* when routing changed — I'd have to infer it from telemetry. But **inferring change from telemetry is exactly the thing this project evaluates**, so using an inferred quantity as a ground-truth label would be circular.
+Static routes also make convergence an *explicit parameter*. A failure is two logged
+events: `link down` at T and `backup installed` at T + Δ (`convergence_delay_s`, measured
+1.999978 s in Run 2). *Less realism, better science* — and I'd move to FRRouting if
+convergence dynamics ever became the research question.
 
-Static routes also make convergence delay an *explicit experimental parameter*: I script a failure as two logged events, `link down` at T and `backup installed` at T+Δ, and sweep Δ. A real IGP would give me whatever its timers happened to produce.
+### Why disable ECMP?
 
-*This is a case where less realism produces better science* — say that, and say you'd move to FRRouting if convergence dynamics ever became the research question.
+**Hash-selected paths are not controlled paths.** ECMP hashes the 5-tuple; the hash is
+opaque, kernel-dependent, and changes with the source port. Exactly one routing profile is
+installed at a time.
 
-### Why did you disable ECMP?
+### Addressing scheme?
 
-**Hash-selected paths are not controlled paths.** ECMP assigns flows to paths by hashing the 5-tuple; the hash is opaque, varies by kernel version, and changes when an ephemeral port changes. I couldn't say "at time T I moved traffic from path A to B" if I never chose the path. It also inflates run-to-run variance. I install exactly one routing profile at a time for the same reason.
-
-### Explain your addressing scheme.
-
-Core links are point-to-point `/30`s: `10.100.<link>.0/30`, router_a always `.1`, router_b always `.2`. Each host gets its **own `/24`** so no router ever holds two interfaces in the same subnet — host N is `10.0.N.1`, gateway `10.0.N.254`.
-
-*Why not one /24 per router?* h1 and h2 both attach to R1 over separate veth pairs. If both were in one subnet, R1 would have two interfaces in the same subnet, which needs bridging or proxy ARP. Separate /24s keep it clean and explicit at the cost of longer routing tables — a good trade when explicitness is the goal.
+Core links are point-to-point `/30`s (`10.100.<link>.0/30`, router_a `.1`, router_b
+`.2`). Each host gets its **own `/24`** (`10.0.N.1`, gateway `10.0.N.254`), so no router
+holds two interfaces in one subnet — h1 and h2 both attach to R1 over separate veths.
 
 ### Packet vs flow vs counter telemetry — what's lost at each step?
 
-**Packets → flows** destroys: intra-flow timing (a flow reported as "4 MB over 10 s" might have been smooth or a single 50 ms burst — *the record cannot tell you which*), the packet size distribution, ordering and retransmissions.
+- **Packets → flows** loses intra-flow timing ("4 MB over 10 s" could be smooth or one
+  50 ms burst), size distribution, ordering, retransmissions.
+- **Flows → counters** loses attribution entirely: one elephant and a thousand mice look
+  identical.
+- **The direction is absolute.** Counters can be computed from packets; flows can never
+  be recovered from counters. That is why ground truth is captured at the top of the
+  ladder.
 
-**Flows → counters** destroys: attribution entirely. You know 8.4 MB crossed the link; you know nothing about its composition. One elephant and a thousand mice look identical.
+### Throughput, goodput, bandwidth, utilization?
 
-**The direction is absolute.** You can always compute counters from packets; you can never recover flows from counters. That's why ground truth must be captured at the top of the ladder, and why "we'll collect more telemetry later" is false.
+Capacity = maximum rate (static). Throughput = achieved delivered rate. Goodput = useful
+application bytes (no headers or retransmissions). **Utilization = bytes × 8 /
+(capacity × Δ)**, dimensionless, in [0, 1] — the prediction target.
 
-### What's the difference between throughput, goodput, bandwidth and utilization?
+### Open-loop vs closed-loop traffic — why does it matter?
 
-- **Bandwidth/capacity** — the maximum rate. A static property.
-- **Throughput** — bytes actually delivered per unit time. An *achieved* rate.
-- **Goodput** — useful application bytes, excluding retransmissions and headers.
-- **Utilization** — `bytes / (capacity × interval)`, dimensionless, in [0,1].
+UDP is **open-loop**: you set the rate and that is what goes on the wire, so demand is
+*known*. TCP is **closed-loop**: the rate is an outcome of the network's response, so
+throughput is not demand. Calibration used CBR UDP because only known demand is checkable
+by hand. The Stage 3 workload adds TCP deliberately, and the target is stated honestly as
+a *closed-loop, capacity-truncated* quantity.
 
-### What is MCAR / MAR / MNAR and why do you care?
+### Self-check
 
-- **MCAR** — missingness independent of everything. Benign; mean-imputation is unbiased.
-- **MAR** — depends on *observed* variables. Recoverable by conditioning.
-- **MNAR** — depends on the *unobserved value itself*. **The collector falls behind and drops polls precisely when the network is busiest, so the samples you lose are systematically the high ones.** Not fixable by imputation in general, and the bias is invisible from inside the data.
-
-**Why it matters here:** most simulated missingness in the literature is MCAR because it's trivial to implement. Real missingness correlates with load. My testbed can make drop probability an explicit function of true utilization, so I can test whether methods that look robust under MCAR degrade sharply under MNAR at the same rate. That's cheap for me and, I believe, under-examined.
+1. Why does a 10 ms link produce a 40 ms RTT on `h1 — s1 — h2`?
+2. Name two reasons static routing is *better science* here, not just simpler.
+3. Why can't you recover flow records from interface counters?
 
 ---
 
-## 2. Measurement and ground truth
+## 4. Measurement and ground truth
 
-### What is "ground truth" here, and why can't you just use the monitoring system?
+### What is "ground truth", and why not use the monitoring system?
 
-Ground truth is the record of what actually happened on the wire, obtained **independently of the telemetry mechanism under study**.
+Ground truth is what actually happened on the wire, obtained **independently of the
+telemetry mechanism under study**. If ground truth were "what monitoring reported", then
+degrading monitoring leaves no fixed reference. Concretely: score only on bins you
+observed, and under MNAR those are the low-load, easy ones — **your error would *improve*
+as missingness got worse.** Stage 4 Part B scores every rate against canonical ground
+truth on the *full* test window for exactly this reason.
 
-If you define ground truth as "what the monitoring system reported", then when you degrade the monitoring system you have no fixed reference. Concretely: apply 40% missingness, impute, forecast, and score against *observed* targets — at 40% missingness you only score the bins you happened to observe, and under MNAR those are the low-load, easy ones. **Your error would improve as missingness got worse.** You'd publish a robustness result with the sign flipped.
+### Why is snaplen 96 enough? Doesn't truncation lose bytes?
 
-### Why is snaplen 96 enough? Doesn't truncating lose bytes?
-
-No — and this is a nice detail to have ready. **A pcap record stores both the captured length and the *original* length.** So truncating the payload costs you the payload, not the byte accounting. 96 bytes keeps the Ethernet, IP and TCP/UDP headers — everything needed for the 5-tuple, sizes and protocol. That's what makes header-only capture viable as ground truth at all.
+No. **A pcap record stores both captured length and *original* length**, so truncating
+the payload costs the payload, not the byte accounting. 96 bytes keeps every header
+needed for the 5-tuple, sizes and protocol.
 
 ### How do you know tcpdump didn't miss packets?
 
-Two ways, and I do both.
-
-1. **tcpdump reports its own kernel-drop count on exit.** I record it per interface; it's the fidelity metric for the ground truth and I treat >0.1% as a run rejection. Run 1 had **zero drops on all 22 interfaces.**
-2. **Cross-validate against kernel interface counters.** The counter is incremented by the forwarding path and is unaffected by whether tcpdump kept up. So `Σ(pcap original lengths)` should equal `Δ(counter bytes)`. If they disagree, tcpdump dropped packets.
+Two independent ways, both used:
+1. **tcpdump's own kernel-drop count**, recorded per interface; >0.1% rejects the run.
+   Zero on all 22 interfaces in every Run 1.
+2. **Cross-validation against kernel interface counters**, which the forwarding path
+   increments regardless of whether tcpdump kept up. Σ(pcap orig lengths) should equal
+   Δ(counter bytes). Gate: 0.5%. Run 1 worst: 0.00006%. Stage 3 canonical: 0.0055%.
 
 ### Why read `/proc/<pid>/net/dev` instead of `/sys/class/net/`?
 
-**Namespace interfaces don't appear in root's `/sys/class/net/`.** `h1-eth0` lives inside h1's namespace. Reading `/proc/<pid>/net/dev` for that namespace's PID gives its counters as a plain file read — no shell round-trip per sample. At 100 ms × 22 interfaces that difference is decisive. It also matters beyond Run 0: in Diamond-plus *every* monitored interface is in a namespace.
-
-### Why record cumulative counters raw instead of rates?
-
-Because that's what real SNMP counters are, and it reproduces the failure mode that matters: **a missed poll corrupts two intervals, not one.** If you poll at t=10, 20, 30 and lose t=20, you don't lose one interval — you get a single 20-second delta. Generating rates directly would quietly erase the most characteristic property of real SNMP missingness and make my missingness model easier than reality in exactly the wrong direction.
-
-### Why actual timestamps rather than nominal `k × 0.1 s`?
-
-Because the jitter is real and measurable — 0.019 to 0.181 s under 22-interface load. Dividing by the nominal interval would introduce an error that **correlates with system load, and therefore with traffic**. That's bias, not noise.
-
-### Why must capacity be metadata rather than inferred?
-
-Because utilization = rate ÷ capacity, and inferring capacity from observed throughput makes it circular. There's also a sharp experimental reason: one of my planned events *halves a link's capacity*. Raw bytes barely change, but utilization doubles because the denominator changed. **If the pipeline doesn't know capacity changed, a model reading only utilization sees a 100% traffic surge that never happened.** That's an observability failure producing a phantom behaviour change — the project's central question in one scripted event.
-
-### Explain warm-up, measurement window and quiet period.
-
-Three distinct things, often confused:
-
-- **Warm-up (30 s)** — traffic genuinely flows but is *outside* the window. Not a post-hoc discard. It lets ARP caches, route caches, qdisc token buckets and generator pacing settle. It bounds the window's **start**.
-- **Quiet period (1 s)** — traffic has stopped but capture and counters still run, so the link drains and no packet is in flight across the boundary. It bounds the window's **end**.
-- **Stop order** — traffic → probes → **captures** → counters → host metrics. Captures must stop *before* the sampler.
-
-Verified from timestamps, not config: 45,000 packets generated, 29,972 in-window, **15,028 excluded** against 15,000 expected.
-
----
-
-## 3. Research framing (the ML side)
-
-### What's your research question, precisely?
-
-> Under controlled degradation of telemetry and controlled changes in network behaviour, can a forecasting system reliably distinguish a change in the network's behaviour from a change in its own observability — and does acting on that distinction yield better short-horizon link-utilization forecasts than observability-agnostic adaptation **at equal computational budget**?
-
-**Point out that it can be answered *no*.** That's deliberate. My original phrasing was "how can we build a system that…", which is an engineering goal with no wrong answer.
-
-### Why not just train a GNN? / Why no ML yet?
-
-Several honest reasons, and this is a question you should *welcome*:
-
-1. **Naive baselines are brutally strong in time-series forecasting.** Network traffic is highly autocorrelated and diurnal. `ŷ(t+1) = y(t)` is a formidable one-step competitor, and seasonal-naive often beats published deep-learning results. Start with a GNN and you get a number with nothing to compare it to.
-2. **The research question is comparative.** I'm not asking "how low can MAE go" — I'm asking *how different model families degrade under missingness and drift*. That's meaningless without the simple families. **The baselines aren't a warm-up; they're half the result.**
-3. **Simple models may win under exactly these conditions.** A Kalman filter handles missing observations natively — it skips the update and propagates uncertainty. A plausible headline finding is "beyond ~40% MNAR missingness, a linear state-space model beats a GRU." You only get that by building both.
-4. **Scale.** My testbed has 6 core links. GNNs earn their keep on large graphs with shared structure and inductive transfer. On 12 directed series you can hand a flat model every neighbour's lags as columns and it has *the same information*.
-
-### When *would* a graph model be justified?
-
-Three conditions, and I wrote them as a falsifiable hypothesis: (a) measurable spatial correlation exists, (b) a flat model given neighbour features *can't* capture it, or (c) you need inductive transfer to topologies unseen in training. Condition (c) is the strongest argument here, because topology change is one of my planned perturbations — a flat model has a fixed input width and literally cannot accept a new node.
-
-I also hypothesised that a graph model may be **worse** than a flat one when the assumed topology is *wrong* — which is one of my own conditions, since partial topology information is a form of incomplete observability.
-
-### What is concept drift, and how is it different from covariate shift?
-
-- **Covariate shift:** P(X) changes, P(Y|X) stays the same. *Your model is still correct; it's being asked about a region it saw less often.*
-- **Concept drift:** P(Y|X) changes. *Your model is now wrong.*
-
-Operationally decisive: covariate shift may need more data; concept drift needs a new model. Detectors that only watch P(X) can't tell them apart and will fire on harmless shift.
-
-**And: seasonality is NOT drift.** A diurnal cycle is predictable non-stationarity. A detector that fires on every evening peak is broken.
-
-*Best example from my design:* swap TCP-heavy to UDP-heavy traffic while **holding total offered bytes constant**. P(X) barely moves — utilization looks the same — but the relationship between utilization and loss changes completely, because UDP doesn't back off. Nearly pure concept drift with almost no covariate shift.
-
-### Why MAE and not MAPE?
-
-**MAPE degenerates here.** Link utilization approaches zero at night and during idle periods, so percentage error explodes or divides by zero. It would make night-time results meaningless and averages garbage. I use MAE and RMSE for absolute error, and **MASE / skill-vs-seasonal-naive** as the scale-free headline — raw MAE isn't comparable across links, missingness levels or time periods.
-
-### How would you evaluate a drift detector?
-
-Never on detection delay alone — that's trivially gamed by lowering the threshold. You need:
-
-- **Detection delay at a matched false-alarm rate** (calibrate thresholds to a common ARL₀ on stationary data first). A detector is a *family* of operating points, not a point — so it's a delay-vs-false-alarm curve, like an ROC.
-- **False alarms per stationary hour**, and missed detections.
-- **And the one that actually matters:** the downstream forecast error of the adaptation policy each detector drives. A detector with beautiful curves that triggers unhelpful retraining is useless.
-
-### What's the trap in claiming "adaptive beats static"?
-
-It's nearly tautological, and most papers that claim it are comparing against *no* adaptation. **The honest comparison is against periodic retraining at equal total compute.** If drift-triggered retraining uses 12 retrains and blind periodic uses 12 retrains and they tie, the detector added nothing — and you should say so.
-
-### What's your actual expected contribution?
-
-**Empirical and methodological, not architectural** — and say that plainly rather than overclaiming:
-
-- A reproducible benchmark where observability degradation and behavioural drift are *independently manipulable* over a single immutable ground-truth capture.
-- A factorial characterisation of how model families degrade across missingness-rate × mechanism × drift-type, including **breakdown and crossover points**.
-- Direct measurement of the masquerade effect.
-
-**Do not claim novelty** — the literature survey isn't done, and you should say so if asked. A rigorous benchmark that changes what people believe is worth more than a marginal architecture nobody reproduces.
-
----
-
-## 4. War stories — the bugs
-
-These are your best material. Interviewers ask "tell me about a hard bug" and most candidates have nothing specific. You have nine, each illustrating a different lesson. If you only remember two, make them **(f)** and **(h)** — breaking a passing measurement with your own instrumentation, and a validation suite that passed a corrupted artifact because two of its checks could not detect what they appeared to check.
-
-### (a) The instrument was broken, not the network
-
-Diamond-plus topology validation failed with `h1 -> h3` — the path walk wasn't hopping through routers. **The routing was correct all along.** `iproute2` colourises its output when it thinks it has a terminal, and Mininet's `node.cmd()` gives it one. So `raw.split()` produced `'\x1b[0mvia'` instead of `'via'`, and my next-hop branch never matched. Fixed by stripping ANSI at the boundary.
-
-**Lesson:** the validation step earned its keep by catching a broken *instrument*, not a broken network. When a measurement disagrees with expectation, the measuring tool is a suspect too.
-
-### (b) Two wrong hypotheses, overturned by data
-
-Run 1 showed PCAP exceeding counters by exactly 1042 bytes — one packet — on one interface.
-
-- **Hypothesis 1: window boundary race.** Refuted — the last packet was 1.9 *seconds* before the window end, and the offset survived moving either boundary.
-- **Hypothesis 2: a packet captured but never counted.** Refuted — over the whole capture the two agreed *exactly*, with zero drops and errors.
-- **Actual mechanism**, found by instrumenting the cumulative difference at every sample: it **oscillates between 0, −1042 and −2084 throughout the run and returns to exactly 0.** The kernel counter increment and the libpcap timestamp aren't atomic with respect to each other. At 750 pps a packet crosses every 1.33 ms, so 0–2 packets always sit between "counted" and "captured". Whether a window boundary lands on zero skew is luck.
-
-**Lesson:** I was wrong twice and the data corrected me both times. Also — the earlier byte-exact result wasn't skill, it was 4 interfaces at a lower rate.
-
-*Be ready for the follow-up:* "So did you just loosen the threshold to pass?" **No** — the hard gate stayed at the project's pre-existing 0.5% rule (worst observed 0.00006%). I *removed* an extra byte-exact gate I'd added myself, which over-specified beyond what two non-atomic observers can guarantee, and *added* a new bound on skew in packets. Removing an unjustified gate and documenting the mechanism is different from relaxing a real one.
-
-### (c) The 196-byte offset, identical on four interfaces
-
-Systematic, not noise. The first in-window counter sample landed 99.6 ms after the window opened — just under one sampling interval — while the pcap window began at the nominal boundary. That sliver held exactly **2 × 98-byte ICMP packets**. Fixed by aligning the pcap window to *actual counter-sample timestamps*, and I **verified the fix against already-recorded data before implementing it**: 196 → 0 on all four interfaces.
-
-**Lesson:** a discrepancy identical across independent interfaces is systematic, and systematic means findable.
-
-### (d) Ordering bugs you can't see without asking
-
-- **tcpdump exited 1 on all 17 router interfaces** — `CaptureManager` was handed `net.hosts`, which on Diamond-plus contains only the 5 hosts. Router interfaces fell through to a root-namespace subprocess where `R1-c1` doesn't exist.
-- **A phantom residual process** — `pgrep -c -f 'mininet:'` reported 1 after a clean teardown. It was matching the `sh -c` wrapper running the check itself. Fixed with the bracket trick `[m]ininet:`.
-- **The sink never wrote its stats** — SIGTERM'd at teardown with no handler.
-
-**Lesson (and the real one):** every one of these was caught by a 10–25 second shakeout run before a 5-minute or 8-hour run. *You cannot debug a measurement pipeline against unknown data* — that principle is why Run 0 exists at all.
-
-### (e) The same ANSI escape bug, a second time
-
-Building the warm-up link-identification sweep, `ping` reported **0% loss on all 12 links** while every peer MAC came back `None`. Same root cause as (a): `iproute2` colourises, so `lladdr\s+<mac>` never matched because an escape sequence sat between them.
-
-**Lesson:** a bug class I had already found and fixed in one place came back in another, because I fixed the *instance* and not the *category*. The honest version of this answer is that I should have wrapped every `iproute2` call at a single boundary the first time. Both sites now strip ANSI, and that is the kind of fix that should have been made once.
-
-### (f) The fix corrupted the run it was meant to fix
-
-The derivation layer needs to know which *direction* a captured frame travelled. `tcpdump` on `R1-c1` sees both, so direction comes from matching the source MAC to the capturing interface — and that binding is learned from ARP. In Run 1 it worked on c1/c2/c4 because workload crossed them, and failed on c3/c5/c6 which carried no ARP at all: **6 of 12 directed links underivable.**
-
-So I added a warm-up sweep that pings every core link after flushing its neighbour entry, guaranteeing ARP inside the capture. Three failures followed, in order:
-
-1. **Sequentially it took 12.5 s against a 5 s warm-up**, delaying the measurement window and putting every per-link rate ~50% low.
-2. **Parallelised to 0.33 s, the shakeout *still* failed at 2.3%** where the same config passed at 0.409% without the sweep. The pre-change artifact settled it: flow A had 166 more packets excluded than baseline, and 166 packets at 500 pps is 0.33 s — exactly the sweep duration. Cause: flushing neighbour entries **out from under flows that were already running** stalled forwarding while ARP re-resolved.
-3. Fixed by moving the sweep to *before* traffic starts. Nothing to stall, and caches are warm before the first workload packet.
-
-**Lesson:** I broke a passing measurement while adding instrumentation to it, and the thing that caught it was having a **pre-change artifact from the same config** to diff against. Not reasoning — a baseline. That is the argument for keeping immutable run artifacts in the first place.
-
-### (g) A latent bias the sweep exposed
-
-Chasing (f) turned up something that had nothing to do with it. Phase deadlines were computed from `t0 + 0.5 s` — a *nominal guess* at when the traffic generators start. Any growth in setup time silently shortened warm-up and moved the window boundary. The sweep just made the error big enough to notice.
-
-Anchoring the deadlines to **measured** sender start made the shakeout more accurate than it had ever been: **0.089% against a 0.409% pre-existing baseline.**
-
-**Lesson:** the bias was there through Run 0, Run 0-TC and three passing Run 1s. It passed every gate because nothing had stressed the assumption. A validation suite only tests the failure modes you thought of — and an unrelated change is one of the better ways to find the ones you didn't.
-
-### (h) A validation suite that passed a corrupted artifact
-
-The first attempt at Run 2 produced a measurement window of **10,016 seconds containing 303 seconds of traffic**, and *every check in the suite passed it*.
-
-The host had suspended mid-run. `CLOCK_MONOTONIC` froze; `CLOCK_REALTIME` kept time and jumped +9505 s on resume. Packet timestamps come from realtime, so binning produced ~970 phantom empty bins that diluted the post-event mean from 0.9378 to 0.0121.
-
-Why nothing caught it is the interesting part. "Measurement window recorded" only asserts `close > open`. "Counter timestamps monotonic" tests `t_run_s` — which is monotonic *by construction*, so it is structurally incapable of detecting a realtime step. Two checks that looked like clock checks and were not.
-
-Fixed by recording both clocks with an explicit `clock_skew_s`, and detecting divergence two redundant ways — one reading that field, one independently scanning the counter series. The second path is what caught it, because the artifact predated the field.
-
-**Lesson, and say this one out loud:** I did not repair the timestamps. libpcap timestamps cannot be un-stepped, so a run whose clock moved is not a measurement. The right response was to make it *detectably invalid* and discard it. Knowing which failures are unfixable is part of the job.
-
-### (i) The same mistake, a third time
-
-Warm-up exclusion came up short by an identical **2.77 s** across all three flows. Identical across flows means a shared origin, not per-flow behaviour. Host CPU had peaked at 37.5% against 3.9% on a quiet run, and under that contention the generators took 2.77 s to emit their first packet — while the phase origin was stamped the instant `start_sender()` *returned*.
-
-The lineage is the embarrassing part and the useful part:
-
-```
-t0 + 0.5 s              a nominal guess at sender start
-start_sender() returned a proxy for sender start
-tx_packets moves        the thing itself
-```
-
-Each version looked correct until something stressed it. The first was exposed by adding a sweep, the second by a busy machine.
-
-**Lesson:** "anchor to the measured thing, not to a proxy for it" is a principle I had already learned once in this project and still applied incompletely. Afterwards warm-up exclusion came out at **2500/2500** — exact, and better than every earlier run, which had been quietly absorbing tens of milliseconds of the same error the whole time.
-
----
-
-## 4b. Stage 2 Part B — the derivation layer
-
-Expect "what do you actually *do* with the captures?" This is the answer.
+**Namespace interfaces don't appear in root's `/sys/class/net/`.** Router interfaces live
+in each router's namespace. `/proc/<pid>/net/dev` is a plain file read — no shell
+round-trip per sample, which matters at 100 ms × 22 interfaces.
+
+### Why record cumulative counters raw, not rates?
+
+Because real SNMP counters are cumulative, and that reproduces the failure mode that
+matters: **a missed poll corrupts two intervals, not one.** Generating rates directly
+would make the missingness model easier than reality, in exactly the wrong direction.
+
+### Why actual timestamps, not nominal `k × 0.1 s`?
+
+Measured jitter is 0.019–0.181 s under 22-interface load. Dividing by the nominal
+interval injects an error that **correlates with system load, and therefore with
+traffic**: bias, not noise. (Precision point: the timestamp is taken once per *tick* and
+shared by every interface in that tick, not per read. The 2026-10-05 audit corrected a
+docstring that claimed otherwise.)
+
+### Why must capacity be metadata, not inferred?
+
+Utilization = rate ÷ capacity; inferring capacity from throughput is circular. And a
+planned event halves a link's capacity: raw bytes barely change, utilization doubles. **If
+the pipeline doesn't know capacity changed, a model sees a 100% traffic surge that never
+happened** — an observability failure producing a phantom behaviour change. So
+`capacity_bps` travels on every row.
+
+### Warm-up, measurement window, quiet period, stop order?
+
+- **Warm-up** (30 s in Run 1, 60 s for the TCP workload): traffic flows but is outside
+  the window, so ARP, qdiscs and pacing settle. It bounds the window's **start**.
+- **Quiet period** (1 s / 2 s): traffic stopped, capture still running, link drains. It
+  bounds the window's **end**.
+- **Stop order:** traffic → probes → **captures** → counters → host metrics. Captures stop
+  *before* the sampler.
+- Verified from timestamps: 45,000 packets generated, 15,028 excluded against 15,000
+  expected; after re-anchoring, warm-up exclusion was exactly 2500/2500.
+
+### Why record both clocks?
+
+PCAP timestamps are **wall clock** (`CLOCK_REALTIME`); phase durations are **monotonic**.
+They diverge when the host suspends. Every run now records both and a `clock_skew_s`
+(Run 2: −4 µs; Stage 3 canonical: −7 µs). This caught two corrupted runs — see war story
+(h).
+
+### The derivation layer (Stage 2 Part B)
 
 ```
 PCAP -> per-packet records -> 10 s bins -> rate -> utilization
-          (orig_len)      (egress only)      x8/Δ    ÷ capacity (from config)
+          (orig_len)      (egress only)    x8/Δ    ÷ capacity (from config)
                                  |
       kernel counters -----------+-> independent cross-check, NOT the source
 ```
 
-Five points worth having ready:
+Five points to have ready:
+1. **Bytes use `orig_len`**, the true on-wire size.
+2. **Direction is derived, not assumed.** Each direction comes from its **egress**
+   interface only (source MAC = capturing interface), so PCAP and `tx_bytes` measure the
+   same quantity.
+3. **Capacity comes from configuration** and is carried in every row.
+4. **Counters are the cross-check, never the source.** Two independent observers
+   agreeing is evidence; one agreeing with itself is not.
+5. **An unmeasured field is empty, never zero.** A direction with no MAC binding reports
+   `direction_unresolved`. *Explicitly missing beats confidently wrong* — the thesis of
+   the whole project, applied to its own pipeline.
 
-**Byte accounting uses `orig_len`, not captured length.** At snaplen 96 those differ by an order of magnitude. `orig_len` is the true on-wire size, which is exactly why header-only capture is viable as ground truth.
+**The reconciliation is the result to lead with.** My independent numbers differed from
+the original validator by 0.0293%: two different window definitions, both defensible.
+Re-derived over the validator's own window, the byte totals matched **exactly**
+(234,401,026 vs 234,401,026). And re-deriving all 12 runs during the 10-05 audit gave
+**26 of 26 CSVs byte-identical** — derivation is a deterministic pure function of `raw/`.
 
-**Direction is derived, not assumed.** A per-interface byte total is bidirectional and therefore not a directed measurement. Each direction comes from its **egress** interface only, which makes the PCAP figure and the kernel's `tx_bytes` describe the same quantity so the cross-check compares like with like.
+### Self-check
 
-**Capacity comes from configuration and is carried in the output.** Inferring it from throughput would make utilization circular. Storing only the ratio would make a later capacity change indistinguishable from a traffic change — and changing capacity is a planned experiment.
-
-**Counters are the cross-check, never the source.** Two independent observers disagreeing is information; one observer agreeing with itself is not.
-
-**The result:** across all 30 complete 10 s bins on c1, c2 and c4, workload utilization is exactly `0.31260000`, standard deviation **0**. PCAP and counters agreed **byte-exactly in 30/30 bins**, summed difference 0 B.
-
-*The reconciliation is the part to lead with.* My independent numbers differed from the original validator by 0.0293%. Not a bug — two different window definitions, both defensible: mine uses the declared window, the validator narrows to the first and last in-window *counter sample*. Re-deriving over the validator's own window reproduced its byte totals **exactly, 0.0000% on all three links**. Two independently written implementations agreeing to the byte is much stronger evidence than either one passing its own test.
-
-*If they ask about the guess I deleted:* when ARP was absent, my first version picked whichever candidate MAC's packet count best matched the kernel's `tx_packets`. On silent links it "resolved" **both ends of c3 to the same MAC** — physically impossible. I deleted the fallback rather than tuning it. Those directions now report `direction_unresolved` with empty PCAP columns; the counter columns stay populated, because `tx_bytes` is directional by construction. **Explicitly missing beats confidently wrong**, and that is the whole thesis of a project about degraded observability.
-
----
-
-## 4c. Run 2 — the controlled event
-
-The headline experiment. Have these numbers cold.
-
-**What I did.** Took the calibrated three-flow workload and changed exactly one thing: c1 fails at t = 153.7 s. A and B lose their path, reroute `R1→R3→R4`, and land on the 10 Mbps c4 that already carries C.
-
-| Link | Pre | Post | Predicted |
-|---|---:|---:|---:|
-| c1, c2 | 0.312600 | 0.000000 | 0 |
-| c3 | 0.000000 | 0.312600 | 0.3126 |
-| **c4** | 0.312600 | **0.937800** | **0.9378** |
-
-Standard deviation **zero** across 14 pre and 13 post complete bins. Events fired within **0.17 ms** of schedule.
-
-**Why failure and routing change are two events, not one.** Taking c1 down withdraws the connected `/30`, so R1's static route stops resolving and A/B blackhole at the ingress router until `alt_r3` is installed. I made that gap an explicit configured `convergence_delay_s` rather than whatever the code happened to take — measured 1.999978 s — so the outage is a controlled quantity. It cost exactly 1005 and 503 packets, which is 2 s of each flow's rate.
-
-**The detail that proves the timing.** Bin 15 spans 150–160 s with the failure at 153.7 s, so c1 carried traffic for 3.7 s of it. Predicted 0.37 × 0.3126 = **0.115662**; measured **0.115662**. Six decimal places, from a completely independent path — the event label from the scheduler, the utilization from captured packets.
-
-**The result most likely to catch you out.** At 93.78% utilization, RTT rose by **0.106 ms** and there was **zero** congestion loss.
-
-If you present that as "congestion appeared", an interviewer who knows queueing theory will stop you. The correct reading is the opposite: queue growth at high utilization is a property of **burstiness**, not of utilization alone. Three CBR flows arrive almost periodically — close to D/D/1, where the queue stays near empty even at 94%. A real network at 94% with bursty arrivals would look nothing like this. The honest sentence is *"my workload is deliberately unrealistic, and this result is a property of that, not a finding about networks."*
-
-The minimum RTT was **44.100 ms before and after**, which is the clean part: both paths cross two 10 ms core links, so nominal delay is identical and any change is queueing by construction. That separation was designed in, not discovered.
-
-**Ground truth is a label, not an observation.** `ground_truth_events.json` records what we *caused*. A change detector will later be scored against it, and a label inferred from the same telemetry the detector reads would be circular reasoning dressed as evaluation.
+1. Why does scoring only on observed bins flip the sign of a robustness result under MNAR?
+2. Why is snaplen 96 not a byte-accounting problem?
+3. Name the two clocks and what each one timestamps.
+4. Why is a counter the cross-check and not the source?
 
 ---
 
-## 4d. Stage 3 — auditing my own apparatus
+## 5. Forecasting and evaluation (Stage 3)
 
-Three stories from reading all 7,173 lines after the pilot passed. The common thread is
-that none of these would have been caught by making an existing check stricter.
+### What exactly is being predicted?
 
-### War story 10 — "PASS 27/27" did not mean what it sounded like
+`u_link(b)` — directed core-link utilization in bin b — given observations at indices
+≤ b − H. **H = 1 bin = 10 s**, one step ahead. The target is `pcap_utilization_total`
+(physical link load, including probes and ARP at ~1e-4 of bytes), because that is what
+the two observers agree on.
 
-The Stage 3 pilot passed every check its validator had. Auditing the validator afterwards
-showed that **none of the 27 checks compared the packet capture against the kernel
-counters** — the one comparison in the whole project where two genuinely independent
-observers are made to agree, and the one `validate_run1.py` had carried since Run 1.
-Every check interrogated a single observer: capture drop rate, counter cadence, generator
-fidelity, process liveness.
+### The workload — why seven layers?
 
-So the headline number was true and misleading at the same time. Adding the check at the
-same 0.5 % bar put the answer at **0.0080 %** worst across eight loaded directions, which
-is a good result — but it was a good result nobody had looked up. The lesson I actually
-take from it is about check *coverage* rather than check *strictness*: a passing suite
-tells you what it tested, and the thing worth auditing is the gap between that and what
-you believed it tested. A validator built by copying the apparatus checks out of an older
-one inherits the older one's shape, not its judgement.
+Stage 2's workload was constant by design: every complete bin read exactly `0.31260000`,
+sd 0, persistence MAE exactly 0. Perfect for calibration, useless for forecasting. Stage
+3 built a **controlled synthetic workload with realistic traffic characteristics**:
 
-### War story 11 — three timestamps, one of which was not a timestamp
+| Layer | Mechanism | Purpose |
+|---|---|---|
+| A background | 4 low-rate UDP streams | floor on every loaded link |
+| B diurnal | multiplier, 600 s period (3 cycles in 30 min) | learnable seasonality |
+| C burst | 5 ON/OFF sources, **Pareto ON** (α 1.4, xₘ 3 s, truncated 120 s) | bursts that survive aggregation |
+| D short TCP | **Poisson arrivals** (2.5/s), **lognormal sizes** (median 60 kB) | flow-level variability, closed loop |
+| E long TCP | 4 paced connections | sustained competing load |
+| F controlled UDP | 3 CBR streams | arithmetically checkable anchor |
+| G probes | 1 Hz ping | RTT |
 
-`ping_rtt.csv` from the 31-minute pilot has **3,604 rows and two distinct values in its
-`t_wall_utc` column**, both a few milliseconds after the measurement window *closed*.
-`t_run_s` was reconstructed correctly from (probe start, sequence number, interval);
-`t_wall_utc` was set to `datetime.now()` inside the *parser*, which runs after teardown.
-Joining RTT samples to 10-second bins by wall clock would have put all 3,604 of them in a
-single bin outside the window.
+**Why Pareto?** Superposing ON/OFF sources with heavy-tailed ON periods gives
+long-range-dependent traffic: burstiness survives aggregation instead of averaging away.
+α ∈ (1, 2) means a finite mean and infinite variance. Truncation stops one draw from
+exceeding the run. *With 5 sources over 1800 s this does not produce textbook
+self-similarity, and no such claim is made.*
 
-What makes it a good story is that it is invisible to every plausible check. The column
-is populated, correctly formatted, monotonic-ish, and the right type. Nothing is missing.
-The failure is only detectable by asking whether the two time columns in the same table
-describe the same instants — which is the kind of question you have to think to ask.
-I found it by diffing what each column *claims to mean* against where its value comes
-from, not by validating either column on its own.
+**Demand is precomputed** from config + seed before the run, and senders are dumb
+replayers. Intended demand is therefore a recorded *input*. A 1.6× intensity event at
++903.5 s (bin 90) is a **label**, not a live reconfiguration.
 
-### War story 12 — a config knob that did nothing, recorded as if it had
+**Seeds:** `sub_seed = BLAKE2b("<master>:<name>")`, keyed **by name, not position**, so
+adding a layer can't disturb another. BLAKE2b and not `hash()`, because `PYTHONHASHSEED`
+randomises string hashing per process and the senders are separate processes.
+*Reproducible: the schedule, exactly. Not reproducible: the packet stream* (kernel
+scheduling and TCP timing vary). Saying so is part of the answer.
 
-`workload.step_s` was written into every schedule artifact's metadata. Five separate
-places in the schedule generator treat the step *index* as seconds — the diurnal
-argument, the ON/OFF countdown, the Poisson arrival horizon, the event step index, the
-offered-bps denominator. At the configured 1.0 the two agree and nothing is wrong. At any
-other value the artifact would have recorded a step size the schedule did not use, and
-the diurnal period — the single most important structural property of the workload —
-would have been wrong by exactly that factor, with the configured value still printed in
-the metadata next to it.
+**Measured, canonical run** `s3pilot_workload_v1_20261005T092544Z` (30/30 PASS):
+- Mean utilization 0.42–0.47; c4 reaches 0.952 and is above 90% in 2.8% of bins.
+- Lag-1 ACF 0.735–0.783; the period was recovered **blind** at 560–590 s, against 600 s
+  configured.
+- Cross-link correlation 0.664–0.698.
+- Persistence MAE/sd ≈ 0.5: *real but beatable*.
 
-I did not make it work. I made it refuse: the per-second replayers assume one-second
-steps too, so honouring it in the generator alone would have desynchronised intended
-demand from emitted demand, which is worse than not supporting it. A parameter that is
-recorded but not honoured is a lie in the artifact; a parameter that raises is just a
-limitation.
+### Why only three "real" series out of twelve?
 
-## 5. Hard questions
+Under `primary_r2`, **every flow on c1 also crosses c2**, so c1 ≡ c2 (r = 1.0000 — routing,
+not a finding). R5 hosts nothing, so c5/c6 are idle. The four reverse directions carry
+ACKs (~0.005). Effective sample: **three loaded series (c1, c3, c4).** Averaging in idle
+links would halve the headline error without predicting anything better.
 
-### "Isn't Mininet unrealistic? Why should I believe any of this?"
+### The model ladder — and why no ARIMA, GNN or neural net?
 
-I chose it **with its boundary stated**. It gives real Linux TCP, real `tcpdump`, total observability, a shared clock and scripted interventions — simultaneously, which nothing else does. A simulator would force me to invent a model of how telemetry fails, and then my findings about missingness would be findings about my invention.
+Eight models, each with hyperparameters chosen on validation from a pre-declared set,
+then frozen. Test is scored once.
 
-What I explicitly do **not** claim: absolute error numbers that transfer to a production ISP. What I *do* claim: **comparative** findings — "method A degrades faster than method B under MNAR" — which is what a controlled environment is good at.
+`persistence` · `seasonal_naive_60` · `window_mean_6` · `ewma` · `ar_ols` (AR(p) by OLS)
+· `ridge_short` (8 local features) · `ridge_full` (14, incl. seasonal) ·
+`ridge_cross_short` (8 local + 4 neighbour lags)
 
-The serious limitation is CPU contention: every host, switch, generator and tcpdump shares my CPUs, and if the machine saturates, a descheduled generator looks like a traffic dip and a starved tcpdump silently drops packets. That's why I run at 20 Mbps instead of 1 Gbps (utilization is a *ratio*, so normalized dynamics are identical at ~40× less data), and why I record host CPU per sample and flag suspect bins. Run 1 peaked at 2.1%.
+- **No ARIMA:** no trend and no unit root, so differencing has nothing to remove; MA terms
+  need iterative MLE.
+- **No VAR:** the cross-link question is answered more cheaply by the pre-declared
+  `ridge_cross_short`.
+- **No neural or graph model:** Stage 0's rule is that each rung must earn its place
+  against the simpler ones first. And there's a hard constraint: **nothing but PyYAML is
+  installed** (WSL has no outbound TCP). So Ridge is a hand-written Cholesky solve, AR is
+  Gaussian elimination with a condition estimate, and the plots are hand-written SVG.
 
-### "Your testbed is 5 routers. Real networks have thousands."
+### Split, and why the event lands in training
 
-Correct, and I state it as a limitation. The scale constrains one specific finding — whether graph models help — and I've written that hypothesis *conditional on scale*. It doesn't constrain the missingness findings, which are about the relationship between an observation process and a model, not about node count.
+```
+train [0,108) 0–1080 s    val [108,144) 1080–1440 s    test [144,180) 1440–1800 s
+```
 
-### "What if someone has already published this?"
+Chronological, half-open, no shuffling. The 1.6× event at bin 90 sits in **training**,
+and the test window lies **wholly after it**. So test metrics measure one regime, the
+post-event steady state. The event is studied in a separate fold.
 
-Entirely possible, and **my literature survey isn't done** — that's the most overdue item in the project, and I've flagged it as unverified in my own document rather than pretending otherwise. If the masquerade result exists, I want to know now, not in month six. What I'd still have is a reproducible benchmark and apparatus, which is useful independently.
+### Leakage — five controls, each *tested*, not asserted
 
-### "You've built a lot of infrastructure and no models. Isn't that procrastination?"
+1. **Structural:** every row records the largest index it read, and `≤ b − H` is asserted.
+2. **Behavioural:** set every value at index ≥ b to −999; the features must not move.
+   This catches an off-by-one in a rolling window that bookkeeping misses.
+3. **Spatial:** corrupt the future of **all twelve series**; cross-link rows unchanged.
+4. **Fitting:** AR/Ridge coefficients and scaler parameters unchanged when post-training
+   data is corrupted.
+5. **Selection:** chosen hyperparameters unchanged when the **test range** is corrupted.
 
-Fair challenge. Two answers.
+Also deliberately excluded as inputs: `offered_load.csv` / the schedule (intended demand
+is near-perfect future knowledge no deployed forecaster has) and the event label.
 
-First, the *substance*: my research question is comparative, so the instrument's trustworthiness is the experiment's validity. If PCAP and counters disagreed by 5% I'd have no idea whether a forecasting result meant anything.
+### Metrics — and why no p-value
 
-Second, the *evidence*: the calibration caught four real bugs that would have silently corrupted every downstream number — a 17-interface capture failure, a stop-ordering error, a warm-up that wasn't excluded, and non-deterministic flow identity. Each would have produced plausible-looking data.
+- **MAE** is primary. Also RMSE, nRMSE (÷ window sd), **MASE** (÷ in-sample one-step MAE
+  of the training series), and **skill** = fractional MAE reduction vs persistence.
+- **No MAPE:** reverse links sit at ~0.004 and idle ones at exactly 0.
+- **No t-test or sign test:** one-step errors with lag-1 autocorrelation of 0.73–0.78 are
+  not independent, so a nominal p-value overstates the evidence on 36 points.
+- **Instead:** effect size, per-timestamp win counts, and a **moving-block bootstrap** 95%
+  interval on the MAE difference (block 6 bins = 60 s, 2000 resamples). Blocks preserve
+  the serial dependence that an ordinary bootstrap would destroy.
+- **Rolling-origin robustness:** 5 folds, each re-selecting hyperparameters before
+  scoring.
 
-I'd also concede the real risk honestly: it's possible to over-engineer apparatus indefinitely. My guard is that each step has a written exit criterion and I stop when it's met.
+### The result
 
-### "What's a decision you deliberately haven't made yet?"
+| model | macro MAE | macro skill | links improved | folds beaten |
+|---|---:|---:|---:|---:|
+| persistence | 0.08143 | 0.0000 | — | reference |
+| **ridge_short** | **0.08029** | **+0.0096** | 2/3 | 11/15 |
+| ewma | 0.08383 | −0.0392 | 2/3 | 11/15 |
+| ridge_cross_short | 0.08577 | −0.0737 | 2/3 | 11/15 |
+| ar_ols | 0.08767 | −0.0867 | 1/3 | 10/15 |
+| ridge_full | 0.08916 | −0.1244 | 2/3 | **4/15** |
+| window_mean_6 | 0.09141 | −0.1338 | 1/3 | 8/15 |
+| seasonal_naive_60 | 0.11640 | −0.4380 | 0/3 | 3/15 |
 
-Row granularity for the modelling dataset, and I can say exactly why it's still open. Part B produced a link×time table with topology columns attached, so three options are all reachable:
+**Headline: no model beats persistence by a margin the dataset can resolve.** Every
+bootstrap interval that excludes zero does so on the *losing* side.
 
-- **link × time** — simple, inspectable, natural for classical forecasting. Topology isn't represented, which quietly rules out anything that reasons over it.
-- **graph snapshot × time** — represents topology natively. Heavier, and it *assumes* structure matters before that's been shown.
-- **canonical link telemetry + derived views** — keep the physical series as source of truth, project link-time / graph-time / node-time views on demand. More machinery, defers the commitment.
+Five sub-findings, each a good interview answer:
+1. **Seasonality doesn't help at a 10 s horizon.** The 600 s cycle is real (ACF +0.27 to
+   +0.33 at lag 60), but lag 1 carries 0.73–0.78. Replacing the latest observation with
+   one a cycle old throws away more than it adds.
+2. **Rolling-origin overturned a single-split winner.** `ridge_full` had the best test MAE
+   on c1, but wins only 4/15 windows, mean skill −0.45, worst −2.38. With **48 training
+   rows for 14 features (3.4 per feature)**, that is overfitting, and one test window
+   could not show it.
+3. **Neighbour history doesn't help (at this scale).** `ridge_cross_short` wins 11/15
+   folds with a *negative* mean skill: it wins narrowly and loses badly.
+4. **Gains are concentrated, not general.** c1 gains 4–12%; on c3 *nothing* beats
+   persistence (its nRMSE_sd 0.551 is lowest — least room left); c4 gains ~5%.
+5. **The event is out-of-sample in its own fold.** Persistence error rises 17–79% through
+   the regime change and recovers. Real but modest, and 7 bins can't characterise it.
 
-Stage 0 said don't assume GNNs are necessary. This is where that stops being a philosophical position and becomes a schema — pick link-rows and you've *silently* ruled out the graph hypothesis in a data-loading function.
+**Recommendation carried forward:** persistence as primary baseline (untuned, one input,
+nothing to re-select under missingness); `ridge_short` as secondary (many inputs, so
+missingness will stress it differently).
 
-So the c1-failure event runs first, because it settles it empirically: flow C degrades while its path, its rate and its links are all unchanged. A model seeing only C's own history cannot predict that; one seeing topology can. That turns a plausibility argument into a measurement.
+### Self-check
 
-**Why this is a good answer:** it shows you know a data-format choice can foreclose a research question, and that you'd rather buy information than guess.
+1. Why is a moving-block bootstrap right here and an ordinary t-test wrong?
+2. How did rolling-origin evaluation change your view of `ridge_full`, and why?
+3. Why does seasonal-naive lose even though the seasonality is real?
+4. What are the five leakage controls?
 
-**What the experiment then returned.** c4's own pre-event history is 14 bins of `0.312600` with variance **exactly 0** — nothing in it anticipates a 3× step, because the cause isn't in c4's past. A graph snapshot at the same instant does contain it: c1 → 0 and c3 rising in the *same bin*, c3 and c4 adjacent through R3.
+---
 
-So the information exists in one view and not the other. Stop there. It does not follow that a graph model would exploit it, or that a GNN is required — and saying so would undo the credit you just earned for not guessing.
+## 6. Incomplete observability (Stage 4)
 
-### "Explain this to a non-technical stakeholder."
+### MCAR, MAR, MNAR — why the project cares
 
-> Imagine a system that predicts traffic jams from road sensors. Some sensors break. The predictions get worse — but the system can't tell whether the roads changed or its sensors did. If it "adapts" to broken sensors, it throws away something that was working. I'm building a controlled environment where I can break the sensors and change the traffic *independently*, and know the truth in both cases, so I can measure whether the system can tell the difference.
+- **MCAR** — missingness independent of everything. The benign case.
+- **MAR** — depends on *observed* variables. Recoverable by conditioning.
+- **MNAR** — depends on the *unobserved value itself*. **The collector drops polls when
+  the network is busiest, so the lost samples are systematically the high ones.** Not
+  fixable by imputation in general, and the bias is invisible from inside the data.
+
+Most simulated missingness in the literature is MCAR because it's easy. Real missingness
+correlates with load. **This project has so far implemented MCAR only** — the easiest
+case, done first deliberately, so later MNAR results have a reference.
+
+### Part A — the degradation engine
+
+- **One missing observation = one unavailable bin.** The timestamp stays known; the
+  value is absent — empty, never zero.
+- **Rates** 0, 10, 20, 30, 40, 60, 80%, with **20 replicate masks** per rate (the mask is
+  the stochastic component, so replication is the cheapest route to error bars).
+- **Value-blindness is enforced by signature, not by promise:**
+  `mcar_mask(n_bins, rate, rng)` is never given the utilization values, so it *cannot*
+  condition on what it hides. Re-checked behaviourally: sorting c4's values leaves the
+  mask bit-identical.
+- **Bernoulli per bin, not a fixed count.** Realized rates scatter (10% requested →
+  6.1–14.4% realized) and both are reported. A fixed `round(p·n)` would look tidier but
+  induce negative dependence between bins: learning one bin survived raises the chance
+  another was taken.
+- **Separate seed tree:** master 48260106, BLAKE2b with domain `obsv1:`, keyed by
+  mechanism/rate/series/replicate. Adding a rate later can't disturb existing masks.
+- **Temporal structure is reported**, because "40% missing" can mean isolated bins or two
+  long outages. Mean missing-run length tracks the geometric 1/(1−p).
+- **Independence diagnostic:** P(missing | utilization quintile) is flat, max |z| 2.18.
+  *Consistent with* independence; it can't prove it. Its job is to catch a mask joined to
+  the wrong series, or a future mechanism mislabelled as MCAR.
+- **No copy of a hidden value exists** under `experiments/observability/`. Ground truth
+  is joined from the canonical artifact by sha256.
+- **`bins_since_last_observed`** (staleness) is recorded per bin. It is a function of the
+  mask alone, so it leaks nothing.
+- Determinism: 40% generated twice → byte-identical (110,068 bytes). 36/36 tests.
+
+### The collision Part A exposed
+
+**Persistence under missingness *is* forward-fill.** Stage 3 recommended persistence;
+Stage 4 forbids silent imputation. Part A recorded the conflict instead of quietly
+picking; Part B resolved it.
+
+### Part B — design decisions (made *before* code)
+
+- **Resolution changes, the question doesn't.** At Δ = 10 s the test window is 36 bins;
+  at 40% MCAR only ~13 usable points remain, at 80% ~1–2. So Part B uses the **Δ = 1 s**
+  surface (1,804 bins, same packets, same run) and keeps the **horizon at 10 s** (= 10
+  bins ahead). Stage 1 chose 100 ms counters precisely so Δ would be a free parameter.
+- **Everything is re-expressed in seconds, not copied as bin indices.** Lags of 1–13
+  *bins* meant 10–130 s of reach; copying the indices would silently shrink it tenfold.
+  Same for the 60 s bootstrap block, the 600 s seasonal lag, the ±30 s event guard, and
+  splits on wall-clock boundaries (1080/360/360 s).
+- **Missingness handling is an explicit experimental factor**, with two strategies:
+
+| | rule | what you pay |
+|---|---|---|
+| `strict` | predict only if every required input was observed | **coverage** |
+| `lofc` | last observation carried forward, staleness recorded | **accuracy** |
+
+  Both are index maps satisfying `src[i] ≤ i`, so **causality is a property of the map,
+  not of each model's good behaviour.**
+- **Scored against ground truth on the full 360-bin test window at every rate.** Only
+  inputs are degraded. Requiring an observed target would shrink the test set to ~72 at
+  80% and confound degradation with selection.
+- **Every degradation number is paired:** ΔMAE = one model vs *itself* over the *same*
+  covered bins. Comparing each condition's own MAE would mix "worse predictions" with
+  "different surviving bins". At rate 0, every paired delta must be exactly zero — it is.
+- **Hyperparameters chosen once at rate 0 and frozen** (one effect per curve). Models are
+  refit on degraded *training* data, because a practitioner trains on what was collected.
+- **CIs are plain percentile bootstraps over the 20 replicates.** A replicate-level MAE
+  is an independent draw, so blocking (needed in Stage 3) would be *wrong* here, not
+  conservative.
+
+### Part B — results
+
+**1. Two currencies, and which one you pay is a choice.** Under `strict`, the paired ΔMAE
+is **exactly 0.00e+00** at every rate for every point-lag model. That is an identity, not
+a null result: a strict lag either reads the true value (bit-identical prediction) or
+abstains. All damage is to coverage, exactly as the input count predicts:
+- persistence (1 input): coverage 0.899 / 0.799 / 0.608 / 0.199 vs theory 1−p at
+  10 / 20 / 40 / 80%;
+- drift (2 inputs): (1−p)², 0.808 / 0.637 / 0.369 / 0.040 vs 0.810 / 0.640 / 0.360 / 0.040;
+- **AR on c4 selected order 45, needing 45 *consecutive* observed bins:** 0.9⁴⁵ ≈ 0.009,
+  so **zero coverage at 10% removal**. *A dense-lag model doesn't degrade gracefully under
+  MCAR; it stops.*
+- Only window aggregators (`ewma`, `window_mean`) keep full coverage. At 40%, only five
+  of eight models predict on more than 5% of the window.
+
+**2. The complete-data winner is the most fragile** (`lofc`, c4):
+
+| rank at 80% | model | MAE at 80% | MAE at 0% | rank at 0% |
+|---:|---|---:|---:|---:|
+| 1 | window_mean | 0.17252 | 0.16398 | 2 |
+| 2 | ar_ols | 0.17545 | 0.16973 | 3 |
+| 3 | ridge_short | 0.17921 | 0.17546 | 4 |
+| 4 | ridge_full | 0.18350 | 0.17692 | 5 |
+| **5** | **ewma** | 0.18891 | **0.16383** | **1** |
+| 6 | persistence | 0.19765 | 0.20316 | 6 |
+| 7 | seasonal_naive | 0.20672 | 0.21103 | 7 |
+
+`ewma` is best at 0% and degrades +15.3% by 80%; `window_mean` trailed it by **0.09%** —
+far below anything Stage 3 could resolve — and barely degrades. **The choice between them
+looks arbitrary on complete data and isn't.** EWMA's degradation has the same sign and
+size on c1, c3 and c4, so it is a property of the method.
+
+**3. Forward-filled persistence loses nothing measurable.** Its 80% point estimate is
+*negative*: carrying a stale value forward is a crude smoother, and this series benefits
+from smoothing. *Forward-fill doesn't wreck persistence; it quietly turns it into a
+different model.* (Not consistent across links: + on c1/c3, − on c4. Its CI straddles
+zero everywhere.)
+
+**4. The ladder converges as telemetry is lost:** the spread narrows from 0.04720 at 0% to
+0.03420 at 80%, even while the order changes.
+
+Resolvable (95% CI excludes zero): `ewma` from 20%, `window_mean` from 40%, `ar_ols`,
+`ridge_full` and `drift` at 80%. 39/39 tests; 7 rates × 20 replicates × 3 series × 2
+strategies × 8 models in 127 s.
+
+### What is *not* claimed (say this before they ask)
+
+- Not that missingness is harmless: under `strict` it is catastrophic for availability.
+- Not that `lofc` is "right": it buys coverage with staleness, and which currency matters
+  is an operational question.
+- Not an MNAR, drift or adaptation result: none exists yet.
+- Not a statement about real Internet traffic: one 31-minute controlled run, one topology,
+  three distinct series.
+
+### Self-check
+
+1. Why does `strict` give ΔMAE of *exactly* zero, and why is that not a null result?
+2. Why does AR(45) lose all coverage at 10% MCAR?
+3. Why is the bootstrap blocked in Stage 3 but not in Stage 4?
+4. Why was the surface changed to Δ = 1 s, and what had to be re-expressed in seconds?
+5. Why does EWMA degrade more than window_mean under forward-fill?
+   *(Reasoning: EWMA puts most weight on the latest point, which under `lofc` is often a
+   stale repeat. A window mean spreads weight over many points. Present this as your
+   interpretation; the artifact measures the effect, not the mechanism.)*
+
+---
+
+## 7. Research framing
+
+### The research question
+
+> Under controlled degradation of telemetry and controlled changes in network behaviour,
+> can a forecasting system reliably distinguish a change in the network's behaviour from
+> a change in its own observability — and does acting on that distinction yield better
+> short-horizon link-utilization forecasts than observability-agnostic adaptation **at
+> equal computational budget**?
+
+**Point out that it can be answered *no*.** That is deliberate: "how can we build a
+system that…" has no wrong answer.
+
+### The hypotheses (Stage 0) — and where each stands
+
+| # | Hypothesis (short) | Status |
+|---|---|---|
+| H1 | At matched rate, skill degrades faster under MNAR than MCAR | **MCAR half measured** (Stage 4B); MNAR not built |
+| H2 | Input-distribution drift detectors' false alarms rise with missingness | Not started |
+| H3 | Drift-triggered adaptation beats static *and* periodic retraining at matched compute | Not started |
+| H4 | Graph models give no gain over flat models with neighbour features when topology is correct | Partial evidence: neighbour lags didn't help a flat model (Stage 3); no graph model built |
+| H5 | Interval coverage falls below nominal as missingness rises | Not started |
+
+### Why not "just train a GNN"?
+
+1. **Naive baselines are brutally strong.** Stage 3 is the proof: nothing beat
+   persistence resolvably. A GNN result with no ladder under it is uninterpretable.
+2. **The question is comparative** — how families *degrade* — so the simple families are
+   half the result.
+3. **Simple models may win under exactly these conditions.** Stage 4B already shows the
+   ranking changes with missingness.
+4. **Scale.** 3 distinct loaded series, 180 bins at 10 s. A flat model can take every
+   neighbour's lags as columns and has the same information. GNNs pay on large graphs or
+   for inductive transfer to unseen topologies.
+5. **Environment.** No torch or numpy is installable on this host. That is a constraint
+   to state, not an excuse; the reasons above stand on their own.
+
+### When *would* a graph model be justified?
+
+(a) measurable spatial correlation exists (it does: 0.66–0.70); (b) a flat model with
+neighbour features *can't* capture it (Stage 3: neighbour lags added nothing, but on 3
+series and 180 bins — a null result at that scale only); or (c) you need inductive
+transfer to unseen topologies. Run 2 gave the strongest argument: **c4's own history was
+14 bins of variance exactly 0 before a 3× step; the contemporaneous graph state contained
+the cause.** That shows the *information* exists in a graph view. It does **not** show a
+graph model would exploit it.
+
+### Concept drift vs covariate shift
+
+- **Covariate shift:** P(X) changes, P(Y|X) doesn't — the model is still right.
+- **Concept drift:** P(Y|X) changes — the model is now wrong.
+- **Seasonality is not drift.** A detector that fires every evening peak is broken.
+- Best example from the design: swap TCP-heavy for UDP-heavy at **constant offered
+  bytes**. Utilization barely moves, but the utilization → loss relation changes
+  completely (UDP doesn't back off).
+
+### Evaluating a drift detector (future work, but expect the question)
+
+Never on detection delay alone (trivially gamed by lowering the threshold). Delay **at a
+matched false-alarm rate** (thresholds calibrated to a common ARL₀); false alarms per
+stationary hour; missed detections; and **the downstream forecast error of the policy it
+drives.**
+
+### The trap in "adaptive beats static"
+
+Most papers compare against *no* adaptation. The honest baseline is **periodic retraining
+at equal total compute.** If 12 triggered retrains tie 12 scheduled ones, the detector
+added nothing.
+
+### Expected contribution
+
+**Empirical and methodological, not architectural**: a reproducible benchmark where
+observability and behaviour are independently manipulable over one immutable capture; a
+factorial characterisation of degradation (Stage 4B is the first slice); and a direct
+measurement of the masquerade effect (not yet done). **Do not claim novelty** — the
+literature survey has no citations yet.
+
+---
+
+## 8. War stories — the bugs
+
+Interviewers ask "tell me about a hard bug." You have more than a dozen, each with a
+different lesson. **If you only remember three, make them (h), (j) and (n).**
+
+### (a) The instrument was broken, not the network
+
+Topology validation failed: the path walk wasn't hopping through routers. Routing was
+correct. `iproute2` **colourises output when it thinks it has a terminal**, and Mininet's
+`node.cmd()` gives it one, so `'via'` arrived as `'\x1b[0mvia'`. Fixed by stripping ANSI.
+**Lesson:** when a measurement disagrees with expectation, the measuring tool is a
+suspect too.
+
+### (b) Two wrong hypotheses, overturned by data
+
+Run 1: PCAP exceeded counters by exactly 1042 B (one packet) on one interface.
+Window-boundary race? Refuted — the last packet was 1.9 s before the boundary.
+Captured-but-uncounted? Refuted — over the whole capture they agreed exactly.
+**Actual mechanism**, found by instrumenting the cumulative difference at every sample: it
+oscillates 0 / −1042 / −2084 and returns to 0. The counter increment and the libpcap
+timestamp aren't atomic with respect to each other; at 750 pps, 0–2 packets are always
+in between.
+*Follow-up: "So you loosened the threshold?"* **No.** The 0.5% gate stayed. I removed an
+over-specified byte-exact gate I had added myself, documented the mechanism, and added a
+bound on skew in packets.
+
+### (c) 196 bytes, identical on four interfaces
+
+Identical across independent interfaces → systematic → findable. The first counter sample
+landed 99.6 ms after window open; that sliver held exactly 2 × 98-byte ICMP packets.
+Aligned the pcap window to actual counter-sample times, **and verified the fix against
+already-recorded data before implementing it**: 196 → 0 on all four.
+
+### (d) Ordering bugs caught by shakeouts
+
+- tcpdump exited 1 on all 17 router interfaces: `CaptureManager` was handed `net.hosts`,
+  which on Diamond-plus holds only the 5 hosts.
+- A phantom residual process: `pgrep -f 'mininet:'` matched its own `sh -c` wrapper.
+  Fixed with the bracket trick `[m]ininet:`.
+- The sink never wrote stats: SIGTERM with no handler.
+
+**Lesson:** each was caught by a 10–25 s shakeout before a long run. *You cannot debug a
+measurement pipeline against unknown data.*
+
+### (e) The same ANSI bug, a second time
+
+The link-identification sweep: 0% ping loss on all 12 links, yet every MAC came back
+`None`. Same escape-sequence cause. **Lesson:** I fixed the *instance*, not the
+*category*. The fix belongs at one boundary.
+
+### (f) The fix corrupted the run it was meant to fix
+
+Direction needs a MAC binding learned from ARP; c3/c5/c6 carried none, so 6 of 12 directed
+links were underivable. I added a warm-up ARP sweep:
+1. Sequential took 12.5 s against a 5 s warm-up, so rates came out ~50% low.
+2. Parallelised to 0.33 s, the shakeout *still* failed at 2.3% vs 0.409% baseline. The
+   pre-change artifact showed flow A had 166 extra excluded packets = 0.33 s × 500 pps.
+   Flushing neighbour entries stalled flows that were already running.
+3. Fixed by sweeping *before* traffic starts. Result: 12/12 resolved.
+
+**Lesson:** a **pre-change artifact from the same config** caught it — a baseline, not
+reasoning. That is why raw artifacts are immutable.
+
+### (g) A latent bias the sweep exposed
+
+Phase deadlines were computed from `t0 + 0.5 s`, a *guess* at sender start. Anchoring to
+measured sender start improved the shakeout from 0.409% to **0.089%**. The bias had passed
+every gate through five runs. **Lesson:** a suite only tests failure modes you thought of.
+
+### (h) A validation suite that passed a corrupted artifact ★
+
+Run 2's first attempt: a measurement window of **10,016 s containing 303 s of traffic**,
+and *every check passed*. The host suspended mid-run; `CLOCK_MONOTONIC` froze while
+`CLOCK_REALTIME` jumped +9505 s. Packet timestamps are realtime, so ~970 phantom empty
+bins diluted the post-event mean from 0.9378 to 0.0121. "Window recorded" only checked
+`close > open`; "counter timestamps monotonic" tested a column that is monotonic *by
+construction*. **Two checks that looked like clock checks and weren't.**
+Fix: record both clocks and `clock_skew_s`, detected two redundant ways. **I did not
+repair the timestamps** — libpcap timestamps can't be un-stepped, so the run is not a
+measurement. It is preserved and marked invalid.
+*Coda:* it happened again in Stage 3 (+7412.8 s realtime vs 1804 s monotonic) and the new
+check caught it (28 PASS / 2 FAIL). Note what *didn't* fail: PCAP-vs-counter byte
+agreement still passed, because every byte was present. **Byte totals survive a clock
+step; time alignment does not.**
+
+### (i) The same mistake, a third time
+
+Warm-up came up short by an identical 2.77 s across all three flows (identical → shared
+origin). Under 37.5% host CPU the generators took 2.77 s to emit their first packet, while
+the phase origin was stamped when `start_sender()` *returned*. Lineage: `t0 + 0.5 s` → `start_sender() returned` → **`tx_packets` moves**. After
+anchoring to the kernel counter: exclusion exactly 2500/2500. **Lesson:** anchor to the
+measured thing, not a proxy for it.
+
+### (j) "PASS 27/27" didn't mean what it sounded like ★
+
+The Stage 3 pilot passed all 27 workload checks. Auditing the validator showed **none
+compared PCAP against the kernel counters** — the one check where two independent
+observers must agree, carried by `validate_run1.py` since Run 1. The new validator was
+built by copying apparatus checks, and inherited their *shape* but not their *judgement*.
+Added at the unchanged 0.5% bar: worst 0.0080%. Good result — that nobody had looked up.
+**Lesson:** audit check *coverage*, not just strictness.
+
+### (k) A timestamp that wasn't a timestamp
+
+`ping_rtt.csv`: 3,604 rows, **2 distinct `t_wall_utc` values**, both after the window
+closed. `t_wall_utc` was set by `datetime.now()` *inside the parser*, after teardown. Joined
+by wall clock, 0 of 3,604 samples were in the window they measured. Invisible to every
+per-column check: populated, typed, plausible. Found by asking whether two time columns in
+one table describe the same instants. Fixed with an anchor taken at probe start, then
+cross-checked against libpcap's echo-request timestamps: 1802/1802 in the correct bin.
+
+### (l) A config knob that did nothing, recorded as if it had
+
+`workload.step_s` was written into every artifact, but five places treated the step
+*index* as seconds. Any value but 1.0 would have made the diurnal period wrong by that
+factor, with the configured value printed beside it. **I made it refuse, rather than
+half-work.** A recorded-but-ignored parameter is a lie in the artifact.
+
+### (m) A metric that was wrong twice, differently
+
+`dominant_period` first took the global ACF maximum (always the smallest lag searched).
+The fix's docstring said "first local maximum", but the code took the largest. The first
+local maximum was **lag 33, ACF −0.318 — the bottom of a trough**, which would have
+reported 330 s for a 600 s cycle. It was only right by silently doing something other than
+documented. Now restricted to positive ACF, with rejected candidates listed. **Lesson:**
+a metric whose failure mode is a plausible number needs its rejected candidates in the
+output.
+
+### (n) Integrity claims that weren't true — three copies ★
+
+- `manifest.sha256` was formatted like a `sha256sum` line but held a canonical-JSON digest,
+  so **`sha256sum -c` failed in every run directory ever produced**. It now holds the real
+  file checksum; the content digest moved to `manifest_digest.json`, which states its scope.
+- Docs claimed that normalising CSV line endings would "invalidate `manifest.sha256`".
+  False: that digest never covered artifacts, and *no artifact checksum exists at all*
+  (open issue #23). The claim was corrected in README, CHANGELOG, and finally a third copy
+  in `.gitattributes`.
+- The line-ending problem was real anyway. Python's `csv` writes CRLF and the catch-all
+  `* text=auto eol=lf` normalised them on commit: a 56,913-byte file became a 56,738-byte
+  blob. Fixed with `-text`, and caught *before* commit for the observability artifacts.
+
+**Lesson:** an integrity guarantee you *believe* you have is worse than one you know you
+don't.
+
+### (o) Hand-computed claims vs the artifact (Stage 4B)
+
+Three numbers written by hand for the stage record were wrong against the artifact:
+- the ladder **reorders**, not merely compresses;
+- the spread is 0.04720 → 0.03420, not 0.0393 → 0.0206;
+- **five** (not three) of eight models clear 5% coverage at 40% strict.
+
+Two tests also passed vacuously: one read a fingerprint key `sha256` instead of
+`source_sha256`; one used an `or` that short-circuited before testing AR order. **Lesson:**
+quote numbers from the artifact, never from memory, and check that each test can fail.
+
+---
+
+## 9. Hard questions
+
+### "Isn't Mininet unrealistic?"
+
+It's chosen **with its boundary stated**: real Linux TCP, real tcpdump, total
+observability, a shared clock, scripted interventions — simultaneously. A simulator would
+make me invent how telemetry fails. I claim **comparative** findings, not absolute error
+numbers for a production ISP. The serious threat is CPU contention, so: 20 Mbps links
+(utilization is a ratio), host CPU recorded per sample, suspect bins flagged.
+
+### "Five routers. Real networks have thousands."
+
+Correct, and stated. Scale constrains the graph-model question (H4 is written conditional
+on scale). It doesn't constrain the missingness findings, which are about an observation
+process and a model.
+
+### "You built eight models and none beat persistence. So what was the point?"
+
+That *is* the point, and it is the reference every later stage needs.
+1. It sets an honest floor. A later method that "beats" a weak baseline would be
+   meaningless.
+2. It changed Stage 4's design: persistence became the primary baseline precisely because
+   it has nothing to re-tune when inputs vanish.
+3. It surfaced the overfitting that a single split hid (`ridge_full`).
+
+A negative result established with five leakage controls and block bootstrap CIs is worth
+more than a positive one without them.
+
+### "Isn't MCAR too easy to be interesting?"
+
+Yes, and that is why it came first. MCAR is the reference: if a method breaks under MCAR,
+MNAR won't save it. Even MCAR produced a non-obvious result (the complete-data winner is
+most fragile). MNAR — the realistic case — is the next mechanism, and it's what H1 is
+about.
+
+### "Your test window is 36 points. How can you claim anything?"
+
+I claim only what 36 points support, which is why the Stage 3 headline is "*unresolved*".
+Moving-block bootstrap, win counts and five rolling-origin folds make the uncertainty
+visible rather than hiding it behind a p-value. Stage 4 moved to the 1 s surface (360 test
+bins, 20 replicates) precisely because 36 points couldn't support a degradation curve.
+
+### "Isn't changing to Δ = 1 s moving the goalposts?"
+
+No: the question and horizon are unchanged (10 s ahead). It's the same packets from the
+same run; only the measurement resolution changed. That was planned in Stage 1 (100 ms
+counters make Δ a free parameter). And I recorded the costs up front: the 1 s surface is
+noisier, so its MAEs aren't comparable to Stage 3's, and every lag was re-expressed in
+seconds.
+
+### "Why not impute the missing values?"
+
+Because imputation is a *model choice* that would silently change what's being measured.
+The engine never imputes. Part B makes the handling strategy an **explicit factor**
+(`strict` vs `lofc`) and records staleness on every prediction. Imputation methods can be
+added later as further named strategies.
+
+### "Isn't this procrastination — all apparatus, little ML?"
+
+The instrument's trustworthiness *is* the experiment's validity, and calibration caught
+real bugs that would each have produced plausible-looking data (17-interface capture
+failure, stop ordering, warm-up not excluded, non-deterministic flow identity, the clock
+step). And the ML has now started: Stages 3–4 are forecasting results. The guard against
+over-engineering: every step has a written exit criterion.
+
+### "What if someone already published this?"
+
+Possible, and **the literature survey still has no citations** — the most overdue item.
+If the masquerade result exists I want to know now. The reproducible apparatus and the
+factorial results are useful independently.
+
+### "What decision have you deliberately left open?"
+
+**Row granularity for modelling**: link × time vs graph snapshot × time vs canonical
+telemetry + derived views. Picking link rows silently rules out the graph hypothesis
+inside a data-loading function. Stages 3–4 used link × time with topology columns kept, so
+nothing is foreclosed.
+
+### "Explain it to a non-technical stakeholder."
+
+> A system predicts traffic jams from road sensors. Some sensors break. Predictions get
+> worse, but the system can't tell whether the roads changed or its sensors did. If it
+> "adapts" to broken sensors, it throws away something that was working. I built an
+> environment where I can break the sensors and change the traffic *independently*, and
+> know the truth in both cases.
 
 ### "What would you do differently?"
 
-Three things, honestly.
-
-Start the **literature survey in parallel with Stage 0** rather than deferring it. It's the one item that's slipped, and it's the one that could change the framing.
-
-Decide **capture scope earlier.** 22 interfaces gives complete byte accounting, but it's ~300 MB per 5-minute run — 999 MB of PCAP across 191 files already, and ~28 GB for a single 8-hour run. Worse, I put the captures into git before thinking about it, and packet captures don't delta-compress, so every future run adds its full size to history permanently.
-
-Wrap **`iproute2` output at one boundary** the first time. I fixed the ANSI-escape bug in the path tracer, then hit the identical bug four days later in the link sweep — because I'd fixed the instance instead of the category.
+- **Start the literature survey alongside Stage 0.** It is the one item that slipped.
+- **Decide capture scope before committing captures.** 81 pcap files went into git on
+  09-25; on 09-30 `.gitignore` was rewritten to track each run's *record* (3.87 MB across
+  35 runs) and not its captures (2,264 MB). The already-committed captures remain in
+  history.
+- **Fix bug categories at one boundary**, not instances (ANSI escapes ×2, missing SIGTERM
+  handlers ×4).
+- **Write an artifact checksum manifest** (open issue #23). Nothing currently detects a
+  modified pcap or telemetry CSV.
 
 ---
 
-## 6. Numbers to have ready
+## 10. Numbers to have ready
+
+### Calibration and events (Stage 2)
 
 | Quantity | Value |
 |---|---|
-| Wire bytes per packet | **1042** = 1000 payload + 8 UDP + 20 IPv4 + 14 Ethernet |
+| Wire bytes per packet | **1042** = 1000 + 8 UDP + 20 IPv4 + 14 Ethernet |
 | Flows | A 500 pps, B 250 pps, C 375 pps |
-| Expected link rates | c1 = c2 = 6.252 Mbps; c4 = 3.126 Mbps |
-| Expected utilization | **31.26% on all three** (from different rates on different capacities) |
-| **Measured error, best run** | **c1 0.007%, c2 0.004%, c4 0.007%** (was 0.021% on the first) |
-| Per-flow on c1 | A 149,969 · B 74,984 · **C 0** |
-| Per-flow on c4 | A 0 · B 0 · **C 112,478** |
-| Capture drops | **0** on all 22 interfaces, every run |
+| Expected utilization | **31.26%** on c1, c2, c4 — from *different* rates on *different* capacities |
+| Calibration error, best run | c1 0.007%, c2 0.004%, c4 0.007% |
+| Capture drops | **0** on all 22 interfaces |
 | RTT h1→h3 | min 44.083 ms (theory 44) |
-| RTT h5→h3 | min 24.069 ms (theory 24) |
-| CPU peak | 2.1% when left alone; 9.3% when I read files over the 9P mount mid-run |
-| Counter cadence | 100 ms nominal; measured 0.019–0.181 s, median exactly 0.1000 |
-| Run 1 validation | **35/35** |
-| Topology validation | 14/14 on each of 3 routing profiles |
-| **Derivation validation** | **41/41** — 15 unit checks + 26 known-answer checks |
-| **Derived utilization, complete bins** | exactly **0.31260000**, sd **0**, across 30 bins × 3 links |
-| **PCAP vs counters** | byte-exact **30/30 bins**, summed difference **0 B** |
-| Independent vs original validator | **0.0000%** over the same window (234,401,026 both) |
-| Direction resolution | **12/12** directed links, sweep cost 0.329 s of a 30 s warm-up |
-| **Run 2 validation** | **50/50** |
-| **c4 after c1 fails** | predicted **0.9378**, measured **0.937800**, sd **0** over 13 bins |
-| c1/c2 after failure | 0.000000 · c3 rises 0 → 0.312600 |
-| Event firing accuracy | within **0.17 ms** of schedule; convergence delay 1.999978 s |
-| Transition bin check | 0.37 × 0.3126 = 0.115662 predicted, **0.115662** measured |
-| RTT at 93.78% | mean +**0.106 ms**, min unchanged at 44.100, **zero** congestion loss |
-| Outage cost | A 1005, B 503 packets = exactly 2 s of each flow's rate |
-| Code | 22 modules, ~5,000 lines, zero third-party runtime deps beyond PyYAML |
-| Artifacts | 35 runs, 2.3 GB on disk — but `.git` is **39 MB** (captures compress ~9:1) |
+| Counter cadence | 100 ms nominal; 0.019–0.181 s measured |
+| Run 1 / derivation / Run 2 | **35/35 · 41/41 · 50/50** |
+| Independent vs original validator | **0.0000%** (234,401,026 B both) |
+| Run 2: c4 after c1 fails | predicted 0.9378, measured **0.937800**, sd 0 |
+| Transition bin | 0.37 × 0.3126 = 0.115662, measured **0.115662** |
+| RTT at 93.78% | +0.106 ms mean; zero congestion loss (≈ D/D/1 — CBR, not bursty) |
+| Event timing | within 0.17 ms; convergence 1.999978 s |
 
-**If you remember one number:** all three loaded links land on the same **31.26%** utilization from *different* absolute rates on *different* capacities. That's not a coincidence — I designed the rates that way, because a hardcoded capacity anywhere in the pipeline would immediately show as c4 reading 15.63% instead.
+### Workload and baselines (Stage 3)
 
-**If you remember a second:** the derived utilization per bin is `0.31260000` with standard deviation **zero** — which is why Run 1 is a *unit test for the pipeline* and not a forecasting dataset. A constant predictor scores perfectly on it. Say that before they work it out.
+| Quantity | Value |
+|---|---|
+| Canonical run | `s3pilot_workload_v1_20261005T092544Z`, 30/30, skew −7 µs |
+| Measured window / warm-up / period | 1800 s / 60 s / 600 s (3 cycles) |
+| Bins, split | 180 at 10 s; 108 / 36 / 36 |
+| Mean utilization, loaded links | 0.42–0.47; c4 max 0.952, 2.8% of bins > 90% |
+| Lag-1 ACF | 0.735–0.783; period recovered blind at 560–590 s |
+| Cross-link correlation | 0.664–0.698 (c1≡c2 = 1.0000, structural) |
+| PCAP vs counters | worst 0.0055% (gate 0.5%) |
+| Persistence MAE (test) | c1 0.0721 · c3 0.0682 · c4 0.1040 |
+| Best macro skill | **ridge_short +0.96%**, every CI includes 0 |
+| ridge_full | 4/15 folds, mean skill −0.45, worst −2.38, 3.4 rows/feature |
+| seasonal_naive | worst model, macro skill −0.438 |
+| Bootstrap | moving-block, 6 bins = 60 s, 2000 resamples |
+| Tests | 75/75 (35 + 40) |
+
+### Observability (Stage 4)
+
+| Quantity | Value |
+|---|---|
+| Mechanism / rates / replicates | MCAR · 0,10,20,30,40,60,80% · 20 each |
+| Seeds | degradation master 48260106 (`obsv1:`), separate from workload 20261003 |
+| Independence diagnostic | max \|z\| 2.18 |
+| Surface for Part B | Δ = 1 s, 1,804 bins; horizon 10 s; split 1080/360/360 s |
+| `strict` ΔMAE | **exactly 0** at every rate (identity) |
+| Coverage | persistence ≈ 1−p; drift ≈ (1−p)²; AR(45) on c4 → 0 at 10% |
+| `lofc` winner flip | ewma 0.16383 (1st) → +15.3% → 5th; window_mean 0.16398 → 0.17252 (1st) |
+| Ladder spread | 0.04720 → 0.03420 (0% → 80%) |
+| Tests / runtime | Part A 36/36 · Part B 39/39 · 127 s for the full grid |
+
+### Project
+
+| Quantity | Value |
+|---|---|
+| Code | 59 Python modules, ~14,300 lines, in 4 packages; **no dependency beyond PyYAML** |
+| Runs | 43 run directories, ~15 GB on disk; `.git` 35 MB (records tracked, captures not) |
+| Audit (10-05) | 30 modules read end to end; 29 defects fixed, 2 false claims corrected, 3 left standing |
+| Regression after audit | 26/26 derived CSVs byte-identical; 1,794 analysis values unchanged |
+
+**If you remember one number:** 31.26% on three links from different rates and capacities —
+designed so a hardcoded capacity would show c4 at 15.63%.
+**If you remember two:** +0.96% — the best gain over persistence, and unresolvable.
+**If you remember three:** 1st → 5th — EWMA's fall from 0% to 80% missingness.
 
 ---
 
-## 7. What's next (they will ask)
+## 11. Things not to say
 
-1. ~~Derivation pipeline~~ — **done**, 41/41, reconciled byte-exactly against an independent implementation.
-2. ~~Controlled events~~ — **done**, 50/50. c1 failure → reroute → c4 at 93.78%, every predicted value exact.
-3. **Realistic workload** with a compressed diurnal cycle. This is now the binding constraint: Run 2 gives one discontinuity, but the background either side of it is still a constant, so seasonal-naive has no period to exploit and half the baseline ladder stays untestable.
-4. **Deliberate over-capacity on c4.** Run 2 reached 93.78% *without loss or meaningful queueing*, so what happens above capacity is still genuinely untested — and 93.78% is not an answer to it.
-5. **First MCAR degradation mask**, then MAR and MNAR.
-6. **Baseline ladder** — persistence → seasonal-naive → EWMA → ARIMA/Kalman → gradient-boosted trees → GRU → spatio-temporal graph, each earning its place with a measured gain at matched tuning budget.
+- ❌ **"It's novel."** → "I believe this combination is under-examined, and I'm verifying it."
+- ❌ **"I used a GNN" / "a neural net."** → Neither exists. The reasons are a strength.
+- ❌ **"No ML yet."** → *Out of date.* There is an eight-model forecasting ladder and a
+  degradation study. Say "no neural or graph models yet."
+- ❌ **"It's 99.9% accurate."** → 0.007% is *calibration* error of the instrument, not
+  predictive accuracy. Conflating them will be caught.
+- ❌ **"Ridge beats persistence."** → Unresolved: +0.96% macro, every CI includes zero.
+- ❌ **"Seasonality doesn't matter."** → It is real (ACF +0.27–0.33 at lag 60); it doesn't
+  help *at a 10 s horizon*.
+- ❌ **"Missing data doesn't hurt persistence."** → Under `lofc` the effect is
+  unresolvable; under `strict` it loses coverage at exactly 1−p.
+- ❌ **"EWMA is the best model."** → Best on complete data by 0.09%, which is unresolvable;
+  most fragile under missingness.
+- ❌ **"I tested missing telemetry"** (unqualified). → "MCAR only; MNAR is next."
+- ❌ **"The workload is realistic Internet traffic."** → "A controlled synthetic workload
+  with realistic traffic characteristics."
+- ❌ **"I drove the link to 94% and it handled it fine."** → It handled *constant-rate*
+  traffic. Queueing comes from burstiness.
+- ❌ **"This shows you need a graph model."** → It shows the *information* exists in a
+  graph view.
+- ❌ **"The pipeline is byte-exact"** (unqualified). → Byte-exact *per complete bin*; the
+  residual sits in the final partial bin and at link-state changes.
+- ❌ **Bluffing on a mechanism.** You have documented cases of being wrong twice on one bug
+  and of breaking a passing measurement with your own fix. That is a stronger signal than
+  knowing everything.
 
 ---
 
-## 8. Things not to say
+## 12. What's next (they will ask)
 
-- ❌ "It's novel." — The survey isn't done. Say "I believe this combination is under-examined, and I'm verifying that."
-- ❌ "I used a GNN." — You deliberately haven't, and the reason is the strongest part of your story.
-- ❌ "It's 99.9% accurate." — There is no model yet. The 0.007% is *measurement calibration error*, not predictive accuracy. Conflating them will be caught, and it's the single fastest way to lose the room.
-- ❌ "My utilization series has zero variance, which shows how stable it is." — It shows the workload is **constant by design**. Own it as a fixture before they find it.
-- ❌ "Mininet is realistic." — It's *controlled*. Different claim, and the honest one.
-- ❌ "The pipeline was byte-exact." — Be precise: byte-exact **per complete bin**, and the residual sits in the final partial bin where the counter's sample-aligned span doesn't match the bin edges. Overclaiming precision on a measurement project is worse than the discrepancy.
-- ❌ "I drove the link to 94% and it handled it fine." — It handled **constant-rate** traffic fine. Queue growth comes from burstiness, not utilization alone. Say the caveat before they do.
-- ❌ "The reroute caused congestion." — It caused a 3× load increase and **0.106 ms** of extra latency with zero loss. Calling that congestion invites a queueing-theory question you will then lose.
-- ❌ "This shows you need a graph model." — It shows the *information* exists in a graph view and not a link-local one. Whether a model exploits it is an experiment you haven't run.
-- ❌ Bluffing on a mechanism. You have documented cases of being wrong twice on one bug, of re-introducing a bug class you'd already fixed, and of breaking a passing measurement with your own instrumentation. **That's a stronger signal than knowing everything.**
+1. **MAR and MNAR masks** — drop probability as a function of true load. This is H1 and
+   the realistic case.
+2. **The masquerade experiment** — degrade observability on a stationary network and
+   measure whether a drift detector fires (H2).
+3. **Drift detection and adaptation** against matched-compute periodic retraining (H3).
+4. **Longer horizons** (60 s), where persistence decays and seasonality should matter.
+5. **Replication** — more runs and workload seeds; currently one run, three series.
+6. **The literature survey** — overdue.
+
+**Explicitly not yet:** GNNs, transformers, RL, LLM agents.
 
 ---
 
-## 9. Questions worth asking them
+## 13. Self-test bank
 
-- How do you handle missing or delayed telemetry in your own monitoring — imputation, or does the model see the gaps?
-- When a model degrades in production, how do you currently tell a data-pipeline problem from a genuine distribution shift?
+Answer out loud, then check the section. Aim for 80%+ before an interview.
+
+**Testbed and measurement**
+1. Why is c4 half capacity? (§2)
+2. Why does h5 attach to R3? (§2)
+3. Why static routes and no ECMP? (§3)
+4. Why is 40 ms the right RTT for a 10 ms link on `h1—s1—h2`? (§3)
+5. What two independent observers are cross-checked, and at what bar? (§4)
+6. Why `orig_len` and not captured length? (§4)
+7. Why must capacity travel with every row? (§4)
+8. Name the stop order, and why captures stop before counters. (§4)
+
+**Forecasting**
+9. What is the target and horizon, precisely? (§5)
+10. Why are only three of twelve series meaningful? (§5)
+11. Why no MAPE and no t-test? (§5)
+12. Explain the moving-block bootstrap in one sentence. (§5)
+13. What did rolling-origin evaluation reveal? (§5)
+14. Why does seasonal-naive lose despite real seasonality? (§5)
+15. What did Stage 3 recommend as the Stage 4 baseline, and why? (§5)
+
+**Observability**
+16. Define MCAR, MAR and MNAR, with a network example of MNAR. (§6)
+17. How is value-blindness *enforced*? (§6)
+18. Why Bernoulli per bin rather than a fixed count? (§6)
+19. What is the persistence/forward-fill collision? (§6)
+20. `strict` vs `lofc`: what does each cost? (§6)
+21. Why is ΔMAE exactly zero under `strict`? (§6)
+22. Why score against ground truth on the full test window? (§6)
+23. What is the headline Stage 4B finding? (§6)
+
+**Judgement**
+24. Tell war story (h), (j) or (n) in under 90 seconds. (§8)
+25. "None of your models beat persistence — so what?" (§9)
+26. "Isn't MCAR too easy?" (§9)
+27. What would you do differently? (§9)
+28. Which hypotheses are tested, and which aren't? (§7)
+
+---
+
+## 14. Glossary (one line each)
+
+| Term | Meaning here |
+|---|---|
+| **Ground truth** | PCAP-derived link load, captured independently of the telemetry under study |
+| **Observability** | How much of the true state the predictor can see; the manipulated variable in Stage 4 |
+| **Masquerade effect** | Telemetry degradation that looks like behaviour change at the model's input |
+| **Persistence** | ŷ(b) = u(b−1): predict the last value |
+| **MASE** | MAE ÷ in-sample one-step naive MAE; < 1 means beating naive |
+| **Skill** | Fractional MAE reduction vs persistence |
+| **Moving-block bootstrap** | Resample contiguous blocks so serial correlation survives resampling |
+| **Rolling-origin** | Several train/select/test cut points in time, each re-selected before scoring |
+| **MCAR / MAR / MNAR** | Missing completely at random / at random given observed / not at random (depends on the hidden value) |
+| **Coverage** | Fraction of test bins for which a model can produce a prediction |
+| **`strict` / `lofc`** | Predict only on observed inputs / last observation carried forward |
+| **Staleness** | `bins_since_last_observed`; a function of the mask only |
+| **Paired ΔMAE** | One model vs itself on the same covered bins, complete vs degraded inputs |
+| **Clock skew** | Realtime minus monotonic elapsed time over a run; non-zero means a clock step |
+| **D/D/1** | Deterministic arrivals and service; the queue stays empty below capacity |
+| **ARL₀** | Average run length to a false alarm on stationary data; used to match detectors |
+
+---
+
+## 15. Questions worth asking them
+
+- How do you handle missing or delayed telemetry — imputation, or does the model see the gaps?
+- When a model degrades in production, how do you tell a pipeline problem from a real distribution shift?
 - Do you retrain on a schedule or on a trigger? Have you compared them at matched cost?
 
-These are genuine open questions in the project, so the conversation stays real rather than performative.
+These are open questions in the project, so the conversation stays real.

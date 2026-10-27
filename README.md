@@ -2,10 +2,15 @@
 
 A research project on short-horizon network forecasting when telemetry is incomplete **and** network behaviour is changing — and on whether a system can tell those two apart.
 
-**Status: Stage 2 closed; the apparatus is frozen.** Run 1 calibration passes 35/35 at ≤ 0.007% per-link error and reproduces four days later; the offline derivation layer passes 41/41 against a known answer; the first controlled event — c1 fails, traffic reroutes, c4 goes to 93.78% — passes **50/50** with every predicted value hit exactly. No model exists yet, deliberately.
+**Status (2026-10-06): Stage 4 Part B complete.**
 
-> The canonical Stage 2 record is **[`docs/STAGE_2_CLOSURE.md`](docs/STAGE_2_CLOSURE.md)** — what was built, what was validated, what is frozen, and what Stage 2 explicitly does *not* establish. Read that before this file if you want the short version.
-No ML, no drift detection, no degradation yet — by design. The apparatus is being calibrated first.
+- **The apparatus is calibrated and frozen** (Stage 2): ≤ 0.007% per-link error, zero capture drops, and a controlled link failure reproduced to six decimal places.
+- **Stage 3:** a seven-layer seeded workload; on it, **no model in an eight-model ladder beats persistence by a margin the data can resolve.**
+- **Stage 4:** a validated MCAR telemetry-degradation engine. Under missing telemetry, **the model that wins on complete data is the most fragile**: EWMA falls from 1st to 5th by 80% missingness.
+
+Not yet built: MAR/MNAR missingness, drift detection, adaptation, uncertainty estimation, and neural or graph models.
+
+> Short versions: [`docs/STAGE_2_CLOSURE.md`](docs/STAGE_2_CLOSURE.md) (apparatus), [`docs/stage3/prediction-baselines.md`](docs/stage3/prediction-baselines.md) (baselines), [`docs/stage4/prediction-under-missingness.md`](docs/stage4/prediction-under-missingness.md) (prediction under missing telemetry). For interviews: [`INTERVIEW-PREP.md`](INTERVIEW-PREP.md).
 
 ---
 
@@ -45,12 +50,17 @@ Full framing, hypotheses and metrics: [`STAGE0-FOUNDATION.md`](STAGE0-FOUNDATION
 | **Stage 2 · Part B** | Offline derivation: PCAP → bins → rate → utilization | ✅ **PASS 41/41** |
 | **Link identification** | Warm-up ARP sweep; direction derivable on all 12 directed links | ✅ PASS 12/12 |
 | **Run 2** | First controlled event: c1 fails, A+B reroute, c4 → 93.78% | ✅ **PASS 50/50** |
-| Stage 2 · Parts C–I | Realistic workload, over-capacity, MCAR degradation | ⬜ Next |
-| Stages 3–6 | Baselines → drift detection → adaptation → uncertainty | ⬜ Not started |
+| **Apparatus audit** (10-05) | 30 modules read end to end: 29 defects fixed, 2 false claims corrected, 3 left standing | ✅ 26/26 derived CSVs byte-identical after |
+| **Stage 3 · Part A** | Seven-layer seeded workload; canonical run `s3pilot_workload_v1_20261005T092544Z` | ✅ **PASS 30/30** |
+| **Stage 3 · Part B** | Prediction baselines, complete telemetry, H = 10 s | ✅ 75/75 tests — nothing beats persistence resolvably |
+| **Stage 4 · Part A** | MCAR degradation engine, 7 rates × 20 replicates | ✅ 36/36 tests |
+| **Stage 4 · Part B** | Prediction under incomplete observability | ✅ 39/39 tests — complete-data winner is the most fragile |
+| MAR / MNAR | Missingness that depends on load | ⬜ Next |
+| Drift · adaptation · uncertainty | Detect behaviour change; tell it apart from observability change | ⬜ Not started |
 
-**Roughly a third of the total project.** The instrument is built, the derivation layer is validated against a known answer, and the apparatus can now inject a controlled behavioural change and record it faithfully. The research itself has not begun.
+**The research has started; its central question has not yet been tested.** The first two forecasting results are in: how predictable the network is with complete telemetry (Stage 3), and how that degrades when telemetry goes missing at random (Stage 4). The masquerade question — can a system tell observability change from behaviour change — needs MNAR masks and a drift detector, neither of which exists yet.
 
-Run 1 remains a **unit test for the pipeline**, not a forecasting dataset: every complete 10 s bin reads exactly `0.31260000`, so a constant predictor scores perfectly. Nothing can be learned from it, by design. Run 2 adds one discontinuity — enough to make a baseline mean something for the first time, and still nowhere near a realistic workload.
+Run 1 remains a **unit test for the pipeline**, not a forecasting dataset: every complete 10 s bin reads exactly `0.31260000`, so a constant predictor scores perfectly. The Stage 3 workload is the forecasting dataset.
 
 ---
 
@@ -262,6 +272,94 @@ The reason matters more than the number: queue growth at high utilization is a p
 
 Ground truth lives in `raw/ground_truth_events.json` as **labels, not observations** — true because we caused them. A change detector will later be scored against them, and a label inferred from the same telemetry the detector reads would be circular.
 
+### Stage 3 Part A — a workload worth forecasting (30/30 PASS)
+
+Run 1's series have zero variance, so persistence scores perfectly and nothing can be learned. Stage 3 adds a **controlled synthetic workload with realistic traffic characteristics** on the unchanged topology. It is not a sample of real Internet traffic, and no such claim is made.
+
+| Layer | Mechanism | Purpose |
+|---|---|---|
+| A background | 4 low-rate UDP streams | floor on every loaded link |
+| B diurnal | multiplier, 600 s period | learnable seasonality |
+| C burst | 5 ON/OFF UDP sources, Pareto ON (α 1.4) | bursts that survive aggregation |
+| D short TCP | Poisson arrivals, lognormal sizes | flow-level variability, closed loop |
+| E long TCP | 4 paced connections | sustained competing load |
+| F controlled UDP | 3 CBR streams | arithmetically checkable anchor |
+| G probes | 1 Hz ping | RTT |
+
+Demand is **precomputed** from config + seed and replayed, so intended demand is a recorded input. Seeds are BLAKE2b-derived **by name**, so changing one layer cannot disturb another. A 1.6× intensity event on the open-loop layers fires at +903.5 s and is recorded as a label.
+
+Canonical run `s3pilot_workload_v1_20261005T092544Z`: 60 s warm-up, 1800 s measured (3 diurnal cycles), clock skew −7 µs, zero capture drops, PCAP vs counters worst **0.0055%**.
+
+| link | mean | sd | p95 | max | >90% |
+|---|---:|---:|---:|---:|---:|
+| c1 R1→R2 | 0.4605 | 0.1229 | 0.6878 | 0.7718 | 0% |
+| c3 R1→R3 | 0.4160 | 0.1348 | 0.7277 | 0.7790 | 0% |
+| c4 R3→R4 | 0.4699 | 0.1814 | 0.8283 | 0.9523 | 2.8% |
+
+- Lag-1 ACF is 0.735–0.783, and the 600 s period is recovered **blind** at 560–590 s.
+- Cross-link correlation is 0.664–0.698. c1 ≡ c2 (r = 1.0000) by routing, not as a finding.
+- c5/c6 are idle by construction, because R5 hosts nothing.
+
+So there are **three distinct loaded series**, not twelve.
+
+Detail: [`docs/stage3/workload-design.md`](docs/stage3/workload-design.md). Two preserved companions:
+- the first pilot, which predates the audit fixes;
+- an **invalid** run whose host suspended mid-measurement (realtime +7412.8 s vs monotonic 1804 s). It was caught by `clock_skew_s` and kept, with `INVALID.md`.
+
+### Stage 3 Part B — prediction baselines (75/75 tests)
+
+One-step-ahead directed utilization at **H = 10 s**, 180 bins, chronological split 108 / 36 / 36. The intensity event falls in training; the test window lies wholly after it. Five leakage controls are each *tested*: structural, behavioural (future set to −999), spatial, fitting and selection. Intended demand and the event label are deliberately excluded as inputs.
+
+| model | macro MAE (c1, c3, c4) | macro skill vs persistence | rolling-origin folds beaten |
+|---|---:|---:|---:|
+| persistence | 0.08143 | 0 | reference |
+| **ridge_short** | **0.08029** | **+0.96 %** | 11/15 |
+| ewma | 0.08383 | −3.9 % | 11/15 |
+| ridge_cross_short | 0.08577 | −7.4 % | 11/15 |
+| ar_ols | 0.08767 | −8.7 % | 10/15 |
+| ridge_full | 0.08916 | −12.4 % | 4/15 |
+| window_mean_6 | 0.09141 | −13.4 % | 8/15 |
+| seasonal_naive_60 | 0.11640 | −43.8 % | 3/15 |
+
+**No model beats persistence by a margin the dataset can resolve.** Every moving-block bootstrap interval (60 s blocks) that excludes zero does so on the losing side. There is no p-value, because one-step errors with lag-1 autocorrelation of ~0.75 are not independent.
+
+- **Seasonality is real but doesn't help at 10 s.** Lag 60 carries ACF ≈ 0.3; lag 1 carries ≈ 0.75.
+- **Rolling-origin overturned a single-split winner.** `ridge_full` (48 training rows for 14 features) wins only 4/15 folds, with mean skill −0.45.
+- **Neighbour-link lags added nothing.** That is a null result at this scale (3 series, 180 bins), not evidence against graph models.
+
+Carried forward: persistence as the primary baseline, `ridge_short` as the secondary. Detail: [`docs/stage3/prediction-baselines.md`](docs/stage3/prediction-baselines.md).
+
+### Stage 4 Part A — MCAR degradation engine (36/36 tests)
+
+Telemetry bins are removed **independently with probability p**, at rates 0, 10, 20, 30, 40, 60 and 80%, with 20 replicate masks per rate. A removed value is **empty, never zero, and never imputed**.
+
+- **Value-blind by signature.** `mcar_mask(n_bins, rate, rng)` is never handed the values, so it cannot condition on what it hides.
+- **Bernoulli per bin, not a fixed count.** Realized rates scatter and are reported; a fixed count would induce dependence between bins.
+- **Own seed tree** (master 48260106, BLAKE2b domain `obsv1:`), separate from the workload's.
+- **Staleness recorded.** `bins_since_last_observed` is recorded per bin; it is a function of the mask only, so it leaks nothing.
+- **Independence diagnostic flat**, max |z| 2.18. Regeneration is byte-identical.
+
+Detail: [`docs/stage4/observability-engine.md`](docs/stage4/observability-engine.md).
+
+### Stage 4 Part B — prediction under incomplete observability (39/39 tests)
+
+Same run, same 10 s horizon, but on the **Δ = 1 s** surface (1,804 bins). At Δ = 10 s, 80% missingness would leave only 1–2 test points. Every lag, block, guard and split is re-expressed **in seconds**, not copied as bin indices. Design decisions were recorded before any code: [`docs/stage4/part-b-design-decisions.md`](docs/stage4/part-b-design-decisions.md).
+
+How to handle a gap is an **explicit experimental factor**:
+- `strict` predicts only when every required input was observed;
+- `lofc` carries the last observation forward and records how stale it was.
+
+Every number is a **paired** comparison of a model against itself on the same bins, scored against ground truth on the full 360-bin test window at every rate.
+
+- **Two currencies.**
+  - Under `strict`, ΔMAE is **exactly 0** at every rate. That is an identity: a lag is either observed, or the model abstains. All the damage is to coverage, which falls exactly as the input count predicts: persistence 1−p, drift (1−p)².
+  - AR(45) on c4 needs 45 consecutive observed bins, so it has **zero coverage at 10% MCAR**.
+  - Under `lofc`, coverage stays at 1.000 and the error moves instead.
+- **The complete-data winner is the most fragile.** EWMA is best at 0% (MAE 0.16383) and degrades +15.3% by 80%, falling from **1st to 5th**. `window_mean` trailed it by 0.09% at 0% and leads at 80% (0.17252).
+- **Forward-filled persistence loses nothing measurable.** Carrying a stale value forward acts as a crude smoother.
+
+Not claimed: anything about MNAR, drift, adaptation, or real Internet traffic. Detail: [`docs/stage4/prediction-under-missingness.md`](docs/stage4/prediction-under-missingness.md).
+
 ---
 
 ## 5. Running it
@@ -320,6 +418,40 @@ wsl -d Ubuntu -u root -- python3 /home/bits/ani/code/run0/validate_derived.py --
 wsl -d Ubuntu -u root -- python3 /home/bits/ani/code/run0/validate_derived.py --unit-only
 ```
 
+Stage 3 — layered workload (needs root) and its analysis:
+
+```bash
+# Workload shakeout (~2 min, diurnal period compressed to 30 s) - run before the full workload
+wsl -d Ubuntu -u root -- python3 /home/bits/ani/code/run0/run0.py --config /home/bits/ani/configs/workload_shakeout.yaml
+```
+
+```bash
+# Full Stage 3 workload run (~31 min: 60 s warm-up + 1800 s measured)
+wsl -d Ubuntu -u root -- python3 /home/bits/ani/code/run0/run0.py --config /home/bits/ani/configs/workload_v1.yaml
+```
+
+```bash
+# Measure what the workload actually produced
+wsl -d Ubuntu -u root -- python3 /home/bits/ani/code/run0/analyze_workload.py --run /home/bits/ani/experiments/runs/<run_id>
+```
+
+Stages 3 B and 4 are offline and read the committed canonical run; no root is needed. Run them from the repository root:
+
+```bash
+# Stage 3 Part B - baseline ladder, then its tests
+cd /home/bits/ani && python3 code/prediction/checkpoint_b.py && python3 code/prediction/test_checkpoint_b.py
+```
+
+```bash
+# Stage 4 Part A - generate MCAR masks (7 rates x 20 replicates), then the engine tests
+cd /home/bits/ani && python3 code/observability/generate_mcar.py --delta 10 --replicates 20 && python3 code/observability/test_observability.py
+```
+
+```bash
+# Stage 4 Part B - prediction under missingness (~2 min), plots, tests
+cd /home/bits/ani && python3 code/stage4b/pb_run.py && python3 code/stage4b/pb_plots.py . && python3 code/stage4b/test_stage4b.py
+```
+
 ---
 
 ## 6. Repository layout
@@ -335,7 +467,7 @@ ani/
 |- .vscode/                       interpreter, search excludes, run tasks
 |- .gitignore / .gitattributes    artifact CSVs are -text: they must round-trip byte-exact
 |
-|- code/run0/                     the shared apparatus (21 modules, 4,478 lines)
+|- code/run0/                     the shared apparatus (30 modules, ~7,700 lines)
 |   |- run0.py                    experiment runner: phases, orchestration, cleanup
 |   |- topo_check.py              topology-only validator
 |   |- manifest.py                config resolution, `extends:`, derived expectations
@@ -357,25 +489,52 @@ ani/
 |   |- validate_run1.py           Run 1 per-link attribution; events_expected flag; clock check
 |   |- validate_derived.py        PART B: 15 unit checks + 26 known-answer checks
 |   |- validate_run2.py           RUN 2: pre/post steady states, transition, flow movement
+|   |- seeds.py                   STAGE 3: BLAKE2b name-keyed sub-seeds from one master seed
+|   |- workload_schedule.py       STAGE 3: config + seed -> explicit per-second demand
+|   |- workload.py / workload_udp.py / tcp_client.py / tcp_server.py   the layered generators
+|   |- validate_workload.py       STAGE 3: validator for layered-workload runs
+|   |- analyze_workload.py        STAGE 3: measured workload characteristics
+|
+|- code/prediction/               STAGE 3 B: baseline ladder (17 modules, ~3,600 lines)
+|   |- dataset.py splits.py features.py   loader, chronological split, causal features
+|   |- baselines.py models.py linalg.py   persistence ... ridge; hand-written OLS/Cholesky
+|   |- metrics.py compare.py robustness.py  MAE/MASE/skill, block bootstrap, rolling origin
+|   |- checkpoint_a.py checkpoint_b.py      the two checkpoints; test_*.py their tests
+|
+|- code/observability/            STAGE 4 A: MCAR engine (7 modules, ~1,400 lines)
+|   |- degrade.py obs_seeds.py generate_mcar.py   value-blind masks, seed tree, generator
+|   |- gapstats.py diagnostics.py obs_plots.py    run lengths, staleness, independence check
+|
+|- code/stage4b/                  STAGE 4 B: prediction under missingness (5 modules, ~1,500 lines)
+|   |- pb_core.py pb_ladder.py pb_run.py pb_plots.py test_stage4b.py
 |
 |- configs/                       every experimental constant lives here
 |   |- diamond_plus.yaml          topology, addressing, routing profiles, link identification
 |   |- run1_diamond.yaml          Run 1 (extends diamond_plus.yaml)
 |   |- run2_c1_failure.yaml       Run 2 event schedule (extends run1_diamond.yaml)
+|   |- workload_v1.yaml           Stage 3 seven-layer workload (+ workload_shakeout.yaml)
 |   |- run0.yaml, run0_tc.yaml, run0_shakeout.yaml, run1_shakeout.yaml, run2_shakeout.yaml
 |
 |- docs/
-|   |- STAGE_2_CLOSURE.md   canonical Stage 2 record - read this first
+|   |- STAGE_2_CLOSURE.md   canonical Stage 2 record
 |   |- stage0/    networking foundations . definitions . methods . research framing
 |   |- stage1/    testbed concepts . topology . ground truth . traffic . method
 |   |- stage2/    Part A . Run 0 . Run 0-TC . Diamond-plus . Run 1 . Run 2 results
 |   |             + run2-final-summary.json (machine-readable, measured values)
+|   |- stage3/    workload-design.md . prediction-baselines.md
+|   |- stage4/    observability-engine.md . part-b-design-decisions.md . prediction-under-missingness.md
 |   |- environment/offline_packages.md
 |
-|- experiments/runs/              27 artifacts, 1.1 GB - raw/ IMMUTABLE, never edited
+|- experiments/
+|   |- runs/                      43 run directories (~15 GB on disk) - raw/ IMMUTABLE, never edited
+|   |- prediction/                Stage 3 B results, predictions, plots
+|   |- observability/             Stage 4 A masks, diagnostics, plots (2.4 MB)
+|   |- prediction_degraded/       Stage 4 B degradation curves, results, plots
 ```
 
-There is no test framework and that is a convention, not a gap: validation is standalone scripts printing `[PASS] name  detail` and a verdict line, built on the `Result` class in `validate.py`. Part B follows it rather than introducing pytest.
+59 Python modules, ~14,300 lines, and no dependency beyond PyYAML. WSL has no outbound TCP, so numpy and friends can't be installed: linear algebra is hand-written and plots are hand-written SVG.
+
+There is no test framework, and that is a convention, not a gap. Validation and tests are standalone scripts that print `[PASS] name  detail` and a verdict line, built on the `Result` class in `validate.py`. Later stages follow it (`test_*.py`) rather than introducing pytest.
 
 > `code/run0/` now holds the shared apparatus for every run and is a misnomer. Renaming is deferred to avoid churning working import paths.
 
@@ -422,7 +581,7 @@ run1_diamond_20260929T062930Z/
 | 6 | `bridge-nf-call-*` = 1 | No observable effect; recorded in `env.json` |
 | 7 | Parquet blocked on `pyarrow` | **OPEN** — CSV behind `tabular.write_table()`, one-function swap |
 | 8 | Over-capacity HTB enforcement untested | **OPEN** — the c1-failure event reaches 93.8 % on c4, so this narrows to true overload only |
-| 9 | Artifact volume: 999 MB of PCAP across 191 files, ~300 MB per full run | **OPEN** — and now in git, so every run adds its full size to history permanently |
+| 9 | Artifact volume: packet captures dominate run size (2,264 MB across 35 runs by 09-30) | **MITIGATED** (2026-09-30) — `.gitignore` now tracks each run's record and excludes captures, counters and logs (`git add -f` for a cited run). The 81 `.pcap` files committed on 2026-09-25 stay in history |
 | 10 | WSL has no outbound TCP (host security software) | **OPEN** — install-time only; offline `.deb` procedure documented. Commits are made in WSL, pushes from Windows |
 | 11 | **Literature survey has no citations** | **OPEN and overdue** — Stage 0 §16 is a map of areas, explicitly unverified |
 | 12 | Direction unresolvable without ARP | **CLOSED** — warm-up sweep guarantees it; 12/12 resolved |
@@ -437,18 +596,30 @@ run1_diamond_20260929T062930Z/
 | 21 | Workload runs were validated without a PCAP↔counter cross-check | **CLOSED** (2026-10-05) — added at the unchanged 0.5% bar. Pilot worst **0.0080%** across 8 loaded directions |
 | 22 | `manifest.sha256` was not the checksum of `manifest.yaml` | **CLOSED** (2026-10-05) — `sha256sum -c` failed in every run directory. Now a real file checksum; configuration digest moved to `manifest_digest.json` |
 | 23 | No artifact checksum manifest exists | **OPEN** — `manifest.sha256` and `manifest_digest.json` both cover the resolved manifest only. Nothing detects a modified pcap or telemetry CSV. Stated in `manifest_digest.json` rather than left implied |
+| 24 | Missingness is MCAR only | **OPEN, deliberate** — the reference case. Real collectors drop polls when load is highest (MNAR), and nothing yet speaks to that |
+| 25 | Forecasting results rest on one run, one topology, three distinct series | **OPEN** — c1 ≡ c2, four reverse directions near zero, c5/c6 idle. No replication across workload seeds |
+| 26 | Stage 4 B: `ar_ols` order for c3 selected 90, the top of its grid | **OPEN** — grid widened twice; widening further on 1,019 training rows trades one problem for another |
 
 ---
 
 ## 8. What comes next
 
-1. ~~Controlled events~~ — **done.** c1 failure, reroute, c4 to 93.78%, 50/50.
-2. **The realistic 5-layer workload** and the compressed diurnal cycle, without which `seasonal-naive` has no period to exploit and half the baseline ladder is untestable. This is now the binding constraint: Run 2 supplies one discontinuity, but the background either side of it is still a constant.
-3. **Deliberate over-capacity on c4** to finish issue #8. Run 2 reached 93.78% *without loss or meaningful queueing*, so the interesting question — what happens when offered load exceeds capacity — is still untested, and 93.78% should not be mistaken for an answer to it.
-4. **Stage 2 Part I** — the first MCAR degradation mask.
-5. **The literature survey.** Not code, and overdue.
+Done:
+- ~~Controlled events~~: c1 failure, 50/50.
+- ~~Realistic workload~~: Stage 3 A.
+- ~~Baselines~~: Stage 3 B.
+- ~~MCAR degradation and its effect on prediction~~: Stage 4.
 
-**Explicitly not yet:** GNNs, transformers, drift detectors, adaptation, uncertainty estimation, RL, LLM agents. Stage 0 §18 lists why each is premature.
+Next:
+1. **MAR and MNAR masks.** Make drop probability depend on observed or true load. This is hypothesis H1 (skill degrades faster under MNAR than MCAR at matched rate) and the realistic case.
+2. **The masquerade experiment.** Degrade observability on a stationary stretch and measure whether a drift detector fires (H2). Thresholds are calibrated to a common false-alarm rate first.
+3. **Drift detection and adaptation**, compared against periodic retraining at matched compute (H3), not against no adaptation.
+4. **Longer horizons** (e.g. 60 s), where persistence decays and the 600 s seasonality should start to matter. `seasonal_naive` is kept as the diagnostic for that.
+5. **Replication** across workload seeds, to move beyond one run and three series.
+6. **Deliberate over-capacity on c4** (issue #8). 93.78% was reached with CBR traffic and no loss, so that is not an answer to what happens above capacity.
+7. **The literature survey.** Not code, and overdue.
+
+**Explicitly not yet:** GNNs, transformers, uncertainty estimation, RL, LLM agents. Stage 0 §18 lists why each is premature, and Stage 3's result — nothing beats persistence resolvably — is the practical reason: a richer model has to earn its place against that floor.
 
 ### The open design decision (issue #14)
 
@@ -463,6 +634,8 @@ Stage 0 said not to assume GNNs are necessary. This is where that stops being a 
 **What Run 2 established.** c4's own pre-event history is 14 bins of `0.312600` with **variance exactly 0**. Nothing in it anticipates a 3× step, because the cause is not in c4's past. A graph snapshot at the same instant does contain it: c1 → 0 and c3 rising in the *same bin*, c3 and c4 adjacent through R3, the routing profile changed.
 
 So the information exists in one view and not the other. That is all it establishes. It does **not** show that a graph model would exploit it, that a GNN is required, or that the effect generalises beyond this topology — those are separate experiments, and the decision is still yours to make.
+
+**What Stages 3–4 did with it.** They used link × time rows, with the topology columns kept, so nothing is foreclosed. The one cross-link probe (`ridge_cross_short`: two lags of the two other loaded links) added nothing in steady state. That is a null result at 3 series and 180 bins, and it is about steady-state forecasting, not an abrupt topology change like Run 2's.
 
 ---
 
