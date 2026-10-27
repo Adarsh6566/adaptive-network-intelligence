@@ -51,6 +51,8 @@ experiments/prediction_degraded/** -text
 # The superseded first Part B run (training-label leakage, 2026-10-27) keeps its exact
 # bytes as evidence, so it needs the same exemption at its new path.
 experiments/prediction_degraded_v1_label_leak/** -text
+# The per-condition re-tuning follow-up writes the same kind of CRLF CSVs.
+experiments/prediction_degraded_retuned/** -text
 
 *.pcap binary
 *.pcapng binary
