@@ -1,0 +1,34 @@
+{
+  "run_id": "run1_shakeout_20260925T085126Z",
+  "validator": "validate_run1",
+  "stored": null,
+  "new": {
+    "checks": 1,
+    "pass": 0,
+    "fail": 0,
+    "unavailable": 1,
+    "verdict": "FAIL",
+    "verdict_excluding_live_residue": "FAIL",
+    "not_ok": [
+      {
+        "name": "required inputs present (9)",
+        "ok": false,
+        "status": "unavailable",
+        "detail": "missing: ['raw/generator_stats.json', 'raw/counters_100ms/iface_counters_100ms.csv', 'raw/probes/ping_summary.json', 'raw/host_metrics/host_metrics.csv']"
+      }
+    ],
+    "checks_detail": [
+      {
+        "name": "required inputs present (9)",
+        "ok": false,
+        "status": "unavailable",
+        "detail": "missing: ['raw/generator_stats.json', 'raw/counters_100ms/iface_counters_100ms.csv', 'raw/probes/ping_summary.json', 'raw/host_metrics/host_metrics.csv']"
+      }
+    ]
+  },
+  "regressed": [],
+  "not_ok_new_check": [
+    "required inputs present (9)"
+  ],
+  "newly_ok": []
+}

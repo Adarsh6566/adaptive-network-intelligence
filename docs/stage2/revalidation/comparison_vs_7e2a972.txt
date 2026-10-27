@@ -1,0 +1,40 @@
+run0_shakeout_20260925T054317Z               old 27/29 FAIL -> new 30/34 FAIL
+    new-check-not-ok: [('host CPU below 90.0% peak', 'unavailable'), ('host CPU not sustained above 70.0% for >= 10s', 'unavailable'), ('sink received every packet the sender sent', 'fail')]
+    old-failing-check-removed: ['host_metrics summary exists']
+run0_shakeout_20260925T054430Z               old 28/29 FAIL -> new 32/34 FAIL
+    new-check-not-ok: [('host CPU below 90.0% peak', 'unavailable'), ('host CPU not sustained above 70.0% for >= 10s', 'unavailable')]
+    old-failing-check-removed: ['host_metrics summary exists']
+run0_shakeout_20260925T063758Z               old 36/36 PASS -> new 40/40 PASS
+run0_smoke_20260925T054452Z                  old 28/29 FAIL -> new 32/34 FAIL
+    new-check-not-ok: [('host CPU below 90.0% peak', 'unavailable'), ('host CPU not sustained above 70.0% for >= 10s', 'unavailable')]
+    old-failing-check-removed: ['host_metrics summary exists']
+run0_smoke_20260925T063830Z                  old 36/36 PASS -> new 40/40 PASS
+run0tc_calib_20260925T062351Z                old 42/42 PASS -> new 46/46 PASS
+run0tc_calib_20260925T062749Z                old 42/42 PASS -> new 46/46 PASS
+run0tc_calib_20260925T064013Z                old 45/45 PASS -> new 49/49 PASS
+run1_diamond_20260925T085845Z                old 31/31 PASS -> new 36/36 PASS
+run1_diamond_20260929T054658Z                old 31/31 PASS -> new 36/36 PASS
+run1_diamond_20260929T062930Z                old 33/33 PASS -> new 38/38 PASS
+run1_shakeout_20260925T085126Z               old 0/1 FAIL -> new 0/1 FAIL
+    new-check-not-ok: [('required inputs present (9)', 'unavailable')]
+    old-failing-check-removed: ['CRASH']
+run1_shakeout_20260925T085355Z               old 31/31 PASS -> new 36/36 PASS
+run1_shakeout_20260929T061703Z               old 23/33 FAIL -> new 28/38 FAIL
+run1_shakeout_20260929T062226Z               old 26/33 FAIL -> new 31/38 FAIL
+run1_shakeout_20260929T062716Z               old 33/33 PASS -> new 38/38 PASS
+run2_c1_failure_20260930T064515Z             old 45/49 FAIL -> new 50/54 FAIL
+run2_c1_failure_20260930T093915Z             old 48/49 FAIL -> new 53/54 FAIL
+run2_c1_failure_20260930T095742Z             old 49/49 PASS -> new 54/54 PASS
+run2_shakeout_20260930T063422Z               old 42/48 FAIL -> new 47/53 FAIL
+run2_shakeout_20260930T063728Z               old 46/49 FAIL -> new 51/54 FAIL
+run2_shakeout_20260930T064210Z               old 49/49 PASS -> new 54/54 PASS
+run2_shakeout_20260930T094845Z               old 49/49 PASS -> new 54/54 PASS
+s3pilot_workload_v1_20261005T045156Z         old 28/28 PASS -> new 33/33 PASS
+s3pilot_workload_v1_20261005T064335Z         old 26/28 FAIL -> new 31/33 FAIL
+s3pilot_workload_v1_20261005T092544Z         old 28/28 PASS -> new 33/33 PASS
+s3shakeout_workload_v1_20261003T070638Z      old 0/1 FAIL -> new 0/1 FAIL
+    new-check-not-ok: [('required inputs present (8)', 'unavailable')]
+    old-failing-check-removed: ['CRASH']
+s3shakeout_workload_v1_20261003T070908Z      old 28/29 FAIL -> new 33/34 FAIL
+s3shakeout_workload_v1_20261003T071404Z      old 28/28 PASS -> new 33/33 PASS
+s3shakeout_workload_v1_20261005T061930Z      old 28/28 PASS -> new 33/33 PASS

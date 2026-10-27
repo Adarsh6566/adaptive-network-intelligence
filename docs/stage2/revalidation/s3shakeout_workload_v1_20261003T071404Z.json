@@ -1,0 +1,227 @@
+{
+  "run_id": "s3shakeout_workload_v1_20261003T071404Z",
+  "validator": "validate_workload",
+  "stored": {
+    "checks": 27,
+    "passed": 27,
+    "verdict": "PASS"
+  },
+  "new": {
+    "checks": 34,
+    "pass": 34,
+    "fail": 0,
+    "unavailable": 0,
+    "verdict": "PASS",
+    "verdict_excluding_live_residue": "PASS",
+    "not_ok": [],
+    "checks_detail": [
+      {
+        "name": "required inputs present (8)",
+        "ok": true,
+        "status": "pass",
+        "detail": "all present"
+      },
+      {
+        "name": "manifest.yaml exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "env.json exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "manifest.sha256 verifies manifest.yaml",
+        "ok": true,
+        "status": "pass",
+        "detail": "legacy canonical-JSON generation: digest 64fa67cb0ad36dc3... reproduced from manifest.yaml"
+      },
+      {
+        "name": "measurement window recorded",
+        "ok": true,
+        "status": "pass",
+        "detail": "span=104.000234s, warm-up 20s excluded"
+      },
+      {
+        "name": "realtime and monotonic clocks agree",
+        "ok": true,
+        "status": "pass",
+        "detail": "clock_skew_s=-3e-06 (realtime 104.000234s vs monotonic 104.000237s)"
+      },
+      {
+        "name": "capture drop rate <= 0.1%",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst 0.0000% (dropped / (captured + dropped)); non-zero: none"
+      },
+      {
+        "name": "pcap present on all 22 interfaces",
+        "ok": true,
+        "status": "pass",
+        "detail": "22 captures"
+      },
+      {
+        "name": "pcaps end on a record boundary (no partial capture)",
+        "ok": true,
+        "status": "pass",
+        "detail": "22 captures, 1906372 records"
+      },
+      {
+        "name": "no tcpdump exited early",
+        "ok": true,
+        "status": "pass",
+        "detail": "all ran to SIGTERM"
+      },
+      {
+        "name": "warm-up link identification resolved every directed core link",
+        "ok": true,
+        "status": "pass",
+        "detail": "12/12 in 0.297s"
+      },
+      {
+        "name": "counter sampling cadence healthy",
+        "ok": true,
+        "status": "pass",
+        "detail": "1295 samples/iface, min=0.0996s median=0.1000s max=0.1004s"
+      },
+      {
+        "name": "counter timestamps monotonic",
+        "ok": true,
+        "status": "pass",
+        "detail": "non-decreasing"
+      },
+      {
+        "name": "host CPU below 90.0% peak",
+        "ok": true,
+        "status": "pass",
+        "detail": "129 samples, max 11.765%, mean 1.244%"
+      },
+      {
+        "name": "host CPU not sustained above 70.0% for >= 10s",
+        "ok": true,
+        "status": "pass",
+        "detail": "104 in-window samples at median spacing 1.000s; longest run above 70.0% = 0 samples (limit 10)"
+      },
+      {
+        "name": "workload schedule recorded in the artifact",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/s3shakeout_workload_v1_20261003T071404Z/raw/workload_schedule.json"
+      },
+      {
+        "name": "master seed and all per-layer sub-seeds recorded",
+        "ok": true,
+        "status": "pass",
+        "detail": "master=20261003, 9 sub-seeds"
+      },
+      {
+        "name": "schedule covers warm-up and measurement",
+        "ok": true,
+        "status": "pass",
+        "detail": "120 steps = 20 warm-up + 100 measured"
+      },
+      {
+        "name": "every configured UDP layer produced a generator record",
+        "ok": true,
+        "status": "pass",
+        "detail": "scheduled=['background', 'burst', 'udp_controlled'] ran=['background', 'burst', 'udp_controlled']"
+      },
+      {
+        "name": "every UDP stream wrote stats",
+        "ok": true,
+        "status": "pass",
+        "detail": "12 streams"
+      },
+      {
+        "name": "UDP senders delivered >=98% of their scheduled packets",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst 0.999761; per-stream {'bg1': 1.0, 'bg2': 1.000226, 'bg3': 0.999864, 'bg4': 1.000226, 'burst1': 1.000115, 'burst2': 0.999878, 'burst3': 1.000115, 'burst4': 0.999761, 'burst5': 1.0, 'udp1': 1.0, 'udp2': 0.999973, 'udp3': 1.000062}"
+      },
+      {
+        "name": "no UDP sender fell a whole step behind",
+        "ok": true,
+        "status": "pass",
+        "detail": "all streams kept their 1 s step grid"
+      },
+      {
+        "name": "no UDP send errors",
+        "ok": true,
+        "status": "pass",
+        "detail": "0 errors"
+      },
+      {
+        "name": "short TCP transfers completed >= 95%",
+        "ok": true,
+        "status": "pass",
+        "detail": "323/323 = 1.0000; skipped_late=0, failed=0"
+      },
+      {
+        "name": "every long TCP flow connected",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'long1': {'connected': True, 'achieved_bps': 1999998.5, 'fidelity': 0.999999, 'stalls': 0}, 'long2': {'connected': True, 'achieved_bps': 1499999.0, 'fidelity': 0.999999, 'stalls': 0}, 'long3': {'connected': True, 'achieved_bps': 2499997.9, 'fidelity': 0.999999, 'stalls': 0}, 'long4': {'connected': True, 'achieved_bps': 799999.5, 'fidelity': 0.999999, 'stalls': 0}}"
+      },
+      {
+        "name": "TCP servers accepted connections",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'tcpsrv_h3_7000': 84, 'tcpsrv_h3_7002': 89, 'tcpsrv_h3_7101': 1, 'tcpsrv_h3_7104': 1, 'tcpsrv_h4_7001': 66, 'tcpsrv_h4_7102': 1, 'tcpsrv_h5_7003': 84, 'tcpsrv_h5_7103': 1}"
+      },
+      {
+        "name": "event sequence complete",
+        "ok": true,
+        "status": "pass",
+        "detail": "['run_start', 'link_identification', 'traffic_observed', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'workload_intensity_change', 'traffic_stop', 'measurement_window_close', 'run_end']"
+      },
+      {
+        "name": "workload intensity change recorded with timing",
+        "ok": true,
+        "status": "pass",
+        "detail": "[{'t_run_s': 74.465873, 'err_ms': 0.154, 'scale': 1.6}]"
+      },
+      {
+        "name": "schedule carries the same event the log records",
+        "ok": true,
+        "status": "pass",
+        "detail": "schedule={'at_s_after_window_open': 53.5, 'step_index': 73, 'scale': 1.6, 'layers': ['background', 'burst', 'udp_controlled']}"
+      },
+      {
+        "name": "workload port map derived from config",
+        "ok": true,
+        "status": "pass",
+        "detail": "12 UDP dst ports, 8 TCP server ports"
+      },
+      {
+        "name": "PCAP and kernel counters agree within 0.5% on every loaded direction",
+        "ok": true,
+        "status": "pass",
+        "detail": "6 loaded directions; worst 0.1091% on ('c4', 'R3->R4'); c1 R1->R2: 0.0322%, c1 R2->R1: 0.0652%, c2 R2->R4: 0.0462%, c2 R4->R2: 0.0652%, c3 R1->R3: 0.0325%, c4 R3->R4: 0.1091%"
+      },
+      {
+        "name": "every bin has a counter measurement",
+        "ok": true,
+        "status": "pass",
+        "detail": "0 bins without one"
+      },
+      {
+        "name": "no residual Mininet state after cleanup",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'mn_links': '0', 'mn_bridges': '0', 'mn_procs': '0', 'tcpdump': '0'}"
+      },
+      {
+        "name": "validator ran to completion",
+        "ok": true,
+        "status": "pass",
+        "detail": "no exception"
+      }
+    ]
+  },
+  "regressed": [],
+  "not_ok_new_check": [],
+  "newly_ok": []
+}

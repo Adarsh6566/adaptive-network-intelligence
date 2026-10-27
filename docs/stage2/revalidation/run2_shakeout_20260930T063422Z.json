@@ -1,0 +1,387 @@
+{
+  "run_id": "run2_shakeout_20260930T063422Z",
+  "validator": "validate_run2",
+  "stored": {
+    "checks": 46,
+    "passed": 42,
+    "verdict": "FAIL"
+  },
+  "new": {
+    "checks": 54,
+    "pass": 48,
+    "fail": 6,
+    "unavailable": 0,
+    "verdict": "FAIL",
+    "verdict_excluding_live_residue": "FAIL",
+    "not_ok": [
+      {
+        "name": "c1 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "c2 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "c3 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "c4 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "only the probe crossing the failed link lost packets",
+        "ok": false,
+        "status": "fail",
+        "detail": "h1->h3 lost None of None (25%); h5->h3 lost None (0%)"
+      },
+      {
+        "name": "probe loss matches the recorded convergence delay",
+        "ok": false,
+        "status": "fail",
+        "detail": "2.000s outage at 1.0s probe interval predicts ~2.0 lost echoes; measured None"
+      }
+    ],
+    "checks_detail": [
+      {
+        "name": "required inputs present (9)",
+        "ok": true,
+        "status": "pass",
+        "detail": "all present"
+      },
+      {
+        "name": "manifest.yaml exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "env.json exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "manifest.sha256 verifies manifest.yaml",
+        "ok": true,
+        "status": "pass",
+        "detail": "legacy canonical-JSON generation: digest b60746b4e6f90fc3... reproduced from manifest.yaml"
+      },
+      {
+        "name": "measurement window recorded",
+        "ok": true,
+        "status": "pass",
+        "detail": "span=33.000212s, warm-up 5s excluded"
+      },
+      {
+        "name": "event sequence complete",
+        "ok": true,
+        "status": "pass",
+        "detail": "['run_start', 'link_identification', 'traffic_start', 'warm_up_start', 'warm_up_end', 'measurement_window_open', 'probe_start', 'probe_start', 'link_failure', 'routing_change', 'traffic_stop', 'measurement_window_close', 'run_end']"
+      },
+      {
+        "name": "capture drop rate <= 0.1%",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst 0.0000% (dropped / (captured + dropped)); non-zero: none"
+      },
+      {
+        "name": "no tcpdump exited early",
+        "ok": true,
+        "status": "pass",
+        "detail": "all ran to SIGTERM"
+      },
+      {
+        "name": "pcap present on all 22 interfaces",
+        "ok": true,
+        "status": "pass",
+        "detail": "22 captures"
+      },
+      {
+        "name": "pcaps end on a record boundary (no partial capture)",
+        "ok": true,
+        "status": "pass",
+        "detail": "22 captures, 280848 records"
+      },
+      {
+        "name": "warm-up link identification resolved every directed core link",
+        "ok": true,
+        "status": "pass",
+        "detail": "12/12 resolved a peer MAC"
+      },
+      {
+        "name": "link identification fits inside the warm-up budget",
+        "ok": true,
+        "status": "pass",
+        "detail": "took 0.313s of a 5.0s warm-up (budget 2.5s)"
+      },
+      {
+        "name": "all flows started and sent packets",
+        "ok": true,
+        "status": "pass",
+        "detail": "sent={'A': 17500, 'B': 8750, 'C': 13125}"
+      },
+      {
+        "name": "no sender errors",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'A': 0, 'B': 0, 'C': 0}"
+      },
+      {
+        "name": "packet loss confined to the intervention (<= 3000 per flow)",
+        "ok": true,
+        "status": "pass",
+        "detail": "lost={'A': 1000, 'B': 500, 'C': 0} of sent={'A': 17500, 'B': 8750, 'C': 13125}; an outage is expected between link_failure and routing_change"
+      },
+      {
+        "name": "achieved packet rates match intent",
+        "ok": true,
+        "status": "pass",
+        "detail": "intended={'A': 500, 'B': 250, 'C': 375} achieved={'A': 499.999, 'B': 249.999, 'C': 374.999}"
+      },
+      {
+        "name": "deterministic source ports bound as configured",
+        "ok": true,
+        "status": "pass",
+        "detail": "configured={'A': 5101, 'B': 5102, 'C': 5103} bound={'A': 5101, 'B': 5102, 'C': 5103}"
+      },
+      {
+        "name": "source ports are distinct across flows",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'A': 5101, 'B': 5102, 'C': 5103}"
+      },
+      {
+        "name": "realtime and monotonic clocks agree across the run",
+        "ok": true,
+        "status": "pass",
+        "detail": "window skew=Nones; no steps detected"
+      },
+      {
+        "name": "PCAP vs counters agree within 0.5% on all core interfaces",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst 0.01090%; byte-exact on 10/12; non-zero: {'R1-c1': 1042, 'R2-c1': 1042}"
+      },
+      {
+        "name": "PCAP/counter skew bounded at <=3 packets per interface",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst skew 1.00 packets (1042 B each) -- sub-sampling-interval observer skew, self-correcting to 0 over the run"
+      },
+      {
+        "name": "warm-up exclusion deferred to the event validator",
+        "ok": true,
+        "status": "pass",
+        "detail": "measured on access interfaces there, since c1 is removed mid-run"
+      },
+      {
+        "name": "counter sampling cadence healthy",
+        "ok": true,
+        "status": "pass",
+        "detail": "392 samples/iface, min=0.0996s median=0.1000s max=0.1004s"
+      },
+      {
+        "name": "counter timestamps monotonic",
+        "ok": true,
+        "status": "pass",
+        "detail": "non-decreasing"
+      },
+      {
+        "name": "no counter resets or wraps",
+        "ok": true,
+        "status": "pass",
+        "detail": "all monotonic"
+      },
+      {
+        "name": "probes kept collecting through the intervention",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1->h3': 'n=30 min=44.171 avg=44.353 loss=25%', 'h5->h3': 'n=32 min=24.151 avg=24.304 loss=0%'}"
+      },
+      {
+        "name": "host CPU below 90.0% peak",
+        "ok": true,
+        "status": "pass",
+        "detail": "39 samples, max 5.157%, mean 0.710%"
+      },
+      {
+        "name": "host CPU not sustained above 70.0% for >= 10s",
+        "ok": true,
+        "status": "pass",
+        "detail": "33 in-window samples at median spacing 1.000s; longest run above 70.0% = 0 samples (limit 10)"
+      },
+      {
+        "name": "no residual Mininet state after cleanup",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'mn_links': '0', 'mn_bridges': '0', 'mn_procs': '0', 'tcpdump': '0'}"
+      },
+      {
+        "name": "validator ran to completion",
+        "ok": true,
+        "status": "pass",
+        "detail": "no exception"
+      },
+      {
+        "name": "ground-truth event labels written",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/run2_shakeout_20260930T063422Z/raw/ground_truth_events.json"
+      },
+      {
+        "name": "every scheduled intervention fired",
+        "ok": true,
+        "status": "pass",
+        "detail": "[{'at_s': 12.3, 'action': 'link_failure', 'fired': True, 'result': {'status': 'ok', 'link_id': 'c1', 'state': 'down', 'interfaces': [{'node': 'R1', 'iface': 'R1-c1', 'requested': 'down', 'observed': 'R1-c1@if2        DOWN           00:00:00:00:00:01 <BROADCAST,MULTICAST>'}, {'node': 'R2', 'iface': 'R2-c1', 'requested': 'down', 'observed': 'R2-c1@if2        DOWN           00:00:00:00:00:02 <BROADCAST,MULTICAST>'}]}}, {'at_s': 14.3, 'action': 'routing_change', 'fired': True, 'result': {'status': 'ok', 'previous_profile': 'primary_r2', 'new_profile': 'alt_r3', 'path': ['R1', 'R3', 'R4'], 'routes_applied': [{'router': 'R1', 'to': '10.0.3.0/24', 'via': '10.100.3.2'}, {'router': 'R1', 'to': '10.0.4.0/24', 'via': '10.100.3.2'}, {'router': 'R4', 'to': '10.0.1.0/24', 'via': '10.100.4.1'}, {'router': 'R4', 'to': '10.0.2.0/24', 'via': '10.100.4.1'}]}}]"
+      },
+      {
+        "name": "link_failure and routing_change recorded as distinct events",
+        "ok": true,
+        "status": "pass",
+        "detail": "recorded: ['link_failure', 'routing_change']"
+      },
+      {
+        "name": "events fired within 100 ms of their scheduled instant",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst firing error 0.2 ms; link_failure at 12.300s, routing_change at 14.300s after window open"
+      },
+      {
+        "name": "routing change followed the failure, not the reverse",
+        "ok": true,
+        "status": "pass",
+        "detail": "convergence delay 2.000014s"
+      },
+      {
+        "name": "routing profile is alt_r3 after the event",
+        "ok": true,
+        "status": "pass",
+        "detail": "before=primary_r2 after=alt_r3"
+      },
+      {
+        "name": "derivation pipeline handled the transition unmodified",
+        "ok": true,
+        "status": "pass",
+        "detail": "48 rows, 12 directed links, unresolved=none"
+      },
+      {
+        "name": "c1 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "c2 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "c3 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "c4 pre-event steady state has bins to measure",
+        "ok": false,
+        "status": "fail",
+        "detail": "no complete bins with settle=4.0s"
+      },
+      {
+        "name": "c1 post-event utilization matches prediction",
+        "ok": true,
+        "status": "pass",
+        "detail": "expected 0, measured 0.00000000 over 1 bins"
+      },
+      {
+        "name": "c2 post-event utilization matches prediction",
+        "ok": true,
+        "status": "pass",
+        "detail": "expected 0, measured 0.00000000 over 1 bins"
+      },
+      {
+        "name": "c3 post-event utilization matches prediction",
+        "ok": true,
+        "status": "pass",
+        "detail": "expected 0.3126, measured 0.312600 (err 0.000%) over 1 bins, range 0.312600-0.312600"
+      },
+      {
+        "name": "c4 post-event utilization matches prediction",
+        "ok": true,
+        "status": "pass",
+        "detail": "expected 0.9378, measured 0.937800 (err 0.000%) over 1 bins, range 0.937800-0.937800"
+      },
+      {
+        "name": "transition appears in the bin containing the event, or the next one",
+        "ok": true,
+        "status": "pass",
+        "detail": "event at 12.300s (bin 1); c1 first falls in bin 1, c3 first rises in bin 1, c4 first exceeds 0.60 in bin 1"
+      },
+      {
+        "name": "A and B were on c1 and c2 before the event",
+        "ok": true,
+        "status": "pass",
+        "detail": "c1={'A': 4150, 'B': 2075} c2={'B': 2075, 'A': 4150}"
+      },
+      {
+        "name": "A and B left c1 and c2 after the event",
+        "ok": true,
+        "status": "pass",
+        "detail": "c1=empty c2=empty"
+      },
+      {
+        "name": "c3 carried nothing before and carries A and B after",
+        "ok": true,
+        "status": "pass",
+        "detail": "pre=empty post={'A': 5883, 'B': 2942}"
+      },
+      {
+        "name": "c4 carried only C before and carries A, B and C after",
+        "ok": true,
+        "status": "pass",
+        "detail": "pre={'C': 3113} post={'B': 2945, 'A': 5888, 'C': 4412}"
+      },
+      {
+        "name": "the c4 increase is rerouted A and B, not a rate change in C",
+        "ok": true,
+        "status": "pass",
+        "detail": "C on c4: pre=3113 post=4412 packets -- C persists across the event, so the added load is A and B"
+      },
+      {
+        "name": "only the probe crossing the failed link lost packets",
+        "ok": false,
+        "status": "fail",
+        "detail": "h1->h3 lost None of None (25%); h5->h3 lost None (0%)"
+      },
+      {
+        "name": "probe loss matches the recorded convergence delay",
+        "ok": false,
+        "status": "fail",
+        "detail": "2.000s outage at 1.0s probe interval predicts ~2.0 lost echoes; measured None"
+      },
+      {
+        "name": "warm-up excluded, measured at the senders (routing-independent)",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'A': {'iface': 'h1-eth0', 'whole': 17500, 'in_window': 15028, 'excluded': 2472, 'expected_excluded': 2500}, 'B': {'iface': 'h2-eth0', 'whole': 8750, 'in_window': 7515, 'excluded': 1235, 'expected_excluded': 1250}, 'C': {'iface': 'h5-eth0', 'whole': 13125, 'in_window': 11271, 'excluded': 1854, 'expected_excluded': 1875}}"
+      }
+    ]
+  },
+  "regressed": [],
+  "not_ok_new_check": [
+    "only the probe crossing the failed link lost packets",
+    "probe loss matches the recorded convergence delay"
+  ],
+  "newly_ok": []
+}

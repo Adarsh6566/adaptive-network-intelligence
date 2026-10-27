@@ -1,0 +1,307 @@
+{
+  "run_id": "run0tc_calib_20260925T062351Z",
+  "validator": "validate",
+  "stored": {
+    "checks": 43,
+    "passed": 41,
+    "verdict": "FAIL"
+  },
+  "new": {
+    "checks": 47,
+    "pass": 47,
+    "fail": 0,
+    "unavailable": 0,
+    "verdict": "PASS",
+    "verdict_excluding_live_residue": "PASS",
+    "not_ok": [],
+    "checks_detail": [
+      {
+        "name": "run directory exists",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/run0tc_calib_20260925T062351Z"
+      },
+      {
+        "name": "manifest.yaml exists",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/run0tc_calib_20260925T062351Z/manifest.yaml"
+      },
+      {
+        "name": "manifest.sha256 exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "env.json exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "manifest.sha256 verifies manifest.yaml",
+        "ok": true,
+        "status": "pass",
+        "detail": "legacy canonical-JSON generation: digest 5ddb1e7d2648ca3f... reproduced from manifest.yaml"
+      },
+      {
+        "name": "measurement window recorded",
+        "ok": true,
+        "status": "pass",
+        "detail": "open=1790317432.846794 close=1790317495.863137 span=63.016s"
+      },
+      {
+        "name": "events.jsonl exists",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/events.jsonl"
+      },
+      {
+        "name": "events: run_start present",
+        "ok": true,
+        "status": "pass",
+        "detail": "events=['run_start', 'measurement_window_open', 'probe_start', 'traffic_start', 'traffic_stop', 'measurement_window_close', 'run_end']"
+      },
+      {
+        "name": "events: run_end present",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "events: t_run_s monotonic",
+        "ok": true,
+        "status": "pass",
+        "detail": "[0.104718, 0.10483, 0.105599, 0.606639, 62.120966, 63.121188, 63.522434]"
+      },
+      {
+        "name": "capture_stats.json exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "tcpdump: none terminated unexpectedly",
+        "ok": true,
+        "status": "pass",
+        "detail": "all ran to SIGTERM"
+      },
+      {
+        "name": "capture drop rate <= 0.1%",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst 0.0000% (dropped / (captured + dropped)); non-zero: none"
+      },
+      {
+        "name": "pcap files exist",
+        "ok": true,
+        "status": "pass",
+        "detail": "4 file(s): ['h1-eth0.pcap', 'h2-eth0.pcap', 's1-eth1.pcap', 's1-eth2.pcap']"
+      },
+      {
+        "name": "pcap files non-zero",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0.pcap': 3376760, 'h2-eth0.pcap': 3376952, 's1-eth1.pcap': 3376760, 's1-eth2.pcap': 3376952}"
+      },
+      {
+        "name": "pcaps end on a record boundary (no partial capture)",
+        "ok": true,
+        "status": "pass",
+        "detail": "4 captures, 120632 records"
+      },
+      {
+        "name": "pcap parse ok",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0': 'ok', 'h2-eth0': 'ok', 's1-eth1': 'ok', 's1-eth2': 'ok'}"
+      },
+      {
+        "name": "traffic occurred (packets captured)",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0': 30157, 'h2-eth0': 30159, 's1-eth1': 30157, 's1-eth2': 30159}"
+      },
+      {
+        "name": "h1->h2 UDP flow visible (dst port 5001)",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}, 'h2-eth0': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}, 's1-eth1': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}, 's1-eth2': {'10.0.0.1:56215->10.0.0.2:5001/UDP': 30000}}"
+      },
+      {
+        "name": "flow visible on all 4 interfaces",
+        "ok": true,
+        "status": "pass",
+        "detail": "visible on 4/4"
+      },
+      {
+        "name": "pcap timestamp inversions below 1 ms (clock-step check)",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst inversion 1.192 us :: {'h1-eth0': {'count': 2, 'max_us': 1.192}, 'h2-eth0': {'count': 0, 'max_us': 0.0}, 's1-eth1': {'count': 0, 'max_us': 0.0}, 's1-eth2': {'count': 0, 'max_us': 0.0}}"
+      },
+      {
+        "name": "flow packets are exactly the expected wire size on every interface",
+        "ok": true,
+        "status": "pass",
+        "detail": "expected 1042; observed orig_len histogram per interface {'h1-eth0': {1042: 30000}, 'h2-eth0': {1042: 30000}, 's1-eth1': {1042: 30000}, 's1-eth2': {1042: 30000}}"
+      },
+      {
+        "name": "counter file exists",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/counters_100ms/iface_counters_100ms.csv"
+      },
+      {
+        "name": "counters contain samples",
+        "ok": true,
+        "status": "pass",
+        "detail": "2540 rows (min 10)"
+      },
+      {
+        "name": "counter timestamps monotonic",
+        "ok": true,
+        "status": "pass",
+        "detail": "non-decreasing"
+      },
+      {
+        "name": "counters increased on every interface",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0': {'rx_bytes_delta': 7782, 'tx_bytes_delta': 31266732}, 's1-eth1': {'rx_bytes_delta': 31266732, 'tx_bytes_delta': 7782}, 's1-eth2': {'rx_bytes_delta': 6732, 'tx_bytes_delta': 31267942}, 'h2-eth0': {'rx_bytes_delta': 31267942, 'tx_bytes_delta': 6732}}"
+      },
+      {
+        "name": "PCAP vs counters agree within window (<=0.5%)",
+        "ok": true,
+        "status": "pass",
+        "detail": "worst |diff|=0.0% :: {'h1-eth0': {'pcap_orig_bytes': 31274318, 'counter_rx_plus_tx': 31274318, 'diff_bytes': 0, 'diff_pct': 0.0}, 'h2-eth0': {'pcap_orig_bytes': 31274478, 'counter_rx_plus_tx': 31274478, 'diff_bytes': 0, 'diff_pct': 0.0}, 's1-eth1': {'pcap_orig_bytes': 31274318, 'counter_rx_plus_tx': 31274318, 'diff_bytes': 0, 'diff_pct': 0.0}, 's1-eth2': {'pcap_orig_bytes': 31274478, 'counter_rx_plus_tx': 31274478, 'diff_bytes': 0, 'diff_pct': 0.0}}"
+      },
+      {
+        "name": "PCAP vs counters byte-exact on all interfaces",
+        "ok": true,
+        "status": "pass",
+        "detail": "exact on 4/4: ['h1-eth0', 'h2-eth0', 's1-eth1', 's1-eth2']"
+      },
+      {
+        "name": "capacity_bps recorded as explicit metadata",
+        "ok": true,
+        "status": "pass",
+        "detail": "20000000 bps"
+      },
+      {
+        "name": "utilization matches expectation scaled to window (+/-3%)",
+        "ok": true,
+        "status": "pass",
+        "detail": "theoretical over 60s traffic = 0.2084; over the 62.900s measurement window = 0.1988; observed {'h1-eth0/tx': 0.1988, 's1-eth1/rx': 0.1988, 's1-eth2/tx': 0.1988, 'h2-eth0/rx': 0.1988}"
+      },
+      {
+        "name": "utilization computed on flow-carrying directions",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0/tx': 3976679, 's1-eth1/rx': 3976679, 's1-eth2/tx': 3976833, 'h2-eth0/rx': 3976833} bps"
+      },
+      {
+        "name": "tc_config.json exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "HTB rate 20Mbit installed on all interfaces",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0': 20.0, 's1-eth1': 20.0, 'h2-eth0': 20.0, 's1-eth2': 20.0}"
+      },
+      {
+        "name": "netem delay 10ms installed on all interfaces",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'h1-eth0': 10.0, 's1-eth1': 10.0, 'h2-eth0': 10.0, 's1-eth2': 10.0}"
+      },
+      {
+        "name": "ping probe summary exists",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/probes/ping_summary.json"
+      },
+      {
+        "name": "ping probe collected samples",
+        "ok": true,
+        "status": "pass",
+        "detail": "62 samples, loss=0%"
+      },
+      {
+        "name": "RTT consistent with configured delay",
+        "ok": true,
+        "status": "pass",
+        "detail": "expected ~40.0ms (4 x 10ms: two shaped egress hops each way), measured avg=40.12ms min=40.048 max=40.308"
+      },
+      {
+        "name": "host CPU below 90.0% peak",
+        "ok": true,
+        "status": "pass",
+        "detail": "63 samples, max 1.247%, mean 0.280%"
+      },
+      {
+        "name": "host CPU not sustained above 70.0% for >= 10s",
+        "ok": true,
+        "status": "pass",
+        "detail": "63 in-window samples at median spacing 1.000s; longest run above 70.0% = 0 samples (limit 11)"
+      },
+      {
+        "name": "offered_load record exists",
+        "ok": true,
+        "status": "pass",
+        "detail": "/root/ani/experiments/runs/run0tc_calib_20260925T062351Z/raw/offered_load.csv"
+      },
+      {
+        "name": "offered_load has rows",
+        "ok": true,
+        "status": "pass",
+        "detail": "60 rows"
+      },
+      {
+        "name": "generator_stats.json exists",
+        "ok": true,
+        "status": "pass",
+        "detail": ""
+      },
+      {
+        "name": "sender reported packets sent",
+        "ok": true,
+        "status": "pass",
+        "detail": "sent=30000"
+      },
+      {
+        "name": "sink reported packets received",
+        "ok": true,
+        "status": "pass",
+        "detail": "received=30000"
+      },
+      {
+        "name": "sink received every packet the sender sent",
+        "ok": true,
+        "status": "pass",
+        "detail": "sent=30000 received=30000"
+      },
+      {
+        "name": "no residual Mininet state after cleanup",
+        "ok": true,
+        "status": "pass",
+        "detail": "{'mn_links': '0', 'mn_bridges': '0', 'mn_procs': '0', 'tcpdump': '0'}"
+      },
+      {
+        "name": "validator ran to completion",
+        "ok": true,
+        "status": "pass",
+        "detail": "no exception"
+      }
+    ]
+  },
+  "regressed": [],
+  "not_ok_new_check": [],
+  "newly_ok": [
+    "PCAP vs counters byte-exact on all interfaces"
+  ]
+}

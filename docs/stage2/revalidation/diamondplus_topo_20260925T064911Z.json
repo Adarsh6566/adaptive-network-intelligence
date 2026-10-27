@@ -1,0 +1,9 @@
+{
+  "run_id": "diamondplus_topo_20260925T064911Z",
+  "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+  "stored": null,
+  "new": {
+    "verdict": "SKIPPED",
+    "reason": "topology-check record; validated by topo_check.py, not a runner validator"
+  }
+}

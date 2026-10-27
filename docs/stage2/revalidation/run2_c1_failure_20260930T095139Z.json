@@ -1,0 +1,9 @@
+{
+  "run_id": "run2_c1_failure_20260930T095139Z",
+  "validator": "no manifest.yaml -- the run did not reach artifact writing",
+  "stored": null,
+  "new": {
+    "verdict": "SKIPPED",
+    "reason": "no manifest.yaml -- the run did not reach artifact writing"
+  }
+}

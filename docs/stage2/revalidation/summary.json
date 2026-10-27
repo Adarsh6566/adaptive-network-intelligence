@@ -1,0 +1,370 @@
+[
+  {
+    "run_id": "diamondplus_topo_20260925T064911Z",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": null,
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260925T064929Z",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "13/14 FAIL",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260925T083049Z",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260925T083210Z_alt_r3",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260925T083249Z_alt_r5",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260925T083426Z_primary_r2",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260925T083558Z_alt_r3",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260925T083731Z_alt_r5",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260929T054159Z_primary_r2",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260929T054332Z_alt_r3",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "diamondplus_topo_20260929T054506Z_alt_r5",
+    "validator": "topology-check record; validated by topo_check.py, not a runner validator",
+    "stored": "14/14 PASS",
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run0_shakeout_20260925T054317Z",
+    "validator": "validate",
+    "stored": "27/29 FAIL",
+    "new": "31/35 FAIL (fail 2, unavailable 2)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "host CPU below 90.0% peak",
+      "host CPU not sustained above 70.0% for >= 10s",
+      "sink received every packet the sender sent"
+    ]
+  },
+  {
+    "run_id": "run0_shakeout_20260925T054430Z",
+    "validator": "validate",
+    "stored": "29/29 PASS",
+    "new": "33/35 FAIL (fail 0, unavailable 2)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "host CPU below 90.0% peak",
+      "host CPU not sustained above 70.0% for >= 10s"
+    ]
+  },
+  {
+    "run_id": "run0_shakeout_20260925T063758Z",
+    "validator": "validate",
+    "stored": "37/37 PASS",
+    "new": "41/41 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run0_smoke_20260925T054452Z",
+    "validator": "validate",
+    "stored": "29/29 PASS",
+    "new": "33/35 FAIL (fail 0, unavailable 2)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "host CPU below 90.0% peak",
+      "host CPU not sustained above 70.0% for >= 10s"
+    ]
+  },
+  {
+    "run_id": "run0_smoke_20260925T063830Z",
+    "validator": "validate",
+    "stored": "37/37 PASS",
+    "new": "41/41 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run0tc_calib_20260925T062351Z",
+    "validator": "validate",
+    "stored": "41/43 FAIL",
+    "new": "47/47 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run0tc_calib_20260925T062749Z",
+    "validator": "validate",
+    "stored": "43/43 PASS",
+    "new": "47/47 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run0tc_calib_20260925T064013Z",
+    "validator": "validate",
+    "stored": "46/46 PASS",
+    "new": "50/50 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run1_diamond_20260925T085845Z",
+    "validator": "validate_run1",
+    "stored": "31/31 PASS",
+    "new": "37/37 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run1_diamond_20260929T054658Z",
+    "validator": "validate_run1",
+    "stored": "31/31 PASS",
+    "new": "37/37 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run1_diamond_20260929T062930Z",
+    "validator": "validate_run1",
+    "stored": "33/33 PASS",
+    "new": "39/39 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run1_shakeout_20260925T085126Z",
+    "validator": "validate_run1",
+    "stored": null,
+    "new": "0/1 FAIL (fail 0, unavailable 1)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "required inputs present (9)"
+    ]
+  },
+  {
+    "run_id": "run1_shakeout_20260925T085355Z",
+    "validator": "validate_run1",
+    "stored": "29/30 FAIL",
+    "new": "37/37 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run1_shakeout_20260929T061703Z",
+    "validator": "validate_run1",
+    "stored": "23/32 FAIL",
+    "new": "29/39 FAIL (fail 10, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "link identification fits inside the warm-up budget"
+    ]
+  },
+  {
+    "run_id": "run1_shakeout_20260929T062226Z",
+    "validator": "validate_run1",
+    "stored": "26/33 FAIL",
+    "new": "32/39 FAIL (fail 7, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run1_shakeout_20260929T062716Z",
+    "validator": "validate_run1",
+    "stored": "33/33 PASS",
+    "new": "39/39 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run2_c1_failure_20260930T064515Z",
+    "validator": "validate_run2",
+    "stored": "46/49 FAIL",
+    "new": "51/55 FAIL (fail 4, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "realtime and monotonic clocks agree across the run"
+    ]
+  },
+  {
+    "run_id": "run2_c1_failure_20260930T093915Z",
+    "validator": "validate_run2",
+    "stored": "49/50 FAIL",
+    "new": "54/55 FAIL (fail 1, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run2_c1_failure_20260930T095139Z",
+    "validator": "no manifest.yaml -- the run did not reach artifact writing",
+    "stored": null,
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run2_c1_failure_20260930T095742Z",
+    "validator": "validate_run2",
+    "stored": "50/50 PASS",
+    "new": "55/55 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run2_shakeout_20260930T063422Z",
+    "validator": "validate_run2",
+    "stored": "42/46 FAIL",
+    "new": "48/54 FAIL (fail 6, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "only the probe crossing the failed link lost packets",
+      "probe loss matches the recorded convergence delay"
+    ]
+  },
+  {
+    "run_id": "run2_shakeout_20260930T063728Z",
+    "validator": "validate_run2",
+    "stored": "46/47 FAIL",
+    "new": "52/55 FAIL (fail 3, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "only the probe crossing the failed link lost packets",
+      "probe loss matches the recorded convergence delay"
+    ]
+  },
+  {
+    "run_id": "run2_shakeout_20260930T064210Z",
+    "validator": "validate_run2",
+    "stored": "49/49 PASS",
+    "new": "55/55 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "run2_shakeout_20260930T094845Z",
+    "validator": "validate_run2",
+    "stored": "50/50 PASS",
+    "new": "55/55 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "s3pilot_workload_v1_20261003T072001Z",
+    "validator": "no manifest.yaml -- the run did not reach artifact writing",
+    "stored": null,
+    "new": "SKIPPED",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "s3pilot_workload_v1_20261005T045156Z",
+    "validator": "validate_workload",
+    "stored": "27/27 PASS",
+    "new": "34/34 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "s3pilot_workload_v1_20261005T064335Z",
+    "validator": "validate_workload",
+    "stored": "28/30 FAIL",
+    "new": "32/34 FAIL (fail 2, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "s3pilot_workload_v1_20261005T092544Z",
+    "validator": "validate_workload",
+    "stored": "30/30 PASS",
+    "new": "34/34 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "s3shakeout_workload_v1_20261003T070638Z",
+    "validator": "validate_workload",
+    "stored": null,
+    "new": "0/1 FAIL (fail 0, unavailable 1)",
+    "regressed": [],
+    "not_ok_new_check": [
+      "required inputs present (8)"
+    ]
+  },
+  {
+    "run_id": "s3shakeout_workload_v1_20261003T070908Z",
+    "validator": "validate_workload",
+    "stored": "25/27 FAIL",
+    "new": "34/35 FAIL (fail 1, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "s3shakeout_workload_v1_20261003T071404Z",
+    "validator": "validate_workload",
+    "stored": "27/27 PASS",
+    "new": "34/34 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  },
+  {
+    "run_id": "s3shakeout_workload_v1_20261005T061930Z",
+    "validator": "validate_workload",
+    "stored": "30/30 PASS",
+    "new": "34/34 PASS (fail 0, unavailable 0)",
+    "regressed": [],
+    "not_ok_new_check": []
+  }
+]
