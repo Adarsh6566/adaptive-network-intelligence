@@ -147,6 +147,7 @@ def _validate(r: Result, run_dir: Path):
     r.add("pcap files exist", len(pcaps) > 0, f"{len(pcaps)} file(s): {[p.name for p in pcaps]}")
     r.add("pcap files non-zero", all(p.stat().st_size > 0 for p in pcaps),
           {p.name: p.stat().st_size for p in pcaps})
+    gates.captures_complete(r, pcaps)
 
     # ---------- traffic actually happened, and is visible as h1 -> h2 UDP ----------
     expect_port = traffic.get("dst_port")

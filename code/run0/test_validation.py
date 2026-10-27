@@ -25,7 +25,8 @@ sys.path.insert(0, str(HERE.parent / "prediction"))
 import env_record                                                  # noqa: E402
 import gates                                                       # noqa: E402
 import manifest as manifest_mod                                    # noqa: E402
-import validate                                                    # noqa: E402
+import pcap_reader                                                 # noqa: E402
+import validate                                                   # noqa: E402
 import validate_run1                                               # noqa: E402
 import validate_workload                                           # noqa: E402
 from test_prediction import Result as TestResult                   # noqa: E402
@@ -96,7 +97,13 @@ def test_drops(t):
     bad = run({"packets_dropped_by_kernel": 2, "packets_captured": 998})
     edge = run({"packets_dropped_by_kernel": 1, "packets_captured": 999})
     none = run({"packets_captured": 1000})
+    zero_unk = run({"packets_dropped_by_kernel": 0, "packets_captured": None})
+    some_unk = run({"packets_dropped_by_kernel": 3, "packets_captured": None})
     t.add("zero drops pass", ok["status"] == "pass", ok["detail"])
+    t.add("0 drops with an unparsed captured-count is still 0%",
+          zero_unk["status"] == "pass", zero_unk["detail"])
+    t.add("non-zero drops with no denominator are UNAVAILABLE",
+          some_unk["status"] == "unavailable", some_unk["detail"])
     t.add("0.2% drops fail a 0.1% gate", bad["status"] == "fail", bad["detail"])
     t.add("exactly 0.1% passes (gate is <=)", edge["status"] == "pass", edge["detail"])
     t.add("a missing drop statistic is UNAVAILABLE, not zero",
@@ -283,6 +290,53 @@ def test_run0_fixture(t, tmp: Path):
           f"tree sha256 {before[:16]}... before, {after[:16]}... after")
 
 
+def test_pcap_streaming(t, tmp: Path):
+    src = FIXTURE / "raw/pcap/h1-eth0.pcap"
+    ref = pcap_reader.read(src)
+    ref_iter = list(pcap_reader.iter_packets(src))
+    saved = pcap_reader.CHUNK
+    try:
+        # A chunk far smaller than one record forces every record across a boundary.
+        pcap_reader.CHUNK = 37
+        small = pcap_reader.read(src)
+        small_iter = list(pcap_reader.iter_packets(src))
+        w = (ref["first_ts"] + 5, ref["last_ts"] - 5)
+        small_w = pcap_reader.read(src, *w)
+    finally:
+        pcap_reader.CHUNK = saved
+    t.add("read() is independent of chunk size", small == ref,
+          f"{ref['packets']} packets, {ref['total_orig_bytes']} orig bytes")
+    t.add("iter_packets() is independent of chunk size", small_iter == ref_iter,
+          f"{len(ref_iter)} records")
+    t.add("windowed read() is independent of chunk size",
+          small_w == pcap_reader.read(src, *w), f"{small_w['packets']} in window")
+    sc = pcap_reader.scan(src)
+    t.add("scan() counts the same records and reports a clean end",
+          sc["records"] == len(ref_iter) and sc["complete"] and ref["complete"], sc)
+
+    cut = tmp / "cut.pcap"
+    cut.write_bytes(src.read_bytes()[:-10])
+    c = pcap_reader.read(cut)
+    t.add("a capture cut mid-record is flagged incomplete, earlier packets still counted",
+          not c["complete"] and c["trailing_bytes"] > 0 and c["packets"] == ref["packets"] - 1
+          and len(list(pcap_reader.iter_packets(cut))) == len(ref_iter) - 1
+          and pcap_reader.scan(cut)["trailing_bytes"] == c["trailing_bytes"],
+          f"trailing {c['trailing_bytes']} bytes, {c['packets']} packets")
+    hdr = tmp / "hdr.pcap"
+    hdr.write_bytes(src.read_bytes() + b"\x00" * 7)
+    h = pcap_reader.read(hdr)
+    t.add("a partial record header at EOF is flagged incomplete",
+          not h["complete"] and h["trailing_bytes"] == 7 and h["packets"] == ref["packets"],
+          f"trailing {h['trailing_bytes']}")
+
+    d = _copy_fixture(tmp / "partial")
+    p = d / "raw/pcap/s1-eth2.pcap"
+    p.write_bytes(p.read_bytes()[:-10])
+    c = _find(validate.validate(d), "pcaps end on a record boundary")
+    t.add("the Run 0 validator fails a partial capture", c and c["status"] == "fail",
+          c and c["detail"])
+
+
 def test_env(t):
     g = env_record._git_state(REPO)
     commit = (g.get("commit") or {}).get("value") or ""
@@ -310,6 +364,7 @@ def main():
         test_manifest(t, tmp)
         test_guards(t, tmp)
         test_run0_fixture(t, tmp)
+        test_pcap_streaming(t, tmp)
         test_env(t)
     print(t.render("MILESTONE 2 -- GATE AND VALIDATOR TESTS"))
     return 0 if t.passed else 1

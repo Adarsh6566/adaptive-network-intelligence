@@ -73,6 +73,7 @@ def _validate(r: Result, run_dir: Path):
     r.add(f"pcap present on all {len(cap)} interfaces",
           all(Path(c["pcap"]).is_file() and c["pcap_bytes"] for c in cap),
           f"{len(cap)} captures")
+    gates.captures_complete(r, [raw / "pcap" / f"{c['iface']}.pcap" for c in cap])
     early = [c["iface"] for c in cap if c.get("stop_method") == "already-exited"]
     r.add("no tcpdump exited early", not early, early or "all ran to SIGTERM")
 

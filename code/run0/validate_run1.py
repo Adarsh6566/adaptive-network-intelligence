@@ -106,6 +106,7 @@ def _validate(r: Result, run_dir: Path, events_expected: bool, write_artifacts: 
     r.add(f"pcap present on all {len(cap_stats)} interfaces",
           all(Path(c["pcap"]).is_file() and c["pcap_bytes"] for c in cap_stats),
           f"{len(cap_stats)} captures")
+    gates.captures_complete(r, [raw / "pcap" / f"{c['iface']}.pcap" for c in cap_stats])
 
     # ---------------- link identification (warm-up ARP sweep) ----------------
     # Checked here so a failed sweep is caught at run time rather than surfacing

@@ -7,6 +7,14 @@ count, timestamps, original lengths, and the 5-tuple from the first 42 bytes.
 Note ORIGINAL length vs CAPTURED length. With snaplen 96 the payload is truncated,
 but orig_len records the true on-wire size, so byte accounting stays exact. That
 property is what makes header-only capture viable as ground truth.
+
+Files are STREAMED in fixed-size chunks (Milestone 2). Both entry points used to load
+the whole file with read_bytes(): fine at Run 1's ~13 MB per interface, not at the
+Stage 3 pilot's 313 MB (validate_run1 reads each capture two or three times), and not
+at all at the planned 8-hour runs. Memory is now bounded by one chunk plus one record.
+The accounting is unchanged: the streamed reader was checked against the previous
+whole-file implementation on every committed capture of Runs 0-2 and the canonical
+Stage 3 pilot, field by field (docs/stage2/milestone2-provenance-and-validation.md).
 """
 
 import struct
@@ -19,6 +27,60 @@ _MAGICS = {
     0x4D3CB2A1: (">", 1e-9),
 }
 LINKTYPE_EN10MB = 1
+CHUNK = 8 * 1024 * 1024
+
+
+def _open(path: Path):
+    """Open a pcap and parse its global header.
+
+    Returns (fh, endian, tick, snaplen, linktype) or (None, reason). The caller owns fh.
+    """
+    fh = open(path, "rb")
+    head = fh.read(24)
+    if len(head) < 24:
+        fh.close()
+        return None, f"file too small ({len(head)} bytes)"
+    magic = struct.unpack("<I", head[:4])[0]
+    if magic not in _MAGICS:
+        magic_be = struct.unpack(">I", head[:4])[0]
+        if magic_be not in _MAGICS:
+            fh.close()
+            return None, f"bad magic 0x{magic:08x}"
+        magic = magic_be
+    endian, tick = _MAGICS[magic]
+    _, _, _, _, snaplen, network = struct.unpack(endian + "HHiIII", head[4:24])
+    return (fh, endian, tick, snaplen, network), None
+
+
+def _records(fh, endian, tick, state):
+    """Yield (ts_epoch, incl_len, orig_len, frame_bytes) for each complete record.
+
+    A partial record at end of file -- a capture cut off mid-write -- is not yielded,
+    exactly as before, but its size is left in state["trailing_bytes"] so that a
+    partial capture can be told apart from a complete one.
+    """
+    hdr = struct.Struct(endian + "IIII")
+    buf, off = fh.read(CHUNK), 0
+    state["trailing_bytes"] = 0
+    while True:
+        if off + 16 > len(buf):
+            more = fh.read(CHUNK)
+            if not more:
+                state["trailing_bytes"] = len(buf) - off
+                return
+            buf, off = buf[off:] + more, 0
+            continue
+        ts_s, ts_frac, incl, orig = hdr.unpack_from(buf, off)
+        end = off + 16 + incl
+        if end > len(buf):
+            more = fh.read(max(CHUNK, end - len(buf)))
+            if not more:
+                state["trailing_bytes"] = len(buf) - off   # truncated final record
+                return
+            buf, off = buf[off:] + more, 0
+            continue
+        yield ts_s + ts_frac * tick, incl, orig, buf[off + 16:end]
+        off = end
 
 
 def read(path: Path, t_start: float = None, t_end: float = None) -> dict:
@@ -28,21 +90,15 @@ def read(path: Path, t_start: float = None, t_end: float = None) -> dict:
     sampler stopped at different instants, so their byte totals covered different
     intervals. Comparing them over an explicit common window removes that mismatch by
     construction instead of tolerating it.
+
+    `complete` is False when the file ends in a partial record. The packets before it
+    are still counted; the flag says the capture did not end cleanly.
     """
     path = Path(path)
-    data = path.read_bytes()
-    if len(data) < 24:
-        return {"ok": False, "reason": f"file too small ({len(data)} bytes)", "packets": 0}
-
-    magic = struct.unpack("<I", data[:4])[0]
-    if magic not in _MAGICS:
-        magic_be = struct.unpack(">I", data[:4])[0]
-        if magic_be not in _MAGICS:
-            return {"ok": False, "reason": f"bad magic 0x{magic:08x}", "packets": 0}
-        magic = magic_be
-    endian, tick = _MAGICS[magic]
-
-    _, _, _, _, snaplen, network = struct.unpack(endian + "HHiIII", data[4:24])
+    opened, reason = _open(path)
+    if opened is None:
+        return {"ok": False, "reason": reason, "packets": 0}
+    fh, endian, tick, snaplen, network = opened
 
     packets = 0
     total_orig = 0
@@ -56,56 +112,51 @@ def read(path: Path, t_start: float = None, t_end: float = None) -> dict:
     # ~1 us, which is the resolution limit of the pcap format, not a fault.
     max_inversion_s = 0.0
     udp_flows = {}
-    sizes = []
+    min_orig = max_orig = None
+    state = {}
 
-    off = 24
-    n = len(data)
-    while off + 16 <= n:
-        ts_s, ts_frac, incl, orig = struct.unpack(endian + "IIII", data[off:off + 16])
-        off += 16
-        if off + incl > n:
-            break                                   # truncated final record
-        pkt = data[off:off + incl]
-        off += incl
+    with fh:
+        for ts, incl, orig, pkt in _records(fh, endian, tick, state):
+            # Monotonicity is judged over the WHOLE file, before any window filtering:
+            # a window could otherwise hide out-of-order records outside it.
+            if prev_ts is not None and ts < prev_ts:
+                non_monotonic += 1
+                max_inversion_s = max(max_inversion_s, prev_ts - ts)
+            prev_ts = ts
+            if (t_start is not None and ts < t_start) or (t_end is not None and ts > t_end):
+                continue                                # outside the measurement window
+            if first_ts is None:
+                first_ts = ts
+            last_ts = ts
 
-        ts = ts_s + ts_frac * tick
-        # Monotonicity is judged over the WHOLE file, before any window filtering:
-        # a window could otherwise hide out-of-order records outside it.
-        if prev_ts is not None and ts < prev_ts:
-            non_monotonic += 1
-            max_inversion_s = max(max_inversion_s, prev_ts - ts)
-        prev_ts = ts
-        if (t_start is not None and ts < t_start) or (t_end is not None and ts > t_end):
-            continue                                # outside the measurement window
-        if first_ts is None:
-            first_ts = ts
-        last_ts = ts
+            packets += 1
+            total_orig += orig
+            total_capt += incl
+            min_orig = orig if min_orig is None or orig < min_orig else min_orig
+            max_orig = orig if max_orig is None or orig > max_orig else max_orig
 
-        packets += 1
-        total_orig += orig
-        total_capt += incl
-        sizes.append(orig)
-
-        if network == LINKTYPE_EN10MB and len(pkt) >= 34:
-            ethertype = struct.unpack(">H", pkt[12:14])[0]
-            if ethertype == 0x0800:                  # IPv4
-                ihl = (pkt[14] & 0x0F) * 4
-                proto = pkt[23]
-                src = ".".join(str(b) for b in pkt[26:30])
-                dst = ".".join(str(b) for b in pkt[30:34])
-                if proto == 17 and len(pkt) >= 14 + ihl + 8:   # UDP
-                    sp, dp = struct.unpack(">HH", pkt[14 + ihl:14 + ihl + 4])
-                    key = f"{src}:{sp}->{dst}:{dp}/UDP"
-                    e = udp_flows.setdefault(key, {"packets": 0, "orig_bytes": 0})
-                    e["packets"] += 1
-                    e["orig_bytes"] += orig
+            if network == LINKTYPE_EN10MB and len(pkt) >= 34:
+                ethertype = struct.unpack(">H", pkt[12:14])[0]
+                if ethertype == 0x0800:                  # IPv4
+                    ihl = (pkt[14] & 0x0F) * 4
+                    proto = pkt[23]
+                    src = ".".join(str(b) for b in pkt[26:30])
+                    dst = ".".join(str(b) for b in pkt[30:34])
+                    if proto == 17 and len(pkt) >= 14 + ihl + 8:   # UDP
+                        sp, dp = struct.unpack(">HH", pkt[14 + ihl:14 + ihl + 4])
+                        key = f"{src}:{sp}->{dst}:{dp}/UDP"
+                        e = udp_flows.setdefault(key, {"packets": 0, "orig_bytes": 0})
+                        e["packets"] += 1
+                        e["orig_bytes"] += orig
 
     return {
         "ok": True,
         "file": str(path),
         "window": {"t_start": t_start, "t_end": t_end,
                    "applied": t_start is not None or t_end is not None},
-        "file_bytes": n,
+        "file_bytes": path.stat().st_size,
+        "complete": state["trailing_bytes"] == 0,
+        "trailing_bytes": state["trailing_bytes"],
         "linktype": network,
         "snaplen_in_header": snaplen,
         "packets": packets,
@@ -117,10 +168,36 @@ def read(path: Path, t_start: float = None, t_end: float = None) -> dict:
         "timestamps_monotonic": non_monotonic == 0,
         "non_monotonic_count": non_monotonic,
         "max_inversion_us": round(max_inversion_s * 1e6, 3),
-        "min_orig_len": min(sizes) if sizes else None,
-        "max_orig_len": max(sizes) if sizes else None,
+        "min_orig_len": min_orig,
+        "max_orig_len": max_orig,
         "udp_flows": udp_flows,
     }
+
+
+def scan(path: Path) -> dict:
+    """Record count and completeness from record headers alone, seeking over payloads.
+
+    Cheap enough to run on every capture of a run, so a capture cut off mid-record is
+    caught even on interfaces whose packets no check otherwise reads.
+    """
+    path = Path(path)
+    opened, reason = _open(path)
+    if opened is None:
+        return {"ok": False, "reason": reason, "records": 0}
+    fh, endian, _tick, _snaplen, _network = opened
+    hdr = struct.Struct(endian + "IIII")
+    size = path.stat().st_size
+    off, records = 24, 0
+    with fh:
+        while off + 16 <= size:
+            fh.seek(off)
+            incl = hdr.unpack(fh.read(16))[2]
+            if off + 16 + incl > size:
+                break
+            off += 16 + incl
+            records += 1
+    return {"ok": True, "records": records, "trailing_bytes": size - off,
+            "complete": size == off}
 
 
 # ---------------------------------------------------------------------------
@@ -128,13 +205,7 @@ def read(path: Path, t_start: float = None, t_end: float = None) -> dict:
 #
 # read() above returns FILE-LEVEL aggregates and nothing else, so there is no way
 # to aggregate bytes into fixed time intervals with it. The derivation pipeline
-# needs one record per packet.
-#
-# read() is deliberately left byte-for-byte unchanged: validate.py and
-# validate_run1.py both depend on its exact accounting, and it is the established
-# reference for Run 0, Run 0-TC and Run 1. This generator duplicates the ~15 lines
-# of header handling rather than refactoring read() to share them, because a shared
-# refactor would put working validation code at risk to save very little.
+# needs one record per packet. Both now share the streamed record parser above.
 # ---------------------------------------------------------------------------
 
 
@@ -149,21 +220,10 @@ def iter_packets(path):
     bindings from ARP that occurs during setup -- i.e. BEFORE the measurement window
     opens -- so it must see the whole file and bin only what falls inside.
     """
-    data = Path(path).read_bytes()
-    if len(data) < 24:
+    opened, _reason = _open(Path(path))
+    if opened is None:
         return
-    magic = struct.unpack("<I", data[:4])[0]
-    if magic not in _MAGICS:
-        magic = struct.unpack(">I", data[:4])[0]
-        if magic not in _MAGICS:
-            return
-    endian, tick = _MAGICS[magic]
-
-    off, n = 24, len(data)
-    while off + 16 <= n:
-        ts_s, ts_frac, incl, orig = struct.unpack(endian + "IIII", data[off:off + 16])
-        off += 16
-        if off + incl > n:
-            break                                   # truncated final record
-        yield (ts_s + ts_frac * tick, orig, data[off:off + incl])
-        off += incl
+    fh, endian, tick, _snaplen, _network = opened
+    with fh:
+        for ts, _incl, orig, frame in _records(fh, endian, tick, {}):
+            yield (ts, orig, frame)

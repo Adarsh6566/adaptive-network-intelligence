@@ -106,17 +106,20 @@ def capture_drops(r, cap_stats, max_pct: float):
     """Kernel drop rate per interface, denominator = captured + dropped.
 
     A missing drop statistic is UNAVAILABLE, not zero. Reading None as 0 let a capture
-    whose tcpdump never reported statistics pass the drop gate unexamined.
+    whose tcpdump never reported statistics pass the drop gate unexamined. A recorded
+    0 drops is 0 % whatever the denominator, so a missing captured-count matters only
+    when drops are non-zero. (capture.py's parser matches only the plural "packets",
+    so tcpdump's "1 packet captured" on a near-idle interface leaves it None.)
     """
     name = f"capture drop rate <= {max_pct}%"
     per, missing = {}, []
     for c in cap_stats:
         st = c.get("stats") or {}
         d, got = st.get("packets_dropped_by_kernel"), st.get("packets_captured")
-        if d is None or got is None:
+        if d is None or (d and got is None):
             missing.append(c["iface"])
             continue
-        tot = d + got
+        tot = d + (got or 0)
         per[c["iface"]] = 100.0 * d / tot if tot else 0.0
     if missing:
         r.add(name, False, f"drop statistics unavailable on {missing}", status="unavailable")
@@ -125,6 +128,21 @@ def capture_drops(r, cap_stats, max_pct: float):
     r.add(name, bool(per) and worst <= max_pct,
           f"worst {worst:.4f}% (dropped / (captured + dropped)); "
           f"non-zero: { {k: round(v, 4) for k, v in per.items() if v} or 'none'}")
+
+
+def captures_complete(r, pcaps):
+    """Every capture ends on a record boundary.
+
+    tcpdump stopped by SIGTERM flushes whole records. A trailing partial record means
+    the writer was cut off (killed, disk full), so the capture may also be missing
+    packets that no other check would notice.
+    """
+    from pcap_reader import scan                                 # noqa: PLC0415
+    res = {Path(p).name: scan(p) for p in pcaps}
+    bad = {k: (v.get("reason") or f"{v['trailing_bytes']} trailing bytes")
+           for k, v in res.items() if not v.get("complete")}
+    r.add("pcaps end on a record boundary (no partial capture)", bool(res) and not bad,
+          bad or f"{len(res)} captures, {sum(v['records'] for v in res.values())} records")
 
 
 def host_cpu(r, raw: Path, win_open=None, win_close=None,
