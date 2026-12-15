@@ -14,7 +14,7 @@ A research project on short-horizon network forecasting when telemetry is incomp
 
 Not yet built: MAR/MNAR missingness, drift detection, adaptation, uncertainty estimation, and neural or graph models.
 
-> Short versions: [`docs/STAGE_2_CLOSURE.md`](docs/STAGE_2_CLOSURE.md) (apparatus), [`docs/stage3/prediction-baselines.md`](docs/stage3/prediction-baselines.md) (baselines), [`docs/stage4/prediction-under-missingness.md`](docs/stage4/prediction-under-missingness.md) (prediction under missing telemetry). For interviews: [`INTERVIEW-PREP.md`](INTERVIEW-PREP.md).
+> Short versions: [`docs/STAGE_2_CLOSURE.md`](docs/STAGE_2_CLOSURE.md) (apparatus), [`docs/stage3/prediction-baselines.md`](docs/stage3/prediction-baselines.md) (baselines), [`docs/stage4/prediction-under-missingness.md`](docs/stage4/prediction-under-missingness.md) (prediction under missing telemetry). New to the project: [`UNDERSTANDING_THE_PROJECT.md`](UNDERSTANDING_THE_PROJECT.md). For interviews: [`interview.md`](interview.md).
 
 ---
 
@@ -484,7 +484,8 @@ cd /home/bits/ani && python3 code/stage4b/test_retune.py && python3 code/stage4b
 ani/
 |- README.md                      this file
 |- CHANGELOG.md                   every change, chronologically
-|- INTERVIEW-PREP.md              study guide for explaining this project
+|- UNDERSTANDING_THE_PROJECT.md   plain-language tour for newcomers
+|- interview.md                   study guide for explaining and defending this project
 |- STAGE0-FOUNDATION.md           research question, hypotheses, metrics, scope
 |- STAGE1-DESIGN.md               testbed design and exit criteria
 |

@@ -1,11 +1,11 @@
-# Interview Preparation — Adaptive Network Intelligence
+# Interview Guide — Adaptive Network Intelligence
 
 A study guide for defending this project in an interview. Everything here is **true to what
 was built and measured**, with the number and its source. Where something was not done,
 this guide says so; the honest answer always beats a confident guess, and this project
 gives you plenty of real material.
 
-**Up to date with:** Stage 4 Part B (commit `d15b5f9`, 2026-10-06).
+**Up to date with:** the repository at commit `11e3797` (2026-10-27): Stage 4 Part B **as corrected** for the training-label leak, plus the per-condition re-tuning follow-up; reviewed 2026-12-15. (This file was `INTERVIEW-PREP.md`; it is now `interview.md`.) Companion file: **[`UNDERSTANDING_THE_PROJECT.md`](UNDERSTANDING_THE_PROJECT.md)**, a plain-language tour for newcomers: read it first if the project is new to you.
 
 ---
 
@@ -1244,3 +1244,36 @@ Answer out loud, then check the section. Aim for 80%+ before an interview.
 - Do you retrain on a schedule or on a trigger? Have you compared them at matched cost?
 
 These are open questions in the project, so the conversation stays real.
+
+---
+
+## 16. How complete is it? (give a straight answer)
+
+Two honest numbers. They are my judgement from the Stage 0 checklist, not a measurement.
+
+* **The measurement apparatus and the first forecasting experiments (Stages 0 to 4): done and frozen.** The testbed, ground truth, derivation, workload, baselines and the MCAR degradation experiment (with its corrections) are complete, tested and documented. About **100% of what Stages 0 to 4 set out to do**.
+* **The research programme as a whole: roughly 35%.** The central question (can a system tell a change in the network from a change in its own observability, and does acting on that help?) has **not yet been tested**:
+
+| Hypothesis | State | Estimate |
+|---|---|---|
+| H1 MNAR degrades faster than MCAR | MCAR reference built and measured; MNAR/MAR masks do not exist yet | ~25% (prerequisite only) |
+| H2 detector false alarms rise with missingness (the masquerade) | no drift detector exists | 0% |
+| H3 drift-triggered adaptation beats periodic retraining at matched compute | not started | 0% |
+| H4 graph models vs flat models | one null cross-link probe only; no graph model | ~5% |
+| H5 interval coverage under missingness | no uncertainty estimation | 0% |
+| Literature survey | open and overdue (issue 11) | 0% |
+
+If pushed for one sentence: *"The instrument is finished and verified; two of the questions it was built for have preliminary answers, and the central one is next."* Not claimed: anything about real networks, MNAR, drift, adaptation or graph models.
+
+---
+
+## 17. The documentation set and how this guide fits it
+
+| Need | Open |
+|---|---|
+| "I have never seen this project: what is it, where is everything, what happens in a run?" | [`UNDERSTANDING_THE_PROJECT.md`](UNDERSTANDING_THE_PROJECT.md) |
+| "I must explain, defend and be questioned on it" | this file |
+| "What exactly changed, when, and why?" | [`CHANGELOG.md`](CHANGELOG.md) |
+| "Show me the full results and how to run them" | [`README.md`](README.md) and `docs/` |
+
+Suggested sequence: read the newcomer tour once, then this file §0, §10, §11 and §13, then rehearse §13 aloud. Each section of the tour names the matching section here (interview §n). If this guide and the README or the code ever disagree, **the code and the README win**; fix the guide.

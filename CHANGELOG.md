@@ -6,6 +6,13 @@ Convention: bugs are recorded **with their wrong hypotheses**, not just their fi
 
 ---
 
+## 2026-12-15 - Documentation: newcomer tour; interview guide renamed and refreshed
+
+`UNDERSTANDING_THE_PROJECT.md` (new), `interview.md` (was `INTERVIEW-PREP.md`, renamed with `git mv` so history follows), `README.md` (links).
+
+The newcomer tour explains the project in plain language (problem, testbed, the life of one run, prediction experiments, how to run each stage, exercises, a seven-day plan) and complements the interview guide.
+The interview guide's header was stale (it named `d15b5f9`, before the Stage 4 Part B correction); it now names `11e3797`, and two sections were added: how complete the project is (per hypothesis) and how the documents fit together. No code, configuration, experiment output or result changed.
+
 ## 2026-10-27 - Stage 4 Part B follow-up: per-condition re-tuning
 
 `code/stage4b/pb_retune.py`, `code/stage4b/test_retune.py` (8/8),
